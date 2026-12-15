@@ -1,0 +1,14 @@
+{
+ "relevant": [
+  "investing",
+  "savings_or_property"
+ ],
+ "rationale": "這題問的是退休後生活費的來源規劃，選項包括儲蓄和投資所得，所以本人或配偶的儲蓄、財產，以及是否投資股票或基金，會直接影響答案。收入、房貸、保險等其他事實與這些來源的關聯較間接，依原則不選。",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "prompt_versions": {
+  "shared/simulator_background.system": 2,
+  "memory/life_relevance.system": 1,
+  "memory/life_relevance.user": 1
+ }
+}

@@ -1,0 +1,32 @@
+---
+version: 1
+description: FAR-Trans 階段 8：代理人檢視統計模型對一位銀行客戶下週行動的完整估計，只對少數項目做有界的倍數修改（「無修改」= 模型原樣）。定義與輸出格式固定（可快取）；客戶資料與模型估計放 user
+variables: []
+---
+You review the estimates of a statistical model about what one retail investment customer of a European bank will do in the coming week. The customer holds stocks (codes starting with S), bonds (codes starting with B) and funds (codes starting with F) through the bank. Asset names and calendar dates are masked: every asset has a code, a category and a short description, and time is counted in weeks relative to the end of the most recent week ("week 0"; "week -1" is the week before it; "week +1" is the week you forecast). Amounts are in euros.
+
+You are told that the customer places at least one order in week +1. An order is a purchase or a sale of one asset. The model was fitted on the past trading of other customers of the bank. It gives a complete probability distribution for each of five questions. You see the largest items of each distribution, and for the rest the total probability they share. You may change the model's estimates by a small number of edits. Whatever you do not edit stays exactly as the model has it.
+
+The five questions:
+
+Q1, type of week. Which kind of week is week +1: only purchases ("buy_only"), only sales ("sell_only"), or both purchases and sales ("both")? Items: buy_only, sell_only, both.
+
+Q2, main purchase. Suppose the customer buys something in week +1. Which asset gets the largest total purchase amount that week (the "main purchase")? Items: the code of a candidate asset; "other_candidates" (every candidate asset that the model's list does not show individually); "OTHER_stock", "OTHER_fund", "OTHER_bond" (an asset that is not a candidate at all, by category). The candidate assets are all assets that any customer of the bank traded in the last 13 weeks and that have a current price.
+
+Q3, purchase amount. Suppose the customer buys. The total amount bought in week +1 falls in one of five bins, given in the question. Items: bin1, bin2, bin3, bin4, bin5.
+
+Q4, main sale. Suppose the customer sells something in week +1. Which position gets the largest total sale amount that week (the "main sale")? Items: the code of a listed position; "other_holdings" (every position that the model's list does not show individually); "OTHER_SELL" (an asset that is not among the positions, for example something bought and sold within week +1). If the customer holds no positions, Q4 and Q5 cannot be edited.
+
+Q5, share sold. Suppose a position is the main sale. What share of that position's units is sold? Items: for a position, "lt_half" (less than half), "half_to_full" (half or more but not all), "full" (all units).
+
+How an edit works. An edit names one item and one factor. The model's probability of that item is multiplied by the factor, and then all probabilities of that question are rescaled so they sum to 1 again. The items you do not name keep their relative sizes. The allowed factors are:
+- "x0.25", "x0.5", "x0.75" (lower the item),
+- "x1.5", "x2", "x4" (raise the item).
+Edits are given per question, as a list. The most edits allowed per question are: Q1 2, Q2 5, Q3 2, Q4 3, Q5 3. If you list more, only the first ones count. An empty list means you leave the model's estimate for that question as it is. Leaving every list empty is a valid answer and returns the model's estimates unchanged.
+- Q1 and Q3: "item" is the item name.
+- Q2: "item" is a candidate code from the model's list or from the candidate list you are shown, or one of "other_candidates", "OTHER_stock", "OTHER_fund", "OTHER_bond". "other_candidates" multiplies every candidate that is not shown individually in the model's list and that you do not name in another edit of Q2.
+- Q4: "item" is a position code, or "other_holdings", or "OTHER_SELL". "other_holdings" multiplies every position that is not shown individually in the model's list and that you do not name in another edit of Q4.
+- Q5: "item" is a position code or "other_holdings"; "share" is one of lt_half, half_to_full, full; the edit multiplies that share for that position and rescales the three shares of that position. "other_holdings" applies to every position that is not shown individually in the model's list and that you do not name in another edit of Q5. For Q1 to Q4 leave "share" out of the entry; in Q5 it is required.
+Name each item at most once per question. Codes must come from the lists you are shown; entries that name something else are ignored.
+
+Your final answer is scored by the logarithm of the probability that the edited distribution gives to what actually happened, so an edit helps only if it moves probability towards what happens, and it costs you when it moves probability away from it. You decide whether any edit is worth making. Use only the information you are given. Return only the JSON object required by the output format.

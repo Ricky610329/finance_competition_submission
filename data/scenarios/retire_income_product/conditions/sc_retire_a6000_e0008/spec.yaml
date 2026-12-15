@@ -1,0 +1,30 @@
+id: sc_retire_a6000_e0008
+title: 退休每月固定收入商品的三選一（annuity_monthly=6000、etf_yield=8）
+domain: savings
+source:
+  organization: 情境模擬（沒有真實目標值）
+survey:
+  mode: web
+  population: 25 到 70 歲台灣民眾
+  age_min: 25
+  age_max: 70
+  period: 2026-11
+questions:
+- key: existing
+  text: 請問您目前有沒有投資 ETF（包含定期定額買進）？
+  options:
+  - 有
+  - 沒有
+  - 不確定
+- key: choice
+  text: 假設您有一筆 100 萬元的閒置資金，打算用來讓自己退休後每個月多一筆固定收入。您考慮下面三種做法。（1）「定期存款」：存一年期定存，年利率 1.7%（固定），本金不會虧損，每月可領利息約 1,400 元。（2）「月配息 ETF」：買進追蹤高股息股票的 ETF，預估年配息率約 8%，平均每月約配息 6,700 元；配息金額每月不同、沒有保證，ETF 價格也會漲跌，本金可能虧損。（3）「年金保險」：一次繳 100 萬元，從 65 歲起每月領 6,000 元，領到過世為止（已滿 65 歲者從現在開始領）；中途解約可能拿回比 100 萬元少的錢。請問您會選哪一種？
+  options:
+  - 定期存款
+  - 月配息 ETF
+  - 年金保險
+  - 三種都不選
+scenario:
+  id: retire_income_product
+  factors:
+    annuity_monthly: 6000
+    etf_yield: 8

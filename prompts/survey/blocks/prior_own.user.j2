@@ -1,0 +1,9 @@
+---
+version: 1
+description: 先驗資訊 P2（自己的先驗）：這個人上個月在同一份調查中的回答（模擬輸出的各選項可能性，換算成整數百分比）；每人不同
+variables: [period, lines]
+---
+這個人上個月（{{ period }}）接受同一份調查時，各題的回答（各選項的可能性）是：
+{% for q in lines %}
+- [{{ q.key }}] {{ q.parts | join("、") }}
+{% endfor %}

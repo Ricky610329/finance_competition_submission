@@ -1,0 +1,1308 @@
+{
+ "n_rows": 400,
+ "cond_nll": {
+  "R": 4.547709,
+  "M_full": 3.771395,
+  "Haiku_A": 4.684025,
+  "Sonnet_A": 4.333969,
+  "Haiku_AE": 3.738556,
+  "Sonnet_AE": 3.706995
+ },
+ "comparisons": {
+  "P1_SonnetA_vs_R": {
+   "cond": {
+    "n": 400,
+    "sd_diff": 1.185335,
+    "ref_mean": 4.547709,
+    "new_mean": 4.333969,
+    "diff": 0.213739,
+    "diff_ci": [
+     0.099436,
+     0.329993
+    ],
+    "rel": 0.046999,
+    "rel_ci": [
+     0.021888,
+     0.071121
+    ]
+   },
+   "S2": {
+    "n": 400,
+    "sd_diff": 0.287446,
+    "ref_mean": 0.916571,
+    "new_mean": 0.893001,
+    "diff": 0.02357,
+    "diff_ci": [
+     -0.002812,
+     0.05249
+    ],
+    "rel": 0.025716,
+    "rel_ci": [
+     -0.003095,
+     0.057137
+    ]
+   },
+   "S3": {
+    "n": 220,
+    "sd_diff": 1.359885,
+    "ref_mean": 3.37639,
+    "new_mean": 3.053946,
+    "diff": 0.322443,
+    "diff_ci": [
+     0.146207,
+     0.513416
+    ],
+    "rel": 0.095499,
+    "rel_ci": [
+     0.043518,
+     0.14616
+    ]
+   },
+   "S4": {
+    "n": 220,
+    "sd_diff": 0.277448,
+    "ref_mean": 1.284426,
+    "new_mean": 1.236481,
+    "diff": 0.047945,
+    "diff_ci": [
+     0.010404,
+     0.083067
+    ],
+    "rel": 0.037328,
+    "rel_ci": [
+     0.008303,
+     0.063607
+    ]
+   },
+   "S5": {
+    "n": 239,
+    "sd_diff": 0.41175,
+    "ref_mean": 0.989936,
+    "new_mean": 1.011023,
+    "diff": -0.021087,
+    "diff_ci": [
+     -0.073145,
+     0.031596
+    ],
+    "rel": -0.021301,
+    "rel_ci": [
+     -0.077402,
+     0.030975
+    ]
+   },
+   "S6": {
+    "n": 236,
+    "sd_diff": 0.29484,
+    "ref_mean": 0.807123,
+    "new_mean": 0.808725,
+    "diff": -0.001602,
+    "diff_ci": [
+     -0.039347,
+     0.036904
+    ],
+    "rel": -0.001985,
+    "rel_ci": [
+     -0.049913,
+     0.044417
+    ]
+   },
+   "verdict": {
+    "verdict": "成功",
+    "noninferiority": "non-inferior"
+   }
+  },
+  "P2_SonnetAE_vs_Mfull": {
+   "cond": {
+    "n": 400,
+    "sd_diff": 0.239744,
+    "ref_mean": 3.771395,
+    "new_mean": 3.706995,
+    "diff": 0.0644,
+    "diff_ci": [
+     0.040638,
+     0.087853
+    ],
+    "rel": 0.017076,
+    "rel_ci": [
+     0.010883,
+     0.023089
+    ]
+   },
+   "S2": {
+    "n": 400,
+    "sd_diff": 0.145215,
+    "ref_mean": 0.693809,
+    "new_mean": 0.689764,
+    "diff": 0.004045,
+    "diff_ci": [
+     -0.010324,
+     0.017733
+    ],
+    "rel": 0.00583,
+    "rel_ci": [
+     -0.014797,
+     0.025892
+    ]
+   },
+   "S3": {
+    "n": 220,
+    "sd_diff": 0.138373,
+    "ref_mean": 2.755886,
+    "new_mean": 2.647956,
+    "diff": 0.107929,
+    "diff_ci": [
+     0.089158,
+     0.124095
+    ],
+    "rel": 0.039163,
+    "rel_ci": [
+     0.031319,
+     0.046973
+    ]
+   },
+   "S4": {
+    "n": 220,
+    "sd_diff": 0.128479,
+    "ref_mean": 1.186898,
+    "new_mean": 1.191103,
+    "diff": -0.004206,
+    "diff_ci": [
+     -0.021458,
+     0.012686
+    ],
+    "rel": -0.003543,
+    "rel_ci": [
+     -0.017926,
+     0.010804
+    ]
+   },
+   "S5": {
+    "n": 239,
+    "sd_diff": 0.021886,
+    "ref_mean": 0.876214,
+    "new_mean": 0.875432,
+    "diff": 0.000782,
+    "diff_ci": [
+     -0.001788,
+     0.003895
+    ],
+    "rel": 0.000892,
+    "rel_ci": [
+     -0.002105,
+     0.004593
+    ]
+   },
+   "S6": {
+    "n": 236,
+    "sd_diff": 0.106036,
+    "ref_mean": 0.653418,
+    "new_mean": 0.648605,
+    "diff": 0.004813,
+    "diff_ci": [
+     -0.00922,
+     0.018521
+    ],
+    "rel": 0.007366,
+    "rel_ci": [
+     -0.014468,
+     0.028083
+    ]
+   },
+   "verdict": {
+    "verdict": "成功",
+    "label": "better"
+   },
+   "interpretation": {
+    "verdict": "成功",
+    "material": false,
+    "text": "代理人的修改帶來可辨認、但小於 2% 的增益"
+   }
+  },
+  "P3_SonnetA_vs_HaikuA": {
+   "cond": {
+    "n": 400,
+    "sd_diff": 0.964309,
+    "ref_mean": 4.684025,
+    "new_mean": 4.333969,
+    "diff": 0.350056,
+    "diff_ci": [
+     0.254459,
+     0.439107
+    ],
+    "rel": 0.074734,
+    "rel_ci": [
+     0.054406,
+     0.094449
+    ]
+   },
+   "S2": {
+    "n": 400,
+    "sd_diff": 0.514544,
+    "ref_mean": 1.082755,
+    "new_mean": 0.893001,
+    "diff": 0.189754,
+    "diff_ci": [
+     0.140941,
+     0.238128
+    ],
+    "rel": 0.175251,
+    "rel_ci": [
+     0.135973,
+     0.211295
+    ]
+   },
+   "S3": {
+    "n": 220,
+    "sd_diff": 0.808246,
+    "ref_mean": 3.108488,
+    "new_mean": 3.053946,
+    "diff": 0.054541,
+    "diff_ci": [
+     -0.0495,
+     0.161702
+    ],
+    "rel": 0.017546,
+    "rel_ci": [
+     -0.016194,
+     0.052294
+    ]
+   },
+   "S4": {
+    "n": 220,
+    "sd_diff": 0.260211,
+    "ref_mean": 1.249582,
+    "new_mean": 1.236481,
+    "diff": 0.013101,
+    "diff_ci": [
+     -0.022702,
+     0.045757
+    ],
+    "rel": 0.010485,
+    "rel_ci": [
+     -0.018329,
+     0.036264
+    ]
+   },
+   "S5": {
+    "n": 239,
+    "sd_diff": 0.312426,
+    "ref_mean": 1.13744,
+    "new_mean": 1.011023,
+    "diff": 0.126416,
+    "diff_ci": [
+     0.087122,
+     0.165746
+    ],
+    "rel": 0.111141,
+    "rel_ci": [
+     0.076216,
+     0.145497
+    ]
+   },
+   "S6": {
+    "n": 236,
+    "sd_diff": 0.313167,
+    "ref_mean": 0.889343,
+    "new_mean": 0.808725,
+    "diff": 0.080618,
+    "diff_ci": [
+     0.041055,
+     0.119123
+    ],
+    "rel": 0.090649,
+    "rel_ci": [
+     0.04637,
+     0.134688
+    ]
+   },
+   "verdict": {
+    "verdict": "成功",
+    "noninferiority": "non-inferior"
+   },
+   "equivalence": {
+    "label": "不一致"
+   }
+  },
+  "P4_SonnetAE_vs_HaikuAE": {
+   "cond": {
+    "n": 400,
+    "sd_diff": 0.223493,
+    "ref_mean": 3.738556,
+    "new_mean": 3.706995,
+    "diff": 0.031561,
+    "diff_ci": [
+     0.009841,
+     0.053927
+    ],
+    "rel": 0.008442,
+    "rel_ci": [
+     0.002695,
+     0.014277
+    ]
+   },
+   "S2": {
+    "n": 400,
+    "sd_diff": 0.115233,
+    "ref_mean": 0.697108,
+    "new_mean": 0.689764,
+    "diff": 0.007344,
+    "diff_ci": [
+     -0.004665,
+     0.018697
+    ],
+    "rel": 0.010535,
+    "rel_ci": [
+     -0.006595,
+     0.027346
+    ]
+   },
+   "S3": {
+    "n": 220,
+    "sd_diff": 0.13146,
+    "ref_mean": 2.66842,
+    "new_mean": 2.647956,
+    "diff": 0.020464,
+    "diff_ci": [
+     0.001244,
+     0.03608
+    ],
+    "rel": 0.007669,
+    "rel_ci": [
+     0.000491,
+     0.013709
+    ]
+   },
+   "S4": {
+    "n": 220,
+    "sd_diff": 0.144764,
+    "ref_mean": 1.19975,
+    "new_mean": 1.191103,
+    "diff": 0.008647,
+    "diff_ci": [
+     -0.010723,
+     0.026883
+    ],
+    "rel": 0.007207,
+    "rel_ci": [
+     -0.008913,
+     0.022319
+    ]
+   },
+   "S5": {
+    "n": 239,
+    "sd_diff": 0.08985,
+    "ref_mean": 0.880954,
+    "new_mean": 0.875432,
+    "diff": 0.005522,
+    "diff_ci": [
+     -0.00371,
+     0.01911
+    ],
+    "rel": 0.006268,
+    "rel_ci": [
+     -0.00441,
+     0.021377
+    ]
+   },
+   "S6": {
+    "n": 236,
+    "sd_diff": 0.124469,
+    "ref_mean": 0.656921,
+    "new_mean": 0.648605,
+    "diff": 0.008317,
+    "diff_ci": [
+     -0.007087,
+     0.024649
+    ],
+    "rel": 0.01266,
+    "rel_ci": [
+     -0.010559,
+     0.037319
+    ]
+   },
+   "verdict": {
+    "verdict": "未達門檻",
+    "noninferiority": "non-inferior"
+   },
+   "equivalence": {
+    "label": "一致"
+   }
+  }
+ },
+ "haiku_replication_same_rows": {
+  "HaikuA_vs_R": {
+   "cond": {
+    "n": 400,
+    "sd_diff": 1.264603,
+    "ref_mean": 4.547709,
+    "new_mean": 4.684025,
+    "diff": -0.136317,
+    "diff_ci": [
+     -0.256633,
+     -0.013788
+    ],
+    "rel": -0.029975,
+    "rel_ci": [
+     -0.058583,
+     -0.002922
+    ]
+   },
+   "S2": {
+    "n": 400,
+    "sd_diff": 0.583131,
+    "ref_mean": 0.916571,
+    "new_mean": 1.082755,
+    "diff": -0.166184,
+    "diff_ci": [
+     -0.224045,
+     -0.111421
+    ],
+    "rel": -0.181311,
+    "rel_ci": [
+     -0.248176,
+     -0.119284
+    ]
+   },
+   "S3": {
+    "n": 220,
+    "sd_diff": 1.110358,
+    "ref_mean": 3.37639,
+    "new_mean": 3.108488,
+    "diff": 0.267902,
+    "diff_ci": [
+     0.124304,
+     0.418914
+    ],
+    "rel": 0.079346,
+    "rel_ci": [
+     0.038425,
+     0.120253
+    ]
+   },
+   "S4": {
+    "n": 220,
+    "sd_diff": 0.286182,
+    "ref_mean": 1.284426,
+    "new_mean": 1.249582,
+    "diff": 0.034844,
+    "diff_ci": [
+     -0.003437,
+     0.072629
+    ],
+    "rel": 0.027128,
+    "rel_ci": [
+     -0.002676,
+     0.055784
+    ]
+   },
+   "S5": {
+    "n": 239,
+    "sd_diff": 0.479133,
+    "ref_mean": 0.989936,
+    "new_mean": 1.13744,
+    "diff": -0.147503,
+    "diff_ci": [
+     -0.210099,
+     -0.087631
+    ],
+    "rel": -0.149003,
+    "rel_ci": [
+     -0.224058,
+     -0.083115
+    ]
+   },
+   "S6": {
+    "n": 236,
+    "sd_diff": 0.357777,
+    "ref_mean": 0.807123,
+    "new_mean": 0.889343,
+    "diff": -0.08222,
+    "diff_ci": [
+     -0.127165,
+     -0.035783
+    ],
+    "rel": -0.101868,
+    "rel_ci": [
+     -0.167632,
+     -0.041637
+    ]
+   },
+   "verdict": {
+    "verdict": "無法判定",
+    "noninferiority": "inconclusive"
+   }
+  },
+  "HaikuAE_vs_Mfull": {
+   "cond": {
+    "n": 400,
+    "sd_diff": 0.220114,
+    "ref_mean": 3.771395,
+    "new_mean": 3.738556,
+    "diff": 0.032839,
+    "diff_ci": [
+     0.010958,
+     0.054829
+    ],
+    "rel": 0.008707,
+    "rel_ci": [
+     0.002963,
+     0.01448
+    ]
+   },
+   "S2": {
+    "n": 400,
+    "sd_diff": 0.101544,
+    "ref_mean": 0.693809,
+    "new_mean": 0.697108,
+    "diff": -0.003299,
+    "diff_ci": [
+     -0.013191,
+     0.006616
+    ],
+    "rel": -0.004754,
+    "rel_ci": [
+     -0.019198,
+     0.009355
+    ]
+   },
+   "S3": {
+    "n": 220,
+    "sd_diff": 0.084354,
+    "ref_mean": 2.755886,
+    "new_mean": 2.66842,
+    "diff": 0.087465,
+    "diff_ci": [
+     0.075693,
+     0.098082
+    ],
+    "rel": 0.031738,
+    "rel_ci": [
+     0.026687,
+     0.037463
+    ]
+   },
+   "S4": {
+    "n": 220,
+    "sd_diff": 0.170512,
+    "ref_mean": 1.186898,
+    "new_mean": 1.19975,
+    "diff": -0.012853,
+    "diff_ci": [
+     -0.034095,
+     0.009295
+    ],
+    "rel": -0.010829,
+    "rel_ci": [
+     -0.028887,
+     0.007975
+    ]
+   },
+   "S5": {
+    "n": 239,
+    "sd_diff": 0.090486,
+    "ref_mean": 0.876214,
+    "new_mean": 0.880954,
+    "diff": -0.00474,
+    "diff_ci": [
+     -0.018113,
+     0.004908
+    ],
+    "rel": -0.00541,
+    "rel_ci": [
+     -0.020887,
+     0.005628
+    ]
+   },
+   "S6": {
+    "n": 236,
+    "sd_diff": 0.117819,
+    "ref_mean": 0.653418,
+    "new_mean": 0.656921,
+    "diff": -0.003504,
+    "diff_ci": [
+     -0.018795,
+     0.011527
+    ],
+    "rel": -0.005362,
+    "rel_ci": [
+     -0.029357,
+     0.016717
+    ]
+   },
+   "verdict": {
+    "verdict": "成功",
+    "label": "better"
+   }
+  }
+ },
+ "secondary": {
+  "SonnetA_cal_vs_Rcal": {
+   "cond": {
+    "n": 400,
+    "sd_diff": 1.128185,
+    "ref_mean": 4.529375,
+    "new_mean": 4.36212,
+    "diff": 0.167255,
+    "diff_ci": [
+     0.058652,
+     0.275515
+    ],
+    "rel": 0.036927,
+    "rel_ci": [
+     0.013102,
+     0.059921
+    ]
+   },
+   "S2": {
+    "n": 400,
+    "sd_diff": 0.300148,
+    "ref_mean": 0.914187,
+    "new_mean": 0.933544,
+    "diff": -0.019357,
+    "diff_ci": [
+     -0.04672,
+     0.009707
+    ],
+    "rel": -0.021174,
+    "rel_ci": [
+     -0.053078,
+     0.010074
+    ]
+   },
+   "S3": {
+    "n": 220,
+    "sd_diff": 1.283008,
+    "ref_mean": 3.385644,
+    "new_mean": 3.091694,
+    "diff": 0.29395,
+    "diff_ci": [
+     0.125879,
+     0.472484
+    ],
+    "rel": 0.086823,
+    "rel_ci": [
+     0.038238,
+     0.136026
+    ]
+   },
+   "S4": {
+    "n": 220,
+    "sd_diff": 0.277448,
+    "ref_mean": 1.284426,
+    "new_mean": 1.236481,
+    "diff": 0.047945,
+    "diff_ci": [
+     0.010404,
+     0.083067
+    ],
+    "rel": 0.037328,
+    "rel_ci": [
+     0.008303,
+     0.063607
+    ]
+   },
+   "S5": {
+    "n": 239,
+    "sd_diff": 0.440208,
+    "ref_mean": 0.996948,
+    "new_mean": 0.983244,
+    "diff": 0.013704,
+    "diff_ci": [
+     -0.04196,
+     0.070403
+    ],
+    "rel": 0.013746,
+    "rel_ci": [
+     -0.042386,
+     0.070773
+    ]
+   },
+   "S6": {
+    "n": 236,
+    "sd_diff": 0.326523,
+    "ref_mean": 0.76436,
+    "new_mean": 0.780663,
+    "diff": -0.016304,
+    "diff_ci": [
+     -0.058243,
+     0.025842
+    ],
+    "rel": -0.02133,
+    "rel_ci": [
+     -0.079449,
+     0.033007
+    ]
+   },
+   "verdict": {
+    "verdict": "成功",
+    "noninferiority": "non-inferior"
+   }
+  },
+  "HaikuA_cal_vs_Rcal": {
+   "cond": {
+    "n": 400,
+    "sd_diff": 1.095581,
+    "ref_mean": 4.529375,
+    "new_mean": 4.639084,
+    "diff": -0.109709,
+    "diff_ci": [
+     -0.216554,
+     -0.004304
+    ],
+    "rel": -0.024222,
+    "rel_ci": [
+     -0.04851,
+     -0.00093
+    ]
+   },
+   "S2": {
+    "n": 400,
+    "sd_diff": 0.375404,
+    "ref_mean": 0.914187,
+    "new_mean": 1.025452,
+    "diff": -0.111264,
+    "diff_ci": [
+     -0.145084,
+     -0.075217
+    ],
+    "rel": -0.121709,
+    "rel_ci": [
+     -0.162354,
+     -0.079579
+    ]
+   },
+   "S3": {
+    "n": 220,
+    "sd_diff": 1.057481,
+    "ref_mean": 3.385644,
+    "new_mean": 3.160709,
+    "diff": 0.224936,
+    "diff_ci": [
+     0.086683,
+     0.365725
+    ],
+    "rel": 0.066438,
+    "rel_ci": [
+     0.026258,
+     0.106585
+    ]
+   },
+   "S4": {
+    "n": 220,
+    "sd_diff": 0.286182,
+    "ref_mean": 1.284426,
+    "new_mean": 1.249582,
+    "diff": 0.034844,
+    "diff_ci": [
+     -0.003437,
+     0.072629
+    ],
+    "rel": 0.027128,
+    "rel_ci": [
+     -0.002676,
+     0.055784
+    ]
+   },
+   "S5": {
+    "n": 239,
+    "sd_diff": 0.491295,
+    "ref_mean": 0.996948,
+    "new_mean": 1.113024,
+    "diff": -0.116076,
+    "diff_ci": [
+     -0.179994,
+     -0.054788
+    ],
+    "rel": -0.116431,
+    "rel_ci": [
+     -0.184829,
+     -0.051873
+    ]
+   },
+   "S6": {
+    "n": 236,
+    "sd_diff": 0.469799,
+    "ref_mean": 0.76436,
+    "new_mean": 0.88634,
+    "diff": -0.12198,
+    "diff_ci": [
+     -0.18109,
+     -0.061958
+    ],
+    "rel": -0.159585,
+    "rel_ci": [
+     -0.254261,
+     -0.075812
+    ]
+   },
+   "verdict": {
+    "verdict": "無法判定",
+    "noninferiority": "inconclusive"
+   }
+  },
+  "SonnetAEshrunk_vs_Mfull": {
+   "cond": {
+    "n": 400,
+    "sd_diff": 0.184004,
+    "ref_mean": 3.771395,
+    "new_mean": 3.71339,
+    "diff": 0.058005,
+    "diff_ci": [
+     0.039941,
+     0.075938
+    ],
+    "rel": 0.01538,
+    "rel_ci": [
+     0.01071,
+     0.020029
+    ]
+   },
+   "S2": {
+    "n": 400,
+    "sd_diff": 0.1097,
+    "ref_mean": 0.693809,
+    "new_mean": 0.688603,
+    "diff": 0.005207,
+    "diff_ci": [
+     -0.005547,
+     0.015648
+    ],
+    "rel": 0.007505,
+    "rel_ci": [
+     -0.007927,
+     0.022583
+    ]
+   },
+   "S3": {
+    "n": 220,
+    "sd_diff": 0.105889,
+    "ref_mean": 2.755886,
+    "new_mean": 2.66393,
+    "diff": 0.091956,
+    "diff_ci": [
+     0.077563,
+     0.104466
+    ],
+    "rel": 0.033367,
+    "rel_ci": [
+     0.027244,
+     0.039691
+    ]
+   },
+   "S4": {
+    "n": 220,
+    "sd_diff": 0.096218,
+    "ref_mean": 1.186898,
+    "new_mean": 1.188299,
+    "diff": -0.001401,
+    "diff_ci": [
+     -0.014239,
+     0.011251
+    ],
+    "rel": -0.001181,
+    "rel_ci": [
+     -0.012087,
+     0.009552
+    ]
+   },
+   "S5": {
+    "n": 239,
+    "sd_diff": 0.01638,
+    "ref_mean": 0.876214,
+    "new_mean": 0.875567,
+    "diff": 0.000648,
+    "diff_ci": [
+     -0.001224,
+     0.002974
+    ],
+    "rel": 0.000739,
+    "rel_ci": [
+     -0.00145,
+     0.003533
+    ]
+   },
+   "S6": {
+    "n": 236,
+    "sd_diff": 0.07838,
+    "ref_mean": 0.653418,
+    "new_mean": 0.649,
+    "diff": 0.004418,
+    "diff_ci": [
+     -0.00582,
+     0.01443
+    ],
+    "rel": 0.006761,
+    "rel_ci": [
+     -0.009156,
+     0.022103
+    ]
+   },
+   "verdict": {
+    "verdict": "成功",
+    "label": "better"
+   }
+  },
+  "HaikuAEshrunk_vs_Mfull": {
+   "cond": {
+    "n": 400,
+    "sd_diff": 0.167417,
+    "ref_mean": 3.771395,
+    "new_mean": 3.738388,
+    "diff": 0.033007,
+    "diff_ci": [
+     0.016325,
+     0.049676
+    ],
+    "rel": 0.008752,
+    "rel_ci": [
+     0.004404,
+     0.013073
+    ]
+   },
+   "S2": {
+    "n": 400,
+    "sd_diff": 0.076335,
+    "ref_mean": 0.693809,
+    "new_mean": 0.694961,
+    "diff": -0.001151,
+    "diff_ci": [
+     -0.008464,
+     0.006233
+    ],
+    "rel": -0.001659,
+    "rel_ci": [
+     -0.012449,
+     0.008915
+    ]
+   },
+   "S3": {
+    "n": 220,
+    "sd_diff": 0.06886,
+    "ref_mean": 2.755886,
+    "new_mean": 2.682242,
+    "diff": 0.073644,
+    "diff_ci": [
+     0.064174,
+     0.082324
+    ],
+    "rel": 0.026722,
+    "rel_ci": [
+     0.022578,
+     0.031545
+    ]
+   },
+   "S4": {
+    "n": 220,
+    "sd_diff": 0.126535,
+    "ref_mean": 1.186898,
+    "new_mean": 1.193412,
+    "diff": -0.006514,
+    "diff_ci": [
+     -0.022156,
+     0.010152
+    ],
+    "rel": -0.005488,
+    "rel_ci": [
+     -0.018776,
+     0.008441
+    ]
+   },
+   "S5": {
+    "n": 239,
+    "sd_diff": 0.066814,
+    "ref_mean": 0.876214,
+    "new_mean": 0.879438,
+    "diff": -0.003224,
+    "diff_ci": [
+     -0.013024,
+     0.003992
+    ],
+    "rel": -0.003679,
+    "rel_ci": [
+     -0.014973,
+     0.004458
+    ]
+   },
+   "S6": {
+    "n": 236,
+    "sd_diff": 0.087404,
+    "ref_mean": 0.653418,
+    "new_mean": 0.654836,
+    "diff": -0.001419,
+    "diff_ci": [
+     -0.012695,
+     0.009818
+    ],
+    "rel": -0.002171,
+    "rel_ci": [
+     -0.019885,
+     0.014324
+    ]
+   },
+   "verdict": {
+    "verdict": "成功",
+    "label": "better"
+   }
+  }
+ },
+ "consistency_labels": {
+  "P3_SonnetA_vs_HaikuA": "不一致",
+  "P4_SonnetAE_vs_HaikuAE": "一致"
+ },
+ "same_sign_as_haiku": {
+  "A_vs_R": false,
+  "AE_vs_Mfull": true
+ },
+ "edit_stats": {
+  "Sonnet_AE": {
+   "S2": {
+    "rows": 400,
+    "rows_with_edit": 168,
+    "edit_rate": 0.42,
+    "edits_total": 190,
+    "mean_edits_per_edited_row": 1.130952,
+    "share_up": 0.336842,
+    "share_down": 0.663158,
+    "edited_rows_scored": 168,
+    "mean_logp_change_on_edited_rows": 0.009632,
+    "share_edited_rows_improved": 0.625
+   },
+   "S3": {
+    "rows": 400,
+    "rows_with_edit": 287,
+    "edit_rate": 0.7175,
+    "edits_total": 325,
+    "mean_edits_per_edited_row": 1.132404,
+    "share_up": 0.064615,
+    "share_down": 0.935385,
+    "edited_rows_scored": 194,
+    "mean_logp_change_on_edited_rows": 0.122394,
+    "share_edited_rows_improved": 0.953608
+   },
+   "S4": {
+    "rows": 400,
+    "rows_with_edit": 106,
+    "edit_rate": 0.265,
+    "edits_total": 143,
+    "mean_edits_per_edited_row": 1.349057,
+    "share_up": 0.426573,
+    "share_down": 0.573427,
+    "edited_rows_scored": 75,
+    "mean_logp_change_on_edited_rows": -0.012337,
+    "share_edited_rows_improved": 0.586667
+   },
+   "S5": {
+    "rows": 384,
+    "rows_with_edit": 8,
+    "edit_rate": 0.020833,
+    "edits_total": 12,
+    "mean_edits_per_edited_row": 1.5,
+    "share_up": 0.25,
+    "share_down": 0.75,
+    "edited_rows_scored": 3,
+    "mean_logp_change_on_edited_rows": 0.062293,
+    "share_edited_rows_improved": 0.666667
+   },
+   "S6": {
+    "rows": 384,
+    "rows_with_edit": 70,
+    "edit_rate": 0.182292,
+    "edits_total": 121,
+    "mean_edits_per_edited_row": 1.728571,
+    "share_up": 0.785124,
+    "share_down": 0.214876,
+    "edited_rows_scored": 34,
+    "mean_logp_change_on_edited_rows": 0.033408,
+    "share_edited_rows_improved": 0.5
+   },
+   "any_stage": {
+    "rows_with_any_edit": 309,
+    "rate": 0.7725
+   },
+   "kl_from_Mfull": {
+    "S2": {
+     "mean": 0.012237,
+     "n": 400
+    },
+    "S3": {
+     "mean": 0.0581,
+     "n": 400
+    },
+    "S4": {
+     "mean": 0.00746,
+     "n": 400
+    },
+    "S5": {
+     "mean": 0.000617,
+     "n": 384
+    },
+    "S6": {
+     "mean": 0.004686,
+     "n": 384
+    }
+   }
+  },
+  "Haiku_AE": {
+   "S2": {
+    "rows": 400,
+    "rows_with_edit": 117,
+    "edit_rate": 0.2925,
+    "edits_total": 119,
+    "mean_edits_per_edited_row": 1.017094,
+    "share_up": 0.621849,
+    "share_down": 0.378151,
+    "edited_rows_scored": 117,
+    "mean_logp_change_on_edited_rows": -0.011277,
+    "share_edited_rows_improved": 0.444444
+   },
+   "S3": {
+    "rows": 400,
+    "rows_with_edit": 227,
+    "edit_rate": 0.5675,
+    "edits_total": 235,
+    "mean_edits_per_edited_row": 1.035242,
+    "share_up": 0.034043,
+    "share_down": 0.965957,
+    "edited_rows_scored": 149,
+    "mean_logp_change_on_edited_rows": 0.129143,
+    "share_edited_rows_improved": 0.986577
+   },
+   "S4": {
+    "rows": 400,
+    "rows_with_edit": 132,
+    "edit_rate": 0.33,
+    "edits_total": 165,
+    "mean_edits_per_edited_row": 1.25,
+    "share_up": 0.666667,
+    "share_down": 0.333333,
+    "edited_rows_scored": 87,
+    "mean_logp_change_on_edited_rows": -0.032501,
+    "share_edited_rows_improved": 0.413793
+   },
+   "S5": {
+    "rows": 384,
+    "rows_with_edit": 20,
+    "edit_rate": 0.052083,
+    "edits_total": 26,
+    "mean_edits_per_edited_row": 1.3,
+    "share_up": 0.307692,
+    "share_down": 0.692308,
+    "edited_rows_scored": 12,
+    "mean_logp_change_on_edited_rows": -0.094405,
+    "share_edited_rows_improved": 0.5
+   },
+   "S6": {
+    "rows": 384,
+    "rows_with_edit": 67,
+    "edit_rate": 0.174479,
+    "edits_total": 87,
+    "mean_edits_per_edited_row": 1.298507,
+    "share_up": 0.517241,
+    "share_down": 0.482759,
+    "edited_rows_scored": 40,
+    "mean_logp_change_on_edited_rows": -0.020672,
+    "share_edited_rows_improved": 0.375
+   },
+   "any_stage": {
+    "rows_with_any_edit": 304,
+    "rate": 0.76
+   },
+   "kl_from_Mfull": {
+    "S2": {
+     "mean": 0.007019,
+     "n": 400
+    },
+    "S3": {
+     "mean": 0.044114,
+     "n": 400
+    },
+    "S4": {
+     "mean": 0.012699,
+     "n": 400
+    },
+    "S5": {
+     "mean": 0.002299,
+     "n": 384
+    },
+    "S6": {
+     "mean": 0.005871,
+     "n": 384
+    }
+   }
+  }
+ },
+ "invalid": {
+  "Sonnet_AE": {
+   "n": 400,
+   "row_invalid_rate": 0.0,
+   "retried_rate": 0.0,
+   "stage_invalid_counts": {
+    "S2": 0,
+    "S3": 0,
+    "S4": 0,
+    "S5": 0,
+    "S6": 0
+   },
+   "unknown_items_total": 0,
+   "duplicate_items_total": 0,
+   "bad_factor_total": 0,
+   "bad_share_total": 0,
+   "malformed_total": 0,
+   "excess_edits_total": 0,
+   "ignored_no_holdings_total": 0,
+   "fenced_rows": 0,
+   "max_tokens_stops": 0
+  },
+  "Haiku_AE": {
+   "n": 400,
+   "row_invalid_rate": 0.0,
+   "retried_rate": 0.0,
+   "stage_invalid_counts": {
+    "S2": 0,
+    "S3": 0,
+    "S4": 0,
+    "S5": 0,
+    "S6": 0
+   },
+   "unknown_items_total": 0,
+   "duplicate_items_total": 0,
+   "bad_factor_total": 0,
+   "bad_share_total": 0,
+   "malformed_total": 0,
+   "excess_edits_total": 0,
+   "ignored_no_holdings_total": 0,
+   "fenced_rows": 0,
+   "max_tokens_stops": 0
+  },
+  "Sonnet_A": {
+   "n": 400,
+   "row_invalid_rate": 0.0,
+   "retried_rate": 0.0,
+   "stage_fallback_counts": {
+    "S2": 0,
+    "S3": 0,
+    "S4": 0,
+    "S5": 0,
+    "S6": 0
+   },
+   "renormalised_rows": 263,
+   "unknown_codes_total": 1,
+   "duplicate_codes_total": 0,
+   "excess_named_total": 0,
+   "fenced_rows": 0,
+   "max_tokens_stops": 0
+  }
+ },
+ "cost": {
+  "calls": 800,
+  "cost_total": 5.15076,
+  "cost_per_call": 0.006438,
+  "input_tokens_mean": 5840.04375,
+  "output_tokens_mean": 606.65125,
+  "seconds_mean": 0.0,
+  "seconds_p90": 0.0,
+  "retries": 0
+ },
+ "stage": "test",
+ "n_chosen": 400
+}

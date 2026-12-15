@@ -1,0 +1,1479 @@
+topic:
+  id: survey-design
+  title: 問卷式人群模擬：指標稽核、生活知識、早期階段與針對性分析
+  order: 25
+  docs: []
+claims:
+- id: survey-design-audit-matches
+  status: 描述
+  statement: 稽核六個指標的目標表，數字都和本機原始檔逐格相同（國健署健康與勞動部工作滿意度各逐列核對），沒有發現網路使用題那種「61 歲以上其實是 60 到 64 歲」的群組標籤錯誤
+  values:
+  - label: 勞動部工作滿意度，核對過、和原始表逐格相同的列數（13 組 × 5 個選項）
+    show: '65'
+    unit: 列
+    key: true
+    source:
+      doc: docs/indicator-audit.md
+  - label: 國健署健康自評，核對過、以原始檔儲存值四捨五入後全部吻合的列數（8 組 × 5 個選項）
+    show: '40'
+    unit: 列
+    source:
+      doc: docs/indicator-audit.md
+  source_doc: docs/indicator-audit.md
+  note: 沒有結果檔：稽核是人工對照本機的原始 PDF、ODS 與圖檔，結果只寫在稽核文件。文件的總表把六個指標分成「小問題」（勞動部、國健署）與「無誤」（政黨、統獨、兩個金融生活題組）；沒有事先登錄的標準，所以不下判定。
+- id: survey-design-audit-labor
+  status: 描述
+  statement: 勞動部工作滿意度的數字吻合，但規格檔把母體寫成不含公教人員與自營作業者，來源的母體其實含政府機關與學校的勞保員工、也含自願投保者；歷年滿意度範圍也應是 73.4 到 74.6%
+  values:
+  - label: 規格檔原本寫的歷年工作滿意度下限
+    show: '73.7'
+    unit: '%'
+    source:
+      doc: docs/indicator-audit.md
+  - label: 稽核對照調查報告表 3-1 後的歷年下限（111 年）
+    show: '73.4'
+    unit: '%'
+    key: true
+    source:
+      doc: docs/indicator-audit.md
+  - label: 歷年工作滿意度上限
+    show: '74.6'
+    unit: '%'
+    source:
+      doc: docs/indicator-audit.md
+  source_doc: docs/indicator-audit.md
+  note: 沒有結果檔。稽核之後規格檔已改成「含政府機關／公私立學校員工及自願投保者」（見 data/indicators/labor_job_satisfaction_2025/spec.yaml、commit 2c7057d），所以稽核文件寫的「未修改任何資料檔，修正值僅為建議」已是舊狀態；docs/stage2-v2-generalization.md
+    的指標說明（自動產生）還是舊寫法。
+- id: survey-design-audit-nhis
+  status: 描述
+  statement: 國健署健康自評的數字吻合，但規格檔把母體寫成含金門與連江，來源只涵蓋臺灣本島與澎湖；題幹其實可以從調查報告取得逐字版本
+  values:
+  - label: 調查報告表 2.1.1.1，「好」加「很好」的總計比例
+    show: '54.1'
+    unit: '%'
+    key: true
+    source:
+      doc: docs/indicator-audit.md
+  - label: 同上，65 歲以上
+    show: '39.6'
+    unit: '%'
+    source:
+      doc: docs/indicator-audit.md
+  - label: 樣本數（和來源相同）
+    show: '19509'
+    unit: 人
+    source:
+      doc: docs/indicator-audit.md
+  source_doc: docs/indicator-audit.md
+  note: 沒有結果檔。規格檔之後已把母體改成「設籍臺灣本島（含澎湖縣）…不含金門、連江」，並在 notes 記下逐字題幹；text 為了和既有實驗的提示一致仍沿用改寫版，所以標記維持 paraphrased。docs/stage2-v2-generalization.md
+    的指標說明（自動產生）還是舊寫法「含金門、連江」。
+- id: survey-design-audit-tongdu
+  status: 描述
+  statement: 統獨指標的說明欄裡，2026 年 6 月「偏向統一」與「無反應」兩個數字疑似對調（稽核判斷應是偏向統一 6.3、無反應 6.4），只影響說明文字，不影響目標表
+  values:
+  - label: 規格檔原本寫的 2026 年 6 月「偏向統一」比例
+    show: '6.4'
+    unit: '%'
+    source:
+      doc: docs/indicator-audit.md
+  - label: 規格檔原本寫的 2026 年 6 月「無反應」比例（稽核認為這兩個數字對調）
+    show: '6.3'
+    unit: '%'
+    source:
+      doc: docs/indicator-audit.md
+  source_doc: docs/indicator-audit.md
+  note: 沒有結果檔。判斷依據是 2025、2024 年圖上標記與標籤的位置規律，不是原始數字表，所以是稽核者的判讀。規格檔現在已寫成偏向統一 6.3、無反應 6.4（並註明依圖上標記位置判讀）；docs/stage2-v2-generalization.md
+    的指標說明（自動產生）還是舊的 6.4／6.3。另一項設計提醒（沒有設 ask_options，「無反應」會被當成選項呈現給模型）文件交給指揮決定，這裡沒有登錄。
+- id: survey-design-audit-unverifiable
+  status: 描述
+  statement: 有幾個數字無法由原始檔驗證：政黨「其他政黨」0.3% 是 100 減前五項的殘差、金融生活調查五類合計 97.3% 而不是 100%、2026 年版數字只有新聞報導；稽核不採二手資料
+  values:
+  - label: 政黨偏好「其他政黨」比例（100 減前五項的殘差，圖上標籤重疊無法辨識）
+    show: '0.3'
+    unit: '%'
+    source:
+      doc: docs/indicator-audit.md
+  - label: 金融生活調查 2024 額外保險五類的合計
+    show: '97.3'
+    unit: '%'
+    key: true
+    source:
+      doc: docs/indicator-audit.md
+  - label: 同上，圖上沒有標出的殘差
+    show: '2.7'
+    unit: '%'
+    source:
+      doc: docs/indicator-audit.md
+  - label: 2026 年版金融生活調查的樣本數（只有新聞報導）
+    show: '1070'
+    unit: 人
+    source:
+      doc: docs/indicator-audit.md
+  source_doc: docs/indicator-audit.md
+  note: 沒有結果檔。稽核另外列出完整報告需 email 索取（題幹逐字、是否加權、是否含手機）、2026 年「51.6%」只見於新聞，兩者都無法驗證。
+- id: survey-design-life-narrative-fabricates
+  status: 描述
+  statement: 人格敘事會替人編造事實：55 歲以上的敘事只有 12% 寫沒有商業保險，真實是 44%；記憶池的角色層又把 82% 的人標成有商業保險，保單相關的記憶跟著抽給這些人，所以穩定的事實要有單一來源
+  values:
+  - label: 55 歲以上的人格敘事裡，寫沒有商業保險的比例
+    show: '12'
+    unit: '%'
+    key: true
+    source:
+      doc: docs/life-knowledge.md
+  - label: 同一母體的真實「沒有商業保險」比例
+    show: '44'
+    unit: '%'
+    source:
+      doc: docs/life-knowledge.md
+  - label: 記憶池角色層被標成「有商業保險」的人格比例
+    show: '82'
+    unit: '%'
+    source:
+      doc: docs/life-knowledge.md
+  source_doc: docs/life-knowledge.md
+  note: 沒有結果檔（敘事與角色層的統計沒有另存成結果檔）。docs/real-vs-sim/findings.md 偏誤 1 也寫了同樣的 12% 與 82%，並寫真實有商業保險 56%（等於沒有 44%），兩處一致。
+- id: survey-design-life-level-calibration
+  status: 描述
+  statement: 生活知識先讓小型 AI 估各人口格子的比例，再把全體水準校準到官方統計；校準後住房與收入分布和官方參考相近，但這是校準的結果，不是獨立驗證
+  values:
+  - label: 住自有或家人房子的比例，Haiku 原估計
+    show: '76'
+    unit: '%'
+    source:
+      doc: docs/life-knowledge.md
+  - label: 同上，校準後
+    show: '90'
+    unit: '%'
+    key: true
+    source:
+      doc: docs/life-knowledge.md
+  - label: 同上，官方參考（主計總處，家戶）
+    show: '89.6'
+    unit: '%'
+    source:
+      doc: docs/life-knowledge.md
+  - label: 個人月收入「沒有收入」的比例，Haiku 原估計
+    show: '17'
+    unit: '%'
+    source:
+      doc: docs/life-knowledge.md
+  - label: 同上，校準後
+    show: '8'
+    unit: '%'
+    source:
+      doc: docs/life-knowledge.md
+  - label: 同上，官方參考
+    show: '10'
+    unit: '%'
+    source:
+      doc: docs/life-knowledge.md
+  - label: 個人月收入「8 萬元以上」的比例，Haiku 原估計
+    show: '8'
+    unit: '%'
+    source:
+      doc: docs/life-knowledge.md
+  - label: 同上，校準後
+    show: '15'
+    unit: '%'
+    source:
+      doc: docs/life-knowledge.md
+  - label: 同上，官方參考（13.3% × 0.9）
+    show: '12'
+    unit: '%'
+    source:
+      doc: docs/life-knowledge.md
+  source_doc: docs/life-knowledge.md
+  note: 沒有結果檔，數字來自文件的對照表。我另外用 data/layers/tw-adult-v2/life-v2/records.jsonl 重算 1,000 位人格的抽樣比例：自有或家人房子 90.1%、沒有收入 8.3%、8 萬元以上
+    14.7%，和文件的校準後欄一致。表中其餘收入級距（3 萬元以下、3 到 5 萬、5 到 8 萬）也已校準，這裡只登錄三個代表。收入的官方口徑是可支配所得（稅後、含移轉），和稅前收入略有不同，文件已寫明。
+- id: survey-design-life-uncalibrated-gaps
+  status: 描述
+  statement: 沒有可靠個人層級官方數字的生活知識項目不校準，模擬值和能找到的官方參考落差不小（房貸、照顧家人、房貸以外的貸款、投資），但官方數字口徑不同（本人、下限、上限），不能直接判定哪邊錯
+  values:
+  - label: 房貸（本人或配偶），校準後的人格集比例
+    show: '22'
+    unit: '%'
+    source:
+      doc: docs/life-knowledge.md
+  - label: 同上，官方參考（本人約）
+    show: '11'
+    unit: '%'
+    source:
+      doc: docs/life-knowledge.md
+  - label: 照顧家人，人格集比例
+    show: '19'
+    unit: '%'
+    source:
+      doc: docs/life-knowledge.md
+  - label: 同上，官方參考（長照主要照顧者，是下限）
+    show: '2.8'
+    unit: '%'
+    key: true
+    source:
+      doc: docs/life-knowledge.md
+  - label: 房貸以外的貸款，人格集比例
+    show: '34'
+    unit: '%'
+    source:
+      doc: docs/life-knowledge.md
+  - label: 同上，官方參考（只有信貸）
+    show: '9.6'
+    unit: '%'
+    source:
+      doc: docs/life-knowledge.md
+  - label: 投資股票、基金或 ETF，官方參考（集保開戶，是上限）
+    show: '70'
+    unit: '%'
+    source:
+      doc: docs/life-knowledge.md
+  source_doc: docs/life-knowledge.md
+  note: 沒有結果檔。人格集比例（22、19、34）是文件對照表的「校準後」欄，我用 records.jsonl 重算為 21.6%、19.0%、34.1%，一致。文件自己寫明這幾項「不校準」的理由；這一筆只是把落差記下來，沒有事先標準，所以不下判定。
+- id: survey-design-life-per-indicator
+  status: 描述
+  statement: 生活知識加到全部題目時，退休規劃（0.203 降到 0.144）、上網率、自覺健康顯著變好；老人儲蓄、政黨、行動支付顯著變差，通勤運具也變差但不顯著；文件的解釋是無關的事實引發過度推論，只留在和題目相關時才給（這個解釋沒有另外檢驗）
+  values:
+  - label: 退休規劃，不加生活知識的分布差距
+    show: '0.203'
+    source:
+      file: docs/experiments/life_v2.json
+      path: rows.id=labor_retirement_plan_2025.base
+  - label: 同上，加生活知識
+    show: '0.144'
+    key: true
+    source:
+      file: docs/experiments/life_v2.json
+      path: rows.id=labor_retirement_plan_2025.variant
+  - label: 上網率，不加
+    show: '0.038'
+    source:
+      file: docs/experiments/life_v2.json
+      path: rows.id=digital_internet_2025.base
+  - label: 同上，加生活知識
+    show: '0.026'
+    source:
+      file: docs/experiments/life_v2.json
+      path: rows.id=digital_internet_2025.variant
+  - label: 自覺健康，不加
+    show: '0.159'
+    source:
+      file: docs/experiments/life_v2.json
+      path: rows.id=nhis_health_2021.base
+  - label: 同上，加生活知識
+    show: '0.151'
+    source:
+      file: docs/experiments/life_v2.json
+      path: rows.id=nhis_health_2021.variant
+  - label: 行動支付，不加
+    show: '0.040'
+    source:
+      file: docs/experiments/life_v2.json
+      path: rows.id=twnic_mobile_payment_2025.base
+  - label: 同上，加生活知識（顯著變差）
+    show: '0.090'
+    source:
+      file: docs/experiments/life_v2.json
+      path: rows.id=twnic_mobile_payment_2025.variant
+  - label: 老人儲蓄或財產，不加
+    show: '0.139'
+    source:
+      file: docs/experiments/life_v2.json
+      path: rows.id=mohw_elderly_savings_2022.base
+  - label: 同上，加生活知識（顯著變差）
+    show: '0.151'
+    source:
+      file: docs/experiments/life_v2.json
+      path: rows.id=mohw_elderly_savings_2022.variant
+  - label: 政黨偏好，不加
+    show: '0.123'
+    source:
+      file: docs/experiments/life_v2.json
+      path: rows.id=party_id_2025.base
+  - label: 同上，加生活知識（顯著變差）
+    show: '0.135'
+    source:
+      file: docs/experiments/life_v2.json
+      path: rows.id=party_id_2025.variant
+  - label: 通勤運具，不加
+    show: '0.183'
+    source:
+      file: docs/experiments/life_v2.json
+      path: rows.id=transport_commute_mode_2024.base
+  - label: 同上，加生活知識（沒有標示顯著）
+    show: '0.211'
+    source:
+      file: docs/experiments/life_v2.json
+      path: rows.id=transport_commute_mode_2024.variant
+  source_doc: docs/life-knowledge.md
+  note: 描述逐指標的分布差距，整體的判定（保留集 2 題顯著變差，未達門檻）已登錄在 survey-ablation-life-all，這裡不重複。「顯著」依文件表格的 ✓／✗（配對 bootstrap 95% 區間）。退休規劃的結果在第一版已看過，所以沒有單獨挑出來開（文件寫「退休題的結果已經看過，不單獨挑出來開」）。
+- id: survey-design-life-relevant-only
+  status: 現行
+  verdict: 未達門檻
+  statement: 讓模型先挑出和題目相關的生活事實、只放那些，無關事實引發的過度推論消失了，但保留集仍有 2 題顯著變差（籌款與負擔 0.161 升到 0.181、老人儲蓄 0.139 升到 0.149），超過事先規則的容許，所以不取代現行路由
+  values:
+  - label: 金融生活調查籌款與負擔，現行路由的分布差距
+    show: '0.161'
+    source:
+      file: docs/experiments/life_relevant.json
+      path: rows.id=tfls_savings_2024.base
+  - label: 同上，只放相關生活事實（顯著變差）
+    show: '0.181'
+    key: true
+    source:
+      file: docs/experiments/life_relevant.json
+      path: rows.id=tfls_savings_2024.variant
+  - label: 老人儲蓄或財產，現行路由
+    show: '0.139'
+    source:
+      file: docs/experiments/life_relevant.json
+      path: rows.id=mohw_elderly_savings_2022.base
+  - label: 同上，只放相關生活事實（顯著變差）
+    show: '0.149'
+    source:
+      file: docs/experiments/life_relevant.json
+      path: rows.id=mohw_elderly_savings_2022.variant
+  - label: 保留集（8 題）中，只放相關生活事實後分布差距顯著變差的題數
+    show: '2'
+    unit: 題
+    source:
+      file: docs/experiments/life_relevant.json
+      path: summary.heldout.worse
+  - label: 保留集 8 題平均分布差距，現行路由
+    show: '0.158'
+    source:
+      file: docs/experiments/life_relevant.json
+      path: summary.heldout.base
+  - label: 同上，只放相關生活事實
+    show: '0.161'
+    source:
+      file: docs/experiments/life_relevant.json
+      path: summary.heldout.variant
+  source_doc: docs/stage3-layers.md
+  note: 判定依 stage3-layers.md 實驗 11 的「依事先寫好的規則（保留集顯著變差不超過 1 個）不採用為全域預設」，結果 2 個，所以未達門檻；和 survey-ablation-life-all 是同一條規則。life-knowledge.md
+    只寫了「儲蓄題放進收入、負債後反而變差（0.161 到 0.181）」，其餘數字在 stage3-layers.md。比較對象是現行路由（經濟用完整生活知識、保險儲蓄用持有狀態層），不是「不加任何東西」。開發集 5 題 0.117 到
+    0.116、全新組 6 題 0.160 到 0.160 沒有顯著變化。
+- id: survey-design-v1-answer-format
+  status: 描述
+  statement: 第一版人格集的迭代（消費者信心 2026 年 10 月，前 300 人）：只給欄位的單選分布差距 0.354，加人格敘事降到 0.311；各選項可能性取平均（0.148）比先抽樣再彙總（0.158）好
+  values:
+  - label: 只給結構化欄位、單選的分布差距
+    show: '0.354'
+    source:
+      doc: docs/stage2-v1-cci.md
+  - label: 欄位加敘事、單選
+    show: '0.311'
+    source:
+      file: docs/experiments/history.yaml
+      path: cci_progress.0.tvd
+  - label: 欄位加敘事、各選項可能性取平均
+    show: '0.148'
+    key: true
+    source:
+      file: docs/experiments/history.yaml
+      path: cci_progress.1.tvd
+  - label: 欄位加敘事、各選項可能性後再抽樣
+    show: '0.158'
+    source:
+      doc: docs/stage2-v1-cci.md
+  source_doc: docs/stage2-v1-cci.md
+  note: 0.311 與 0.148 在 survey-ablation-answer-format 已登錄過（來源文件是 stage3-layers.md），這裡新增的是只給欄位的單選（0.354）與「抽樣對取平均」。第一版人格集已被取代，0.354
+    與 0.158 沒有結果檔。文件設定寫「同設定重跑兩次的差異約 0.001；改善大於 0.005 才採用」，但沒有說這條門檻是施測前訂的，所以不下判定。
+- id: survey-design-v1-prompt-tweaks
+  status: 描述
+  statement: 第一版人格集上，作答前先讓模型想像自己的處境有小幅幫助（0.138）；溫度銳化與四種針對「不知道」的指示都沒有達到採用門檻，有的還變差
+  values:
+  - label: 先想像自己的處境（persona_first）的分布差距
+    show: '0.138'
+    key: true
+    source:
+      doc: docs/stage2-v1-cci.md
+  - label: 溫度銳化 T=0.8（改善 0.004，未達 0.005 的採用門檻）
+    show: '0.144'
+    source:
+      doc: docs/stage2-v1-cci.md
+  - label: 先想像處境，再要求少用「不知道」
+    show: '0.139'
+    source:
+      doc: docs/stage2-v1-cci.md
+  - label: 先想像處境，再加「不知道」的語意說明
+    show: '0.142'
+    source:
+      doc: docs/stage2-v1-cci.md
+  - label: 先想像處境，再加意見框架
+    show: '0.146'
+    source:
+      doc: docs/stage2-v1-cci.md
+  source_doc: docs/stage2-v1-cci.md
+  note: 沒有結果檔。文件把 persona_first 標為採用，但「上列」是接在 0.144 那列還是 0.148 那列沒有寫清楚，所以不算改善量。文件的結論是 persona_first「有小幅幫助」，其他針對「不知道」的指示都沒有幫助。
+- id: survey-design-v1-narrative-skew
+  status: 描述
+  statement: 第一版人格集的敘事偏重股票與基金（「股票」出現 1,222 次、「保險」只有 47 次），共用背景還提到研究目的，所以由第二版取代
+  values:
+  - label: 第一版人格敘事中「股票」出現的次數
+    show: '1222'
+    unit: 次
+    key: true
+    source:
+      doc: docs/stage2-v1-cci.md
+  - label: 同上，「保險」出現的次數
+    show: '47'
+    unit: 次
+    source:
+      doc: docs/stage2-v1-cci.md
+  source_doc: docs/stage2-v1-cci.md
+  note: 沒有結果檔。人格集 v1 的資料沒有納入這張表檢查；這一筆只記下「為什麼換成第二版」。
+- id: survey-design-v2-time-generalization
+  status: 描述
+  statement: 第二版人格集在消費者信心的兩個沒調過參數的月份分布差距 0.148、0.151，校準月 0.128；三個月都比不給人格（0.175 到 0.195）好
+  values:
+  - label: 消費者信心 2026-08（沒調參），分布差距
+    show: '0.148'
+    key: true
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 消費者信心 2026-09（沒調參），分布差距
+    show: '0.151'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 消費者信心 2026-10（校準月），分布差距
+    show: '0.128'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 2026-08，不給人格
+    show: '0.195'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 2026-09，不給人格
+    show: '0.186'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 2026-10，不給人格
+    show: '0.175'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  source_doc: docs/stage2-v2-generalization.md
+  note: 沒有結果檔（推理強度 low、第一人稱扮演，早期階段的自動產生報告）。文件沒有給配對 bootstrap 區間，「好」是點估計的比較，沒有事先標準，所以不下判定。後來加上推理強度 high 與記憶池，這三個月降到 0.138、0.142、0.118（1,000
+    人，見 survey-design-n1000-overall）。
+- id: survey-design-v2-persona-helps-7of10
+  status: 描述
+  statement: 第二版人格集在 10 個外部指標中的 7 個，加了人格敘事比不給人格更準（消費者信心三個月、政黨偏好、統獨、兩個金融生活題組）
+  values:
+  - label: 對外部指標比不給人格更準的指標數（共 10 個）
+    show: '7'
+    unit: 個
+    key: true
+    source:
+      doc: docs/stage2-v2-findings.md
+  source_doc: docs/stage2-v2-findings.md
+  note: 我拿 stage2-v2-generalization.md 的總表逐列對照（加敘事 TVD 小於不給人格 TVD）：消費者信心 3 個月、政黨 0.140 對 0.166、保險 0.193 對 0.272、儲蓄 0.209 對
+    0.279、統獨 0.164 對 0.195，共 7 個，與文件一致；變差的 3 個在下一筆。金融生活調查兩題上人格敘事的幫助最大（見 survey-design-v2-financial-persona）。沒有事先標準，只是計數，所以不下判定。
+- id: survey-design-v2-persona-worse-3
+  status: 描述
+  statement: 第二版人格集在三個指標上，加了人格敘事反而比不給人格差：國健署健康自評（敘事的「健康」欄位寫了大量慢性病）、網路使用（模型認為長輩不上網）、勞動部工作滿意度（母體是勞保受僱者，和人格集的就業定義不完全相同）
+  values:
+  - label: 國健署健康自評，加敘事的分布差距
+    show: '0.195'
+    key: true
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 同上，只給欄位
+    show: '0.123'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 同上，不給人格
+    show: '0.108'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 網路使用，加敘事
+    show: '0.111'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 同上，只給欄位
+    show: '0.109'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 同上，不給人格
+    show: '0.048'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 勞動部工作滿意度，加敘事
+    show: '0.221'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 同上，只給欄位
+    show: '0.261'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 同上，不給人格
+    show: '0.205'
+    source:
+      doc: docs/stage2-v2-findings.md
+  source_doc: docs/stage2-v2-findings.md
+  note: 推理強度 low 的早期結果。「原因可以定位」的診斷是文件的判讀，沒有為每一項另外做對照實驗；網路使用那一項後來用推理強度 medium 與 high 縮小了長輩的低估（已登錄在 survey-ablation-effort-medium），並且原始目標的年齡欄位標錯、過度放大了問題（見
+    survey-design-v2-data-correction）。generalization.md 裡 0.195、0.111、0.221 是同一批數字。
+- id: survey-design-v2-financial-persona
+  status: 描述
+  statement: 第二版人格集在金融生活調查兩題上，人格敘事幫助最大：保險題分布差距 0.193（只給欄位 0.315、不給人格 0.272），儲蓄題 0.209（0.326、0.279）
+  values:
+  - label: 金融生活調查保險題，加人格敘事的分布差距
+    show: '0.193'
+    key: true
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 同上，只給欄位
+    show: '0.315'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 同上，不給人格
+    show: '0.272'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 金融生活調查儲蓄題，加人格敘事
+    show: '0.209'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 同上，只給欄位
+    show: '0.326'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 同上，不給人格
+    show: '0.279'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  source_doc: docs/stage2-v2-generalization.md
+  note: 沒有結果檔（推理強度 low，早期階段）。這兩題後來的路由改加持有狀態層（已登錄在 survey-ablation-holdings、survey-design-holdings-levels）；沒有事先標準，只是描述。
+- id: survey-design-v2-tongdu-fields-only
+  status: 描述
+  statement: 統獨題只給人口欄位（0.135）反而比加人格敘事（0.164）準，表示敘事裡的價值觀描述對政治態度帶了偏差，雖然敘事本身沒有寫政黨
+  values:
+  - label: 統獨，只給人口欄位的分布差距
+    show: '0.135'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 同上，加人格敘事
+    show: '0.164'
+    key: true
+    source:
+      doc: docs/stage2-v2-findings.md
+  source_doc: docs/stage2-v2-findings.md
+  note: 「敘事帶了偏差」是文件的推測，沒有另外檢驗。統獨加了敘事仍比不給人格好，所以這一筆和「7 個有幫助」不衝突（不給人格的數字在 generalization.md 的總表，這裡不重複登錄）。
+- id: survey-design-v2-direct-group-estimate
+  status: 描述
+  statement: 不用人格、直接請模型估各族群的比例，總體分布有改善，但族群之間的差距被誇大得最多（客群差距誤差 0.081），支持用個別人格做模擬
+  values:
+  - label: 直接估族群比例（自我定位）時的組間結構誤差
+    show: '0.081'
+    key: true
+    source:
+      doc: docs/stage2-v2-findings.md
+  source_doc: docs/stage2-v2-findings.md
+  note: 沒有結果檔（診斷表的一列）。表中「誇大最多」是和同一張診斷表的其他作法（客群差距誤差 0.060 到 0.063，已登錄在 survey-ablation-frames）比，不是配對檢定。
+- id: survey-design-v2-trait-scale
+  status: 描述
+  statement: 請模型用 0 到 10 分給特質時，分數會趨中（樂觀程度的標準差只有 0.4）；改成「相對台灣成年人的百分等級」來問，標準差拉開到 9 到 17
+  values:
+  - label: 0 到 10 分制的樂觀程度，標準差
+    show: '0.4'
+    key: true
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 改用百分等級後的標準差，下限
+    show: '9'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 同上，上限
+    show: '17'
+    source:
+      doc: docs/stage2-v2-findings.md
+  source_doc: docs/stage2-v2-findings.md
+  note: 沒有結果檔。兩種問法的單位不同（分數對百分點），所以標準差不能直接比大小，文件的意思是「分得開」而不是「更準」。後來的實驗也證明特質直接寫進提示沒有幫助（survey-ablation-traits）。
+- id: survey-design-v2-model-remembers-totals
+  status: 描述
+  statement: 不給人格的大型模型（Sonnet）在幾個全國知名統計上反而最準（政黨、統獨、網路使用、國健署健康），比較合理的解釋是它記得總體數字；人格模擬的價值在客群結構、知識截止日之後的時點與情境推演
+  values:
+  - label: 政黨偏好，Sonnet 不給人格的分布差距
+    show: '0.066'
+    key: true
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 同上，Sonnet 加人格
+    show: '0.114'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 統獨，Sonnet 不給人格
+    show: '0.080'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 同上，Sonnet 加人格
+    show: '0.095'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 網路使用，Sonnet 不給人格
+    show: '0.023'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 同上，Sonnet 加人格
+    show: '0.059'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 國健署健康，Sonnet 不給人格
+    show: '0.086'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 同上，Sonnet 加人格
+    show: '0.203'
+    source:
+      doc: docs/stage2-v2-findings.md
+  source_doc: docs/stage2-v2-findings.md
+  note: 沒有結果檔。「模型記得總體數字」是文件的解釋，沒有另外檢驗（例如用模型不可能讀過的新題目比較）；後來的 2026 年 8 到 10 月消費者信心是知識截止日之後的時點，人格明顯好於不給人格（見 survey-design-v2-time-generalization）。文件同一張表還有「Haiku
+    加人格」欄（政黨 0.142、統獨 0.162、網路使用 0.132、健康 0.194），和 generalization.md 總表的 0.140、0.164、0.111、0.195 以及跨模型表的 0.142（網路使用）不一致，沒有說明是不是不同次施測，所以這一欄不登錄（見回報的不一致清單）；Sonnet
+    兩欄已足以支持結論。
+- id: survey-design-v2-data-correction
+  status: 描述
+  statement: 網路使用題原本把原始資料的「61 歲以上」欄（其實是 60 到 64 歲）標成 60 歲以上，更正為 60 到 64 與 65 歲以上兩組後，客群差距誤差由 0.092 降為 0.086，總體差距不變；先前「長輩不上網的刻板印象很嚴重」的判斷有一部分是錯誤的目標放大的
+  values:
+  - label: 更正前，網路使用的組間位移誤差
+    show: '0.092'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 更正後，同一指標
+    show: '0.086'
+    key: true
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 「各組都用全體分布」的基準
+    show: '0.044'
+    source:
+      doc: docs/stage2-v2-findings.md
+  source_doc: docs/stage2-v2-findings.md
+  date: '2026-11-07'
+  note: 這是資料更正（不是結論被推翻）：被更正的是目標表的群組標籤，更正後模擬的客群差距誤差（0.086）仍是基準（0.044）的近兩倍。沒有結果檔。更正後的 digital_internet_2025 目標已在 stage2-v2-generalization.md
+    的指標說明裡記下「2026-11-07 更正」。
+- id: survey-design-v2-segment-vs-baseline
+  status: 描述
+  statement: 第二版人格集（推理強度 low）的客群差距誤差，在有分組資料的指標裡多數沒有比「各組都用全體分布」的基準小：消費者信心三個月、網路使用、勞動部工作滿意度都高於基準，只有國健署健康自評低於基準
+  values:
+  - label: 國健署健康自評，模擬的組間位移誤差
+    show: '0.047'
+    key: true
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 同上，各組都用全體分布的基準
+    show: '0.062'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 勞動部工作滿意度，模擬
+    show: '0.083'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 同上，基準
+    show: '0.072'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 網路使用，模擬
+    show: '0.086'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 同上，基準
+    show: '0.044'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 消費者信心 2026-10，模擬
+    show: '0.062'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 同上，基準
+    show: '0.051'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  source_doc: docs/stage2-v2-generalization.md
+  note: 沒有結果檔。早期階段的描述：文件說「模擬值要比基準小，才代表人格集分得出客群差異」，但沒有為這一步寫判定規則。消費者信心 2026-08 是 0.049 對 0.037、2026-09 是 0.047 對 0.032，也都高於基準。後來的客群差距結論（年齡可信、縣市不可信）用另一套指標與區間，見
+    survey-accuracy-seg-age、survey-accuracy-seg-county。
+- id: survey-design-v2-stock-question
+  status: 描述
+  statement: 消費者信心裡的「股票投資時機」題一直是最差的題：模擬把約 36 到 38% 放在「不知道」，真實只有 1.8 到 8.7%，所以文件不把它納入一般指標的主分數
+  values:
+  - label: 2026-08 股票時機題的分布差距
+    show: '0.351'
+    key: true
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 2026-09 同題
+    show: '0.313'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 2026-10 同題
+    show: '0.277'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 2026-08 真實「不知道」的比例
+    show: '1.8'
+    unit: '%'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  - label: 同上，模擬
+    show: '36.9'
+    unit: '%'
+    source:
+      doc: docs/stage2-v2-generalization.md
+  source_doc: docs/stage2-v2-generalization.md
+  note: 沒有結果檔。2026-09、2026-10 的模擬「不知道」是 38.3%、36.4%，真實 7.0%、8.7%。文件把原因推測為「和情緒、長期記憶較相關」（stage2-v1-cci.md），這個推測沒有檢驗；1,000 人版本、推理強度
+    high 加記憶池之後，「不知道」仍是 41 到 43%（見 survey-design-n1000-bias-persists）。
+- id: survey-design-targeted-elasticity
+  status: 描述
+  statement: 價格變化可以用：實支實付醫療險情境的價格弧彈性是 -0.20 到 -0.32，落在補充型醫療險文獻的 -0.13 到 -0.7 之間
+  values:
+  - label: 實支實付醫療險情境的弧彈性，下界
+    show: '-0.20'
+    key: true
+    source:
+      doc: docs/targeted-analysis.md
+  - label: 同上，上界
+    show: '-0.32'
+    source:
+      doc: docs/targeted-analysis.md
+  - label: 補充型醫療險文獻的弧彈性，一端
+    show: '-0.13'
+    source:
+      doc: docs/targeted-analysis.md
+  - label: 同上，另一端
+    show: '-0.7'
+    source:
+      doc: docs/targeted-analysis.md
+  source_doc: docs/targeted-analysis.md
+  note: 沒有結果檔：彈性來自 docs/scenarios/README.md 的比較表（生活知識層版本，300 人中符合年齡的 250 人，6 個價位）。「落在文獻範圍內」只是合理性檢查，沒有事先標準；文件另一個說法是「模型抓變化的方向與相對大小，比抓絕對水準可靠」，這一點沒有用真實價格實驗驗證。另見
+    survey-events 裡月繳對年繳的呈現方式，模擬抓不到真人實驗的大效果。
+- id: survey-design-targeted-anchored-precheck
+  status: 描述
+  statement: 時間變化目前還不行：用消費者信心三個月預檢，模擬的月變化幾乎沒有資訊量（變化標準差 0.9 點、真實 4.8 點，相關只有 0.11），錨定後的預測誤差 3.96 點比「維持上個月不變」的 3.72 點還大
+  values:
+  - label: 分項指數乘月份的組數
+    show: '18'
+    unit: 組
+    source:
+      file: docs/experiments/anchored_cci.json
+      path: summary.pairs
+  - label: 真實月變化的標準差
+    show: '4.8'
+    unit: 點
+    source:
+      file: docs/experiments/anchored_cci.json
+      path: summary.real_change_sd
+  - label: 模擬月變化的標準差
+    show: '0.9'
+    unit: 點
+    source:
+      file: docs/experiments/anchored_cci.json
+      path: summary.sim_change_sd
+  - label: 模擬月變化與真實月變化的相關
+    show: '0.11'
+    key: true
+    source:
+      file: docs/experiments/anchored_cci.json
+      path: summary.change_corr
+  - label: 方向一致的組數
+    show: '5'
+    unit: 組
+    source:
+      file: docs/experiments/anchored_cci.json
+      path: summary.same_direction
+  - label: 真實變化超過 1 點的組數
+    show: '13'
+    unit: 組
+    source:
+      file: docs/experiments/anchored_cci.json
+      path: summary.moved
+  - label: 錨定預測的平均誤差
+    show: '3.96'
+    unit: 點
+    source:
+      file: docs/experiments/anchored_cci.json
+      path: summary.mae_anchored
+  - label: 「維持上個月不變」的平均誤差
+    show: '3.72'
+    unit: 點
+    source:
+      file: docs/experiments/anchored_cci.json
+      path: summary.mae_persistence
+  source_doc: docs/targeted-analysis.md
+  note: 這是階段 4 之前的預檢，這份文件沒有寫判定門檻，所以只當描述；階段 4 第 1 輪用同一份結果檔登錄了事先訂的相關門檻 0.4（survey-events 的登錄寫「門檻 0.4」），判定是未達門檻（見 survey-events
+    的第 1 輪）。文件的解釋是模型知識只到 2026 年中、記憶池在那之後沒有社會事件，這個解釋靠後面的事件實驗檢驗，結果仍是未達門檻。
+- id: survey-design-targeted-poststrat
+  status: 描述
+  statement: 把每個指標的受訪人格依母體的年齡、性別、教育結構加權（事後分層），效果很小：19 個指標的平均分布差距只從 0.148 降到 0.145；誤差不是人口結構造成的，而是每個人格怎麼回答造成的，所以只當報告選項、不設成預設
+  values:
+  - label: 19 個指標的平均分布差距，不加權
+    show: '0.148'
+    key: true
+    source:
+      doc: docs/targeted-analysis.md
+  - label: 同上，依母體結構加權
+    show: '0.145'
+    source:
+      doc: docs/targeted-analysis.md
+  source_doc: docs/targeted-analysis.md
+  note: 平均是我讀 poststrat.json 逐指標重算：不加權 0.1477、加權 0.1449，和文件一致。文件寫「開發集略好、保留集完全沒變」，我依 2026-11 的路由角色重算：開發集 5 題 0.117 到 0.111，保留集
+    8 題都是 0.158。文件寫「權重只在 0.82 到 1.26 之間」，但 poststrat.json 裡勞動部（168 人）權重 0.45 到 1.35、老人狀況調查（139 人）0.83 到 1.52，所以那句話只對 300 人的指標成立，權重範圍不登錄（見回報的不一致清單）。
+- id: survey-design-n1000-overall
+  status: 描述
+  statement: 用全部 1,000 位人格、依各領域設定施測的 10 個指標（開發 4、保留 6），所有選項合計相關 0.91、平均差 5.8 個百分點；開發集 5.2、保留集 6.1
+  values:
+  - label: 10 個指標、所有選項合計的平均絕對誤差
+    show: '5.8'
+    unit: 個百分點
+    key: true
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 同上，模擬與真實比例的相關係數
+    show: '0.91'
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 開發集 4 個指標的平均絕對誤差
+    show: '5.2'
+    unit: 個百分點
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 開發集 4 個指標的相關係數
+    show: '0.93'
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 開發集的平均分布差距
+    show: '0.132'
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 保留集 6 個指標的平均絕對誤差
+    show: '6.1'
+    unit: 個百分點
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 保留集 6 個指標的相關係數
+    show: '0.90'
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 保留集的平均分布差距
+    show: '0.164'
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  source_doc: docs/real-vs-sim/n1000/README.md
+  note: 沒有結果檔（compare_real_sim.py 的輸出只寫在這份 README，outputs/ 不進 git）。和 300 人版本的對照見 survey-design-n1000-vs-300-overall。文件中「全新指標…最能代表系統遇到新題目時的表現」那段沒有對應的表格列（這份
+    1,000 人版本只有開發與保留兩組），是舊文字殘留。
+- id: survey-design-n1000-vs-300-overall
+  status: 描述
+  statement: 原本 10 個指標改用 1,000 位人格，相關仍是 0.91、平均差 5.8 個百分點；前 300 位人格、26 個題組是相關 0.91、平均差 6.4，相關相同、誤差相近，但題組集合不同
+  values:
+  - label: 原本 10 個指標用 1,000 位人格的平均絕對誤差
+    show: '5.8'
+    unit: 個百分點
+    key: true
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，相關係數
+    show: '0.91'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 前 300 位人格、26 個題組的平均絕對誤差
+    show: '6.4'
+    unit: 個百分點
+    source:
+      doc: docs/real-vs-sim/findings.md
+  source_doc: docs/real-vs-sim/findings.md
+  note: 兩邊的題組集合不同（10 對 26，後者多了後來新增的 16 個題組，其中全新組誤差較大），所以 5.8 對 6.4 不是人數造成的差異，不能讀成「人數越多越準」。300 人版本的 6.4 與 0.91 已登錄在 survey-accuracy-overall。文件沒有並列同一指標在
+    300 與 1,000 人時的分布差距；我另外讀結果檔對照過（見回報的建議），多數指標差 0.006 以內，但這個對照沒有任何文件寫明，所以不登錄。
+- id: survey-design-n1000-segment-vs-baseline
+  status: 描述
+  statement: 1,000 位人格時，客群差距誤差仍只有國健署健康自評低於「各組都用全體分布」的基準（0.047 對 0.062），網路使用幾乎持平（0.045 對 0.044），消費者信心三個月與勞動部工作滿意度都高於基準
+  values:
+  - label: 國健署健康自評，模擬的組間位移誤差
+    show: '0.047'
+    key: true
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 同上，各組都用全體分布的基準
+    show: '0.062'
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 網路使用，模擬
+    show: '0.045'
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 同上，基準
+    show: '0.044'
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 勞動部工作滿意度，模擬
+    show: '0.086'
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 同上，基準
+    show: '0.072'
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 消費者信心 2026-10，模擬
+    show: '0.061'
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 同上，基準
+    show: '0.051'
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  source_doc: docs/real-vs-sim/n1000/README.md
+  note: 沒有結果檔。這是所有分組（年齡、性別、教育、縣市）合在一起的位移誤差，沒有區間；分組別的結論（年齡可信、性別被放大、縣市不可信）用另一套指標，見 survey-accuracy-seg-age、survey-accuracy-seg-sex、survey-accuracy-seg-county。消費者信心
+    2026-08 是 0.045 對 0.037、2026-09 是 0.046 對 0.032。沒有事先標準，只是描述。
+- id: survey-design-n1000-bias-persists
+  status: 描述
+  statement: 1,000 位人格的版本仍然有同樣的系統性偏誤：物價「大幅上漲」被低估（真實 45.9%、模擬 25.0%）、自評健康「好」被高估（12.5% 對 29.8%）、股票時機的「不知道」被高估（8.7% 對 41.2%）、工作「很滿意」被低估（27.7%
+    對 12.0%）
+  values:
+  - label: 消費者信心 2026-10 物價「大幅上漲」，真實
+    show: '45.9'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 同上，模擬
+    show: '25.0'
+    unit: '%'
+    key: true
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 消費者信心 2026-10 自評健康「好」，真實
+    show: '12.5'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 同上，模擬
+    show: '29.8'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 消費者信心 2026-10 股票時機「不知道」，真實
+    show: '8.7'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 同上，模擬
+    show: '41.2'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 勞動部工作滿意度「很滿意」，真實
+    show: '27.7'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  - label: 同上，模擬
+    show: '12.0'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/n1000/README.md
+  source_doc: docs/real-vs-sim/n1000/README.md
+  note: 沒有結果檔。300 人版本的對應數字在 findings.md（物價大幅上漲模擬 25.5 到 27.0%、工作很滿意模擬 12.4%），1,000 人版本的這幾個偏誤和 300 人版本的方向一致。股票時機題不納入主分數。
+- id: survey-design-error-by-type
+  status: 描述
+  statement: 依題目類型看平均誤差：事實與行為題最準（9 個題組平均差 3.9 個百分點，不到 4），消費者信心 5.1，主觀自評 8.6，長輩的經濟事實 10.5，價值觀 12.9，「規劃」類最差（16.1）
+  values:
+  - label: 事實與行為題（上網、網購、行動支付、加密貨幣、通勤、運動、長輩保險、詐騙、家人支援），9 個題組的平均誤差
+    show: '3.9'
+    unit: 個百分點
+    key: true
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 消費者信心（對未來的看法），3 個題組
+    show: '5.1'
+    unit: 個百分點
+    source:
+      file: docs/experiments/accuracy_promise.json
+      path: related.pairs.family=cci.own_mae
+  - label: 主觀自評（快樂、工作滿意、保險夠不夠、健康、生活費夠不夠、急用籌錢、金融素養），7 個題組
+    show: '8.6'
+    unit: 個百分點
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 長輩的經濟事實（生活費來源、儲蓄），2 個題組
+    show: '10.5'
+    unit: 個百分點
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 價值觀（性別分工），1 個題組
+    show: '12.9'
+    unit: 個百分點
+    source:
+      file: docs/experiments/accuracy_promise.json
+      path: related.pairs.family=gender_attitudes_2026.own_mae
+  - label: 「規劃」類（退休生活費、退休年齡），2 個題組
+    show: '16.1'
+    unit: 個百分點
+    source:
+      doc: docs/real-vs-sim/findings.md
+  source_doc: docs/real-vs-sim/findings.md
+  date: '2026-11-09'
+  note: 消費者信心 5.1 與價值觀 12.9 取自 accuracy_promise.json 的 related.pairs；其餘各類是多個題組的平均，結果檔沒有分類別彙總，我用同一個檔的各題組誤差照文件的分組重算，得 3.95、3.92（政治）、8.59、10.49、16.13，四捨五入後與文件一致，但分組本身是人工的。類型是人工替
+    26 個題組分的（9＋2＋3＋7＋2＋1＋2），各類題組很少（價值觀只有 1 個），不是統計檢定，也沒有事先標準，只是描述。政治題（政黨、統獨，3.9）可能是模型記得答案，不代表政治題本身容易。registry.yaml 5.2 的 headline「事實與行為題最準（3.9）、規劃類最差（16.1）」和這裡一致。
+- id: survey-design-error-subjective-negative
+  status: 描述
+  statement: 主觀感受題的模擬傾向偏負面：7 個主觀自評題組有 6 個是 AI 比真實更不快樂、更不滿意，例如「快樂」62.6% 對 41.0%、「工作很滿意」27.7% 對 12.4%、「保險還算足夠」49.0% 對 27.4%；原因是模型用客觀條件推論本人的感受，而不是用適應後的實際感受
+  values:
+  - label: 「快樂」的比例，真實
+    show: '62.6'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬
+    show: '41.0'
+    unit: '%'
+    key: true
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 「工作很滿意」，真實
+    show: '27.7'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬
+    show: '12.4'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 「保險還算足夠」，真實
+    show: '49.0'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬
+    show: '27.4'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 「健康不好」，真實
+    show: '7.1'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬
+    show: '17.9'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 「生活費大致夠用」，真實
+    show: '63.8'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬
+    show: '52.7'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  source_doc: docs/real-vs-sim/findings.md
+  date: '2026-11-09'
+  note: 沒有結果檔。文件列出 5 個例子；7 個題組裡哪 6 個偏負面、哪 1 個不是，文件沒有逐一寫明。這不是普遍的負面傾向：同一份文件寫消費者信心的自評健康反而是模擬較樂觀（「好」真實 12%、模擬 29%）。文件說這和事件反應失敗是同一個機制（AI
+    從事實推論），這是解釋，沒有另外檢驗。
+- id: survey-design-error-too-modern
+  status: 描述
+  statement: 模型把人想得太現代、太懂：長輩生活費靠年金，模擬 39.4% 對真實 14.1%；55 歲以上有儲蓄或財產，模擬 91.2% 對真實 77.2%；「金融商品完全不了解」，模擬 20.2% 對真實 35.1%
+  values:
+  - label: 長輩生活費來源是年金，真實
+    show: '14.1'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬
+    show: '39.4'
+    unit: '%'
+    key: true
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 55 歲以上有儲蓄或財產，真實
+    show: '77.2'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬
+    show: '91.2'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 「金融商品完全不了解」，真實
+    show: '35.1'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬
+    show: '20.2'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 長輩生活費來源是退休金一次給付，模擬
+    show: '4.5'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  source_doc: docs/real-vs-sim/findings.md
+  date: '2026-11-09'
+  note: 沒有結果檔。長輩儲蓄那一項已用持有狀態層修過一部分（97% 降到 91%，見 survey-design-holdings-levels），仍偏高；文件說部分原因是真實母體含住機構的長輩，所以不全是模型的錯。長輩生活費來源（9
+    類）是 2026-11-08 鎖定測試組的指標；子女奉養（模擬 6%、真實 14%）與一次給付（模擬 4.5%、真實 15%）是同一批偏誤的另一面，這裡只登錄一次給付的模擬值。
+- id: survey-design-error-planning
+  status: 描述
+  statement: 「規劃」的門檻和真人不同，而且隨問法翻轉：退休生活費題模擬低估有規劃（無規劃 49.3%，真實 29.0%），退休年齡題卻高估（已規劃 32.6%，真實 14.6%）
+  values:
+  - label: 退休生活費題「無規劃」比例，真實
+    show: '29.0'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬
+    show: '49.3'
+    unit: '%'
+    key: true
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 退休年齡題「已規劃」比例，真實
+    show: '14.6'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬
+    show: '32.6'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 退休年齡題的分布差距（鎖定測試組）
+    show: '0.180'
+    source:
+      file: docs/experiments/config_transfer.json
+      path: route_tvd.labor_retirement_age_2025
+  source_doc: docs/real-vs-sim/findings.md
+  date: '2026-11-09'
+  note: 沒有結果檔。退休生活費題改成列出原問卷來源選項後的修正，已登錄在 survey-ablation-question-format。鎖定測試組那一行寫的是「真實 15%、模擬 33%」，與這裡的 14.6%、32.6% 是同一批數字的不同位數。
+- id: survey-design-error-extremes
+  status: 描述
+  statement: 模型避開極端選項、價值觀刻板：物價「大幅上漲」真實 41.5 到 45.9%，模擬只有 25.5 到 27.0%；性別分工題「同意」這一格 14.3% 對 38.4%（加上「非常同意」是 19% 對 62%）
+  values:
+  - label: 物價「大幅上漲」，真實比例的下限（消費者信心三個月）
+    show: '41.5'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，真實上限
+    show: '45.9'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬下限
+    show: '25.5'
+    unit: '%'
+    key: true
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬上限
+    show: '27.0'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 性別分工題「同意」這一格，真實
+    show: '14.3'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬
+    show: '38.4'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  source_doc: docs/real-vs-sim/findings.md
+  date: '2026-11-09'
+  note: 沒有結果檔。物價一項的模擬範圍 25.5 到 27.0% 是前 300 人、不同期間與設定的範圍；1,000 人版本是 24.1 到 25.0%（見 survey-design-n1000-bias-persists 的 25.0%）。性別分工那一格
+    14.3 對 38.4，加上「非常同意」是 19 對 62，兩種算法在文件裡並列。
+- id: survey-design-error-values
+  status: 描述
+  statement: 價值觀題模型想像的「台灣人」和實際不一樣，而且偏差方向因題而異：家庭分工、女性不適合念理工、同性婚姻三題模擬較傳統，被害人責任題卻較開明；目前沒有處理，列為已知限制
+  values:
+  - label: 「男性的責任是賺錢，女性的責任是照顧家人」，真實同意
+    show: '19'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬同意
+    show: '62'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 「女性不適合念理工科系」，真實同意
+    show: '6'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬同意
+    show: '18'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 「同性伴侶應該享有合法結婚權利」，真實同意
+    show: '64'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬同意
+    show: '44'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 「女性因穿著暴露、喝醉等遭性侵害，她自己也有責任」，真實同意
+    show: '70'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬同意
+    show: '46'
+    unit: '%'
+    key: true
+    source:
+      doc: docs/real-vs-sim/findings.md
+  source_doc: docs/real-vs-sim/findings.md
+  note: 沒有結果檔（性別態度題組，性平會 2026）。沒有事先標準，只是描述。文件說「為什麼還沒修」：政治題靠 Sonnet 示範有效但目前盡量只用 Haiku；只用 Haiku 時可行的做法是把前一波調查當參照點，但這等於把答案的一部分告訴模型、驗證就失去意義，所以先記為已知限制。
+- id: survey-design-locked-test
+  status: 描述
+  statement: 2026 年 11 月 8 日鎖定、路由定案後才第一次施測的 7 個金融為主的指標，平均分布差距 0.120、平均差 6.0 個百分點，和開發集（0.117）相當、比原本的 6 個全新指標（0.160）好；詐騙受騙與已規劃退休年齡被高估
+  values:
+  - label: 鎖定測試組 7 個指標的平均分布差距
+    show: '0.120'
+    key: true
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，平均絕對誤差
+    show: '6.0'
+    unit: 個百分點
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 對照：開發集的平均分布差距
+    show: '0.117'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 對照：原本 6 個全新指標的平均分布差距
+    show: '0.160'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 加密貨幣持有（真實 3%），分布差距
+    show: '0.021'
+    source:
+      file: docs/experiments/config_transfer.json
+      path: route_tvd.twnic_crypto_holding_2025
+  - label: 同上，平均絕對誤差
+    show: '2.1'
+    unit: 個百分點
+    source:
+      file: docs/experiments/accuracy_promise.json
+      path: related.pairs.family=twnic_crypto_holding_2025.own_mae
+  - label: 詐騙受騙（真實 2.9%、模擬 9.2%），分布差距
+    show: '0.063'
+    source:
+      file: docs/experiments/config_transfer.json
+      path: route_tvd.twnic_scam_victim_2025
+  - label: 同上，平均絕對誤差
+    show: '6.3'
+    unit: 個百分點
+    source:
+      file: docs/experiments/accuracy_promise.json
+      path: related.pairs.family=twnic_scam_victim_2025.own_mae
+  - label: 已規劃退休年齡（真實 15%、模擬 33%），分布差距
+    show: '0.180'
+    source:
+      file: docs/experiments/config_transfer.json
+      path: route_tvd.labor_retirement_age_2025
+  - label: 同上，平均絕對誤差
+    show: '12.0'
+    unit: 個百分點
+    source:
+      file: docs/experiments/accuracy_promise.json
+      path: related.pairs.family=labor_retirement_age_2025.own_mae
+  - label: 55 歲以上主要生活費來源（9 類），分布差距
+    show: '0.316'
+    source:
+      file: docs/experiments/config_transfer.json
+      path: route_tvd.mohw_elderly_income_source_2022
+  - label: 同上，平均絕對誤差
+    show: '7.0'
+    unit: 個百分點
+    source:
+      file: docs/experiments/accuracy_promise.json
+      path: related.pairs.family=mohw_elderly_income_source_2022.own_mae
+  source_doc: docs/real-vs-sim/findings.md
+  note: 平均 0.120 與 6.0 我用 config_transfer.json 的 route_tvd 與 accuracy_promise.json 的 own_mae 重算 7 個指標的平均，得 0.1202 與 5.97，和文件一致；各指標的數字取自這兩個結果檔。沒有事先寫好的門檻（「只施測一次、沒拿來調任何設定」是程序，不是數值標準），所以不下判定。這
+    7 個題組後來大多不再算「全新」：文件自己寫其中 6 個在知識範圍實驗參與了採用判斷，改列保留集，所以「這是目前最乾淨的驗證」要打折看（見回報的不一致清單）。7 個指標來自 4 份調查，已規劃退休年齡和保留集的退休生活費題是同一份問卷。報告
+    5.1 寫的是「平均差 6.0，和保留集相當」，與這裡一致。
+- id: survey-design-roles-correlation
+  status: 描述
+  statement: 修正長輩保險與退休題之後，26 個題組整體相關由修正前的 0.87 升到 0.91，平均差由 6.9 降到 6.4 個百分點；開發集、保留集、全新組的相關是 0.95、0.93、0.81；整體變好來自修過的指標，不是全新組變好
+  values:
+  - label: 修正前（2026-11-07）整體相關係數
+    show: '0.87'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 修正前整體平均絕對誤差
+    show: '6.9'
+    unit: 個百分點
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 修正前全新組（當時 9 個指標）的相關係數
+    show: '0.78'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 修正前全新組的平均絕對誤差
+    show: '10.2'
+    unit: 個百分點
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 修正後開發集（5 個）的相關係數
+    show: '0.95'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 修正後保留集（14 個）的相關係數
+    show: '0.93'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 修正後全新組（7 個）的相關係數
+    show: '0.81'
+    key: true
+    source:
+      doc: docs/real-vs-sim/findings.md
+  source_doc: docs/real-vs-sim/findings.md
+  note: 沒有結果檔。修正前後的題組集合與角色分法不同（全新組 9 個變 7 個、角色在 11 月 8 與 9 日兩度調整），所以這些不是逐項可比的前後對照，文件也自己寫「全新組的 run 沒有變」。整體 6.4 與 0.91 已登錄在
+    survey-accuracy-overall。文件另一個說法是全新指標裡有 4 個（行動支付、網購、運動頻率、通勤運具）的平均差只有 3.7 到 4.3 個百分點，誤差集中在性別態度與快樂程度。
+- id: survey-design-holdings-levels
+  status: 描述
+  statement: 持有狀態層讓 55 歲以上「有商業保險」的模擬比例從 76% 降到 51%（真實 56%），「有儲蓄或財產」從 97% 降到 91%（真實 77%，仍偏高）；金融生活調查的籌款與負擔題分布差距也從 0.202 降到 0.161
+  values:
+  - label: 55 歲以上有商業保險，真實
+    show: '56'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，修正前模擬
+    show: '76'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，修正後模擬
+    show: '51'
+    unit: '%'
+    key: true
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 55 歲以上有儲蓄或財產，真實
+    show: '77'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，修正前模擬
+    show: '97'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，修正後模擬
+    show: '91'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 金融生活調查籌款與負擔，不加持有狀態的分布差距
+    show: '0.202'
+    source:
+      file: docs/experiments/holdings_v1.json
+      path: rows.id=tfls_savings_2024.base
+  - label: 同上，加持有狀態
+    show: '0.161'
+    source:
+      file: docs/experiments/holdings_v1.json
+      path: rows.id=tfls_savings_2024.variant
+  source_doc: docs/real-vs-sim/findings.md
+  date: '2026-11-08'
+  note: 事先規則與判定（成功）已登錄在 survey-ablation-holdings，這裡只補比例與籌款題。holdings_v1.json 的籌款題區間 [-0.053, -0.031] 不含 0，文件寫「顯著」。前 300 位裡
+    75 歲以上的人不多，各年齡組有雜訊：修正後 70 到 74 歲 37%（真實 49%）矯枉過正、75 到 79 歲 49%（真實 30%）仍偏高，所以只登錄全體。儲蓄仍偏高，文件的說明是真實母體含住機構的長輩。
+- id: survey-design-happiness-center
+  status: 描述
+  statement: 快樂程度往中間靠：真實「普通」13%、模擬 33%，「快樂」真實 63%、模擬 41%；一部分是平均彙總造成的（每個人都在「普通」留一點可能性），彙總前先銳化可把這題的分布差距從 0.262 降到 0.211，但這不是全域規律
+  values:
+  - label: 快樂程度「普通」的比例，真實
+    show: '13'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬
+    show: '33'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 快樂程度，不銳化的分布差距
+    show: '0.262'
+    source:
+      file: docs/experiments/sharpen.json
+      path:
+      - rows
+      - id=sports_life_happiness_2024
+      - tvd
+      - '1.0'
+  - label: 同上，銳化（T=0.3）後
+    show: '0.211'
+    key: true
+    source:
+      file: docs/experiments/sharpen.json
+      path:
+      - rows
+      - id=sports_life_happiness_2024
+      - tvd
+      - '0.3'
+  source_doc: docs/real-vs-sim/findings.md
+  note: 銳化的整體結論（開發集在 T=0.7 略好、保留集變差，所以不採用為全域設定）在 stage3-layers.md 實驗 11 之前的實驗 9，這裡不重複判定；文件寫的是「這一題的解釋」，不是設定。sharpen.json 的
+    0.211 對應 T=0.3（T=0.7 是 0.230、T=0.5 是 0.227），文件沒有寫是哪個 T。退休規劃怎麼銳化都不動（0.203 到 0.190），表示剩下的差距是模型的看法。
+- id: survey-design-good-cases
+  status: 描述
+  statement: 模擬得好的地方：行動支付（真實 40%、模擬 44%）與網購（53% 對 49%）的比例接近；通勤運具 10 個選項平均差 3.7 個百分點，但客群差距誤差（0.197）比「各組都用全體分布」的基準（0.118）差；政黨
+    4.1、統獨 3.7 的平均差有 Sonnet 示範
+  values:
+  - label: 行動支付使用比例，真實
+    show: '40'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬
+    show: '44'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 網路購物比例，真實
+    show: '53'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬
+    show: '49'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 通勤運具（10 個選項）的平均絕對誤差
+    show: '3.7'
+    unit: 個百分點
+    source:
+      file: docs/experiments/accuracy_promise.json
+      path: related.pairs.family=transport_commute_mode_2024.own_mae
+  - label: 通勤運具的組間位移誤差
+    show: '0.197'
+    key: true
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 通勤運具，各組都用全體分布的基準
+    show: '0.118'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 政黨偏好的平均絕對誤差（有 Sonnet 示範）
+    show: '4.1'
+    unit: 個百分點
+    source:
+      file: docs/experiments/accuracy_promise.json
+      path: related.pairs.family=party_id_2025.own_mae
+  - label: 統獨的平均絕對誤差（有 Sonnet 示範）
+    show: '3.7'
+    unit: 個百分點
+    source:
+      file: docs/experiments/accuracy_promise.json
+      path: related.pairs.family=tongdu_2025.own_mae
+  source_doc: docs/real-vs-sim/findings.md
+  note: 平均絕對誤差取自 accuracy_promise.json 的 related.pairs（各題組自己的誤差，這些題組各是單一指標），與文件一致。這是文件「模擬得好的地方」表的整理，只挑了有明確數字的幾列；沒有事先標準。政治題準可能是模型記得全國數字（見
+    survey-accuracy-q90-by-type），不要讀成「政治題容易模擬」。通勤運具的總體水準準、客群結構弱，兩個結論並列。

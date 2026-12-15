@@ -1,0 +1,285 @@
+id: cci_2024_08
+title: 消費者信心指數調查 2024-08
+domain: economy
+source:
+  organization: 國立中央大學台灣經濟發展研究中心
+  url: https://rcted.ncu.edu.tw/cci.asp
+  document: https://rcted.ncu.edu.tw/cci/cci_1130827.pdf
+  license: 未載明，引用須註明出處
+survey:
+  mode: phone
+  population: 20歲以上臺灣民眾
+  age_min: 20
+  period: 2024-08
+  weighted: true
+  n: 3158
+questions:
+- key: price
+  text: 請問您認為未來半年國內的「物價水準」是會下跌、維持穩定或是上漲？
+  wording: verbatim
+  options:
+  - 下跌
+  - 維持穩定
+  - 小幅上漲
+  - 大幅上漲
+  - 不知道
+  ask_options:
+  - 下跌
+  - 維持穩定
+  - 小幅上漲
+  - 大幅上漲
+  - 不知道
+  dont_know:
+  - 不知道
+  ordinal: true
+  weights:
+  - 100.0
+  - 50.0
+  - -50.0
+  - -100.0
+  - 0.0
+  primary: true
+- key: family
+  text: 請問您認為未來半年您的家庭經濟狀況與目前比較是較好、維持不變、或是較壞？
+  wording: verbatim
+  options:
+  - 好很多
+  - 稍好
+  - 不變
+  - 稍壞
+  - 壞很多
+  - 不知道
+  ask_options:
+  - 好很多
+  - 稍好
+  - 不變
+  - 稍壞
+  - 壞很多
+  dont_know:
+  - 不知道
+  ordinal: true
+  weights:
+  - 100.0
+  - 50.0
+  - 0.0
+  - -50.0
+  - -100.0
+  - 0.0
+  primary: true
+- key: economy
+  text: 請問您認為未來半年國內的「經濟景氣」與目前比較，是會較好、維持不變、或是較壞？
+  wording: verbatim
+  options:
+  - 好很多
+  - 稍好
+  - 不變
+  - 稍壞
+  - 壞很多
+  - 不知道
+  ask_options:
+  - 好很多
+  - 稍好
+  - 不變
+  - 稍壞
+  - 壞很多
+  dont_know:
+  - 不知道
+  ordinal: true
+  weights:
+  - 100.0
+  - 50.0
+  - 0.0
+  - -50.0
+  - -100.0
+  - 0.0
+  primary: true
+- key: employment
+  text: 請問您認為未來半年國內的「就業機會」與目前比較是較好、維持不變、或是較壞？
+  wording: verbatim
+  options:
+  - 好很多
+  - 稍好
+  - 不變
+  - 稍壞
+  - 壞很多
+  - 不知道
+  ask_options:
+  - 好很多
+  - 稍好
+  - 不變
+  - 稍壞
+  - 壞很多
+  dont_know:
+  - 不知道
+  ordinal: true
+  weights:
+  - 100.0
+  - 50.0
+  - 0.0
+  - -50.0
+  - -100.0
+  - 0.0
+  primary: true
+- key: stock
+  text: 請問您認為未來半年是不是「投資股票」的好時機？
+  wording: verbatim
+  options:
+  - 是
+  - 不是
+  - 不知道
+  ask_options:
+  - 是
+  - 不是
+  - 不知道
+  dont_know:
+  - 不知道
+  ordinal: false
+  weights:
+  - 100.0
+  - -100.0
+  - 0.0
+  primary: false
+- key: durable
+  text: 請問您認為未來半年是不是購買「耐久性財貨」的好時機？
+  wording: verbatim
+  options:
+  - 很好
+  - 稍好
+  - 不變
+  - 稍壞
+  - 很壞
+  - 不知道
+  ask_options:
+  - 很好
+  - 稍好
+  - 不變
+  - 稍壞
+  - 很壞
+  dont_know:
+  - 不知道
+  ordinal: true
+  weights:
+  - 100.0
+  - 50.0
+  - 0.0
+  - -50.0
+  - -100.0
+  - 0.0
+  primary: true
+- key: housing
+  text: 請問您認為未來半年是不是購買「房地產」的好時機？
+  wording: verbatim
+  options:
+  - 很好
+  - 稍好
+  - 不變
+  - 稍壞
+  - 很壞
+  - 不知道
+  ask_options:
+  - 很好
+  - 稍好
+  - 不變
+  - 稍壞
+  - 很壞
+  dont_know:
+  - 不知道
+  ordinal: true
+  weights:
+  - 100.0
+  - 50.0
+  - 0.0
+  - -50.0
+  - -100.0
+  - 0.0
+  primary: true
+- key: health
+  text: 一般來說，您認為您目前的健康狀況是？
+  wording: verbatim
+  options:
+  - 很好
+  - 好
+  - 普通
+  - 不好
+  - 很不好
+  ask_options:
+  - 很好
+  - 好
+  - 普通
+  - 不好
+  - 很不好
+  dont_know: []
+  ordinal: true
+  weights:
+  - 100.0
+  - 50.0
+  - 0.0
+  - -50.0
+  - -100.0
+  primary: true
+- key: health_change
+  text: 和一個月前比較，您看您目前的健康狀況是？
+  wording: verbatim
+  options:
+  - 好很多
+  - 好一些
+  - 差不多
+  - 差一些
+  - 差很多
+  ask_options:
+  - 好很多
+  - 好一些
+  - 差不多
+  - 差一些
+  - 差很多
+  dont_know: []
+  ordinal: true
+  weights:
+  - 100.0
+  - 50.0
+  - 0.0
+  - -50.0
+  - -100.0
+  primary: true
+groups:
+  sex:
+    field: sex
+    map:
+      男:
+      - 男
+      女:
+      - 女
+  age:
+    field: age
+    bins:
+      20-29:
+      - 20
+      - 29
+      30-39:
+      - 30
+      - 39
+      40-49:
+      - 40
+      - 49
+      50-59:
+      - 50
+      - 59
+      60+:
+      - 60
+      - 200
+  education:
+    field: education
+    map:
+      國小及以下:
+      - 國小畢以下
+      國初中:
+      - 國中畢
+      高中高職:
+      - 高中畢
+      專科:
+      - 專畢
+      大專及以上:
+      - 大畢
+      - 碩畢
+      - 博畢
+notes: 物價、股票以外的題目「不知道」為 0%，施測時不提供；股票時機題不納入一般指標主分數。

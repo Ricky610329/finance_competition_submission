@@ -1,0 +1,407 @@
+topic:
+  id: far-market
+  title: 用交易紀錄訓練的模型有沒有用到市場資訊
+  order: 80
+  docs: []
+claims:
+- id: far-market-s1-index
+  status: 現行
+  verdict: 較差
+  statement: 預測「下週交易嗎」時，放進大盤數字比不放差；兩年都是拿掉較準
+  values:
+  - label: 拿掉大盤數字後的相對改善，2021 年四季
+    show: '+0.135'
+    unit: '%'
+    ci:
+    - '+0.036'
+    - '+0.232'
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.A0.confirm.pooled.joint.rel.value
+      ci_path:
+      - arms.A0.confirm.pooled.joint.rel.lo
+      - arms.A0.confirm.pooled.joint.rel.hi
+      scale: 100
+  - label: 同上，2020 年四季
+    show: '+1.382'
+    unit: '%'
+    ci:
+    - '+1.266'
+    - '+1.509'
+    key: true
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.A0.screen.pooled.joint.rel.value
+      ci_path:
+      - arms.A0.screen.pooled.joint.rel.lo
+      - arms.A0.screen.pooled.joint.rel.hi
+      scale: 100
+  source_doc: docs/far-market.md
+  date: '2026-11-26'
+  note: 事先登錄的讀法是「拿掉較好」；換成判定用語時，主詞是「放進大盤數字」，所以寫較差。
+- id: far-market-s1-index-drop-weeks
+  status: 描述
+  statement: 預測「下週交易嗎」時，放進大盤數字的損失在 2020 年的大跌週特別大：拿掉之後好 3.284%
+  values:
+  - label: 拿掉大盤數字後的相對改善，2020 年大跌的那幾週
+    show: '+3.284'
+    unit: '%'
+    ci:
+    - '+3.032'
+    - '+3.551'
+    key: true
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.A0.screen.drop_split.drop_weeks.rel.value
+      ci_path:
+      - arms.A0.screen.drop_split.drop_weeks.rel.lo
+      - arms.A0.screen.drop_split.drop_weeks.rel.hi
+      scale: 100
+  - label: 同上，2020 年其他週
+    show: '+0.946'
+    unit: '%'
+    ci:
+    - '+0.816'
+    - '+1.085'
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.A0.screen.drop_split.other_weeks.rel.value
+      ci_path:
+      - arms.A0.screen.drop_split.other_weeks.rel.lo
+      - arms.A0.screen.drop_split.other_weeks.rel.hi
+      scale: 100
+  source_doc: docs/far-market.md
+  date: '2026-11-26'
+  note: 大跌週與其他週的切分是描述性的，登錄時就寫明不下判定。文件的解釋是指數三欄對同一週所有客戶相同，模型可能把它當成「時間指紋」，這個解釋沒有另外檢驗。
+- id: far-market-all-removed-2021
+  status: 現行
+  verdict: 未達門檻
+  statement: 把大盤數字與商品行情這兩類市場數字都拿掉，2021 年的五步預測幾乎沒變：拿掉後最多變差不到 0.1%，放進去沒有可靠的淨貢獻
+  values:
+  - label: 兩類都拿掉後的相對改善（五步條件聯合），2021 年四季
+    show: '+0.050'
+    unit: '%'
+    ci:
+    - '-0.009'
+    - '+0.106'
+    key: true
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.A3.confirm.pooled.joint.rel.value
+      ci_path:
+      - arms.A3.confirm.pooled.joint.rel.lo
+      - arms.A3.confirm.pooled.joint.rel.hi
+      scale: 100
+  - label: 同上，八季合併（描述）
+    show: '+0.011'
+    unit: '%'
+    ci:
+    - '-0.038'
+    - '+0.060'
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.A3.all_folds_descriptive.joint.rel.value
+      ci_path:
+      - arms.A3.all_folds_descriptive.joint.rel.lo
+      - arms.A3.all_folds_descriptive.joint.rel.hi
+      scale: 100
+  source_doc: docs/far-market.md
+  date: '2026-11-26'
+  note: 事先登錄的讀法是「沒有用到（區間窄）」（拿掉的損失上界 < 0.1%）；換成判定用語時主詞是「放進市場數字」，所以寫未達門檻。文件也說明這個讀法的準確意思是「拿掉之後淨效果在 ±0.1% 以內」；模型的預測確實會隨這些特徵改變（見只拿掉其中一類的結果）。
+- id: far-market-all-removed-2020
+  status: 現行
+  verdict: 無法判定
+  statement: 兩類市場數字都拿掉，2020 年的五步預測差異很小，區間含 0，無法判定
+  values:
+  - label: 兩類都拿掉後的相對改善（五步條件聯合），2020 年四季
+    show: '-0.032'
+    unit: '%'
+    ci:
+    - '-0.102'
+    - '+0.033'
+    key: true
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.A3.screen.pooled.joint.rel.value
+      ci_path:
+      - arms.A3.screen.pooled.joint.rel.lo
+      - arms.A3.screen.pooled.joint.rel.hi
+      scale: 100
+  source_doc: docs/far-market.md
+  date: '2026-11-26'
+  note: 結果檔的事先規則讀法是無法判定：拿掉的損失上界 0.102% 不小於 0.1% 的窄門檻，所以不能寫「沒有用到（區間窄）」。文件表格沒有替 2020 年這一格標讀法。
+- id: far-market-index-five-steps
+  status: 現行
+  verdict: 無法判定
+  statement: 只拿掉大盤數字，五步預測 2021 年變差一點、2020 年變好一點，但兩年都只有 5 組亂數裡的 3 組同方向，無法判定，不能讀成「有時有幫助」
+  values:
+  - label: 只拿掉大盤數字後的相對改善（五步條件聯合），2021 年四季
+    show: '-0.133'
+    unit: '%'
+    ci:
+    - '-0.190'
+    - '-0.079'
+    key: true
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.A1.confirm.pooled.joint.rel.value
+      ci_path:
+      - arms.A1.confirm.pooled.joint.rel.lo
+      - arms.A1.confirm.pooled.joint.rel.hi
+      scale: 100
+  - label: 同上，2020 年四季
+    show: '+0.144'
+    unit: '%'
+    ci:
+    - '+0.060'
+    - '+0.224'
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.A1.screen.pooled.joint.rel.value
+      ci_path:
+      - arms.A1.screen.pooled.joint.rel.lo
+      - arms.A1.screen.pooled.joint.rel.hi
+      scale: 100
+  source_doc: docs/far-market.md
+  date: '2026-11-26'
+  note: 合併區間雖排除 0，但依事先寫的一致性規則（至少 4／5 個亂數種子同方向、至多 1 折反向）沒通過，所以事先規則的讀法是無法判定。
+- id: far-market-commodity-2021
+  status: 現行
+  verdict: 較差
+  statement: 預測「買哪一檔」時，放進商品自己的行情數字（動能、距高點、波動）比不放差：2021 年拿掉較準
+  values:
+  - label: 拿掉商品行情後的相對改善（五步條件聯合，只動「買哪一檔」），2021 年四季
+    show: '+0.258'
+    unit: '%'
+    ci:
+    - '+0.202'
+    - '+0.315'
+    key: true
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.A2.confirm.pooled.joint.rel.value
+      ci_path:
+      - arms.A2.confirm.pooled.joint.rel.lo
+      - arms.A2.confirm.pooled.joint.rel.hi
+      scale: 100
+  source_doc: docs/far-market.md
+  date: '2026-11-26'
+  note: 事先登錄的讀法是「拿掉較好」（5／5 個亂數種子同方向、通過一致性規則）；換成判定用語時主詞是「放進商品行情」，所以寫較差。
+- id: far-market-commodity-2020
+  status: 現行
+  verdict: 無法判定
+  statement: 同樣拿掉商品行情，2020 年反方向（放進去較準一點），但只有 3／5 個亂數種子同方向，無法判定
+  values:
+  - label: 拿掉商品行情後的相對改善（五步條件聯合），2020 年四季
+    show: '-0.077'
+    unit: '%'
+    ci:
+    - '-0.116'
+    - '-0.037'
+    key: true
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.A2.screen.pooled.joint.rel.value
+      ci_path:
+      - arms.A2.screen.pooled.joint.rel.lo
+      - arms.A2.screen.pooled.joint.rel.hi
+      scale: 100
+  - label: 同上，2020 年大跌的那幾週（描述）
+    show: '-0.457'
+    unit: '%'
+    ci:
+    - '-0.527'
+    - '-0.380'
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.A2.screen.drop_split.drop_weeks.rel.value
+      ci_path:
+      - arms.A2.screen.drop_split.drop_weeks.rel.lo
+      - arms.A2.screen.drop_split.drop_weeks.rel.hi
+      scale: 100
+  source_doc: docs/far-market.md
+  date: '2026-11-26'
+  note: 文件第 10.3 節明說這一半是無法判定，不能讀成「兩年方向相反」。大跌週與其他週的切分是描述性的，不下判定。
+- id: far-market-personal-reaction-with-interaction
+  status: 現行
+  verdict: 無法判定
+  statement: 替「買或賣、買多少、賣幾成」加上個人過去在大跌後的反應（含與跌幅的交互項），沒有可靠的增益：兩年都是無法判定
+  values:
+  - label: 加個人反應與交互項後的相對改善（三步條件聯合），2021 年四季
+    show: '-0.039'
+    unit: '%'
+    ci:
+    - '-0.066'
+    - '-0.013'
+    key: true
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.D1.confirm.pooled.joint.rel.value
+      ci_path:
+      - arms.D1.confirm.pooled.joint.rel.lo
+      - arms.D1.confirm.pooled.joint.rel.hi
+      scale: 100
+  - label: 同上，2020 年四季
+    show: '-0.060'
+    unit: '%'
+    ci:
+    - '-0.091'
+    - '-0.028'
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.D1.screen.pooled.joint.rel.value
+      ci_path:
+      - arms.D1.screen.pooled.joint.rel.lo
+      - arms.D1.screen.pooled.joint.rel.hi
+      scale: 100
+  source_doc: docs/far-market.md
+  date: '2026-11-26'
+  note: 區間排除 0（方向是略差），但兩年都只有 3／5 個亂數種子同方向，依事先規則是無法判定。這個臂沒有接在「買哪一檔」與「賣哪一檔」。
+- id: far-market-personal-reaction-plain
+  status: 現行
+  verdict: 無法判定
+  statement: 只加個人過去在大跌後的反應、不加交互項，同樣沒有可靠的增益：區間含 0，無法判定
+  values:
+  - label: 只加個人反應後的相對改善（三步條件聯合），2021 年四季
+    show: '-0.018'
+    unit: '%'
+    ci:
+    - '-0.044'
+    - '+0.007'
+    key: true
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.D2.confirm.pooled.joint.rel.value
+      ci_path:
+      - arms.D2.confirm.pooled.joint.rel.lo
+      - arms.D2.confirm.pooled.joint.rel.hi
+      scale: 100
+  - label: 同上，2020 年四季
+    show: '-0.029'
+    unit: '%'
+    ci:
+    - '-0.061'
+    - '+0.000'
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.D2.screen.pooled.joint.rel.value
+      ci_path:
+      - arms.D2.screen.pooled.joint.rel.lo
+      - arms.D2.screen.pooled.joint.rel.hi
+      scale: 100
+  source_doc: docs/far-market.md
+  date: '2026-11-26'
+  note: 兩年的區間都含 0（2020 年上界約 +0.0003%）。
+- id: far-market-s1-personal-reaction-2021
+  status: 現行
+  verdict: 成功
+  statement: 預測「下週交易嗎」時，加入個人過去在大跌後的反應，2021 年有小幅增益（0.167%，超過 0.1% 門檻），但增益來自平常週，大跌週沒有
+  values:
+  - label: 加個人反應後的相對改善（「下週交易嗎」單步），2021 年四季
+    show: '+0.167'
+    unit: '%'
+    ci:
+    - '+0.103'
+    - '+0.233'
+    key: true
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.DS1.confirm.pooled.joint.rel.value
+      ci_path:
+      - arms.DS1.confirm.pooled.joint.rel.lo
+      - arms.DS1.confirm.pooled.joint.rel.hi
+      scale: 100
+  source_doc: docs/far-market.md
+  date: '2026-11-26'
+  note: 依事先規則成功（區間下界 > 0、4／5 個亂數種子同方向、點估計 ≥ 0.1%）。文件的讀法是：它比較像多了一個描述個人活動規律的特徵，不能說成「抓到了個人對大跌的反應」。
+- id: far-market-s1-personal-reaction-2020
+  status: 現行
+  verdict: 無法判定
+  statement: 同樣加入個人反應，2020 年點估計為正（0.274%），但只有 3／5 個亂數種子同方向，無法判定
+  values:
+  - label: 加個人反應後的相對改善（「下週交易嗎」單步），2020 年四季
+    show: '+0.274'
+    unit: '%'
+    ci:
+    - '+0.202'
+    - '+0.345'
+    key: true
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.DS1.screen.pooled.joint.rel.value
+      ci_path:
+      - arms.DS1.screen.pooled.joint.rel.lo
+      - arms.DS1.screen.pooled.joint.rel.hi
+      scale: 100
+  source_doc: docs/far-market.md
+  date: '2026-11-26'
+  note: 文件表格明寫「3／5，無法判定」。
+- id: far-market-s1-personal-reaction-drop-weeks
+  status: 描述
+  statement: 「下週交易嗎」加入個人反應的增益不在大跌週：2021 年的大跌週區間含 0，八季合併的大跌週還略差，增益都來自其他週
+  values:
+  - label: 加個人反應後的相對改善，2021 年大跌的那幾週（只有 2 週）
+    show: '+0.108'
+    unit: '%'
+    ci:
+    - '-0.180'
+    - '+0.380'
+    key: true
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.DS1.confirm.drop_split.drop_weeks.rel.value
+      ci_path:
+      - arms.DS1.confirm.drop_split.drop_weeks.rel.lo
+      - arms.DS1.confirm.drop_split.drop_weeks.rel.hi
+      scale: 100
+  - label: 同上，八季合併的大跌週
+    show: '-0.145'
+    unit: '%'
+    ci:
+    - '-0.286'
+    - '-0.013'
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.DS1.all_folds_descriptive.drop_split.drop_weeks.rel.value
+      ci_path:
+      - arms.DS1.all_folds_descriptive.drop_split.drop_weeks.rel.lo
+      - arms.DS1.all_folds_descriptive.drop_split.drop_weeks.rel.hi
+      scale: 100
+  - label: 同上，八季合併的其他週
+    show: '+0.262'
+    unit: '%'
+    ci:
+    - '+0.211'
+    - '+0.315'
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.DS1.all_folds_descriptive.drop_split.other_weeks.rel.value
+      ci_path:
+      - arms.DS1.all_folds_descriptive.drop_split.other_weeks.rel.lo
+      - arms.DS1.all_folds_descriptive.drop_split.other_weeks.rel.hi
+      scale: 100
+  source_doc: docs/far-market.md
+  date: '2026-11-26'
+  note: 大跌週與其他週的切分是描述性的，登錄時就寫明不下判定。2021 年只有 2 個大跌週，區間很寬。
+- id: far-market-drop-threshold
+  status: 描述
+  statement: 研究裡的「大跌週」指週報酬 ≤ −1.53%（2018 到 2019 年週報酬的第 10 百分位），這算不上崩盤；2021 年只有 2 個這樣的週
+  values:
+  - label: 大跌週的週報酬門檻（2018 到 2019 年的第 10 百分位）
+    show: '-1.53'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/far_market.json
+      path: design.sharp_drop_threshold
+      scale: 100
+  - label: 2021 年達到門檻的週數（有評估列的原點週）
+    show: '2'
+    unit: 週
+    source:
+      file: docs/experiments/far_market.json
+      path: arms.A0.confirm.drop_split.n_drop_weeks
+      scale: 1
+  source_doc: docs/far-market.md
+  date: '2026-11-26'
+  note: 文件第 4.1 節寫 2020 年有 8 週，但結果檔裡 2020 年有評估列的大跌週是 7 週（八季合併 9 週，不是 10 週），原因未查，所以 2020 年的週數沒有登錄。

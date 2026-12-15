@@ -1,0 +1,11 @@
+{
+ "relevant": [],
+ "rationale": "這題問的是對臺海兩岸關係的政治立場，屬於價值與認同判斷，主要取決於歷史經驗、族群認同、國族想像與對兩岸局勢的看法。收入、房屋、貸款、車輛、子女、照顧責任、投資或保險等個人財務與生活狀況，與這類立場沒有直接、實質的關係，因此都不選。",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "prompt_versions": {
+  "shared/simulator_background.system": 2,
+  "memory/life_relevance.system": 1,
+  "memory/life_relevance.user": 1
+ }
+}

@@ -1,0 +1,52 @@
+{
+  "cutoff": "2026-06",
+  "effort": "low",
+  "high": 0.8,
+  "layer_id": "memory-v1-n300",
+  "low": 0.1,
+  "model": "claude-haiku-5-5",
+  "months": [
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10"
+  ],
+  "n": 300,
+  "n_people": 300,
+  "persona_set": "tw-adult-v2",
+  "prompt_versions": {
+    "memory/stream.system": 1,
+    "memory/stream.user": 1,
+    "shared/simulator_background.system": 2
+  },
+  "records_sha256": "fd943dd93326084c840f321df93128a4ca9501361ed4377e81d316edbfe21821",
+  "traits_layer": "traits-v1",
+  "usage": {
+    "cache_read": 343533,
+    "calls": 307,
+    "input": 624084,
+    "output": 1421965
+  }
+}

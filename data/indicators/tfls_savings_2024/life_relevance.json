@@ -1,0 +1,16 @@
+{
+ "relevant": [
+  "income",
+  "mortgage",
+  "consumer_debt",
+  "savings_or_property"
+ ],
+ "rationale": "這兩題分別問一週內能否籌到 10 萬元，以及以目前收入支應生活開銷的負擔感受。收入與儲蓄或財產直接決定能否快速籌錢與開銷是否吃緊；房貸與房貸以外的貸款或欠款則會直接佔用每月可支配金額，並影響借錢的餘裕。其他如保險、照顧責任或子女等，與這兩題的直接關聯較弱，因此不選。",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "prompt_versions": {
+  "shared/simulator_background.system": 2,
+  "memory/life_relevance.system": 1,
+  "memory/life_relevance.user": 1
+ }
+}

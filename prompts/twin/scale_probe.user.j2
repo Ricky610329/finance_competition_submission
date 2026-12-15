@@ -1,0 +1,13 @@
+---
+version: 1
+description: 尺度探測：一位人物的年齡與一個金額，加上要比較的群體；群體與金額概念的文字由 data/reference/scale_probe.yaml 渲染，題目與參照點不會對不上
+variables: [age, amount_label, amount_text, population]
+---
+# 人物資料
+
+- 年齡：{{ age }} 歲
+- {{ amount_label }}：新臺幣 {{ amount_text }} 萬元
+
+# 問題
+
+請估計這個人在「{{ population }}」中，金額位於第幾百分位。

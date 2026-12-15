@@ -1,0 +1,91 @@
+# 合成行情：多頭 → 盤整 → 急跌 → 反彈（src/invest/market.py 讀這份）
+# 大盤因子用分段幾何布朗運動；各標的 = beta × 大盤 + 個別波動 + 衝擊日。全部由 seed 決定。
+version: 1
+id: synthetic_cycle
+kind: synthetic
+seed: 2           # 選這個種子是因為四段的方向和名稱一致（多頭 +14%、盤整 −2%、急跌 −25%、反彈 +18%，標的 A）
+warmup: 20          # 第 1 天之前先產生的天數（只用來算近 20 日走勢，不交易）
+cash_rate: 0.015    # 現金（活存）年利率；每個交易日 ÷ 252 計息
+volume_base: 1.0    # 成交量的相對基準
+
+assets:
+  - code: A
+    kind: etf
+    masked: 大盤型 ETF，追蹤台灣上市大型股的整體表現
+    real_name: 元大台灣50（0050）
+    beta: 1.0
+    idio_vol: 0.002      # 個別波動（日標準差）
+    start_price: 100
+    dividend: {rate: 0.015, days: [60, 120]}   # 這些天除息：每股配發「前一天收盤 × rate」的現金，股價同步下調
+  - code: B
+    kind: stock
+    masked: 高波動的成長股，屬於科技產業
+    real_name: 某 AI 伺服器概念股
+    beta: 1.6
+    idio_vol: 0.018
+    start_price: 100
+  - code: C
+    kind: stock
+    masked: 穩定配息的大型股，屬於傳統產業
+    real_name: 中華電信（2412）
+    beta: 0.5
+    idio_vol: 0.005
+    start_price: 100
+    dividend: {rate: 0.045, days: [90]}
+
+# 分段：drift 是年化漂移、vol 是年化波動（大盤因子）
+phases:
+  - {name: 多頭, days: 35, drift: 0.80, vol: 0.14}
+  - {name: 盤整, days: 25, drift: 0.00, vol: 0.12}
+  - {name: 急跌, days: 15, drift: -3.50, vol: 0.40}
+  - {name: 反彈, days: 45, drift: 0.90, vol: 0.22}
+
+# 衝擊日：當天在該標的報酬上加一筆（asset: market 表示大盤因子，所有標的依 beta 受影響）
+# 新聞文字：masked 是遮蔽版（給代理人），unmasked 是不遮蔽版（mask=false 的消融對照）
+# channel：news（新聞）、social（社群）、macro（總經）；代理人只看得到自己客群的 channel
+shocks:
+  - day: 12
+    asset: B
+    return: 0.07
+    channel: news
+    masked: 標的 B 所屬的公司公布季報，營收與獲利都優於市場預期。
+    unmasked: 某 AI 伺服器概念股公布季報，營收與獲利都優於市場預期。
+  - day: 28
+    asset: C
+    return: -0.03
+    channel: news
+    masked: 標的 C 所屬的公司宣布下調今年的獲利預估。
+    unmasked: 中華電信宣布下調今年的獲利預估。
+  - day: 61
+    asset: market
+    return: -0.045
+    channel: news
+    masked: 國際股市重挫，市場擔心主要國家景氣衰退，外資大幅賣超。
+    unmasked: 美股重挫，市場擔心美國景氣衰退，外資大幅賣超台股。
+  - day: 66
+    asset: B
+    return: -0.08
+    channel: social
+    masked: 討論區流傳標的 B 的大客戶砍單消息，公司尚未證實。
+    unmasked: PTT 股票板流傳某 AI 伺服器概念股的大客戶砍單消息，公司尚未證實。
+  - day: 78
+    asset: market
+    return: 0.03
+    channel: macro
+    masked: 央行宣布降息半碼，並表示會視情況提供市場資金。
+    unmasked: 中央銀行宣布降息半碼，並表示會視情況提供市場資金。
+
+# 總經（可整段省略）：政策利率依天數變動；匯率是隨機漫步
+macro:
+  policy_rate: [{day: 1, value: 2.0}, {day: 78, value: 1.875}]
+  fx_start: 32.0
+  fx_vol: 0.003
+  cpi_yoy: 2.1
+
+# 社群情緒：依大盤近 5 日漲跌自動產生（只有 social channel 看得到）；依 seed 從清單挑一句
+social:
+  hot_threshold: 0.03
+  panic_threshold: -0.03
+  hot: [討論區氣氛熱絡，很多人貼出獲利截圖，喊著還會再漲。, 社群上一堆人說「現在不買就來不及了」。, 朋友群組裡大家都在討論要加碼。]
+  panic: [討論區一片哀號，不少人說要全部出場。, 社群上很多人在問要不要停損。, 朋友群組裡有人說這次會跌得比上次還慘。]
+  calm: [討論區沒什麼特別的話題。, 社群上討論股票的人不多。]

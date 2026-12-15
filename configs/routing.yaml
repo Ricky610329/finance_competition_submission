@@ -1,0 +1,28 @@
+# 依領域路由：每個指標用哪一組施測設定（RunConfig 欄位）。依實驗結果決定，見 docs/stage3-layers.md。
+# 套用順序：default → monthly（指標期間是月份，而且記憶池涵蓋前 6 個月時）→ domains[指標領域] → indicators[指標 id]
+default:
+  frame: roleplay
+  effort: high          # 實驗 6、7：high 是甜蜜點
+monthly:
+  memory_layer: bank-v2  # 實驗 3、7：記憶池（6 個月、每月 1.5 則）在開發與保留月份都顯著改善
+domains:
+  politics:
+    effort: medium      # 實驗 6：政治題想越多越偏
+    teacher: claude-sonnet-5-5  # 實驗 5：Sonnet 示範在政黨、統獨都顯著改善
+  insurance:
+    effort: medium      # 實驗 7：high 在保險沒有幫助（略差）
+    holdings_layer: holdings-v1  # 實驗 8：保險、儲蓄的持有狀態改用抽樣（老人商保 TVD 0.196 → 0.049）
+  savings:
+    holdings_layer: holdings-v1  # 實驗 8：老人儲蓄 0.195 → 0.139、TFLS 籌款 0.202 → 0.161
+  economy:
+    life_layer: life-v2  # 實驗 10：生活知識＋記憶三模組，CCI 2026-10 0.117 → 0.111、2026-09 0.141 → 0.134；其他領域不一致，不設全域
+indicators:
+  labor_retirement_plan_2025:
+    tag: spec-v2        # 題幹改回列出原問卷的來源選項（第一版結果已看過）
+# 每個指標在實驗協議中的角色（只用於報告）：dev＝用來調參數；heldout＝驗證過、結果已看過；其餘＝全新：施測設定沒依它們調整過（但 7 個中 6 個在路由定案前就施測過、結果看過，見 docs/real-vs-sim/findings.md）
+protocol:
+  dev: [cci_2026_10, labor_job_satisfaction_2025, nhis_health_2021, digital_internet_2025, mohw_elderly_insurance_2022]
+  # 2026-11-08：鎖定考題中的 6 個在知識範圍實驗（docs/knowledge-scope.md）參與了採用與否的判斷，改列保留集
+  heldout: [cci_2026_09, cci_2026_08, party_id_2025, tongdu_2025, tfls_insurance_2024, tfls_savings_2024, labor_retirement_plan_2025, mohw_elderly_savings_2022,
+            labor_retirement_age_2025, mohw_elderly_family_support_2022, mohw_elderly_income_source_2022, mohw_elderly_living_cost_2022,
+            twnic_crypto_holding_2025, twnic_scam_victim_2025]

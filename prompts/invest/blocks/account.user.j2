@@ -1,0 +1,21 @@
+---
+version: 1
+description: 多日投資的帳戶狀態，由帳本程式產生（不經 AI 轉述）；account.detail 為 False（記憶模式 none）時只有現金與股數
+variables: [account]
+---
+# 你的帳戶
+- 可用現金：{{ "{:,.0f}".format(account.cash) }} 元
+{% if account.positions %}
+- 持股：
+{% for p in account.positions %}
+  - {{ p.name }}：{{ "{:,}".format(p.shares) }} 股{% if account.detail %}，平均成本 {{ "%.2f"|format(p.avg_cost) }} 元，今天收盤 {{ "%.2f"|format(p.price) }} 元，市值 {{ "{:,.0f}".format(p.value) }} 元，帳面損益 {{ "{:+,.0f}".format(p.unrealized) }} 元（{{ "%+.1f"|format(p.unrealized_pct) }}%）{% endif %}
+
+{% endfor %}
+{% else %}
+- 持股：沒有
+{% endif %}
+{% if account.detail %}
+- 帳戶總值：{{ "{:,.0f}".format(account.nav) }} 元；累計投入 {{ "{:,.0f}".format(account.deposits) }} 元；總損益 {{ "{:+,.0f}".format(account.pnl_total) }} 元（{{ "%+.1f"|format(account.pnl_pct) }}%）{% if account.nav5_pct is not none %}；近 5 個交易日帳戶總值 {{ "%+.1f"|format(account.nav5_pct) }}%{% endif %}
+
+- 已實現損益合計 {{ "{:+,.0f}".format(account.realized_total) }} 元；已付手續費與稅 {{ "{:,.0f}".format(account.costs_total) }} 元；已收配息 {{ "{:,.0f}".format(account.dividends) }} 元
+{% endif %}

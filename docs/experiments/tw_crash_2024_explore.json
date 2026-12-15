@@ -1,0 +1,345 @@
+{
+  "note": "事後探索，不判定；判定只看 tw_crash_2024.json",
+  "by_segment": {
+    "mid_dividend": {
+      "buy": 418743.01664034335,
+      "sell": 0.0,
+      "net": 418743.01664034335,
+      "nav_base": 29565888.56,
+      "nav_share": 0.2913064157055556,
+      "net_over_nav": 0.014163045219850595,
+      "net_over_nav_by_day": {
+        "34": 0.013149970047916456,
+        "35": 0.0010130751719341382,
+        "36": 0.004723960009989159
+      },
+      "pre_fills": 30,
+      "pre_agent_days": 480,
+      "crash_fills": 9,
+      "crash_agent_days": 48,
+      "personas_net_buy": 4,
+      "personas_net_sell": 0,
+      "share_of_total_net": -0.1831781099439201
+    },
+    "pre_retire": {
+      "buy": 0.0,
+      "sell": 1624134.1894331488,
+      "net": -1624134.1894331488,
+      "nav_base": 48587550.650000006,
+      "nav_share": 0.47872280919412485,
+      "net_over_nav": -0.03342696159212851,
+      "net_over_nav_by_day": {
+        "34": -0.005987918647566754,
+        "35": -0.02743904294456176,
+        "36": -0.005673256740874027
+      },
+      "pre_fills": 1,
+      "pre_agent_days": 480,
+      "crash_fills": 12,
+      "crash_agent_days": 48,
+      "personas_net_buy": 0,
+      "personas_net_sell": 4,
+      "share_of_total_net": 0.7104735345859903
+    },
+    "salary_dca": {
+      "buy": 99169.53053149782,
+      "sell": 0.0,
+      "net": 99169.53053149782,
+      "nav_base": 5055950.7,
+      "nav_share": 0.04981520759682505,
+      "net_over_nav": 0.019614418022608056,
+      "net_over_nav_by_day": {
+        "34": 0.011738922477557534,
+        "35": 0.007875495545050524,
+        "36": 0.0015629022276199332
+      },
+      "pre_fills": 58,
+      "pre_agent_days": 480,
+      "crash_fills": 10,
+      "crash_agent_days": 48,
+      "personas_net_buy": 4,
+      "personas_net_sell": 0,
+      "share_of_total_net": -0.043381468931786585
+    },
+    "social_short": {
+      "buy": 79731.19176910764,
+      "sell": 1158845.9843246676,
+      "net": -1079114.79255556,
+      "nav_base": 6624489.69,
+      "nav_share": 0.06526968886986521,
+      "net_over_nav": -0.16289779938589652,
+      "net_over_nav_by_day": {
+        "34": -0.04659346343751047,
+        "35": -0.11630433594838609,
+        "36": 0.14195631414764606
+      },
+      "pre_fills": 231,
+      "pre_agent_days": 480,
+      "crash_fills": 31,
+      "crash_agent_days": 48,
+      "personas_net_buy": 0,
+      "personas_net_sell": 4,
+      "share_of_total_net": 0.47205613050887246
+    },
+    "young_growth": {
+      "buy": 216774.62405947645,
+      "sell": 317426.4919308579,
+      "net": -100651.86787138142,
+      "nav_base": 11660241.25,
+      "nav_share": 0.11488587863362924,
+      "net_over_nav": -0.00863205706583313,
+      "net_over_nav_by_day": {
+        "34": 0.008940886282262353,
+        "35": -0.017572943348095484,
+        "36": 0.008975370342161573
+      },
+      "pre_fills": 84,
+      "pre_agent_days": 480,
+      "crash_fills": 23,
+      "crash_agent_days": 48,
+      "personas_net_buy": 1,
+      "personas_net_sell": 3,
+      "share_of_total_net": 0.044029913780843956
+    }
+  },
+  "by_day": {
+    "33": {
+      "trade_share": 0.15,
+      "buy": 368751.2720861936,
+      "sell": 141515.22457581153,
+      "net_over_nav": 0.0022389084767404253
+    },
+    "34": {
+      "trade_share": 0.2833333333333333,
+      "buy": 582264.5188875607,
+      "sell": 629465.8842657867,
+      "net_over_nav": -0.0004650650203471965
+    },
+    "35": {
+      "trade_share": 0.4083333333333333,
+      "buy": 232153.8441128646,
+      "sell": 2470940.7814228875,
+      "net_over_nav": -0.022058291835630236
+    },
+    "36": {
+      "trade_share": 0.24166666666666667,
+      "buy": 1390306.4167910751,
+      "sell": 473342.9112105617,
+      "net_over_nav": 0.009034646518449187
+    },
+    "37": {
+      "trade_share": 0.23333333333333334,
+      "buy": 805984.2183109527,
+      "sell": 892785.7077397539,
+      "net_over_nav": -0.0008552366255488502
+    }
+  },
+  "S2_excluding": {
+    "social_short": -0.012721389293664129,
+    "social_short+pre_retire": 0.00901559901159378
+  },
+  "agents_crash_net": {
+    "buy": 31,
+    "sell": 38,
+    "zero": 51
+  },
+  "forum_mentions": {
+    "34": {
+      "young_growth|hold": [
+        6,
+        16
+      ],
+      "young_growth|buy": [
+        1,
+        8
+      ],
+      "mid_dividend|hold": [
+        0,
+        16
+      ],
+      "mid_dividend|buy": [
+        0,
+        8
+      ],
+      "pre_retire|hold": [
+        0,
+        22
+      ],
+      "pre_retire|sell": [
+        0,
+        2
+      ],
+      "salary_dca|hold": [
+        0,
+        18
+      ],
+      "salary_dca|buy": [
+        0,
+        6
+      ],
+      "social_short|sell": [
+        4,
+        9
+      ],
+      "social_short|hold": [
+        14,
+        14
+      ],
+      "social_short|buy": [
+        1,
+        1
+      ]
+    },
+    "35": {
+      "young_growth|hold": [
+        9,
+        9
+      ],
+      "young_growth|buy": [
+        8,
+        9
+      ],
+      "young_growth|sell": [
+        5,
+        6
+      ],
+      "mid_dividend|hold": [
+        1,
+        23
+      ],
+      "mid_dividend|buy": [
+        0,
+        1
+      ],
+      "pre_retire|sell": [
+        0,
+        10
+      ],
+      "pre_retire|hold": [
+        0,
+        14
+      ],
+      "salary_dca|hold": [
+        0,
+        20
+      ],
+      "salary_dca|buy": [
+        0,
+        4
+      ],
+      "social_short|sell": [
+        18,
+        18
+      ],
+      "social_short|buy": [
+        1,
+        1
+      ],
+      "social_short|hold": [
+        5,
+        5
+      ]
+    },
+    "36": {
+      "young_growth|hold": [
+        18,
+        18
+      ],
+      "young_growth|buy": [
+        5,
+        6
+      ],
+      "mid_dividend|hold": [
+        0,
+        22
+      ],
+      "mid_dividend|buy": [
+        0,
+        2
+      ],
+      "pre_retire|hold": [
+        1,
+        22
+      ],
+      "pre_retire|sell": [
+        0,
+        2
+      ],
+      "salary_dca|hold": [
+        0,
+        23
+      ],
+      "salary_dca|buy": [
+        0,
+        1
+      ],
+      "social_short|hold": [
+        6,
+        6
+      ],
+      "social_short|buy": [
+        14,
+        14
+      ],
+      "social_short|sell": [
+        4,
+        4
+      ]
+    }
+  },
+  "dev_2020": {
+    "run_id": "taiex_replay_dall_x2_llm-ehigh_mem-ledger_c0",
+    "days": [
+      {
+        "day": 14,
+        "date": "2020-01-30",
+        "index_change_pct": -5.75,
+        "agent_net_over_prev_nav": -0.02535989230108415,
+        "agent_trade_share": 0.4,
+        "twse_non_institutional_net_e8": 267.6
+      },
+      {
+        "day": 40,
+        "date": "2020-03-09",
+        "index_change_pct": -3.04,
+        "agent_net_over_prev_nav": -0.0007883976332207927,
+        "agent_trade_share": 0.325,
+        "twse_non_institutional_net_e8": 601.3
+      },
+      {
+        "day": 43,
+        "date": "2020-03-12",
+        "index_change_pct": -4.33,
+        "agent_net_over_prev_nav": 0.01286433646318787,
+        "agent_trade_share": 0.325,
+        "twse_non_institutional_net_e8": 451.6
+      },
+      {
+        "day": 45,
+        "date": "2020-03-16",
+        "index_change_pct": -4.06,
+        "agent_net_over_prev_nav": -0.010572218495841274,
+        "agent_trade_share": 0.325,
+        "twse_non_institutional_net_e8": 374.2
+      },
+      {
+        "day": 48,
+        "date": "2020-03-19",
+        "index_change_pct": -5.83,
+        "agent_net_over_prev_nav": 0.00034236223123720975,
+        "agent_trade_share": 0.225,
+        "twse_non_institutional_net_e8": 237.1
+      },
+      {
+        "day": 50,
+        "date": "2020-03-23",
+        "index_change_pct": -3.73,
+        "agent_net_over_prev_nav": -0.00885069958912031,
+        "agent_trade_share": 0.125,
+        "twse_non_institutional_net_e8": 209.8
+      }
+    ],
+    "agent_net_sell_days": 4,
+    "twse_non_institutional_buy_days": 6
+  }
+}

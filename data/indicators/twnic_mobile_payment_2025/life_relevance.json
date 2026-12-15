@@ -1,0 +1,11 @@
+{
+ "relevant": [],
+ "rationale": "行動支付是否使用主要取決於手機功能、個人付款習慣與商店是否接受，與收入、房產、債務、照顧責任或保險等財務狀況沒有直接關係。這些事實若要影響答案，只能透過「有錢比較會用新科技」之類的間接推論，依規則不予選取。",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "prompt_versions": {
+  "shared/simulator_background.system": 2,
+  "memory/life_relevance.system": 1,
+  "memory/life_relevance.user": 1
+ }
+}

@@ -1,0 +1,143 @@
+{
+  "dgbas_emp_age": {
+    "file": "mp04023.xml",
+    "retrieved_at": "2026-11-07",
+    "sha256": "6e90ccc302b9fddf401b620224df3581e188f94febc426ca0793c9413a116304",
+    "size_bytes": 863721,
+    "url_or_repo": "https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/236096/mp04023.xml"
+  },
+  "dgbas_lf_age": {
+    "file": "mp04018.xml",
+    "retrieved_at": "2026-11-07",
+    "sha256": "77bdbb7625b228879e3dff40895c4c006b7fdd6de7368e4c64dc1f9fd0ed3410",
+    "size_bytes": 863727,
+    "url_or_repo": "https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/236096/mp04018.xml"
+  },
+  "dgbas_pop15_age": {
+    "file": "mp04016.xml",
+    "retrieved_at": "2026-11-07",
+    "sha256": "ec1a0fc5e23f0d675f2b4b8c35111771bafb56a2fe3c3aa4a51c9daef6595602",
+    "size_bytes": 866520,
+    "url_or_repo": "https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/236096/mp04016.xml"
+  },
+  "dgbas_unemp_age": {
+    "file": "mp04030.xml",
+    "retrieved_at": "2026-11-07",
+    "sha256": "521bf44a0fc5be97eece76284d32d053feed9cb472d5e3734595c4970b8a6657",
+    "size_bytes": 420947,
+    "url_or_repo": "https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/236096/mp04030.xml"
+  },
+  "indicator_hpa_nhis_report110": {
+    "file": "GetFile.ashx",
+    "retrieved_at": "2026-11-07",
+    "sha256": "56b8cbad54c3c541e50a23b45706602f1e97a6f86abcbe75c1810a78aff75411",
+    "size_bytes": 12328684,
+    "url_or_repo": "https://www.hpa.gov.tw/Pages/ashx/GetFile.ashx?lang=c&type=1&sid=7bdbac4973314a5e83120f326f400d34"
+  },
+  "indicator_hpa_nhis_selfhealth": {
+    "file": "GetFile.ashx",
+    "retrieved_at": "2026-11-07",
+    "sha256": "4868f382a42edbc4a78fa0d105255e9db966efcf53118e577f94030d5a53eb65",
+    "size_bytes": 17783,
+    "url_or_repo": "https://www.hpa.gov.tw/Pages/ashx/GetFile.ashx?lang=c&type=1&sid=7fa48f36430a45a4b14388ac19c81622"
+  },
+  "indicator_moda_digital_access": {
+    "file": "4303",
+    "retrieved_at": "2026-11-07",
+    "sha256": "20a0cccd0a659c7b161b26f73cb65b1186e476e0a5d3004788ff18ebc8748091",
+    "size_bytes": 10462,
+    "url_or_repo": "https://www-api.moda.gov.tw/OpenData/Files/4303"
+  },
+  "indicator_moda_digital_report114": {
+    "file": "cdwPJ6nenJuqfxN",
+    "retrieved_at": "2026-11-07",
+    "sha256": "2528b2393143228851d236a77db5bb6376d6e91c6c4a70440f4023257df64af9",
+    "size_bytes": 4286382,
+    "url_or_repo": "https://www-api.moda.gov.tw/File/Get/moda/zh-tw/cdwPJ6nenJuqfxN"
+  },
+  "indicator_mol_labor_report114": {
+    "file": "1423all.pdf",
+    "retrieved_at": "2026-11-07",
+    "sha256": "ea2d830dce851c0f1a1c29d2d45ac47de2dc17293c27c9bd670f49e4f0641cd6",
+    "size_bytes": 2447185,
+    "url_or_repo": "https://statdb.mol.gov.tw/html/s2/svy14/1423all.pdf"
+  },
+  "indicator_nccu_method": {
+    "file": "%E9%87%8D%E8%A6%81%E6%94%BF%E6%B2%BB%E6%85%8B%E5%BA%A6%E5%88%86%E4%BD%88%E8%B6%A8%E5%8B%A2%E5%9C%96%E8%B3%87%E6%96%99%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95%E8%AA%AA%E6%98%8E(methodology)202606.pdf",
+    "retrieved_at": "2026-11-07",
+    "sha256": "94a2b4a96ff2777be3103421167e28129014f8dc240db9ba65d2a0c30c62051e",
+    "size_bytes": 490541,
+    "url_or_repo": "https://esc.nccu.edu.tw/upload/44/doc/6960/%E9%87%8D%E8%A6%81%E6%94%BF%E6%B2%BB%E6%85%8B%E5%BA%A6%E5%88%86%E4%BD%88%E8%B6%A8%E5%8B%A2%E5%9C%96%E8%B3%87%E6%96%99%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95%E8%AA%AA%E6%98%8E(methodology)202606.pdf"
+  },
+  "indicator_nccu_party": {
+    "file": "Party202606.png",
+    "retrieved_at": "2026-11-07",
+    "sha256": "bfdbe897b2a87165ad712f0ccfc6b15c1e534a29e42c945be3260fdc845db9a0",
+    "size_bytes": 105661,
+    "url_or_repo": "https://esc.nccu.edu.tw/upload/44/doc/6964/Party202606.png"
+  },
+  "indicator_nccu_tondu": {
+    "file": "Tondu202606.png",
+    "retrieved_at": "2026-11-07",
+    "sha256": "bd6607b2fb4934069c4a340a0fc6438984861810438646aba1ef3f8df0f6909d",
+    "size_bytes": 125583,
+    "url_or_repo": "https://esc.nccu.edu.tw/upload/44/doc/6962/Tondu202606.png"
+  },
+  "indicator_tabf_tfls2024_slides": {
+    "file": "material",
+    "retrieved_at": "2026-11-07",
+    "sha256": "b4e5e3fa497a120cea724734e94109e2d593462a859ba3a22e4b2a03e633b569",
+    "size_bytes": 3130365,
+    "url_or_repo": "https://if.tabf.org.tw/api/Material/File/material?id=1014&materialName=3fa9352d-e038-4e68-8ab9-e1076a9e3a0b.pdf"
+  },
+  "m_personas": {
+    "retrieved_at": "2026-11-07",
+    "revision": "6fab205a86a9244c90a2782e28055027f45ddd03",
+    "size_bytes": 1023759013,
+    "url_or_repo": "BSC-LT/m-personas"
+  },
+  "nemotron_japan": {
+    "retrieved_at": "2026-11-07",
+    "revision": "f1f37019d8497143c507b3deb547e65646de2ab7",
+    "size_bytes": 1730328201,
+    "url_or_repo": "nvidia/Nemotron-Personas-Japan"
+  },
+  "nemotron_korea": {
+    "retrieved_at": "2026-11-07",
+    "revision": "ada0f5b53a38bb5a30cce09358adde883c1ab63a",
+    "size_bytes": 1984406022,
+    "url_or_repo": "nvidia/Nemotron-Personas-Korea"
+  },
+  "nemotron_singapore": {
+    "retrieved_at": "2026-11-07",
+    "revision": "a3994709410410f834bd949d643d3f2796908969",
+    "size_bytes": 277535990,
+    "url_or_repo": "nvidia/Nemotron-Personas-Singapore"
+  },
+  "ris_odrp014": {
+    "file": "ris_odrp014.json",
+    "retrieved_at": "2026-11-07",
+    "sha256": "7dada4d75bd5b8ea04e60ccd2e49785678dff84f892c0a56be1ec1a9f1e149b8",
+    "size_bytes": 38504467,
+    "url_or_repo": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11509"
+  },
+  "ris_odrp053_114": {
+    "file": "opendata114Y051.zip",
+    "retrieved_at": "2026-11-07",
+    "sha256": "45781e36cba374e9a6f23b3745130a194359133c2497fa70bae57752513d8c0b",
+    "size_bytes": 49453160,
+    "url_or_repo": "https://www.ris.gov.tw/AS2/infocenter/opendata114Y051.zip"
+  },
+  "tw_college_students": {
+    "retrieved_at": "2026-11-07",
+    "revision": "a664ddcfd660eacef2ed1f11ccb8be6f14c9eb89",
+    "size_bytes": 4550451,
+    "url_or_repo": "krishaamer/taiwanese-college-students"
+  },
+  "twin2k500": {
+    "retrieved_at": "2026-11-07",
+    "revision": "f883165a3026fde855dfd448e0cd16443ab257b6",
+    "size_bytes": 732565364,
+    "url_or_repo": "LLM-Digital-Twin/Twin-2K-500"
+  }
+}

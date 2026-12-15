@@ -1,0 +1,41 @@
+id: be_anchor_redwood_low
+title: 錨定效應（最高紅杉樹高度）：低錨（85英呎）
+domain: behavioral_econ
+source:
+  organization: Twin-2K-500（Toubia, Gui, Peng, Merlau, Li & Chen, 2025；Columbia Business School）
+  url: https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500
+  document: 'arXiv:2505.17479 Twin-2K-500: A dataset for building digital twins of over 2,000 people based on their answers to over 500 questions'
+  license: cc-by-4.0（CC BY 4.0，引用須註明 Toubia et al. 2025, Twin-2K-500）
+  retrieved: '2026-11-07'
+survey:
+  mode: web
+  population: 美國成年人（Twin-2K-500 樣本）
+  age_min: 18
+  period: '2025'
+  fieldwork: Qualtrics 線上問卷，共 4 波（2025-01-29 至 2025-03-06）；本指標使用波 1-3 作答（wave1_3_response.csv）；受訪者被隨機分派至一個條件，每人只看到該實驗的其中一個版本。
+  n: 1049
+  weighted: false
+  population_filter: {}
+questions:
+- key: anchor_compare
+  text: 世界上最高的紅杉樹，是高於還是低於85英呎（約26公尺）？
+  wording: translated
+  options:
+  - 高於
+  - 低於
+  dont_know: []
+  ordinal: false
+  primary: false
+- key: estimate
+  text: 您認為世界上最高的紅杉樹有多高？請填入英呎數（1英呎約0.3公尺；人類答案已依下列範圍分組）。
+  wording: translated
+  options:
+  - 120英呎以下
+  - 121–250英呎
+  - 251–400英呎
+  - 401–750英呎
+  - 751英呎以上
+  dont_know: []
+  ordinal: true
+groups: {}
+notes: 'Twin-2K-500 題目 QID167（比較判斷）與 QID168_TEXT（數字估計），Anchoring - redwood low；同一人只看到高錨或低錨其中一版。原文（英文，逐字）：『Is the tallest redwood tree in the world more or less than 85 feet tall?』（選項 more／less）；『How tall do you think the tallest redwood tree in the world is? Enter a number of feet.』。單位保留英呎並加註公尺（錨點若換成公尺會變成不自然的數字）。離散化：數字估計依兩個條件合併後的分位數（20／40／60／80 百分位＝120／250／370／750）取自然整數邊界 120／250／400／750 分為 5 組，兩條件使用相同分組。事實值約 380 英呎（約 116 公尺）。anchor_compare 為輔助題（primary: false）。'

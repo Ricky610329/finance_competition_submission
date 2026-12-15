@@ -1,0 +1,9 @@
+---
+version: 1
+description: 生活經驗層（docs/lived-experience.md）：這個人最近在生活中感受到的事（物價、工作、股票帳戶、房貸），由真實月資料依固定規則轉成
+variables: [lines]
+---
+這個人最近在生活中的感受：
+{% for t in lines %}
+- {{ t }}
+{% endfor %}

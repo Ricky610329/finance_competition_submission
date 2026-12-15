@@ -1,0 +1,13 @@
+{
+ "relevant": [
+  "income"
+ ],
+ "rationale": "整體工作滿意度主要取決於工作內容、工作環境、薪資待遇與人際關係等與工作本身相關的因素。個人每月收入與薪資待遇直接相關，會明顯影響對工作的整體觀感。房貸、消費性負債、交通工具、子女、照顧責任、投資與保險等，與工作本身的滿意程度沒有直接關係，因此不選。",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "prompt_versions": {
+  "shared/simulator_background.system": 2,
+  "memory/life_relevance.system": 1,
+  "memory/life_relevance.user": 1
+ }
+}

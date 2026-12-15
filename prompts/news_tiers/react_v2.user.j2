@@ -1,0 +1,29 @@
+---
+version: 1
+description: 市場消息後的行為分級，步驟 2 的答題格式檢查（docs/news-tiers.md 第 11 節）：和 react_v1.user 相同的內容，只有最後的問題改成兩段作答。assets、positions 是消融開關，步驟 2 都傳 None（I0）
+variables: [risk, persona, assets, positions, market]
+---
+# About you
+
+The bank's risk profile for you: {{ risk }}.
+{{ persona }}
+
+{% if assets %}
+# Your investments at the bank
+
+{{ assets }}
+
+{% endif %}
+{% if positions %}
+# Your positions at the end of last week
+
+{{ positions }}
+
+{% endif %}
+# Stock market news from last week
+
+{{ market }}
+
+# Question
+
+In how many of 1,000 weeks like the coming one would you place any order, and in the weeks with orders, what share would be each kind? Answer in the two parts described.

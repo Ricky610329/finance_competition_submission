@@ -1,0 +1,35 @@
+# 情境：實支實付醫療險的價格接受度（沒有真實目標值，用來示範「情境 → 各客群決策分布」）
+# 因子的每個組合展開成一個條件（data/scenarios/<id>/conditions/<條件>/spec.yaml），題目用 Jinja2 依因子渲染。
+id: med_reimb_pricing
+prefix: sc_medreimb
+title: 實支實付醫療險的價格接受度
+domain: insurance
+survey:
+  mode: web
+  population: 20 到 70 歲台灣民眾（一般醫療險可投保的年齡）
+  age_min: 20
+  age_max: 70
+  period: 2026-11
+factors:
+  price: [300, 500, 700, 900, 1200, 1500]  # 每月保費（新台幣）
+  billing: [monthly, annual]  # 同樣的總額，用月繳或年繳的方式呈現
+questions:
+  - key: existing
+    text: 請問您目前有沒有自己投保、或家人幫您投保的「實支實付」型醫療保險？
+    options: [有, 沒有, 不確定]
+  - key: purchase
+    text: >-
+      有一張一年期的「住院醫療費用實支實付」保險，可以保證續保。住院時健保不給付的自費醫材、自費藥品、病房費差額等費用，
+      憑收據在限額內實報實銷，每次住院最高理賠 20 萬元；住院或門診手術的自費費用也可以理賠。
+      依您的年齡與身體狀況核保後，這張保單的保費是{% if billing == "monthly" %}每月 {{ "{:,}".format(price) }} 元{% else %}每年 {{ "{:,}".format(price * 12) }} 元{% endif %}。
+      如果現在有機會投保，您會怎麼做？
+    options: [一定會買, 可能會買, 不確定, 可能不會買, 一定不會買]
+    ordinal: true
+analysis:
+  question: purchase
+  accept: [一定會買, 可能會買]  # 接受度＝這些選項的機率總和
+  curve: price  # 橫軸因子
+  contrast: billing  # 配對比較的因子：第二個水準 − 第一個水準
+  labels: {monthly: 月繳呈現, annual: 年繳呈現}  # 報告與圖上的名稱
+  holding_question: existing  # 依「目前是否已有」切分
+  holding_option: 有

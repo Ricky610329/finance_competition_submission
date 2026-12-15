@@ -1,0 +1,32 @@
+id: be_baserate_30_engineers
+title: 基率忽略（工程師／律師）：樣本中30位工程師、70位律師
+domain: behavioral_econ
+source:
+  organization: Twin-2K-500（Toubia, Gui, Peng, Merlau, Li & Chen, 2025；Columbia Business School）
+  url: https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500
+  document: 'arXiv:2505.17479 Twin-2K-500: A dataset for building digital twins of over 2,000 people based on their answers to over 500 questions'
+  license: cc-by-4.0（CC BY 4.0，引用須註明 Toubia et al. 2025, Twin-2K-500）
+  retrieved: '2026-11-07'
+survey:
+  mode: web
+  population: 美國成年人（Twin-2K-500 樣本）
+  age_min: 18
+  period: '2025'
+  fieldwork: Qualtrics 線上問卷，共 4 波（2025-01-29 至 2025-03-06）；本指標使用波 1-3 作答（wave1_3_response.csv）；受訪者被隨機分派至一個條件，每人只看到該實驗的其中一個版本。
+  n: 1043
+  weighted: false
+  population_filter: {}
+questions:
+- key: probability
+  text: 一個心理學家小組對30位工程師與70位律師進行了訪談並施測人格測驗，這些人在各自領域都很成功。根據這些資訊，小組為這30位工程師與70位律師各寫了一段簡短描述。下面是從這100份描述中隨機抽出的一份：傑克今年45歲，已婚，有四個孩子。他通常保守、謹慎且有企圖心。他對政治和社會議題毫無興趣，空閒時間大多花在許多嗜好上，包括家中木工、帆船和數學謎題。傑克是這100人樣本中那30位工程師之一的機率是＿＿％。請以0到100的數字表示這個機率。（人類答案已依下列範圍分組）
+  wording: translated
+  options:
+  - 30%以下
+  - 31–60%
+  - 61–70%
+  - 71–80%
+  - 81%以上
+  dont_know: []
+  ordinal: true
+groups: {}
+notes: Twin-2K-500 題目 QID154（Base-rate 30 engineers），同一人只看到 30 或 70 位工程師其中一版。原文（英文，逐字）：A panel of psychologist have interviewed and administered personality tests to 30 engineers and 70 lawyers, all successful in their respective fields. On the basis of this information, thumbnail descriptions of the 30 engineers and 70 lawyers have been written. Below is one description, chosen at random from the 100 available descriptions. Jack is a 45-year-old man. He is married and has four children. He is generally conservative, careful, and ambitious. He shows no interest in political and social issues and spends most of his free time on his many hobbies which include home carpentry, sailing, and mathematical puzzles. The probability that Jack is one of the 30 engineers in the sample of 100 is ___%. Please indicate the probability on a scale from 0 to 100. 離散化：機率估計依兩條件合併分位數（20／40／60／80 百分位＝30／60／70／80）取邊界 30／60／70／80 分為 5 組，兩條件相同（30% 與 70% 為大量單點堆積）。基率忽略的檢驗：基率從30%變為70%應使機率估計大幅上升（貝氏）；基率忽略者兩版差距偏小。

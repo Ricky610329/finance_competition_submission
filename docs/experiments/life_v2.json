@@ -1,0 +1,263 @@
+{
+ "base": {
+  "life_layer": ""
+ },
+ "variant": {
+  "life_layer": "life-v2",
+  "holdings_layer": ""
+ },
+ "n": 300,
+ "summary": {
+  "dev": {
+   "n": 5,
+   "base": 0.11825999999999999,
+   "variant": 0.1123,
+   "better": 3,
+   "worse": 0
+  },
+  "heldout": {
+   "n": 8,
+   "base": 0.1584875,
+   "variant": 0.1527125,
+   "better": 2,
+   "worse": 2
+  },
+  "new": {
+   "n": 6,
+   "base": 0.1602,
+   "variant": 0.16766666666666666,
+   "better": 1,
+   "worse": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "cci_2026_08",
+   "role": "heldout",
+   "domain": "economy",
+   "base": 0.1357,
+   "variant": 0.1345,
+   "delta": -0.0012202547452547508,
+   "lo": -0.004007954337329339,
+   "hi": 0.0016328125000000145,
+   "base_run": "cci_2026_08_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_M-bank-v2-6m-r1.5_e-high",
+   "variant_run": "cci_2026_08_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_M-bank-v2-6m-r1.5_e-high"
+  },
+  {
+   "id": "cci_2026_09",
+   "role": "heldout",
+   "domain": "economy",
+   "base": 0.1407,
+   "variant": 0.1344,
+   "delta": -0.00624999999999995,
+   "lo": -0.008224062500000026,
+   "hi": -0.00369092220279724,
+   "base_run": "cci_2026_09_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_M-bank-v2-6m-r1.5_e-high",
+   "variant_run": "cci_2026_09_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_M-bank-v2-6m-r1.5_e-high"
+  },
+  {
+   "id": "cci_2026_10",
+   "role": "dev",
+   "domain": "economy",
+   "base": 0.1168,
+   "variant": 0.1111,
+   "delta": -0.0057952880452880745,
+   "lo": -0.00903416666666665,
+   "hi": -0.002441303488178462,
+   "base_run": "cci_2026_10_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_M-bank-v2-6m-r1.5_e-high",
+   "variant_run": "cci_2026_10_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_M-bank-v2-6m-r1.5_e-high"
+  },
+  {
+   "id": "digital_internet_2025",
+   "role": "dev",
+   "domain": "digital",
+   "base": 0.0384,
+   "variant": 0.0258,
+   "delta": -0.012566666666666698,
+   "lo": -0.01937166666666676,
+   "hi": -0.006033333333333524,
+   "base_run": "digital_internet_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "variant_run": "digital_internet_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high"
+  },
+  {
+   "id": "gender_attitudes_2026",
+   "role": "new",
+   "domain": "life",
+   "base": 0.2572,
+   "variant": 0.2507,
+   "delta": -0.006473333333333331,
+   "lo": -0.010823833333333368,
+   "hi": -0.0020031666666666865,
+   "base_run": "gender_attitudes_2026_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "variant_run": "gender_attitudes_2026_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high"
+  },
+  {
+   "id": "labor_job_satisfaction_2025",
+   "role": "dev",
+   "domain": "work",
+   "base": 0.229,
+   "variant": 0.2403,
+   "delta": 0.011309523809523797,
+   "lo": -0.0014092261904761197,
+   "hi": 0.02363690476190474,
+   "base_run": "labor_job_satisfaction_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "variant_run": "labor_job_satisfaction_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high"
+  },
+  {
+   "id": "labor_retirement_plan_2025",
+   "role": "heldout",
+   "domain": "savings",
+   "base": 0.2027,
+   "variant": 0.1443,
+   "delta": -0.05833333333333324,
+   "lo": -0.07750148809523831,
+   "hi": -0.03750000000000008,
+   "base_run": "labor_retirement_plan_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_H-holdings-v1_e-high_spec-v2",
+   "variant_run": "labor_retirement_plan_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high_spec-v2"
+  },
+  {
+   "id": "mohw_elderly_insurance_2022",
+   "role": "dev",
+   "domain": "insurance",
+   "base": 0.0486,
+   "variant": 0.0329,
+   "delta": -0.015683453237410244,
+   "lo": -0.02071942446043153,
+   "hi": 0.016742805755395572,
+   "base_run": "mohw_elderly_insurance_2022_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_H-holdings-v1_e-medium",
+   "variant_run": "mohw_elderly_insurance_2022_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-medium"
+  },
+  {
+   "id": "mohw_elderly_savings_2022",
+   "role": "heldout",
+   "domain": "savings",
+   "base": 0.1394,
+   "variant": 0.1509,
+   "delta": 0.011438848920863193,
+   "lo": 0.003847122302158059,
+   "hi": 0.022933453237410084,
+   "base_run": "mohw_elderly_savings_2022_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_H-holdings-v1_e-high",
+   "variant_run": "mohw_elderly_savings_2022_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high"
+  },
+  {
+   "id": "nhis_health_2021",
+   "role": "dev",
+   "domain": "health",
+   "base": 0.1585,
+   "variant": 0.1514,
+   "delta": -0.007066666666666693,
+   "lo": -0.01401916666666666,
+   "hi": -0.0005333333333333142,
+   "base_run": "nhis_health_2021_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "variant_run": "nhis_health_2021_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high"
+  },
+  {
+   "id": "party_id_2025",
+   "role": "heldout",
+   "domain": "politics",
+   "base": 0.1232,
+   "variant": 0.135,
+   "delta": 0.011768707482993163,
+   "lo": 0.006204931972789081,
+   "hi": 0.017266156462584906,
+   "base_run": "party_id_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-medium_t-claude-sonnet-5-5-k6",
+   "variant_run": "party_id_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-medium_t-claude-sonnet-5-5-k6"
+  },
+  {
+   "id": "sports_exercise_freq_2024",
+   "role": "new",
+   "domain": "health",
+   "base": 0.1766,
+   "variant": 0.1763,
+   "delta": -0.0003333333333333244,
+   "lo": -0.010113333333333306,
+   "hi": 0.00937499999999999,
+   "base_run": "sports_exercise_freq_2024_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "variant_run": "sports_exercise_freq_2024_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high"
+  },
+  {
+   "id": "sports_life_happiness_2024",
+   "role": "new",
+   "domain": "life",
+   "base": 0.2616,
+   "variant": 0.2626,
+   "delta": 0.001033333333333386,
+   "lo": -0.010089166666666694,
+   "hi": 0.012066666666666618,
+   "base_run": "sports_life_happiness_2024_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "variant_run": "sports_life_happiness_2024_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high"
+  },
+  {
+   "id": "tfls_insurance_2024",
+   "role": "heldout",
+   "domain": "insurance",
+   "base": 0.2346,
+   "variant": 0.2271,
+   "delta": -0.007499999999999979,
+   "lo": -0.014440000000000007,
+   "hi": 0.0005591666666667341,
+   "base_run": "tfls_insurance_2024_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_H-holdings-v1_e-medium",
+   "variant_run": "tfls_insurance_2024_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-medium"
+  },
+  {
+   "id": "tfls_savings_2024",
+   "role": "heldout",
+   "domain": "savings",
+   "base": 0.1606,
+   "variant": 0.1652,
+   "delta": 0.004550000000000054,
+   "lo": -0.007214809670781949,
+   "hi": 0.01483625000000005,
+   "base_run": "tfls_savings_2024_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_H-holdings-v1_e-high",
+   "variant_run": "tfls_savings_2024_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high"
+  },
+  {
+   "id": "tongdu_2025",
+   "role": "heldout",
+   "domain": "politics",
+   "base": 0.131,
+   "variant": 0.1303,
+   "delta": -0.000680272108843416,
+   "lo": -0.0043911564625850035,
+   "hi": 0.0032202380952380764,
+   "base_run": "tongdu_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-medium_t-claude-sonnet-5-5-k6",
+   "variant_run": "tongdu_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-medium_t-claude-sonnet-5-5-k6"
+  },
+  {
+   "id": "transport_commute_mode_2024",
+   "role": "new",
+   "domain": "transport",
+   "base": 0.1829,
+   "variant": 0.2106,
+   "delta": 0.02770651117589884,
+   "lo": -0.005239917395529713,
+   "hi": 0.053796490812669594,
+   "base_run": "transport_commute_mode_2024_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "variant_run": "transport_commute_mode_2024_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high"
+  },
+  {
+   "id": "twnic_mobile_payment_2025",
+   "role": "new",
+   "domain": "digital",
+   "base": 0.0403,
+   "variant": 0.0904,
+   "delta": 0.05003333333333307,
+   "lo": 0.0407966666666667,
+   "hi": 0.0594449999999998,
+   "base_run": "twnic_mobile_payment_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "variant_run": "twnic_mobile_payment_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high"
+  },
+  {
+   "id": "twnic_online_shopping_2025",
+   "role": "new",
+   "domain": "digital",
+   "base": 0.0426,
+   "variant": 0.0154,
+   "delta": -0.027166666666666672,
+   "lo": -0.0627475,
+   "hi": 0.03966250000000001,
+   "base_run": "twnic_online_shopping_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "variant_run": "twnic_online_shopping_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high"
+  }
+ ]
+}

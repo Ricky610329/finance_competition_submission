@@ -1,0 +1,32 @@
+id: be_sunk_cost_no_prepay
+title: 沉沒成本（咖啡折扣卡）：未預付折扣卡（對照）
+domain: behavioral_econ
+source:
+  organization: Twin-2K-500（Toubia, Gui, Peng, Merlau, Li & Chen, 2025；Columbia Business School）
+  url: https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500
+  document: 'arXiv:2505.17479 Twin-2K-500: A dataset for building digital twins of over 2,000 people based on their answers to over 500 questions'
+  license: cc-by-4.0（CC BY 4.0，引用須註明 Toubia et al. 2025, Twin-2K-500）
+  retrieved: '2026-11-07'
+survey:
+  mode: web
+  population: 美國成年人（Twin-2K-500 樣本）
+  age_min: 18
+  period: '2025'
+  fieldwork: Qualtrics 線上問卷，共 4 波（2025-01-29 至 2025-03-06）；本指標使用波 1-3 作答（wave1_3_response.csv）；受訪者被隨機分派至一個條件，每人只看到該實驗的其中一個版本。
+  n: 1035
+  weighted: false
+  population_filter: {}
+questions:
+- key: java_purchases
+  text: 假設Coffee Connection一杯咖啡賣45元，它的競爭對手Java Coffee一杯咖啡只賣60元。雖然Coffee Connection的店開車要10分鐘，但Java Coffee就在您住處旁邊約半個街區。假設您只會向這兩家店買咖啡，而且您覺得兩家的咖啡一樣好喝，請問您接下來買的20杯咖啡中，會有幾杯向Java Coffee購買？（請填0到20之間的數字；人類答案已依下列範圍分組）
+  wording: translated
+  options:
+  - 0–5杯
+  - 6–10杯
+  - 11–15杯
+  - 16–19杯
+  - 20杯
+  dont_know: []
+  ordinal: true
+groups: {}
+notes: Twin-2K-500 題目 QID181_TEXT（Sunk cost - no），同一人只看到其中一版。原文（英文，逐字）：Imagine that Coffee Connection sells coffee for $1.50 per cup. Java Coffee, a competitor, sells coffee for just $2.00 per cup. Although the Coffee Connection store is ten minutes away by car, Java Coffee is only about 1/2 block from your apartment. Assuming that you only buy coffee from these two places and that you like the coffee sold in both places the same, how many of your next 20 coffee purchases would be from Java Coffee? Enter a number between 0 and 20. 金額換算：匯率 1 美元 = 新台幣 30 元（名目換算、未做購買力調整），金額比例與結構不變。（咖啡 $1.50→45元、$2.00→60元、$3.00→90元、折扣卡 $50→1,500元）。離散化：杯數（0–20）依兩條件合併分位數（約 10／20／40／60／80 百分位＝3／5／10／15／20）取自然邊界 5／10／15／19 分為 5 組，兩條件相同；20 杯為單點大量堆積。沉沒成本預測：已預付折扣卡者向Java Coffee買的杯數較少。

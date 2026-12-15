@@ -1,0 +1,56 @@
+id: be_loss_aversion_mixed
+title: 損失規避（50/50 混合賭局：損失240元 vs 贏得X元，X=240／360／480／600）
+domain: behavioral_econ
+source:
+  organization: Twin-2K-500（Toubia, Gui, Peng, Merlau, Li & Chen, 2025；Columbia Business School）
+  url: https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500
+  document: 'arXiv:2505.17479 Twin-2K-500: A dataset for building digital twins of over 2,000 people based on their answers to over 500 questions'
+  license: cc-by-4.0（CC BY 4.0，引用須註明 Toubia et al. 2025, Twin-2K-500）
+  retrieved: '2026-11-07'
+survey:
+  mode: web
+  population: 美國成年人（Twin-2K-500 樣本）
+  age_min: 18
+  period: '2025'
+  fieldwork: Qualtrics 線上問卷，共 4 波（2025-01-29 至 2025-03-06）；本指標使用波 1-3 作答（wave1_3_response.csv）；此題全體 2,058 人都作答（受試者內設計，非隨機分派條件）。
+  n: 2058
+  weighted: false
+  population_filter: {}
+questions:
+- key: accept_1to1
+  text: 假設有一個賭局：擲一枚公正的硬幣，50%的機會損失240元，50%的機會贏得240元。如果不玩，您確定拿到0元。請問您願意玩這個賭局嗎？
+  wording: translated
+  options:
+  - 願意
+  - 不願意
+  dont_know: []
+  ordinal: false
+- key: accept_1_5to1
+  text: 假設有一個賭局：擲一枚公正的硬幣，50%的機會損失240元，50%的機會贏得360元。如果不玩，您確定拿到0元。請問您願意玩這個賭局嗎？
+  wording: translated
+  options:
+  - 願意
+  - 不願意
+  dont_know: []
+  ordinal: false
+  primary: false
+- key: accept_2to1
+  text: 假設有一個賭局：擲一枚公正的硬幣，50%的機會損失240元，50%的機會贏得480元。如果不玩，您確定拿到0元。請問您願意玩這個賭局嗎？
+  wording: translated
+  options:
+  - 願意
+  - 不願意
+  dont_know: []
+  ordinal: false
+  primary: false
+- key: accept_2_5to1
+  text: 假設有一個賭局：擲一枚公正的硬幣，50%的機會損失240元，50%的機會贏得600元。如果不玩，您確定拿到0元。請問您願意玩這個賭局嗎？
+  wording: translated
+  options:
+  - 願意
+  - 不願意
+  dont_know: []
+  ordinal: false
+  primary: false
+groups: {}
+notes: Twin-2K-500 題目 QID279_*（Economic preferences 區塊，14 列選擇表）。原文（英文，逐字）：『In this question, the LOTTERY is a 50% chance of LOSING $8 (as indicated by the minus sign before $8) and a 50% chance of winning a value x. Suppose you are given the option to exchange this lottery for the certainty of winning $0. Please choose between the following options. For each line in the list, you must choose between the option on the left and the option on the right. Note that on each line, the option on the left gets better as one goes down the list while the option on the right stays the same. You can select the option you would prefer receiving by clicking on the button next to that option.』列：Lottery with x=$7.00 … x=$20.00（每格 $1，共 14 列）對 $0。金額換算：匯率 1 美元 = 新台幣 30 元（名目換算、未做購買力調整），金額比例與結構不變。（損失 $8→240 元；x=$7…$20→210…600 元）。改寫：原題是 14 列選擇表（受訪者在每個 X 值決定是否接受賭局）。為了讓模擬人格只需回答單一題目，這裡取表中的 4 列當成 4 個二選一題：X=$8（240元，λ=1，公平賭局）、X=$12（360元，λ=1.5）、X=$16（480元，λ=2）、X=$20（600元，λ=2.5）；人類值＝在該列選擇賭局（左側）的比例。以『選了賭局的列數』推第一個接受列（假設單調；約 8% 受訪者的答案非單調，以選擇次數處理，故為近似）。主要題目（primary）為 accept_1to1（公平賭局的接受率，損失規避者應低於 50%）。注意：約 36% 的人在 X=$7（期望值為負）就接受賭局，可能反映選擇表『一律點左邊』的作答傾向或假設性小額賭注下的風險尋求；此處照原始資料呈現，不做排除。

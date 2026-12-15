@@ -1,0 +1,580 @@
+topic:
+  id: far-architecture
+  title: 統計模型：專攻買哪一檔、序列模型與節慶日期
+  order: 64
+  docs: []
+claims:
+- id: far-architecture-never-bought-share
+  status: 描述
+  statement: 預測「下週主要買進哪一檔」時，客戶從沒買過的那一檔只占買進列的四分之一，卻吃掉最大一塊誤差（約 43%），而且模型在這一塊幾乎沒有辨識力（負對數似然 4.89，在候選集上亂猜是 5.21）
+  values:
+  - label: 實際買進的是「從沒買過的資產」的列占比（2020 年第一季到 2021 年第四季，45,642 個買進列）
+    show: '25.17'
+    unit: '%'
+    source:
+      file: docs/experiments/far_train2_dev.json
+      path: anchor.s3_by_outcome_type.rows_share.never_bought
+      scale: 100
+  - label: 這一類的平均負對數似然（階段 6 的基準模型）
+    show: '4.887'
+    unit: nats
+    source:
+      file: docs/experiments/far_train2_dev.json
+      path: anchor.s3_by_outcome_type.stage6_base.never_bought.mean_nll
+      scale: 1
+  - label: 這一類占「買哪一檔」誤差總量的比例
+    show: '42.9'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/far_train2_dev.json
+      path: anchor.s3_by_outcome_type.stage6_base.never_bought.share_of_S3_nats
+      scale: 100
+  source_doc: docs/far-train2.md
+  date: '2026-11-21'
+  note: 這是階段 A 的描述性拆解，沒有事先標準，所以不下判定；文件第 2 節寫明拆解是看過基準逐列分數之後才做的，後面的槓桿清單（巢狀結構、協同過濾向量、序列模型）是看過這個拆解才訂的。在候選集上亂猜的 5.21 只對到文件，結果檔沒存。
+- id: far-architecture-nested-n2
+  status: 現行
+  verdict: 未達門檻
+  statement: 把「買哪一檔」拆成「先決定是加碼、重買還是買新的，再選那一檔」的巢狀結構，是八個做法裡唯一通過篩選的（2020 年好 0.47%），但到 2021 年只剩 0.14%、5 組亂數只有 3 組同方向，不採用
+  values:
+  - label: 巢狀結構對基準 BASE2 的相對改善（條件聯合負對數似然），2020 年四折（篩選）
+    show: '+0.47'
+    unit: '%'
+    ci:
+    - '+0.36'
+    - '+0.58'
+    key: true
+    source:
+      file: docs/experiments/far_train2_dev.json
+      path: screen.arms.N2.pooled.joint.rel.value
+      ci_path:
+      - screen.arms.N2.pooled.joint.rel.lo
+      - screen.arms.N2.pooled.joint.rel.hi
+      scale: 100
+  - label: 同上，2021 年四折（確認）
+    show: '+0.14'
+    unit: '%'
+    ci:
+    - '+0.06'
+    - '+0.22'
+    source:
+      file: docs/experiments/far_train2_dev.json
+      path: confirm.arms.N2.pooled.joint.rel.value
+      ci_path:
+      - confirm.arms.N2.pooled.joint.rel.lo
+      - confirm.arms.N2.pooled.joint.rel.hi
+      scale: 100
+  - label: 確認折 5 組亂數中同方向（為正）的組數
+    show: '3'
+    unit: 組
+    source:
+      file: docs/experiments/far_train2_dev.json
+      path: confirm.arms.N2.decision.seeds_positive
+      scale: 1
+  source_doc: docs/far-train2.md
+  date: '2026-11-21'
+  note: 事先規則（第 7 節）：篩選要下界 > 0、至少 4／5 組亂數為正、較差的折 ≤ 1；確認要校正後下界 > 0、至少 4／5 組亂數為正、較差的折 ≤ 1 才採用。這一筆篩選全過，確認下界 +0.06 > 0 但亂數一致性 3／5
+    沒過，所以未採用；依判定詞是下界 > 0 但沒達到採用條件，寫未達門檻（registry.yaml 5.28 也寫「8 個做法 未達門檻（全部未採用）」）。文件說增益幾乎全來自 2021 年第三季一折。BASE2 本身是在 2021 年四折上選出的，確認折不是獨立驗證。
+- id: far-architecture-cf-vectors-n3
+  status: 現行
+  verdict: 較差
+  statement: 加入協同過濾式的客戶與資產向量特徵（從別人的買進共現學資產之間的關係），對預測「買哪一檔」沒有幫助，2020 年略差 0.16%，種子之間很吵
+  values:
+  - label: 協同過濾向量特徵對基準 BASE2 的相對改善，2020 年四折（篩選）
+    show: '-0.16'
+    unit: '%'
+    ci:
+    - '-0.20'
+    - '-0.12'
+    key: true
+    source:
+      file: docs/experiments/far_train2_dev.json
+      path: screen.arms.N3.pooled.joint.rel.value
+      ci_path:
+      - screen.arms.N3.pooled.joint.rel.lo
+      - screen.arms.N3.pooled.joint.rel.hi
+      scale: 100
+  - label: 5 組亂數中為正的組數
+    show: '2'
+    unit: 組
+    source:
+      file: docs/experiments/far_train2_dev.json
+      path: screen.arms.N3.decision.seeds_positive
+      scale: 1
+  source_doc: docs/far-train2.md
+  date: '2026-11-21'
+  note: 事先規則（第 7 節）要求篩選下界 > 0；這一筆區間上界 −0.12 < 0，依四個判定詞寫較差，文件表格也寫較差。沒有進確認。N3 的資產因子比評估期舊 13 到 26 週、訓練列最早 25% 沒有向量（文件限制 4）。
+- id: far-architecture-seq-feature-n4f
+  status: 現行
+  verdict: 較差
+  statement: 把序列模型算出的分數當作統計模型的一個特徵（混合），比不加還差 1.10%
+  values:
+  - label: 序列分數當特徵對基準 BASE2 的相對改善，2020 年四折（篩選）
+    show: '-1.10'
+    unit: '%'
+    ci:
+    - '-1.25'
+    - '-0.96'
+    key: true
+    source:
+      file: docs/experiments/far_train2_dev.json
+      path: screen.arms.N4f.pooled.joint.rel.value
+      ci_path:
+      - screen.arms.N4f.pooled.joint.rel.lo
+      - screen.arms.N4f.pooled.joint.rel.hi
+      scale: 100
+  source_doc: docs/far-train2.md
+  date: '2026-11-21'
+  note: 事先規則（第 7 節）要求篩選下界 > 0；區間上界 −0.96 < 0，寫較差，文件表格也寫較差。訓練列用折外分數（見 far-s3seq.md），但折外模型只用 2／3 的訓練群，評估列用全量模型，兩者分布不完全一致，可能是原因之一（文件限制
+    3，沒有檢驗）。
+- id: far-architecture-full-candidates-n1
+  status: 現行
+  verdict: 較差
+  statement: 「買哪一檔」訓練時改用完整候選集（不抽負例）、早停也看真正的計分量，反而比原本差 1.37%
+  values:
+  - label: 完整候選集訓練對基準 BASE2 的相對改善，2020 年四折（篩選）
+    show: '-1.37'
+    unit: '%'
+    ci:
+    - '-1.50'
+    - '-1.24'
+    key: true
+    source:
+      file: docs/experiments/far_train2_dev.json
+      path: screen.arms.N1.pooled.joint.rel.value
+      ci_path:
+      - screen.arms.N1.pooled.joint.rel.lo
+      - screen.arms.N1.pooled.joint.rel.hi
+      scale: 100
+  source_doc: docs/far-train2.md
+  date: '2026-11-21'
+  note: 事先規則（第 7 節）要求篩選下界 > 0；區間上界 −1.24 < 0，寫較差。為什麼較差文件說沒有檢驗（可能是抽樣 100 個負例本身有正則化的效果），只記錄、不解讀。這是最慢的做法（列數約 1.7 倍）。
+- id: far-architecture-mlp-blend-m2
+  status: 現行
+  verdict: 較差
+  statement: 把表格階段的梯度提升樹與小型神經網路的機率各取一半平均，比只用梯度提升樹還差 0.54%
+  values:
+  - label: 機率平均對基準 BASE2 的相對改善，2020 年四折（篩選）
+    show: '-0.54'
+    unit: '%'
+    ci:
+    - '-0.62'
+    - '-0.46'
+    key: true
+    source:
+      file: docs/experiments/far_train2_dev.json
+      path: screen.arms.M2.pooled.joint.rel.value
+      ci_path:
+      - screen.arms.M2.pooled.joint.rel.lo
+      - screen.arms.M2.pooled.joint.rel.hi
+      scale: 100
+  source_doc: docs/far-train2.md
+  date: '2026-11-21'
+  note: 事先規則（第 7 節）要求篩選下界 > 0；區間上界 −0.46 < 0，寫較差。純神經網路取代梯度提升樹的結果已在 far-model.yaml 的 far-model-train-architecture 登錄，這裡不重複。
+- id: far-architecture-calendar-features-k
+  status: 現行
+  verdict: 無法判定
+  statement: 替「有沒有交易、買多少、賣幾成」三個階段加上目標週的日曆特徵（開市日數、假日、月底、8 月等），效果約為 0，區間很窄，無法判定
+  values:
+  - label: 日曆特徵對基準 BASE2 的相對改善，2020 年四折（篩選）
+    show: '0.00'
+    unit: '%'
+    ci:
+    - '-0.03'
+    - '+0.03'
+    key: true
+    sign: any
+    source:
+      file: docs/experiments/far_train2_dev.json
+      path: screen.arms.K.pooled.joint.rel.value
+      ci_path:
+      - screen.arms.K.pooled.joint.rel.lo
+      - screen.arms.K.pooled.joint.rel.hi
+      scale: 100
+  source_doc: docs/far-train2.md
+  date: '2026-11-21'
+  note: 事先規則（第 7 節）要求篩選下界 > 0；區間含 0，所以無法判定（文件表格寫「沒過（無法判定；區間很窄，效果約為 0）」）。點估計是 −0.0008%（極接近 0），文件表格寫 −0.00%、讀法段寫 0.00%，所以 sign
+    設 any。和 far-calendar.md 第 9 節「個人層級只好 0.16%」方向一致。
+- id: far-architecture-no-recipe2
+  status: 現行
+  verdict: 未達門檻
+  statement: 第二輪的八個做法（含巢狀結構、協同過濾向量、序列模型、神經網路、日曆特徵）沒有任何一個通過確認，沒有新配方；目前最好的仍是第一輪的配方
+  values: []
+  source_doc: docs/far-train2.md
+  date: '2026-11-21'
+  note: 事先規則（第 7 節第 5 步）：沒有槓桿通過就是結果，照實寫。只有巢狀結構進確認（沒過），序列模型取代梯度提升樹只報告。registry.yaml 5.28 的 verdict 寫「8 個做法 未達門檻（全部未採用）；換架構
+    較差」，與這裡一致；其中篩選沒過的做法在 far-model.yaml 與本檔各筆依區間寫較差或無法判定。最後的 DH 客戶驗收因為沒有新配方而沒有執行，2022 年沒有動。清單長度（進確認 1 個、採用 0 個）結果檔存在，但不是可比對的數字，所以不登錄
+    values。
+- id: far-architecture-base2-vs-first-round
+  status: 描述
+  statement: 第二輪的基準（第一輪配方去掉種子平均）在 2020 到 2021 八個季上比第一輪的基準好約 2%，而且八季都為正；第二輪的錨點也精確重現了第一輪登錄的 2021 年 +2.48%
+  values:
+  - label: BASE2 對第一輪基準的相對改善（條件聯合負對數似然），八折合併
+    show: '+1.97'
+    unit: '%'
+    ci:
+    - '+1.86'
+    - '+2.10'
+    key: true
+    source:
+      file: docs/experiments/far_train2_dev.json
+      path: anchor.base2_vs_first_round_baseline_descriptive.pooled.rel.value
+      ci_path:
+      - anchor.base2_vs_first_round_baseline_descriptive.pooled.rel.lo
+      - anchor.base2_vs_first_round_baseline_descriptive.pooled.rel.hi
+      scale: 100
+  - label: 第一輪的配方（含種子平均）對第一輪基準，2021 年四折，本輪管線重算（錨點）
+    show: '+2.48'
+    unit: '%'
+    ci:
+    - '+2.33'
+    - '+2.63'
+    source:
+      file: docs/experiments/far_train2_dev.json
+      path: anchor.recipe1_vs_first_round_baseline.pooled.rel.value
+      ci_path:
+      - anchor.recipe1_vs_first_round_baseline.pooled.rel.lo
+      - anchor.recipe1_vs_first_round_baseline.pooled.rel.hi
+      scale: 100
+  source_doc: docs/far-train2.md
+  date: '2026-11-21'
+  note: 錨點的事先規則是「重現第一輪登錄值，容差 0.02 個百分點」，結果差 0.0000，過了；這是檢查程式管線，不是研究假設，所以不下判定。BASE2 對第一輪基準是已知方向的比較（文件 11.4 節標「描述」）。
+- id: far-architecture-s3seq-standalone
+  status: 描述
+  statement: 只讀買賣順序、完全不用手工特徵的序列模型，預測「買哪一檔」時很會猜客戶會再買的資產，但在「從沒買過」的資產上只比亂猜好一點點：和梯度提升樹一樣弱
+  values:
+  - label: 實際買的是「現在持有」的列，序列模型的候選內負對數似然（八折合併，評估列）
+    show: '2.09'
+    unit: nats
+    source:
+      doc: docs/far-s3seq.md
+  - label: 實際買的是「以前買過、現在沒持有」的列
+    show: '2.54'
+    unit: nats
+    source:
+      doc: docs/far-s3seq.md
+  - label: 實際買的是「從沒買過」的列（11,290 列）
+    show: '4.80'
+    unit: nats
+    key: true
+    source:
+      doc: docs/far-s3seq.md
+  - label: 同一集合上亂猜的負對數似然
+    show: '5.16'
+    unit: nats
+    source:
+      doc: docs/far-s3seq.md
+  source_doc: docs/far-s3seq.md
+  date: '2026-11-21'
+  note: 這些數字來自 outputs/far_s3seq/report.json（不進 git），沒有結果檔可對，只確認文件有寫。文件第 11 節明說這張表不能和梯度提升樹的 4.89 直接比（那邊含清單外閘、母體不同），也不下結論；配對的正式比較見
+    far-model-train-architecture 與 far-architecture-seq-feature-n4f。
+- id: far-architecture-s3seq-vs-gbm-stage
+  status: 描述
+  statement: 只看「買哪一檔」這一階段，用序列模型取代梯度提升樹的負對數似然差約 11.8%（2020 年）與 6.4%（2021 年）；整體聯合的結果已另外登錄
+  values:
+  - label: 序列模型取代梯度提升樹，「買哪一檔」階段的相對改善，2020 年四折（篩選）
+    show: '-11.76'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/far_train2_dev.json
+      path: screen.arms.N4s.pooled.stages.S3.rel.value
+      scale: 100
+  - label: 同上，2021 年四折（只報告）
+    show: '-6.39'
+    unit: '%'
+    source:
+      file: docs/experiments/far_train2_dev.json
+      path: confirm.arms.N4s.pooled.stages.S3.rel.value
+      scale: 100
+  source_doc: docs/far-s3seq.md
+  date: '2026-11-21'
+  note: 這是階段層級的數字，不是事先登錄的標題（標題是整體聯合，已在 far-model.yaml 的 far-model-train-architecture 登錄為較差），所以不下判定。模型沒有調參（固定單層 128 維、沒有市場與熱門度輸入、視窗
+    256 筆），結論限於這些設定。
+- id: far-architecture-s3seq-in-sample
+  status: 描述
+  statement: 序列模型在訓練列上的分數明顯偏樂觀（記住了訓練列），所以把它當特徵餵給統計模型時必須用沒看過該客戶的折外分數；完整資料上樣本內與折外差 0.35
+  values:
+  - label: 訓練用列（200,051 列）上，全量模型（樣本內）的負對數似然
+    show: '2.30'
+    unit: nats
+    source:
+      doc: docs/far-s3seq.md
+  - label: 同一批列，折外模型的負對數似然
+    show: '2.65'
+    unit: nats
+    key: true
+    source:
+      doc: docs/far-s3seq.md
+  source_doc: docs/far-s3seq.md
+  date: '2026-11-21'
+  note: 這些數字來自 outputs/far_s3seq/report.json 的 train_rows（不進 git），沒有結果檔可對，只確認文件有寫。折外分數是指揮者看過單獨表現之後、混合臂任何結果之前要求加的（文件第 9 節第
+    9 項）；10% 冒煙看到的差距（2.01 對 2.83）比完整資料大。
+- id: far-architecture-calendar-overview
+  status: 描述
+  statement: 節慶與重點日期對交易行為的探索性分析：212 個可判定的格子裡，33 格通過多重比較校正（錯誤發現率 10%），但約 3 格可能是假的；多數是開市日少造成的
+  values:
+  - label: 可判定的格子數（18 類日期 × 12 個結果，扣掉週數太少與無法定義）
+    show: '212'
+    unit: 格
+    source:
+      file: docs/experiments/far_calendar.json
+      path: A.n_testable_cells
+      scale: 1
+  - label: 通過多重比較校正的格子數（週置換）
+    show: '33'
+    unit: 格
+    key: true
+    source:
+      file: docs/experiments/far_calendar.json
+      path: A.n_fdr_week
+      scale: 1
+  - label: 區塊置換通過的格子數
+    show: '39'
+    unit: 格
+    source:
+      file: docs/experiments/far_calendar.json
+      path: A.n_fdr_block
+      scale: 1
+  source_doc: docs/far-calendar.md
+  date: '2026-11-21'
+  note: 文件開頭寫明這是探索，不是事先登錄的檢定，沒有任何一項寫成已驗證的結論，所以不下判定。多重比較不獨立（結果互相關、兩列完全相同）；每個節慶在 2018 到 2021 年只出現約 4 次。
+- id: far-architecture-calendar-holiday-open-days
+  status: 描述
+  statement: 節慶週交易少，大半只是開市日少：任一節慶週的交易率少 21%，但換成「每個開市日」就沒有差別（+6%，沒過校正）；這個結論依賴 12 個資料推定的休市日，只用日曆休市日時每個開市日是 −2%
+  values:
+  - label: 任一節慶週的交易率相對鄰近週的偏離（33 週）
+    show: '-21'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/far_calendar.json
+      path: A.cells.任一節慶週.trade_rate.effect_pct
+      scale: 1
+  - label: 同上，換成每個開市日的交易率
+    show: '+6'
+    unit: '%'
+    source:
+      file: docs/experiments/far_calendar.json
+      path: A.cells.任一節慶週.per_day.effect_pct
+      scale: 1
+  - label: 同上每個開市日的置換 p 值
+    show: '0.35'
+    source:
+      file: docs/experiments/far_calendar.json
+      path: A.cells.任一節慶週.per_day.p
+      scale: 1
+  - label: 聖誕到新年的交易率偏離（7 週）
+    show: '-34'
+    unit: '%'
+    source:
+      file: docs/experiments/far_calendar.json
+      path: A.cells.聖誕到新年.trade_rate.effect_pct
+      scale: 1
+  - label: 開市 3 天以下的週的交易率偏離（8 週）
+    show: '-44'
+    unit: '%'
+    source:
+      file: docs/experiments/far_calendar.json
+      path: A.cells.開市 ≤3 天.trade_rate.effect_pct
+      scale: 1
+  - label: 只用日曆休市日時，任一節慶週每個開市日的偏離
+    show: '-2'
+    unit: '%'
+    source:
+      file: docs/experiments/far_calendar.json
+      path: A.cells.任一節慶週.per_day.cal_only.effect_pct
+      scale: 1
+  source_doc: docs/far-calendar.md
+  date: '2026-11-21'
+  note: 探索，不下判定。文件第 4.1 節說明休市日是日曆加交易筆數推定（12 天），價格檔不分休市日；推定規則用到結果，有一點循環，也沒有連網對照證交所的假日表。結果檔 A.cells 的 effect_pct 單位已是百分比，所以
+    scale 是 1。
+- id: far-architecture-calendar-month-quarter-end
+  status: 描述
+  statement: 月底週與季底週的交易組成會變：月底只賣的客戶多 15%、只買與有買有賣的少 14% 與 16%；季底有買有賣少 25%、買進金額少 20%
+  values:
+  - label: 月底週，「只賣」的客戶比例相對鄰近週的偏離（47 週）
+    show: '+15'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/far_calendar.json
+      path: A.cells.月底週.only_sell.effect_pct
+      scale: 1
+  - label: 月底週，「只買」的偏離
+    show: '-14'
+    unit: '%'
+    source:
+      file: docs/experiments/far_calendar.json
+      path: A.cells.月底週.only_buy.effect_pct
+      scale: 1
+  - label: 月底週，「有買有賣」的偏離
+    show: '-16'
+    unit: '%'
+    source:
+      file: docs/experiments/far_calendar.json
+      path: A.cells.月底週.both.effect_pct
+      scale: 1
+  - label: 季底週，「有買有賣」的偏離（15 週）
+    show: '-25'
+    unit: '%'
+    source:
+      file: docs/experiments/far_calendar.json
+      path: A.cells.季底週.both.effect_pct
+      scale: 1
+  - label: 季底週，買進金額（中位數）的偏離
+    show: '-20'
+    unit: '%'
+    source:
+      file: docs/experiments/far_calendar.json
+      path: A.cells.季底週.med_log_buy.effect_pct
+      scale: 1
+  source_doc: docs/far-calendar.md
+  date: '2026-11-21'
+  note: 探索，不下判定。這些格子在週置換與區塊置換都通過校正，且疫情、嚴格對照、只用日曆休市日三種敏感度下都沒變。文件另列：買基金等過校正的格子在敏感度下不穩，不要當發現。
+- id: far-architecture-calendar-august
+  status: 描述
+  statement: 8 月的交易比較淡，而且扣掉開市日數之後仍在：交易率少約 20%，每個開市日少約 18%
+  values:
+  - label: 8 月（18 週）的交易率相對鄰近週的偏離
+    show: '-20'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/far_calendar.json
+      path: A.cells.8 月.trade_rate.effect_pct
+      scale: 1
+  - label: 同上，每個開市日的交易率
+    show: '-18'
+    unit: '%'
+    source:
+      file: docs/experiments/far_calendar.json
+      path: A.cells.8 月.per_day.effect_pct
+      scale: 1
+  source_doc: docs/far-calendar.md
+  date: '2026-11-21'
+  note: 探索，不下判定。8 月每年一段 4 到 5 週，區塊置換與週置換都過校正，三種敏感度都沒變。
+- id: far-architecture-calendar-model-misses
+  status: 描述
+  statement: 現行統計模型在開市日少的週與 8 月高估「有交易的人數」（節慶週約 15%、8 月約 22%）；這是模型漏掉日曆的唯一證據。條件聯合負對數似然在節慶週與 8 月比鄰近週難預測，月底週反而較好預測
+  values:
+  - label: 「下週有沒有交易」，實際人數除以預期人數相對 1 的偏離，任一節慶週（15 週）
+    show: '-14.8'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/far_calendar.json
+      path: B.arms.base.cells.任一節慶週.s1_ae_model.effect_pct
+      scale: 1
+  - label: 同上，8 月（8 週）
+    show: '-21.6'
+    unit: '%'
+    source:
+      file: docs/experiments/far_calendar.json
+      path: B.arms.base.cells.8 月.s1_ae_model.effect_pct
+      scale: 1
+  - label: 同上，簡單規則在 8 月的偏離
+    show: '-25.7'
+    unit: '%'
+    source:
+      file: docs/experiments/far_calendar.json
+      path: B.arms.base.cells.8 月.s1_ae_rule.effect_pct
+      scale: 1
+  - label: 條件聯合負對數似然相對鄰近週的偏離，任一節慶週
+    show: '+6.2'
+    unit: '%'
+    source:
+      file: docs/experiments/far_calendar.json
+      path: B.arms.base.cells.任一節慶週.nll_joint.effect_pct
+      scale: 1
+  - label: 同上，8 月
+    show: '+8.1'
+    unit: '%'
+    source:
+      file: docs/experiments/far_calendar.json
+      path: B.arms.base.cells.8 月.nll_joint.effect_pct
+      scale: 1
+  - label: 同上，月底週
+    show: '-4.6'
+    unit: '%'
+    source:
+      file: docs/experiments/far_calendar.json
+      path: B.arms.base.cells.月底週.nll_joint.effect_pct
+      scale: 1
+  source_doc: docs/far-calendar.md
+  date: '2026-11-21'
+  note: 探索，只看方向（八折都是看過的時期），不下判定。文件提醒「比較難預測」不等於「有系統性偏差」，只有 S1 的實際除以預期是偏差的證據；任一節慶週與 8 月的模型偏差未校正 p 小於 0.05 但沒過校正（8 月簡單規則的偏差過校正）。
+- id: far-architecture-calendar-feature-s1
+  status: 描述
+  statement: 替「誰會交易」的模型加日曆特徵，個人層級幾乎沒有增益（只好 0.16%），每週交易人數的預測也沒有改善；只有 8 月像樣地被修正。不用模型的事後乘數反而好 16%，但那是整體重新校準的功勞
+  values:
+  - label: 加 6 個日曆特徵後，個人層級 log loss 的相對改善（八折，96 週）
+    show: '+0.16'
+    unit: '%'
+    ci:
+    - '+0.04'
+    - '+0.27'
+    key: true
+    source:
+      file: docs/experiments/far_calendar.json
+      path: C.arms.cal.log_loss_rel_improvement.value
+      ci_path:
+      - C.arms.cal.log_loss_rel_improvement.lo
+      - C.arms.cal.log_loss_rel_improvement.hi
+      scale: 100
+  - label: 同上，每週交易人數預測誤差（WAPE）的相對改善
+    show: '-4.05'
+    unit: '%'
+    ci:
+    - '-9.06'
+    - '+0.60'
+    source:
+      file: docs/experiments/far_calendar.json
+      path: C.arms.cal.wape_rel_improvement.value
+      ci_path:
+      - C.arms.cal.wape_rel_improvement.lo
+      - C.arms.cal.wape_rel_improvement.hi
+      scale: 100
+  - label: 8 月實際除以預期，基準模型
+    show: '0.770'
+    source:
+      file: docs/experiments/far_calendar.json
+      path: C.arms.base.actual_over_expected.8 月.value
+      scale: 1
+  - label: 8 月實際除以預期，加日曆特徵後
+    show: '0.889'
+    source:
+      file: docs/experiments/far_calendar.json
+      path: C.arms.cal.actual_over_expected.8 月.value
+      scale: 1
+  - label: 事後乘數（不用模型）的每週交易人數預測誤差相對改善
+    show: '+16.08'
+    unit: '%'
+    ci:
+    - '+0.57'
+    - '+32.26'
+    source:
+      file: docs/experiments/far_calendar.json
+      path: C.arms.mult.wape_rel_improvement.value
+      ci_path:
+      - C.arms.mult.wape_rel_improvement.lo
+      - C.arms.mult.wape_rel_improvement.hi
+      scale: 100
+  - label: 診斷臂：只留開市日之間的相對差，每週交易人數預測誤差相對改善
+    show: '-5.86'
+    unit: '%'
+    ci:
+    - '-15.12'
+    - '-0.75'
+    source:
+      file: docs/experiments/far_calendar.json
+      path: C.arms.multrel.wape_rel_improvement.value
+      ci_path:
+      - C.arms.multrel.wape_rel_improvement.lo
+      - C.arms.multrel.wape_rel_improvement.hi
+      scale: 100
+  source_doc: docs/far-calendar.md
+  date: '2026-11-21'
+  note: 文件第 9.3 節事先寫了判定規則（log loss 與 WAPE 的改善下界都 > 0 才算有用），日曆臂只有個人排序過，文件稱「規則沒寫的情形」；整個研究的標題是探索、結論上限只看方向，registry.yaml 5.29
+    寫「探索（不判定）」，所以這裡也不下判定。同一個結論在 far-architecture-calendar-features-k（階段 B 的日曆槓桿，0.00%）也出現，兩邊一致：日曆對「誰會交易」的模型幾乎沒有增益。

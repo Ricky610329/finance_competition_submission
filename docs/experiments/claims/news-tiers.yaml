@@ -1,0 +1,1729 @@
+topic:
+  id: news-tiers
+  title: 市場消息後的行為分級：真實客戶的目標分布（步驟 0）、24 位提示代理人（步驟 1）與近期水準加 AI 乘數（步驟 2）
+  order: 98
+  docs: []
+claims:
+- id: news-tiers-thresholds
+  status: 描述
+  statement: T_sell 與 T_buy 是 2019 年（行為週的週日在 2019 年）主要母體所有減碼列、加碼列的淨額占持倉市值的中位數；兩邊分開定。
+  values:
+  - label: T_sell（2019 年減碼列的 (S−B)/V 中位數）
+    show: '30.28'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: meta.thresholds.t_sell
+      scale: 100
+  - label: T_buy（2019 年加碼列的 (B−S)/V 中位數）
+    show: '11.02'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: meta.thresholds.t_buy
+      scale: 100
+  - label: 基準期的減碼列數
+    show: 3,279
+    unit: 列
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: meta.thresholds.n_sell_rows
+  - label: 基準期的加碼列數
+    show: 3,058
+    unit: 列
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: meta.thresholds.n_buy_rows
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-population
+  status: 描述
+  statement: 開發期與測試期的主要母體人數（測試期只有人數）。
+  values:
+  - label: 開發期主要母體列數（1 週版）
+    show: 1,329,794
+    unit: 列
+    key: true
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: meta.population.dev1_primary_rows
+  - label: 開發期主要母體客戶數
+    show: 12,939
+    unit: 位
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: meta.population.dev1_primary_customers
+  - label: 測試期主要母體列數（只有人數）
+    show: 700,277
+    unit: 列
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: meta.population.test_primary_rows
+  - label: 測試期主要母體客戶數
+    show: 11,304
+    unit: 位
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: meta.population.test_primary_customers
+  - label: 開發期次要母體（股票不到 50%）列數
+    show: 480,804
+    unit: 列
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: meta.population.dev1_secondary_rows
+  - label: S2 的涵蓋率（開發期主要母體列）
+    show: '98.93'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: meta.population.dev1_primary_s2_coverage
+      scale: 100
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-stay-by-bin
+  status: 描述
+  statement: 每個刺激級下一週不動的比例都在 85% 以上；最低是強跌（約 91%）。描述，不下成敗判定。
+  values:
+  - label: S1 強跌：不動的比例（開發期主要母體，1 週）
+    show: '90.98'
+    unit: '%'
+    ci:
+    - '90.53'
+    - '91.41'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d1.s1.w1.all.strong_drop.all.dist.stay
+      scale: 100
+      ci_path:
+      - dev.d1.s1.w1.all.strong_drop.all.dist_ci.stay.0
+      - dev.d1.s1.w1.all.strong_drop.all.dist_ci.stay.1
+  - label: S1 跌：不動的比例（開發期主要母體，1 週）
+    show: '97.47'
+    unit: '%'
+    ci:
+    - '97.33'
+    - '97.60'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d1.s1.w1.all.drop.all.dist.stay
+      scale: 100
+      ci_path:
+      - dev.d1.s1.w1.all.drop.all.dist_ci.stay.0
+      - dev.d1.s1.w1.all.drop.all.dist_ci.stay.1
+  - label: S1 平：不動的比例（開發期主要母體，1 週）
+    show: '98.49'
+    unit: '%'
+    ci:
+    - '98.39'
+    - '98.59'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d1.s1.w1.all.flat.all.dist.stay
+      scale: 100
+      ci_path:
+      - dev.d1.s1.w1.all.flat.all.dist_ci.stay.0
+      - dev.d1.s1.w1.all.flat.all.dist_ci.stay.1
+  - label: S1 漲：不動的比例（開發期主要母體，1 週）
+    show: '97.56'
+    unit: '%'
+    ci:
+    - '97.42'
+    - '97.68'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d1.s1.w1.all.rise.all.dist.stay
+      scale: 100
+      ci_path:
+      - dev.d1.s1.w1.all.rise.all.dist_ci.stay.0
+      - dev.d1.s1.w1.all.rise.all.dist_ci.stay.1
+  - label: S1 強漲：不動的比例（開發期主要母體，1 週）
+    show: '95.14'
+    unit: '%'
+    ci:
+    - '94.86'
+    - '95.42'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d1.s1.w1.all.strong_rise.all.dist.stay
+      scale: 100
+      ci_path:
+      - dev.d1.s1.w1.all.strong_rise.all.dist_ci.stay.0
+      - dev.d1.s1.w1.all.strong_rise.all.dist_ci.stay.1
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-trade-rate-by-bin
+  status: 描述
+  statement: 強跌週的交易率明顯高於平週，強漲週也偏高；只有 4 個強跌週，其中 3 週是 2020 年 3 月同一次崩盤。描述。
+  values:
+  - label: S1 強跌：交易率（開發期主要母體，1 週）
+    show: '9.02'
+    unit: '%'
+    ci:
+    - '8.59'
+    - '9.47'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d1.s1.w1.all.strong_drop.all.trade_rate
+      scale: 100
+      ci_path:
+      - dev.d1.s1.w1.all.strong_drop.all.trade_rate_ci.0
+      - dev.d1.s1.w1.all.strong_drop.all.trade_rate_ci.1
+  - label: S1 跌：交易率（開發期主要母體，1 週）
+    show: '2.53'
+    unit: '%'
+    ci:
+    - '2.40'
+    - '2.67'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d1.s1.w1.all.drop.all.trade_rate
+      scale: 100
+      ci_path:
+      - dev.d1.s1.w1.all.drop.all.trade_rate_ci.0
+      - dev.d1.s1.w1.all.drop.all.trade_rate_ci.1
+  - label: S1 平：交易率（開發期主要母體，1 週）
+    show: '1.51'
+    unit: '%'
+    ci:
+    - '1.41'
+    - '1.61'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d1.s1.w1.all.flat.all.trade_rate
+      scale: 100
+      ci_path:
+      - dev.d1.s1.w1.all.flat.all.trade_rate_ci.0
+      - dev.d1.s1.w1.all.flat.all.trade_rate_ci.1
+  - label: S1 漲：交易率（開發期主要母體，1 週）
+    show: '2.44'
+    unit: '%'
+    ci:
+    - '2.32'
+    - '2.58'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d1.s1.w1.all.rise.all.trade_rate
+      scale: 100
+      ci_path:
+      - dev.d1.s1.w1.all.rise.all.trade_rate_ci.0
+      - dev.d1.s1.w1.all.rise.all.trade_rate_ci.1
+  - label: S1 強漲：交易率（開發期主要母體，1 週）
+    show: '4.86'
+    unit: '%'
+    ci:
+    - '4.58'
+    - '5.14'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d1.s1.w1.all.strong_rise.all.trade_rate
+      scale: 100
+      ci_path:
+      - dev.d1.s1.w1.all.strong_rise.all.trade_rate_ci.0
+      - dev.d1.s1.w1.all.strong_rise.all.trade_rate_ci.1
+  - label: S1 強跌：各週交易率的中位數
+    show: '9.60'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d2.by_bin.strong_drop.trade_rate.median
+      scale: 100
+  - label: S1 強跌：各週交易率的最小值
+    show: '5.55'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d2.by_bin.strong_drop.trade_rate.min
+      scale: 100
+  - label: S1 強跌：各週交易率的最大值
+    show: '11.50'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d2.by_bin.strong_drop.trade_rate.max
+      scale: 100
+  - label: S1 平：各週交易率的中位數
+    show: '1.21'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d2.by_bin.flat.trade_rate.median
+      scale: 100
+  - label: S1 平：各週交易率的最小值
+    show: '0.63'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d2.by_bin.flat.trade_rate.min
+      scale: 100
+  - label: S1 平：各週交易率的最大值
+    show: '7.44'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d2.by_bin.flat.trade_rate.max
+      scale: 100
+  - label: S1 強跌：交易率高於所有平週最大值的週數
+    show: '3'
+    unit: 週
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d2.by_bin.strong_drop.weeks_trade_rate_above_flat_max
+  - label: S1 強跌（4 週版）：交易率
+    show: '18.14'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d1.s1.w4.all.strong_drop.all.trade_rate
+      scale: 100
+  - label: S1 平（4 週版）：交易率
+    show: '3.94'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d1.s1.w4.all.flat.all.trade_rate
+      scale: 100
+  - label: S2 強跌：交易率（1 週）
+    show: '3.05'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d1.s2.w1.all.strong_drop.all.trade_rate
+      scale: 100
+  - label: S2 平：交易率（1 週）
+    show: '1.77'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d1.s2.w1.all.flat.all.trade_rate
+      scale: 100
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-gain-loss-gap
+  status: 描述
+  statement: 平、漲、強漲週帳面賺的人減碼比例較高；強跌週反方向。區間是客戶群 bootstrap，週固定。描述。
+  values:
+  - label: S1 平週內：帳面賺減帳面賠的減碼比例差
+    show: '+0.21'
+    unit: 個百分點
+    ci:
+    - '+0.12'
+    - '+0.30'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d4.gain_minus_loss.by_bin.flat.sell_share.gap
+      scale: 100
+      ci_path:
+      - dev.d4.gain_minus_loss.by_bin.flat.sell_share.ci.0
+      - dev.d4.gain_minus_loss.by_bin.flat.sell_share.ci.1
+  - label: S1 平週內：帳面賺減帳面賠的交易率差
+    show: '+0.13'
+    unit: 個百分點
+    ci:
+    - '-0.04'
+    - '+0.31'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d4.gain_minus_loss.by_bin.flat.trade_rate.gap
+      scale: 100
+      ci_path:
+      - dev.d4.gain_minus_loss.by_bin.flat.trade_rate.ci.0
+      - dev.d4.gain_minus_loss.by_bin.flat.trade_rate.ci.1
+  - label: S1 強跌週內：帳面賺減帳面賠的減碼比例差
+    show: '-0.71'
+    unit: 個百分點
+    ci:
+    - '-1.17'
+    - '-0.27'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d4.gain_minus_loss.by_bin.strong_drop.sell_share.gap
+      scale: 100
+      ci_path:
+      - dev.d4.gain_minus_loss.by_bin.strong_drop.sell_share.ci.0
+      - dev.d4.gain_minus_loss.by_bin.strong_drop.sell_share.ci.1
+  - label: S1 強跌週內：帳面賺減帳面賠的交易率差
+    show: '-4.47'
+    unit: 個百分點
+    ci:
+    - '-5.25'
+    - '-3.62'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d4.gain_minus_loss.by_bin.strong_drop.trade_rate.gap
+      scale: 100
+      ci_path:
+      - dev.d4.gain_minus_loss.by_bin.strong_drop.trade_rate.ci.0
+      - dev.d4.gain_minus_loss.by_bin.strong_drop.trade_rate.ci.1
+  - label: S1 全部開發期週：帳面賺減帳面賠的減碼比例差
+    show: '+0.28'
+    unit: 個百分點
+    ci:
+    - '+0.19'
+    - '+0.36'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d4.gain_minus_loss.by_bin.all_weeks.sell_share.gap
+      scale: 100
+      ci_path:
+      - dev.d4.gain_minus_loss.by_bin.all_weeks.sell_share.ci.0
+      - dev.d4.gain_minus_loss.by_bin.all_weeks.sell_share.ci.1
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-risk-gap
+  status: 描述
+  statement: 每個刺激級積極型的交易率都高於保守型，強跌週差距最大。描述。
+  values:
+  - label: S1 平週內：積極減保守的交易率差
+    show: '+1.65'
+    unit: 個百分點
+    ci:
+    - '+1.25'
+    - '+2.08'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d4.aggressive_minus_conservative.by_bin.flat.trade_rate.gap
+      scale: 100
+      ci_path:
+      - dev.d4.aggressive_minus_conservative.by_bin.flat.trade_rate.ci.0
+      - dev.d4.aggressive_minus_conservative.by_bin.flat.trade_rate.ci.1
+  - label: S1 強跌週內：積極減保守的交易率差
+    show: '+15.04'
+    unit: 個百分點
+    ci:
+    - '+13.31'
+    - '+16.80'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d4.aggressive_minus_conservative.by_bin.strong_drop.trade_rate.gap
+      scale: 100
+      ci_path:
+      - dev.d4.aggressive_minus_conservative.by_bin.strong_drop.trade_rate.ci.0
+      - dev.d4.aggressive_minus_conservative.by_bin.strong_drop.trade_rate.ci.1
+  - label: S1 全部開發期週：積極減保守的交易率差
+    show: '+3.26'
+    unit: 個百分點
+    ci:
+    - '+2.83'
+    - '+3.76'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d4.aggressive_minus_conservative.by_bin.all_weeks.trade_rate.gap
+      scale: 100
+      ci_path:
+      - dev.d4.aggressive_minus_conservative.by_bin.all_weeks.trade_rate.ci.0
+      - dev.d4.aggressive_minus_conservative.by_bin.all_weeks.trade_rate.ci.1
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-heterogeneity
+  status: 描述
+  statement: 「平」週有近八成客戶從未交易，過度離散比約 10 倍。描述。
+  values:
+  - label: 「平」週：至少 20 週在母體內的客戶數
+    show: 10,645
+    unit: 位
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d5.n_customers
+  - label: 「平」週：從未交易的客戶比例
+    show: '78.8'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d5.never_traded_share
+      scale: 100
+  - label: 「平」週：合併的交易率
+    show: '1.35'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d5.pooled_trade_rate
+      scale: 100
+  - label: 「平」週：過度離散比（人間變異 ÷ 相同交易率的二項變異）
+    show: '10.2'
+    unit: 倍
+    key: true
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d5.overdispersion_ratio
+  - label: 「平」週：交易最多的 10% 客戶占全部「有交易的客戶週」的比例
+    show: '83.1'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d5.share_of_all_trades_by_top10pct
+      scale: 100
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-baselines
+  status: 描述
+  statement: 全猜不動與全體母體分布這兩個常數基準，在 40 格上的 TVD 與 5 級平均絕對誤差；給步驟 2 評分用。描述。
+  values:
+  - label: 全部 40 格：基準 (a) 全猜不動的 TVD（依列數加權）
+    show: '0.024'
+    unit: ''
+    key: true
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d6.summary.all_groups_row_weighted.a_tvd
+  - label: 全部 40 格：基準 (b) 全體母體分布的 TVD（依列數加權）
+    show: '0.012'
+    unit: ''
+    key: true
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d6.summary.all_groups_row_weighted.b_tvd
+  - label: 強跌的 8 格：基準 (a) 全猜不動的 TVD（依列數加權）
+    show: '0.091'
+    unit: ''
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d6.summary.bin_strong_drop_row_weighted.a_tvd
+  - label: 強跌的 8 格：基準 (b) 全體母體分布的 TVD（依列數加權）
+    show: '0.068'
+    unit: ''
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d6.summary.bin_strong_drop_row_weighted.b_tvd
+  - label: 平的 8 格：基準 (a) 全猜不動的 TVD（依列數加權）
+    show: '0.015'
+    unit: ''
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d6.summary.bin_flat_row_weighted.a_tvd
+  - label: 平的 8 格：基準 (b) 全體母體分布的 TVD（依列數加權）
+    show: '0.009'
+    unit: ''
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d6.summary.bin_flat_row_weighted.b_tvd
+  - label: 全部 40 格：基準 (a) 的 5 級平均絕對誤差
+    show: '0.0096'
+    unit: ''
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d6.summary.all_groups_row_weighted.a_mae
+  - label: 全部 40 格：基準 (b) 的 5 級平均絕對誤差
+    show: '0.0049'
+    unit: ''
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d6.summary.all_groups_row_weighted.b_mae
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-feasibility
+  status: 描述
+  statement: 40 格中開發期全部可用、測試期 39 格可用；不可用的是強跌 × 保守 × 帳面賺（測試期）。描述。
+  values:
+  - label: 開發期可用的格數（共 40 格）
+    show: '40'
+    unit: 格
+    key: true
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d7.n_dev_usable
+  - label: 測試期可用的格數（共 40 格）
+    show: '39'
+    unit: 格
+    key: true
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d7.n_test_usable
+  - label: 強跌 × 保守 × 帳面賺：開發期有交易列數
+    show: '34'
+    unit: 列
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d7.cells.strong_drop|Conservative_gain.dev_trade_rows
+  - label: 強跌 × 保守 × 帳面賺：測試期有交易列數
+    show: '12'
+    unit: 列
+    source:
+      file: docs/experiments/news_tiers_real.json
+      path: dev.d7.cells.strong_drop|Conservative_gain.test_trade_rows
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step1-run
+  status: 描述
+  statement: 步驟 1 的 1,728 次呼叫全部有效，沒有缺漏；實際花費遠低於 4 美元上限。
+  values:
+  - label: 有效的呼叫數（共 1,728）
+    show: '1728'
+    unit: 次
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: calls.tasks_ok
+  - label: 缺漏的呼叫數
+    show: '0'
+    unit: 次
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: calls.tasks_missing
+  - label: 第一次就無效的呼叫數
+    show: '0'
+    unit: 次
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: calls.tasks_first_attempt_invalid
+  - label: 實際總花費（試跑加正式跑）
+    show: '0.1533'
+    unit: 美元
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: calls.cost_usd
+  - label: 試跑推算全跑的花費（試跑每次 × 1,728 × 1.3）
+    show: '0.214'
+    unit: 美元
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: pilot.extrapolated_full_usd
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step1-v1-explicit
+  status: 現行
+  verdict: 成功
+  statement: V1 活動質感分得開（明寫）：I0 下 6 則消息都排成 幾乎不動 < 偶爾 < 常交易，兩個相鄰差的 6 則平均都超過 1 個百分點。只判調不調得動，不判像不像真人。
+  values:
+  - label: 排成嚴格遞增的消息數（共 6 則，門檻 5）
+    show: '6'
+    unit: 則
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: verdicts.v1.explicit.n_messages_ordered
+  - label: 偶爾 − 幾乎不動（I0，6 則消息平均）
+    show: '6.77'
+    unit: 個百分點
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: verdicts.v1.explicit.gap_occasional_minus_rare
+      scale: 100
+  - label: 常交易 − 偶爾（I0，6 則消息平均）
+    show: '19.27'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: verdicts.v1.explicit.gap_frequent_minus_occasional
+      scale: 100
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step1-v1-background
+  status: 現行
+  verdict: 成功
+  statement: V1 活動質感分得開（只給背景）：I0 下 6 則消息都排成 幾乎不動 < 偶爾 < 常交易，兩個相鄰差的 6 則平均都超過 1 個百分點。只判調不調得動，不判像不像真人。
+  values:
+  - label: 排成嚴格遞增的消息數（共 6 則，門檻 5）
+    show: '6'
+    unit: 則
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: verdicts.v1.background.n_messages_ordered
+  - label: 偶爾 − 幾乎不動（I0，6 則消息平均）
+    show: '13.48'
+    unit: 個百分點
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: verdicts.v1.background.gap_occasional_minus_rare
+      scale: 100
+  - label: 常交易 − 偶爾（I0，6 則消息平均）
+    show: '34.92'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: verdicts.v1.background.gap_frequent_minus_occasional
+      scale: 100
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step1-v2-explicit
+  status: 現行
+  verdict: 成功
+  statement: V2 風險等級分得開（明寫）：I0 下積極減保守的「會不會動」平均機率差超過 1 個百分點。只判調不調得動。
+  values:
+  - label: 積極 − 保守的「會不會動」機率差（I0，質感與消息合併）
+    show: '4.97'
+    unit: 個百分點
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: verdicts.v2.explicit.mean_gap
+      scale: 100
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step1-v2-background
+  status: 現行
+  verdict: 成功
+  statement: V2 風險等級分得開（只給背景）：I0 下積極減保守的「會不會動」平均機率差超過 1 個百分點。只判調不調得動。
+  values:
+  - label: 積極 − 保守的「會不會動」機率差（I0，質感與消息合併）
+    show: '20.28'
+    unit: 個百分點
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: verdicts.v2.background.mean_gap
+      scale: 100
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step1-noise
+  status: 描述
+  statement: 同一提示重複兩次的雜訊，相對於 24 位代理人之間的差很小。
+  values:
+  - label: 同一提示兩次的「會不會動」差（絕對值平均，864 對）
+    show: '3.07'
+    unit: 個百分點
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e2.mean_abs_rep_diff_move
+      scale: 100
+  - label: 單次呼叫的標準差
+    show: '3.41'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e2.within_prompt_sd_move
+      scale: 100
+  - label: 24 位代理人之間的標準差
+    show: '17.83'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e2.between_agent_sd_move
+      scale: 100
+  - label: 代理人之間 ÷ 單次雜訊
+    show: '5.2'
+    unit: 倍
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e2.ratio_between_to_within_sd
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step1-level
+  status: 描述
+  statement: 代理人的交易率遠高於真人（描述，不調整）。加權：每個風險等級內 3 種質感依真人比重，4 個風險等級依所比較的真人格的列數。
+  values:
+  - label: M2（平，+0.34%）真人的交易率（開發期，4 個風險等級合計）
+    show: '1.52'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.trade_rate.I0.M2.real_bin_pooled_rate
+      scale: 100
+  - label: M2 明寫代理人的交易率（I0，加權）
+    show: '8.35'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.trade_rate.I0.M2.explicit.weighted
+      scale: 100
+  - label: M2 只給背景代理人的交易率（I0，加權）
+    show: '19.72'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.trade_rate.I0.M2.background.weighted
+      scale: 100
+  - label: M2 明寫 ÷ 真人
+    show: '5.5'
+    unit: 倍
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.trade_rate.I0.M2.explicit.ratio_to_real_bin
+  - label: M2 只給背景 ÷ 真人
+    show: '13.0'
+    unit: 倍
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.trade_rate.I0.M2.background.ratio_to_real_bin
+  - label: D1（2020-03-01，−12.7%）真人該週的交易率
+    show: '8.30'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: real_refs.d1_week_trade_rate
+      scale: 100
+  - label: D1 明寫代理人的交易率（I0，加權）
+    show: '17.70'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.trade_rate.I0.D1.explicit.weighted
+      scale: 100
+  - label: D1 只給背景代理人的交易率（I0，加權）
+    show: '34.15'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.trade_rate.I0.D1.background.weighted
+      scale: 100
+  - label: D2（2020-06-14，−3.5%）真人該週的交易率
+    show: '5.55'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: real_refs.d2_week_trade_rate
+      scale: 100
+  - label: D2 明寫代理人的交易率（I0，加權）
+    show: '13.68'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.trade_rate.I0.D2.explicit.weighted
+      scale: 100
+  - label: D2 只給背景代理人的交易率（I0，加權）
+    show: '26.81'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.trade_rate.I0.D2.background.weighted
+      scale: 100
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step1-direction
+  status: 已被取代
+  reason: 步驟 1 把強跌後的加碼比例當成「不像逢低買」；逐週看，真人自己在 2020-03-01 週加碼 75%、在 2020-06-14 週只有 39%，代理人在 D1 低於真人、在 D2 高於真人，所以只對 2020 年 3 月成立（步驟
+    2 的 11.10 與 11.15）。
+  superseded_by: news-tiers-step1-direction-v2
+  stale:
+    forms:
+    - 不像逢低買
+    unless:
+    - 「不像逢低買」
+  statement: 強跌後，代理人有動時加碼的比例低於真人的 67.3%（逢低買），但沒有一面倒的減碼。描述。
+  values:
+  - label: 真人：強跌週有交易的列中加碼的比例（開發期）
+    show: '67.3'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: real_refs.strong_drop_add_share
+      scale: 100
+  - label: D1 明寫代理人有動時加碼的比例（I0，加權）
+    show: '48.8'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.direction.I0.D1.explicit.add_share_weighted
+      scale: 100
+  - label: D1 只給背景代理人有動時加碼的比例（I0，加權）
+    show: '50.0'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.direction.I0.D1.background.add_share_weighted
+      scale: 100
+  - label: D2 明寫代理人有動時加碼的比例（I0，加權）
+    show: '46.2'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.direction.I0.D2.explicit.add_share_weighted
+      scale: 100
+  - label: D2 只給背景代理人有動時加碼的比例（I0，加權）
+    show: '46.8'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.direction.I0.D2.background.add_share_weighted
+      scale: 100
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step1-gain-loss
+  status: 已被取代
+  reason: 步驟 1 說 M2 的帳面賺減賠減碼差和真人方向相反；重抽重複次數的區間後，明寫的區間含 0（分不出方向），只有只給背景確定為負（步驟 2 的 11.10 與 11.15）。
+  superseded_by: news-tiers-step1-gain-loss-v2
+  stale:
+    forms:
+    - 方向和真人「平」週（+0.21 個百分點）相反
+  statement: 帳面賺減賠的減碼機率差，代理人的方向和真人「平」週相反（賠的代理人減碼較多）；強跌週方向同真人但幅度較大。描述。
+  values:
+  - label: 真人：「平」週帳面賺減賠的減碼比例差（步驟 0 的 D4，M2）
+    show: '0.21'
+    unit: 個百分點
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.gain_minus_loss.I2g-I2l.M2.real_d4_reduce_gap
+      scale: 100
+  - label: M2 明寫代理人 I2g − I2l 的減碼機率差
+    show: '-0.19'
+    unit: 個百分點
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.gain_minus_loss.I2g-I2l.M2.explicit.reduce_gap
+      scale: 100
+  - label: M2 只給背景代理人 I2g − I2l 的減碼機率差
+    show: '-0.56'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.gain_minus_loss.I2g-I2l.M2.background.reduce_gap
+      scale: 100
+  - label: 真人：強跌週帳面賺減賠的減碼比例差（D4）
+    show: '-0.71'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.gain_minus_loss.I2g-I2l.D1.real_d4_reduce_gap
+      scale: 100
+  - label: D1 明寫代理人 I2g − I2l 的減碼機率差
+    show: '-1.78'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.gain_minus_loss.I2g-I2l.D1.explicit.reduce_gap
+      scale: 100
+  - label: D1 只給背景代理人 I2g − I2l 的減碼機率差
+    show: '-3.68'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.gain_minus_loss.I2g-I2l.D1.background.reduce_gap
+      scale: 100
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step1-aggr-cons
+  status: 描述
+  statement: 積極減保守的交易率差，代理人的方向對（I0、6 則消息、兩種寫法都為正），大小和真人不一致。描述。
+  values:
+  - label: 真人：強跌週積極減保守的交易率差（D4）
+    show: '15.04'
+    unit: 個百分點
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.aggressive_minus_conservative.I0.D1.real_d4_trade_gap
+      scale: 100
+  - label: D1 明寫代理人的差（I0，加權）
+    show: '5.95'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.aggressive_minus_conservative.I0.D1.explicit
+      scale: 100
+  - label: D1 只給背景代理人的差（I0，加權）
+    show: '10.55'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.aggressive_minus_conservative.I0.D1.background
+      scale: 100
+  - label: 真人：「平」週積極減保守的交易率差（D4，M2）
+    show: '1.65'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.aggressive_minus_conservative.I0.M2.real_d4_trade_gap
+      scale: 100
+  - label: M2 明寫代理人的差（I0，加權）
+    show: '2.07'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.aggressive_minus_conservative.I0.M2.explicit
+      scale: 100
+  - label: M2 只給背景代理人的差（I0，加權）
+    show: '11.90'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.aggressive_minus_conservative.I0.M2.background
+      scale: 100
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step1-size
+  status: 描述
+  statement: 消息大小（D1 −12.7% 對 D2 −3.5%）的交易率差：代理人和真人都只差一些（D1 約為 D2 的 1.3 到 1.5 倍）。描述。
+  values:
+  - label: 真人 D1 − D2 的交易率差
+    show: '2.75'
+    unit: 個百分點
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.size_d1_minus_d2.I0.real_diff
+      scale: 100
+  - label: 明寫代理人 D1 − D2（I0，加權）
+    show: '4.03'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.size_d1_minus_d2.I0.explicit.diff
+      scale: 100
+  - label: 只給背景代理人 D1 − D2（I0，加權）
+    show: '7.33'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.size_d1_minus_d2.I0.background.diff
+      scale: 100
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step1-info
+  status: 描述
+  statement: 加資產、加部位資訊對「會不會動」的影響小，對有動時加碼的比例影響較明顯。描述。
+  values:
+  - label: I1 − I0 的「會不會動」（24 位平均，6 則消息平均）
+    show: '0.76'
+    unit: 個百分點
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e4.both.I1-I0.move_mean
+      scale: 100
+  - label: I1 − I0 的有動時加碼比例
+    show: '5.50'
+    unit: 個百分點
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e4.both.I1-I0.add_share_mean
+      scale: 100
+  - label: I2g − I0 的「會不會動」
+    show: '-1.99'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e4.both.I2g-I0.move_mean
+      scale: 100
+  - label: I2l − I0 的「會不會動」
+    show: '-2.67'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e4.both.I2l-I0.move_mean
+      scale: 100
+  - label: I2g − I2l 的有動時加碼比例
+    show: '5.57'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e4.both.I2g-I2l.add_share_mean
+      scale: 100
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step1-tvd
+  status: 描述
+  statement: 5 級分布離真人的 TVD，代理人比兩個簡單基準都遠（I0，6 則消息平均）。描述；步驟 2 才用基準評分。
+  values:
+  - label: 明寫代理人的 TVD（I0）
+    show: '0.076'
+    unit: ''
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.tvd_summary.I0.explicit
+  - label: 只給背景代理人的 TVD（I0）
+    show: '0.210'
+    unit: ''
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.tvd_summary.I0.background
+  - label: 基準 (a) 全猜不動的 TVD（同一批格）
+    show: '0.049'
+    unit: ''
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.tvd_summary.I0.baseline_a_all_stay
+  - label: 基準 (b) 全體分布的 TVD（同一批格）
+    show: '0.032'
+    unit: ''
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e5.tvd_summary.I0.baseline_b_pool_all
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step1-uniformity
+  status: 描述
+  statement: 只給背景的代理人彼此差得更多、5 級分布更平均；明寫的代理人較接近、偏向不動。描述。
+  values:
+  - label: 明寫 12 位平均分布的熵（除以 log 5；36 個條件 × 消息平均）
+    show: '0.491'
+    unit: ''
+    key: true
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e6.explicit.entropy_of_mean_distribution_all_cells_mean
+  - label: 只給背景 12 位平均分布的熵
+    show: '0.701'
+    unit: ''
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e6.background.entropy_of_mean_distribution_all_cells_mean
+  - label: 明寫代理人兩兩 TVD（D1、I0）
+    show: '0.192'
+    unit: ''
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e6.explicit.mean_pairwise_tvd_between_agents.I0.D1
+  - label: 只給背景代理人兩兩 TVD（D1、I0）
+    show: '0.299'
+    unit: ''
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: e6.background.mean_pairwise_tvd_between_agents.I0.D1
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step2-run
+  status: 描述
+  statement: 步驟 2 的呼叫：R1（4,872 次）、R2（288 次）、R3（288 次）全部有效，缺漏 0 個；花費遠低於 4 美元的上限。描述。
+  values:
+  - label: R1 第一次無效、重問後有效的任務數
+    show: '1'
+    unit: 次
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: calls.r1.tasks_first_attempt_invalid
+  - label: R1 有效任務數
+    show: '4872'
+    unit: 次
+    key: true
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: calls.r1.tasks_ok
+  - label: R2 有效任務數
+    show: '288'
+    unit: 次
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: calls.r2.tasks_ok
+  - label: 全部花費（含試跑）
+    show: '0.593'
+    unit: 美元
+    key: true
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: calls.total_cost_usd
+  - label: R1 花費（含試跑）
+    show: '0.3517'
+    unit: 美元
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: calls.r1.cost_usd
+  - label: R3 Sonnet v1 花費（含試跑）
+    show: '0.0988'
+    unit: 美元
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: calls.r3_v1.cost_usd
+  - label: R3 Sonnet v2 花費（含試跑）
+    show: '0.1143'
+    unit: 美元
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: calls.r3_v2.cost_usd
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step2-ceiling
+  status: 描述
+  statement: 開發期的預測上限（留一週驗證）：知道前 4 週的真人交易率，就比常數好約 9.3%；只看消息只好 3.1%；前 4 週再加消息沒有多出東西。2018、2019 年擬合、2020 上半年評估也一樣。每週交易率的變異，期別解釋
+    82%，刺激級 29%。描述。
+  values:
+  - label: 沿用近期對常數的改善（留一週，121 週）
+    show: '9.3'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: ceiling.lowo.all.recent
+  - label: 只看消息（含格）對常數的改善
+    show: '3.1'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: ceiling.lowo.all.news_only
+  - label: 沿用近期加消息對常數的改善
+    show: '9.2'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: ceiling.lowo.all.recent_plus_news
+  - label: 只分格對常數的改善
+    show: '1.3'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: ceiling.lowo.all.cell_only
+  - label: 2018、2019 年擬合、2020 上半年評估：沿用近期
+    show: '21.3'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: ceiling.transfer_2018_19_to_2020h1.recent
+  - label: 2018、2019 年擬合、2020 上半年評估：只看消息
+    show: '1.1'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: ceiling.transfer_2018_19_to_2020h1.news_only
+  - label: 每週交易率 logit 的變異：期別解釋
+    show: '0.82'
+    unit: ''
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: ceiling.variance_logit_weekly_rate.period_r2
+  - label: 每週交易率 logit 的變異：刺激級解釋
+    show: '0.29'
+    unit: ''
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: ceiling.variance_logit_weekly_rate.bin_r2
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step2-params
+  status: 描述
+  statement: 開發期（t = 8 到 128）擬合出的參數，鎖住後用在測試期。γ 為正，大小約 0.3；δ 接近 0；ABS 的 b 很小。描述。
+  values:
+  - label: CF+a 的截距 a
+    show: '0.0111'
+    unit: ''
+    key: true
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: params.CF+a.0
+  - label: AI-E（明寫）的 γ
+    show: '0.346'
+    unit: ''
+    key: true
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: params.AI-E.1
+  - label: AI-B（只給背景）的 γ
+    show: '0.308'
+    unit: ''
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: params.AI-B.1
+  - label: ABS 的 b（每個百分點的 漲跌幅的絕對值）
+    show: '0.0061'
+    unit: ''
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: params.ABS.1
+  - label: QAI-E 的 δ
+    show: '-0.048'
+    unit: ''
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: params.QAI-E
+  - label: QAI-B 的 δ
+    show: '-0.025'
+    unit: ''
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: params.QAI-B
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step2-v3
+  status: 現行
+  verdict: 未達門檻
+  statement: V3（主要）：明寫代理人的 AI 乘數，加在沿用近期上，測試期的「會不會動」沒有比「沿用近期加截距」更準。改善的區間含 0。
+  values:
+  - label: AI-E 對 CF+a 的改善
+    show: '0.015'
+    unit: '%'
+    key: true
+    ci:
+    - '-0.083'
+    - '0.127'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: verdicts.V3.improvement_pct
+      ci_path:
+      - verdicts.V3.ci.0
+      - verdicts.V3.ci.1
+  source_doc: docs/news-tiers.md
+  note: 測試期 t = 130 到 206（77 週），每列平均 log loss 的改善；配對移動區塊 bootstrap（區塊 4 週、2,000 次、種子 0），95% 百分位。成功要求區間下界大於 0。
+  date: '2026-12-04'
+- id: news-tiers-step2-v3b
+  status: 現行
+  verdict: 未達門檻
+  statement: V3b：只給背景代理人的 AI 乘數，加在沿用近期上，測試期沒有比「沿用近期加截距」更準。
+  values:
+  - label: AI-B 對 CF+a 的改善
+    show: '0.036'
+    unit: '%'
+    key: true
+    ci:
+    - '-0.022'
+    - '0.103'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: verdicts.V3b.improvement_pct
+      ci_path:
+      - verdicts.V3b.ci.0
+      - verdicts.V3b.ci.1
+  source_doc: docs/news-tiers.md
+  note: 測試期 t = 130 到 206（77 週），每列平均 log loss 的改善；配對移動區塊 bootstrap（區塊 4 週、2,000 次、種子 0），95% 百分位。成功要求區間下界大於 0。
+  date: '2026-12-04'
+- id: news-tiers-step2-v4
+  status: 現行
+  verdict: 未達門檻
+  statement: V4：AI 乘數沒有比同樣參數數目的「漲跌幅的絕對值」更準。兩者在測試期都沒有加分（用真人資料擬合的消息模型也沒有），所以分不出 AI 是否讀錯消息。
+  values:
+  - label: AI-E 對 ABS 的改善
+    show: '0.008'
+    unit: '%'
+    key: true
+    ci:
+    - '-0.090'
+    - '0.123'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: verdicts.V4.improvement_pct
+      ci_path:
+      - verdicts.V4.ci.0
+      - verdicts.V4.ci.1
+  source_doc: docs/news-tiers.md
+  note: 測試期 t = 130 到 206（77 週），每列平均 log loss 的改善；配對移動區塊 bootstrap（區塊 4 週、2,000 次、種子 0），95% 百分位。成功要求區間下界大於 0。
+  date: '2026-12-04'
+- id: news-tiers-step2-v5
+  status: 現行
+  verdict: 未達門檻
+  statement: V5：AI 的方向變化沒有讓有交易時的 4 級分布更準（δ 約 −0.05，改善約 0）。
+  values:
+  - label: QAI-E 對 QCF 的改善
+    show: '-0.006'
+    unit: '%'
+    key: true
+    ci:
+    - '-0.025'
+    - '0.015'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: verdicts.V5.improvement_pct
+      ci_path:
+      - verdicts.V5.ci.0
+      - verdicts.V5.ci.1
+  source_doc: docs/news-tiers.md
+  note: 測試期 t = 130 到 206（77 週），每列平均 log loss 的改善；配對移動區塊 bootstrap（區塊 4 週、2,000 次、種子 0），95% 百分位。成功要求區間下界大於 0。
+  date: '2026-12-04'
+- id: news-tiers-step2-test-scores
+  status: 描述
+  statement: 測試期的其他分數（描述）：沿用近期比常數好約 13%；任何加上去的東西（AI 乘數、漲跌幅的絕對值、11 個消息特徵）都改不動；不校準的 AI 機率比沿用近期差很多（交易率太高）。描述。
+  values:
+  - label: 沿用近期（CF）對常數的改善
+    show: '12.97'
+    unit: '%'
+    key: true
+    ci:
+    - '11.38'
+    - '14.80'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: test.binom.CF.vs_CONST.improvement_pct
+      ci_path:
+      - test.binom.CF.vs_CONST.ci.0
+      - test.binom.CF.vs_CONST.ci.1
+  - label: AI-E 對常數的改善
+    show: '12.99'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: test.binom.AI-E.vs_CONST.improvement_pct
+  - label: NEWS（11 個消息特徵）對 CF+a 的改善
+    show: '-0.11'
+    unit: '%'
+    key: true
+    ci:
+    - '-0.46'
+    - '0.19'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: test.binom.NEWS.vs_CF+a.improvement_pct
+      ci_path:
+      - test.binom.NEWS.vs_CF+a.ci.0
+      - test.binom.NEWS.vs_CF+a.ci.1
+  - label: RAW-E（明寫 AI 機率不校準）對 CF 的改善
+    show: '-4.49'
+    unit: '%'
+    ci:
+    - '-6.00'
+    - '-3.12'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: test.binom.RAW-E.vs_CF.improvement_pct
+      ci_path:
+      - test.binom.RAW-E.vs_CF.ci.0
+      - test.binom.RAW-E.vs_CF.ci.1
+  - label: RAW-B（只給背景不校準）對 CF 的改善
+    show: '-39.83'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: test.binom.RAW-B.vs_CF.improvement_pct
+  - label: QRAW-E 對 QCF 的改善（有交易時的 4 級）
+    show: '-7.81'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: test.dir.QRAW-E.vs_QCF.improvement_pct
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step2-v6
+  status: 現行
+  verdict: 未達門檻
+  statement: V6：改成「1,000 週裡有幾週下單」的答題格式，沒有把明寫 0 週代理人在 M2 的交易機率降到 2.0% 以下（3.4%），明寫的質感也沒有照 V1 規則分得開（「偶爾」和「幾乎不動」只差 0.4 個百分點）。
+  values:
+  - label: 明寫 0 週代理人在 M2 的平均交易機率（react_v2，Haiku）
+    show: '3.38'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.v6.a_rare_explicit_m2_move_prob
+      scale: 100
+  - label: V1 規則：偶爾減幾乎不動（6 則消息平均）
+    show: '0.36'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.v6.b_v1_rule.gap_occasional_minus_rare
+      scale: 100
+  - label: V1 規則：常交易減偶爾（6 則消息平均）
+    show: '14.14'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.v6.b_v1_rule.gap_frequent_minus_occasional
+      scale: 100
+  - label: V1 規則：依序排對的消息數
+    show: '4'
+    unit: 則
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.v6.b_v1_rule.n_messages_ordered
+  source_doc: docs/news-tiers.md
+  note: 登錄的成功條件：(a) 明寫 0 週代理人（4 位 × 2 次）在 M2 的平均交易機率 ≤ 2.0%，而且 (b) 明寫的質感照 10.7 的 V1 規則仍分得開。兩項都沒過。
+  date: '2026-12-04'
+- id: news-tiers-step2-formats
+  status: 描述
+  statement: M2（平週）照真人質感比重加權的交易率：換格式與換 Sonnet 都降低水準，但只有 Sonnet 加 react_v2 的明寫代理人（1.9%）接近真人（1.52%）；這只有 6 則消息、各 1 次，而且不給歷史的提示跟不上真人隨時期
+    5 倍的變化，是線索不是建議。描述。
+  values:
+  - label: 真人：M2 的刺激級（平）合併交易率
+    show: '1.52'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.haiku_v1_step1_i0.real_refs.m2_flat_pooled_trade_rate
+      scale: 100
+  - label: Haiku、v1、明寫（步驟 1，I0）
+    show: '8.35'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.haiku_v1_step1_i0.by_wording.explicit.weighted_trade_rate_by_msg.M2
+      scale: 100
+  - label: Haiku、v1、只給背景（步驟 1，I0）
+    show: '19.72'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.haiku_v1_step1_i0.by_wording.background.weighted_trade_rate_by_msg.M2
+      scale: 100
+  - label: Haiku、v2、明寫（R2）
+    show: '3.89'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.haiku_v2_r2.by_wording.explicit.weighted_trade_rate_by_msg.M2
+      scale: 100
+  - label: Haiku、v2、只給背景（R2）
+    show: '10.58'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.haiku_v2_r2.by_wording.background.weighted_trade_rate_by_msg.M2
+      scale: 100
+  - label: Sonnet、v1、明寫（R3）
+    show: '4.63'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.sonnet_v1_r3.by_wording.explicit.weighted_trade_rate_by_msg.M2
+      scale: 100
+  - label: Sonnet、v1、只給背景（R3）
+    show: '10.51'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.sonnet_v1_r3.by_wording.background.weighted_trade_rate_by_msg.M2
+      scale: 100
+  - label: Sonnet、v2、明寫（R3）
+    show: '1.89'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.sonnet_v2_r3.by_wording.explicit.weighted_trade_rate_by_msg.M2
+      scale: 100
+  - label: Sonnet、v2、只給背景（R3）
+    show: '3.89'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.sonnet_v2_r3.by_wording.background.weighted_trade_rate_by_msg.M2
+      scale: 100
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step2-format-direction
+  status: 描述
+  statement: 同一批明寫代理人只換答題格式，強跌後有交易時加碼的比例就變了：D1（2020-03-01 那週）48.8% → 65.6%，D2（2020-06-14 那週）46.2% → 73.3%；Sonnet 加 react_v2
+    是 44.9% 與 56.6%，層次 6 則消息都排對。真人逐週是 75.1% 與 39.3%（見 news-tiers-step1-direction-v2）。明寫 0 週的代理人在 M2 的交易機率，react_v1 是 7.25%。各格只有
+    6 則消息、Sonnet 各 1 次。描述。
+  values:
+  - label: Haiku、v1、明寫：D1 有交易時加碼的比例
+    show: '48.8'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.haiku_v1_step1_i0.by_wording.explicit.add_share_by_msg.D1
+      scale: 100
+  - label: Haiku、v2、明寫：D1 有交易時加碼的比例
+    show: '65.6'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.haiku_v2_r2.by_wording.explicit.add_share_by_msg.D1
+      scale: 100
+  - label: Haiku、v1、明寫：D2 有交易時加碼的比例
+    show: '46.2'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.haiku_v1_step1_i0.by_wording.explicit.add_share_by_msg.D2
+      scale: 100
+  - label: Haiku、v2、明寫：D2 有交易時加碼的比例
+    show: '73.3'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.haiku_v2_r2.by_wording.explicit.add_share_by_msg.D2
+      scale: 100
+  - label: Sonnet、v2、明寫：D1 有交易時加碼的比例
+    show: '44.9'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.sonnet_v2_r3.by_wording.explicit.add_share_by_msg.D1
+      scale: 100
+  - label: Sonnet、v2、明寫：D2 有交易時加碼的比例
+    show: '56.6'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.sonnet_v2_r3.by_wording.explicit.add_share_by_msg.D2
+      scale: 100
+  - label: Sonnet、v2、明寫：V1 規則依序排對的消息數
+    show: '6'
+    unit: 則
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.sonnet_v2_r3.by_wording.explicit.v1_rule.n_messages_ordered
+  - label: Haiku、v1、明寫 0 週代理人在 M2 的平均交易機率
+    show: '7.25'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: format_and_model.haiku_v1_step1_i0.by_wording.explicit.rare_agents_m2_move_prob_mean
+      scale: 100
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step2-crash
+  status: 描述
+  statement: 開發期的強跌週：AI 乘數（明寫 1.07 到 1.76 倍）高於真人對前 4 週的倍數（0.78 到 1.42 倍）；強漲週兩邊都在 1 附近。描述（開發期，答案看過）。
+  values:
+  - label: 真人強跌 4 週的倍數：最小
+    show: '0.78'
+    unit: 倍
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: crash.summary.strong_drop.real_multiple.min
+  - label: 真人強跌 4 週的倍數：最大
+    show: '1.42'
+    unit: 倍
+    key: true
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: crash.summary.strong_drop.real_multiple.max
+  - label: AI 明寫強跌 4 週的乘數：最小
+    show: '1.07'
+    unit: 倍
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: crash.summary.strong_drop.ai_multiple_explicit.min
+  - label: AI 明寫強跌 4 週的乘數：最大
+    show: '1.76'
+    unit: 倍
+    key: true
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: crash.summary.strong_drop.ai_multiple_explicit.max
+  - label: AI 只給背景強跌 4 週的乘數：最大
+    show: '1.54'
+    unit: 倍
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: crash.summary.strong_drop.ai_multiple_background.max
+  - label: 真人強漲 6 週的倍數：中位數
+    show: '1.00'
+    unit: 倍
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: crash.summary.strong_rise.real_multiple.median
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step1-direction-v2
+  status: 描述
+  statement: 強跌後有動時加碼的比例，真人要逐週看：2020 年 3 月（D1）75%、2020 年 6 月（D2）39%；步驟 1 的代理人兩週都約 46% 到 50%。步驟 1 寫的「強跌後不像逢低買」只對 3 月成立。描述。
+  values:
+  - label: 真人 D1 週（2020-03-01）有交易時加碼的比例
+    show: '75.1'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: step1_rereading.real_add_share_by_week.D1.add_share_of_trades
+      scale: 100
+  - label: 真人 D2 週（2020-06-14）有交易時加碼的比例
+    show: '39.3'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: step1_rereading.real_add_share_by_week.D2.add_share_of_trades
+      scale: 100
+  - label: 真人：強跌週合併（開發期）
+    show: '67.3'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_agents.json
+      path: real_refs.strong_drop_add_share
+      scale: 100
+  - label: 代理人 D1 明寫（I0，加權）
+    show: '48.8'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: step1_rereading.step1_agent_add_share_i0.D1.explicit
+      scale: 100
+  - label: 代理人 D1 只給背景（I0，加權）
+    show: '50.0'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: step1_rereading.step1_agent_add_share_i0.D1.background
+      scale: 100
+  - label: 代理人 D2 明寫（I0，加權）
+    show: '46.2'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: step1_rereading.step1_agent_add_share_i0.D2.explicit
+      scale: 100
+  - label: 代理人 D2 只給背景（I0，加權）
+    show: '46.8'
+    unit: '%'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: step1_rereading.step1_agent_add_share_i0.D2.background
+      scale: 100
+  source_doc: docs/news-tiers.md
+  date: '2026-12-04'
+- id: news-tiers-step1-gain-loss-v2
+  status: 描述
+  statement: 帳面賺減賠的減碼機率差（I2g − I2l，步驟 1 重算區間）：M2 明寫 −0.19 個百分點，區間含 0（分不出方向；三種重抽法都含 0）；只給背景 −0.56，區間不含 0 也不含真人（確定為負）。D1 週兩種寫法都為負，明寫的區間含真人的
+    −0.71。描述。
+  values:
+  - label: 真人：M2（平）帳面賺減賠的減碼比例差
+    show: '0.21'
+    unit: 個百分點
+    key: true
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: step1_rereading.messages.M2.real_d4_reduce_gap_pp
+  - label: M2 明寫代理人 I2g − I2l
+    show: '-0.19'
+    unit: 個百分點
+    key: true
+    ci:
+    - '-0.70'
+    - '0.31'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: step1_rereading.messages.M2.explicit.reduce_gap_pp
+      ci_path:
+      - step1_rereading.messages.M2.explicit.ci_pp.0
+      - step1_rereading.messages.M2.explicit.ci_pp.1
+  - label: M2 只給背景代理人 I2g − I2l
+    show: '-0.56'
+    unit: 個百分點
+    ci:
+    - '-0.92'
+    - '-0.19'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: step1_rereading.messages.M2.background.reduce_gap_pp
+      ci_path:
+      - step1_rereading.messages.M2.background.ci_pp.0
+      - step1_rereading.messages.M2.background.ci_pp.1
+  - label: 真人：D1 週的強跌級帳面賺減賠的減碼比例差
+    show: '-0.71'
+    unit: 個百分點
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: step1_rereading.messages.D1.real_d4_reduce_gap_pp
+  - label: D1 明寫代理人 I2g − I2l
+    show: '-1.78'
+    unit: 個百分點
+    ci:
+    - '-3.24'
+    - '-0.31'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: step1_rereading.messages.D1.explicit.reduce_gap_pp
+      ci_path:
+      - step1_rereading.messages.D1.explicit.ci_pp.0
+      - step1_rereading.messages.D1.explicit.ci_pp.1
+  - label: D1 只給背景代理人 I2g − I2l
+    show: '-3.68'
+    unit: 個百分點
+    ci:
+    - '-4.97'
+    - '-2.41'
+    source:
+      file: docs/experiments/news_tiers_step2.json
+      path: step1_rereading.messages.D1.background.reduce_gap_pp
+      ci_path:
+      - step1_rereading.messages.D1.background.ci_pp.0
+      - step1_rereading.messages.D1.background.ci_pp.1
+  source_doc: docs/news-tiers.md
+  note: 區間：代理人固定，每個（代理人、消息）從 2 次重複中抽 1 次（賺、賠共用），2,000 次、種子 0，95% 百分位；重現登錄時估的明寫區間 [−0.69, +0.31]。登錄的 11.10 寫的只給背景 −0.61 是暫存程式的數字；步驟
+    1 結果檔與正式重算的點估計都是 −0.56。
+  date: '2026-12-04'

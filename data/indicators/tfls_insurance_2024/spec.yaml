@@ -1,0 +1,44 @@
+id: tfls_insurance_2024
+title: 額外商業保險持有與保障充足感（2024 台灣金融生活調查）
+domain: insurance
+source:
+  organization: 台灣金融研訓院（2024台灣金融生活調查）
+  url: https://if.tabf.org.tw/materialDetail?catId=1014
+  document: https://if.tabf.org.tw/api/Material/File/material?id=1014&materialName=3fa9352d-e038-4e68-8ab9-e1076a9e3a0b.pdf
+    （2024台灣金融生活調查發布會簡報；完整報告須 email 索取）
+  license: 未載明，引用須註明出處
+  retrieved: '2026-11-07'
+survey:
+  mode: phone
+  population: 20歲以上民眾
+  age_min: 20
+  period: 2024-05
+  fieldwork: 2024年5-6月；家用電話訪問，依全國年齡及各縣市人口分布抽樣；世新大學團隊執行
+  n: 3009
+  weighted: false
+  population_filter: {}
+questions:
+- key: extra_insurance
+  text: 除了基本的社會保險之外，請問您有沒有購買額外的保險？您覺得保障夠不夠？
+  wording: paraphrased
+  options:
+  - 沒有購買其他的保險
+  - 有買但覺得保障還是不夠
+  - 有買且保障應該還算足夠
+  - 有買且保障非常充足多樣
+  - 有買但不知道保障夠不夠
+  - 未回答／其他
+  ask_options:
+  - 沒有購買其他的保險
+  - 有買但覺得保障還是不夠
+  - 有買且保障應該還算足夠
+  - 有買且保障非常充足多樣
+  - 有買但不知道保障夠不夠
+  dont_know:
+  - 有買但不知道保障夠不夠
+  - 未回答／其他
+  ordinal: false
+groups: {}
+notes: 簡報圖表標題為『購買額外保險類別占比』，五個類別為圖上標籤，題幹逐字未公開（完整報告須索取），所以標為 paraphrased；text 為依類別重建的題目。五類加總 97.3，圖上未標出的
+  2.7 推定為拒答／其他，本檔以『未回答／其他』補成100（推算殘差，非直接讀數）；ask_options 不含此殘差類。『額外保險』的確切定義（是否含意外險、醫療險等）簡報未說明。2022 對照：沒有21.7、不夠11.0、還算足夠51.5、非常充足8.7、不知道4.9。僅家用電話（市話）訪問，樣本偏高齡、在家者；簡報未提加權，weighted
+  設為 false。只有總計。2026 版調查已於 2026-11-02 發布（n=1,070，通訊報導），但目前只取得報導，沒有同題分布與分組表。

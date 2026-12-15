@@ -1,0 +1,14 @@
+# 結論登錄表的全域規則（scripts/check_claims.py 讀這個檔）。
+
+# 重現資料包：僅保留結果 JSON 與結論登錄表，不要求內部過程筆記檔必須存在。
+skip_missing_docs: true
+
+exempt_docs: []
+
+correction_markers: [勘誤, 更正, 修正前, 修正後, 舊版, 舊寫法, 原寫, 原先寫, 原本寫, 已被取代, 已取代, 第一版, 第二版, 錯誤呼叫]
+
+not_experiment_docs:
+  - docs/far-trans-data.md
+
+legacy_docs:
+  - docs/far-trans-data.md

@@ -1,0 +1,22 @@
+{
+  "as_of": "2026 年 9 月中下旬",
+  "effort": "low",
+  "layer_id": "recent-v1-n300-2026-09",
+  "memory_layer": "memory-v1-n300",
+  "model": "claude-haiku-5-5",
+  "n": 300,
+  "period": "2026-09",
+  "persona_set": "tw-adult-v2",
+  "prompt_versions": {
+    "memory/recent.system": 1,
+    "memory/recent.user": 1,
+    "shared/simulator_background.system": 2
+  },
+  "records_sha256": "12b50b27c210842b2822d557eefc50042e47f61ef65f98e2510725415ad01562",
+  "usage": {
+    "cache_read": 226655,
+    "calls": 323,
+    "input": 214031,
+    "output": 84488
+  }
+}

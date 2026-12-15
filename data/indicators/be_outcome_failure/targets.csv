@@ -1,0 +1,8 @@
+question,group_type,group,option,pct
+evaluation,total,總計,錯誤，是非常糟糕的決定,3.28
+evaluation,total,總計,錯誤，整體而言,3.68
+evaluation,total,總計,錯誤，但不算不合理,16.4
+evaluation,total,總計,這個決定與相反的決定同樣好,8.35
+evaluation,total,總計,正確，但相反的決定也說得通,19.48
+evaluation,total,總計,正確，整體而言,44.64
+evaluation,total,總計,明確正確，是極佳的決定,4.17

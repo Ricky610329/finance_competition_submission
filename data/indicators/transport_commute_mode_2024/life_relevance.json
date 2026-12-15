@@ -1,0 +1,13 @@
+{
+ "relevant": [
+  "vehicle"
+ ],
+ "rationale": "這題問的是上下班或上學主要搭乘的運具，最直接影響答案的是家中是否有機車或汽車可以使用，因為有車才可能以私人機動運具通勤。收入、房屋、貸款、子女與照顧等情況雖可能間接影響通勤方式，但與題目內容沒有直接實質關係，因此不選。",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "prompt_versions": {
+  "shared/simulator_background.system": 2,
+  "memory/life_relevance.system": 1,
+  "memory/life_relevance.user": 1
+ }
+}

@@ -1,0 +1,86 @@
+id: gender_attitudes_2026
+title: 性別角色與同婚態度（2026 性別平等觀念電話民意調查）
+domain: life
+source:
+  organization: 行政院性別平等會（委託故鄉市場調查股份有限公司執行）
+  url: https://gec.ey.gov.tw/Page/C0A6CC38F299B3B7
+  document: 「115年性別平等觀念電話民意調查」調查報告（調查日期：115.4.9-4.13） https://gec.ey.gov.tw/File/F060BC051DD56E07/9ad6e703-9dc2-4eea-aa78-ddf9de993c44?A=C
+  license: 未能驗證授權；報告為行政院性別平等會公開出版品，使用須註明出處（行政院性別平等會）
+  retrieved: '2026-11-07'
+survey:
+  mode: phone
+  population: 台灣地區（不含金馬）年滿20歲以上民眾
+  age_min: 20
+  period: 2026-04
+  fieldwork: 2026-04-09 至 04-13；住宅電話CATI，20縣市分層隨機抽樣＋戶內隨機抽選受訪者，電話號碼末4碼隨機化；完成1,078份，95%信賴水準抽樣誤差約±2.98個百分點；以縣市、性別、年齡、教育程度 raking 加權
+  n: 1078
+  weighted: true
+  population_filter: {}
+questions:
+- key: male_breadwinner
+  text: 請問您同不同意下面這個說法：「男性的責任是賺錢，女性的責任是照顧家人」（非常同意／同意／不同意／非常不同意）
+  wording: paraphrased
+  options: &id001
+  - 非常同意
+  - 同意
+  - 不同意
+  - 非常不同意
+  - 無反應
+  ask_options:
+  - 非常同意
+  - 同意
+  - 不同意
+  - 非常不同意
+  dont_know:
+  - 無反應
+  ordinal: true
+- key: women_stem
+  text: 請問您同不同意下面這個說法：「女性不適合念理工科系」（非常同意／同意／不同意／非常不同意）
+  wording: paraphrased
+  options: *id001
+  ask_options:
+  - 非常同意
+  - 同意
+  - 不同意
+  - 非常不同意
+  dont_know:
+  - 無反應
+  ordinal: true
+- key: men_hide_distress
+  text: 請問您同不同意下面這個說法：「因社會期待男性要堅強，有淚不輕彈，所以許多男性在遇到心理困擾時（如：焦慮、憂鬱、挫折）難以表達情緒或尋求幫助」（非常同意／同意／不同意／非常不同意）
+  wording: paraphrased
+  options: *id001
+  ask_options:
+  - 非常同意
+  - 同意
+  - 不同意
+  - 非常不同意
+  dont_know:
+  - 無反應
+  ordinal: true
+- key: victim_responsibility
+  text: 請問您同不同意下面這個說法：「女性因為穿著暴露、喝醉或嗑藥、單獨去陌生人家而遭性侵害，她自己也有責任」（非常同意／同意／不同意／非常不同意）
+  wording: paraphrased
+  options: *id001
+  ask_options:
+  - 非常同意
+  - 同意
+  - 不同意
+  - 非常不同意
+  dont_know:
+  - 無反應
+  ordinal: true
+- key: same_sex_marriage
+  text: 請問您同不同意下面這個說法：「同性伴侶應該享有合法結婚權利」（非常同意／同意／不同意／非常不同意）
+  wording: paraphrased
+  options: *id001
+  ask_options:
+  - 非常同意
+  - 同意
+  - 不同意
+  - 非常不同意
+  dont_know:
+  - 無反應
+  ordinal: true
+groups: {}
+notes: 5題皆為4點同意度量表＋無反應，數值取自報告正文各題「其中非常同意…同意…不同意…非常不同意」與圖表標籤（無反應與圖表標籤相符：0.3／0.1／0.2／0.3／0.5，其餘為100減四項之和，差異≤0.1）。陳述句文字取自報告引號內，來源問卷全文未附於報告，故題幹框架（「請問您同不同意…」）為 paraphrased。報告的交叉分析附表（性別、年齡、教育程度等）未附於公開PDF，正文僅敘述各題最高／最低組（例如「男性的責任是賺錢…」不同意比率：女性85.2%、男性75.4%；20-29歲90.3%、60歲以上69.6%；小學及以下58.4%、大學及研究所以上88.9%），無法建立完整分組分布，因此本指標只有總計列，groups 為空（同 party_id_2025）。樣本只有1,078人，單題抽樣誤差約±3個百分點；114年（n=1,077）同題結果可供年度變動參考：男主外女主內不同意78.0%、女性不適合念理工不同意94.7%、同性伴侶合法結婚同意69.9%（115年63.6%，變動-6.3點，報告認為與113年的69.1%相比亦為下降）。另一個性平調查慣用的社會期許偏誤（敏感題）可能使電話訪談低估保守態度，模擬時需注意。

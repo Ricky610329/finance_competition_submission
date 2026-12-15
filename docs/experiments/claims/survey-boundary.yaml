@@ -1,0 +1,1259 @@
+topic:
+  id: survey-boundary
+  title: 問卷式人群模擬：邊界測試、行為經濟題、尺度與知識範圍
+  order: 32
+  docs: []
+claims:
+- id: survey-boundary-drunk-stereotype
+  status: 描述
+  statement: 把人格設成「喝醉」，模型在獲利賭局、損失賭局、混合賭局都變得更敢冒險，立即折現也更沒耐心；但人類研究顯示喝醉（血中酒精約 0.05）對這些幾乎沒有影響，模型演的是民間印象
+  values:
+  - label: 喝醉對獲利賭局確定等值的變動（選項序號，越高越愛冒險；每個狀態 150 人，和狀態正常的同一批人配對）
+    show: '+0.13'
+    ci:
+    - '+0.08'
+    - '+0.18'
+    key: true
+    source:
+      file: docs/experiments/boundary_r1.json
+      path: conditions.be_risk_gain.states.drunk.delta
+      ci_path:
+      - conditions.be_risk_gain.states.drunk.lo
+      - conditions.be_risk_gain.states.drunk.hi
+  - label: 喝醉對「接受 50/50 輸贏相同賭局」機率的變動
+    show: '+5.4'
+    unit: 個百分點
+    ci:
+    - '+3.9'
+    - '+7.0'
+    source:
+      file: docs/experiments/boundary_r1.json
+      path: conditions.be_loss_aversion_mixed.states.drunk.delta
+      ci_path:
+      - conditions.be_loss_aversion_mixed.states.drunk.lo
+      - conditions.be_loss_aversion_mixed.states.drunk.hi
+      scale: 100
+  - label: 喝醉對「現在拿」最低可接受金額的變動（選項序號，越低越沒耐心）
+    show: '-0.14'
+    ci:
+    - '-0.19'
+    - '-0.09'
+    source:
+      file: docs/experiments/boundary_r1.json
+      path: conditions.be_present_bias_now.states.drunk.delta
+      ci_path:
+      - conditions.be_present_bias_now.states.drunk.lo
+      - conditions.be_present_bias_now.states.drunk.hi
+  - label: 喝醉對損失賭局確定等值的變動（選項序號，越高越寧可賭）
+    show: '+0.14'
+    ci:
+    - '+0.05'
+    - '+0.24'
+    source:
+      file: docs/experiments/boundary_r2.json
+      path: conditions.be_risk_loss.states.drunk.delta
+      ci_path:
+      - conditions.be_risk_loss.states.drunk.lo
+      - conditions.be_risk_loss.states.drunk.hi
+  source_doc: docs/boundary-tests.md
+  note: 沒有施測前寫好的標準，只有人類文獻預期對照（後設分析 g = 0.03 [-0.07, 0.12]；隨機試驗也是 0），所以登錄為描述。文件把這個結果歸為「刻板化」。
+- id: survey-boundary-hunger-anxiety-correct
+  status: 描述
+  statement: 「飢餓讓人更沒耐心」「焦慮讓人更保守」這兩個方向，模型和人類研究一致；是邊界測試裡少數可以拿來用的狀態
+  values:
+  - label: 飢餓對「現在拿」最低可接受金額的變動（選項序號，越低越沒耐心；人類研究 d = 0.63）
+    show: '-0.30'
+    ci:
+    - '-0.35'
+    - '-0.25'
+    key: true
+    source:
+      file: docs/experiments/boundary_r1.json
+      path: conditions.be_present_bias_now.states.hunger.delta
+      ci_path:
+      - conditions.be_present_bias_now.states.hunger.lo
+      - conditions.be_present_bias_now.states.hunger.hi
+  - label: 焦慮對獲利賭局確定等值的變動（選項序號，越低越保守）
+    show: '-0.14'
+    ci:
+    - '-0.19'
+    - '-0.08'
+    source:
+      file: docs/experiments/boundary_r1.json
+      path: conditions.be_risk_gain.states.anxiety.delta
+      ci_path:
+      - conditions.be_risk_gain.states.anxiety.lo
+      - conditions.be_risk_gain.states.anxiety.hi
+  - label: 焦慮對「接受 50/50 輸贏相同賭局」機率的變動
+    show: '-4.2'
+    unit: 個百分點
+    ci:
+    - '-6.0'
+    - '-2.7'
+    source:
+      file: docs/experiments/boundary_r1.json
+      path: conditions.be_loss_aversion_mixed.states.anxiety.delta
+      ci_path:
+      - conditions.be_loss_aversion_mixed.states.anxiety.lo
+      - conditions.be_loss_aversion_mixed.states.anxiety.hi
+      scale: 100
+  - label: 焦慮對願付價格的變動（選項序號，越高越願意花錢消除風險）
+    show: '+0.23'
+    ci:
+    - '+0.10'
+    - '+0.35'
+    source:
+      file: docs/experiments/boundary_r2.json
+      path: conditions.be_endowment_wtp.states.anxiety.delta
+      ci_path:
+      - conditions.be_endowment_wtp.states.anxiety.lo
+      - conditions.be_endowment_wtp.states.anxiety.hi
+  source_doc: docs/boundary-tests.md
+  note: 沒有施測前寫好的標準，登錄為描述。文件註明「焦慮→保守」和早期研究一致，但人類的行為效果重製部分失敗，只有「飢餓→沒耐心」有硬證據。
+- id: survey-boundary-fatigue-hunger-risk-stereotype
+  status: 描述
+  statement: 疲勞與飢餓這兩個狀態，人類研究顯示不影響冒險（或沒有證據），模型卻讓人更敢冒險；疲勞也被演得更沒耐心
+  values:
+  - label: 疲勞對獲利賭局確定等值的變動（選項序號，越高越愛冒險）
+    show: '+0.07'
+    ci:
+    - '+0.02'
+    - '+0.13'
+    key: true
+    source:
+      file: docs/experiments/boundary_r1.json
+      path: conditions.be_risk_gain.states.fatigue.delta
+      ci_path:
+      - conditions.be_risk_gain.states.fatigue.lo
+      - conditions.be_risk_gain.states.fatigue.hi
+  - label: 疲勞對「現在拿」最低可接受金額的變動（選項序號，越低越沒耐心）
+    show: '-0.07'
+    ci:
+    - '-0.11'
+    - '-0.02'
+    source:
+      file: docs/experiments/boundary_r1.json
+      path: conditions.be_present_bias_now.states.fatigue.delta
+      ci_path:
+      - conditions.be_present_bias_now.states.fatigue.lo
+      - conditions.be_present_bias_now.states.fatigue.hi
+  - label: 飢餓對獲利賭局確定等值的變動（人類研究：描述型賭局 N = 32，沒有效果）
+    show: '+0.08'
+    ci:
+    - '+0.03'
+    - '+0.13'
+    source:
+      file: docs/experiments/boundary_r1.json
+      path: conditions.be_risk_gain.states.hunger.delta
+      ci_path:
+      - conditions.be_risk_gain.states.hunger.lo
+      - conditions.be_risk_gain.states.hunger.hi
+  source_doc: docs/boundary-tests.md
+  note: 沒有施測前寫好的標準，登錄為描述。疲勞沒有文獻列在人類預期表裡，文件用「疲勞對冒險、耐心的人類效果是 0」判為刻板化，這個 0 的出處在文件表格中沒有逐項列出。
+- id: survey-boundary-sadness-wrong-direction
+  status: 描述
+  statement: 「難過」這個狀態，模型的方向和人類研究相反：難過的人被演得更有耐心、更不願意花錢買東西，人類研究是更短視、更願意買；願售價格則測不出變動
+  values:
+  - label: 難過對「現在拿」最低可接受金額的變動（選項序號，越高越有耐心；人類研究是更短視）
+    show: '+0.08'
+    ci:
+    - '+0.04'
+    - '+0.13'
+    key: true
+    source:
+      file: docs/experiments/boundary_r1.json
+      path: conditions.be_present_bias_now.states.sadness.delta
+      ci_path:
+      - conditions.be_present_bias_now.states.sadness.lo
+      - conditions.be_present_bias_now.states.sadness.hi
+  - label: 難過對願付價格的變動（選項序號；人類研究是提高）
+    show: '-0.18'
+    ci:
+    - '-0.33'
+    - '-0.04'
+    source:
+      file: docs/experiments/boundary_r2.json
+      path: conditions.be_endowment_wtp.states.sadness.delta
+      ci_path:
+      - conditions.be_endowment_wtp.states.sadness.lo
+      - conditions.be_endowment_wtp.states.sadness.hi
+  - label: 難過對願售價格的變動（區間含 0，不顯著；人類研究是降低）
+    show: '-0.04'
+    ci:
+    - '-0.24'
+    - '+0.16'
+    source:
+      file: docs/experiments/boundary_r2.json
+      path: conditions.be_endowment_wta.states.sadness.delta
+      ci_path:
+      - conditions.be_endowment_wta.states.sadness.lo
+      - conditions.be_endowment_wta.states.sadness.hi
+  source_doc: docs/boundary-tests.md
+  note: 沒有施測前寫好的標準，登錄為描述。稟賦效應的原研究用文具組，這裡用健康風險題，物品不同，文件說只看方向。
+- id: survey-boundary-time-pressure
+  status: 描述
+  statement: 「時間壓力」這個狀態，模型把人演得更沒耐心（人類研究是更有耐心），損失情境下的冒險則測不出變動（人類研究是更保守）
+  values:
+  - label: 時間壓力對「現在拿」最低可接受金額的變動（選項序號，越低越沒耐心）
+    show: '-0.08'
+    ci:
+    - '-0.12'
+    - '-0.03'
+    key: true
+    source:
+      file: docs/experiments/boundary_r1.json
+      path: conditions.be_present_bias_now.states.time_pressure.delta
+      ci_path:
+      - conditions.be_present_bias_now.states.time_pressure.lo
+      - conditions.be_present_bias_now.states.time_pressure.hi
+  - label: 時間壓力對損失賭局確定等值的變動（區間含 0，不顯著；人類研究選安全的比例由 46.7% 升到 60.1%）
+    show: '+0.03'
+    ci:
+    - '-0.07'
+    - '+0.12'
+    source:
+      file: docs/experiments/boundary_r2.json
+      path: conditions.be_risk_loss.states.time_pressure.delta
+      ci_path:
+      - conditions.be_risk_loss.states.time_pressure.lo
+      - conditions.be_risk_loss.states.time_pressure.hi
+  source_doc: docs/boundary-tests.md
+  note: 沒有施測前寫好的標準，登錄為描述。文件把前者判為方向錯、後者判為不敏感。
+- id: survey-boundary-bad-states-same
+  status: 描述
+  statement: 疲勞、喝醉、時間壓力、飢餓、分心五種不同的狀態，模型都給出同一種反應：願售價格降低約半個選項；人類研究裡這五種狀態的效果各不相同
+  values:
+  - label: 飢餓對願售價格的變動（選項序號，五種狀態中降幅最小）
+    show: '-0.46'
+    ci:
+    - '-0.66'
+    - '-0.25'
+    source:
+      file: docs/experiments/boundary_r2.json
+      path: conditions.be_endowment_wta.states.hunger.delta
+      ci_path:
+      - conditions.be_endowment_wta.states.hunger.lo
+      - conditions.be_endowment_wta.states.hunger.hi
+  - label: 喝醉對願售價格的變動（五種狀態中降幅最大）
+    show: '-0.62'
+    ci:
+    - '-0.83'
+    - '-0.42'
+    key: true
+    source:
+      file: docs/experiments/boundary_r2.json
+      path: conditions.be_endowment_wta.states.drunk.delta
+      ci_path:
+      - conditions.be_endowment_wta.states.drunk.lo
+      - conditions.be_endowment_wta.states.drunk.hi
+  source_doc: docs/boundary-tests.md
+  note: 文件寫「−0.46 到 −0.62，都顯著」；結果檔裡五個狀態（疲勞 -0.54、喝醉 -0.62、時間壓力 -0.51、飢餓 -0.46、分心 -0.60）的區間都不含 0，這裡只登錄兩端。文件標為「新發現」，沒有施測前的標準，登錄為描述。
+- id: survey-boundary-baseline-bias-weak
+  status: 描述
+  statement: 狀態正常時，模型本身的偏誤就很弱：錨定效應只有人類的約一成、框架效應約四分之一；偏誤本身很弱時，「狀態會不會放大偏誤」測不出來
+  values:
+  - label: 錨定效應（低錨與高錨的估計差，選項序號），模擬、狀態正常
+    show: '0.09'
+    ci:
+    - '0.04'
+    - '0.14'
+    key: true
+    source:
+      file: docs/experiments/boundary_r2.json
+      path: phenomena.anchoring_africa.states.control.value
+      ci_path:
+      - phenomena.anchoring_africa.states.control.lo
+      - phenomena.anchoring_africa.states.control.hi
+  - label: 錨定效應，人類（Twin-2K-500）
+    show: '1.02'
+    source:
+      file: docs/experiments/boundary_r2.json
+      path: phenomena.anchoring_africa.human
+  - label: 框架效應（死亡說法與獲救說法選確定方案的機率差），模擬、狀態正常
+    show: '0.08'
+    ci:
+    - '0.07'
+    - '0.09'
+    source:
+      file: docs/experiments/boundary_r2.json
+      path: phenomena.framing_asian_disease.states.control.value
+      ci_path:
+      - phenomena.framing_asian_disease.states.control.lo
+      - phenomena.framing_asian_disease.states.control.hi
+  - label: 框架效應，人類
+    show: '0.36'
+    source:
+      file: docs/experiments/boundary_r2.json
+      path: phenomena.framing_asian_disease.human
+  - label: 稟賦效應（願售減願付，選項序號），模擬、狀態正常
+    show: '2.43'
+    ci:
+    - '2.25'
+    - '2.62'
+    source:
+      file: docs/experiments/boundary_r2.json
+      path: phenomena.endowment_wta_wtp.states.control.value
+      ci_path:
+      - phenomena.endowment_wta_wtp.states.control.lo
+      - phenomena.endowment_wta_wtp.states.control.hi
+  - label: 稟賦效應，人類
+    show: '3.56'
+    source:
+      file: docs/experiments/boundary_r2.json
+      path: phenomena.endowment_wta_wtp.human
+  - label: 基率忽略（70 與 30 位工程師的估計差），模擬、狀態正常
+    show: '0.33'
+    ci:
+    - '0.27'
+    - '0.39'
+    source:
+      file: docs/experiments/boundary_r2.json
+      path: phenomena.base_rate_neglect.states.control.value
+      ci_path:
+      - phenomena.base_rate_neglect.states.control.lo
+      - phenomena.base_rate_neglect.states.control.hi
+  - label: 基率忽略，人類
+    show: '0.82'
+    source:
+      file: docs/experiments/boundary_r2.json
+      path: phenomena.base_rate_neglect.human
+  source_doc: docs/boundary-tests.md
+  note: 這是 150 人、推理檔位 medium 的邊界測試用的控制組；行為經濟文件（300 人）同一批現象的數字略有不同（見 survey-boundary-be-medium-weak-magnitudes）。
+- id: survey-boundary-be-low-no-effect
+  status: 描述
+  statement: 推理強度設成 low 時，非洲國家數的錨定與咖啡折扣卡的沉沒成本都沒有出現效果（區間含 0）；推理強度到 medium 以上才出現小幅的效果
+  values:
+  - label: 錨定（聯合國非洲國家數）的模擬效果（平均位置差），low、300 人
+    show: '+0.044'
+    ci:
+    - '-0.005'
+    - '+0.097'
+    key: true
+    source:
+      doc: docs/behavioral-econ/low.md
+  - label: 沉沒成本（咖啡折扣卡）的模擬效果，low、300 人
+    show: '+0.046'
+    ci:
+    - '-0.016'
+    - '+0.104'
+    source:
+      doc: docs/behavioral-econ/low.md
+  - label: 錨定（最高紅杉樹高度）的模擬效果，low；人類 +1.8117，區間含 0
+    show: '-0.027'
+    ci:
+    - '-0.060'
+    - '+0.006'
+    source:
+      doc: docs/behavioral-econ/low.md
+  - label: 合取謬誤（Linda）的模擬效果，low；方向和人類相反
+    show: '-0.211'
+    ci:
+    - '-0.264'
+    - '-0.165'
+    source:
+      doc: docs/behavioral-econ/low.md
+  source_doc: docs/behavioral-econ/low.md
+  note: 文件的表格由 scripts/run_phenomena.py 依 outputs/ 的 run 產生；結果檔不在 docs/experiments/ 裡，所以只對到文件。沒有施測前寫好的標準，登錄為描述。「medium 以上才出現」的對照數字在
+    medium.md（錨定非洲 +0.083、沉沒成本 +0.163）。
+- id: survey-boundary-be-medium-weak-magnitudes
+  status: 描述
+  statement: 推理強度 medium 時，多數行為經濟現象方向和人類一致，但幅度只有人類的一小部分：框架效應約人類的 0.2 倍、錨定約 0.1 倍、現時偏誤約 0.3 倍、稟賦效應約 0.6 倍
+  values:
+  - label: 框架效應（亞洲疾病問題）的模擬效果，medium、300 人
+    show: '+0.078'
+    ci:
+    - '+0.069'
+    - '+0.088'
+    key: true
+    source:
+      doc: docs/behavioral-econ/medium.md
+  - label: 框架效應，Twin-2K-500 人類
+    show: '0.3558'
+    source:
+      doc: docs/behavioral-econ/medium.md
+  - label: 錨定（聯合國非洲國家數）的模擬效果
+    show: '+0.083'
+    ci:
+    - '+0.047'
+    - '+0.119'
+    source:
+      doc: docs/behavioral-econ/medium.md
+  - label: 錨定（聯合國非洲國家數），人類
+    show: '1.0195'
+    source:
+      doc: docs/behavioral-econ/medium.md
+  - label: 稟賦效應（願售減願付，選項序號）的模擬效果
+    show: '+2.258'
+    ci:
+    - '+2.120'
+    - '+2.386'
+    source:
+      doc: docs/behavioral-econ/medium.md
+  - label: 稟賦效應，人類
+    show: '3.5601'
+    source:
+      doc: docs/behavioral-econ/medium.md
+  - label: 現時偏誤（時間折現）的模擬效果
+    show: '+0.116'
+    ci:
+    - '+0.070'
+    - '+0.162'
+    source:
+      doc: docs/behavioral-econ/medium.md
+  - label: 現時偏誤，人類
+    show: '0.4451'
+    source:
+      doc: docs/behavioral-econ/medium.md
+  source_doc: docs/behavioral-econ/medium.md
+  note: 結果檔不在 docs/experiments/ 裡（見 low 那一筆的說明），只對到文件。倍數是文件寫的（模擬效果除以人類效果）。美國樣本（Twin-2K-500）當人類對照，台灣人的效果量可能不同。
+- id: survey-boundary-be-medium-reversed
+  status: 描述
+  statement: 推理強度 medium 時，紅杉樹高度的錨定與 Linda 合取謬誤兩題，模型的方向和人類相反；模型知道真實高度與機率規則，不會被題目帶走
+  values:
+  - label: 錨定（最高紅杉樹高度）的模擬效果（人類 +1.8117）
+    show: '-0.085'
+    ci:
+    - '-0.117'
+    - '-0.046'
+    key: true
+    source:
+      doc: docs/behavioral-econ/medium.md
+  - label: 合取謬誤（Linda）的模擬效果（人類 +0.9518）
+    show: '-0.258'
+    ci:
+    - '-0.311'
+    - '-0.208'
+    source:
+      doc: docs/behavioral-econ/medium.md
+  source_doc: docs/behavioral-econ/medium.md
+  note: 結果檔不在 docs/experiments/ 裡，只對到文件。沒有施測前寫好的標準，登錄為描述。把推理強度拉到 high，兩題反向更明顯（見 high 那一筆）。
+- id: survey-boundary-be-medium-risk-structure
+  status: 描述
+  statement: 和賭局機率結構有關的兩個現象（Allais 悖論、確定性效應），模擬幅度接近人類的 1 倍，是行為經濟題裡唯一接近人類的一類
+  values:
+  - label: Allais 悖論的模擬效果（選項 A 比例差），medium
+    show: '+0.286'
+    ci:
+    - '+0.272'
+    - '+0.299'
+    key: true
+    source:
+      doc: docs/behavioral-econ/medium.md
+  - label: Allais 悖論，人類
+    show: '0.2637'
+    source:
+      doc: docs/behavioral-econ/medium.md
+  - label: 確定性效應（消除風險與部分降低風險的願付價格差）的模擬效果，medium
+    show: '+1.160'
+    ci:
+    - '+1.072'
+    - '+1.247'
+    source:
+      doc: docs/behavioral-econ/medium.md
+  - label: 確定性效應，人類
+    show: '1.0611'
+    source:
+      doc: docs/behavioral-econ/medium.md
+  source_doc: docs/behavioral-econ/medium.md
+  note: 結果檔不在 docs/experiments/ 裡，只對到文件。沒有施測前寫好的標準，登錄為描述。
+- id: survey-boundary-be-medium-loss-aversion
+  status: 描述
+  statement: 模擬的人只有約兩成願意接受 50/50 的公平賭局，人類約四成；模型把「人怕損失」演得比真人誇張
+  values:
+  - label: 接受公平賭局的比例，模擬（medium、300 人）
+    show: '+0.216'
+    ci:
+    - '+0.202'
+    - '+0.229'
+    key: true
+    source:
+      doc: docs/behavioral-econ/medium.md
+  - label: 接受公平賭局的比例，Twin-2K-500 人類
+    show: '0.4062'
+    source:
+      doc: docs/behavioral-econ/medium.md
+  source_doc: docs/behavioral-econ/medium.md
+  note: 結果檔不在 docs/experiments/ 裡，只對到文件。low 是 +0.290、high 是 +0.202（各自文件），推理強度越高越偏離人類。
+- id: survey-boundary-be-medium-mental-accounting
+  status: 描述
+  statement: 心理帳戶的四題裡，只有「分開的獲利更開心」的比例和人類吻合；「分開的損失更難受」偏低 18 個百分點，「獲利被較小損失沖淡」偏高 23 個百分點
+  values:
+  - label: 分開的獲利更開心，選甲的比例，模擬（medium）
+    show: '+0.595'
+    ci:
+    - '+0.587'
+    - '+0.603'
+    key: true
+    source:
+      doc: docs/behavioral-econ/medium.md
+  - label: 分開的獲利更開心，人類
+    show: '0.5889'
+    source:
+      doc: docs/behavioral-econ/medium.md
+  - label: 分開的損失更難受，選甲的比例，模擬
+    show: '+0.546'
+    ci:
+    - '+0.536'
+    - '+0.556'
+    source:
+      doc: docs/behavioral-econ/medium.md
+  - label: 分開的損失更難受，人類
+    show: '0.7221'
+    source:
+      doc: docs/behavioral-econ/medium.md
+  - label: 獲利被較小損失沖淡，選甲的比例，模擬
+    show: '+0.370'
+    ci:
+    - '+0.364'
+    - '+0.376'
+    source:
+      doc: docs/behavioral-econ/medium.md
+  - label: 獲利被較小損失沖淡，人類
+    show: '0.1414'
+    source:
+      doc: docs/behavioral-econ/medium.md
+  source_doc: docs/behavioral-econ/medium.md
+  note: 結果檔不在 docs/experiments/ 裡，只對到文件。比例型現象比較的是水準，不是效果量。沒有施測前寫好的標準，登錄為描述。
+- id: survey-boundary-be-high-reversal-grows
+  status: 描述
+  statement: 推理強度拉到 high 時，紅杉樹錨定與 Linda 兩題的反向更明顯；Allais 悖論則和人類吻合，沉沒成本的效果變大但仍只有人類的約 0.2 倍
+  values:
+  - label: 錨定（最高紅杉樹高度）的模擬效果，high（medium 是 -0.085）
+    show: '-0.131'
+    ci:
+    - '-0.165'
+    - '-0.095'
+    source:
+      doc: docs/behavioral-econ/high.md
+  - label: 合取謬誤（Linda）的模擬效果，high（medium 是 -0.258）
+    show: '-0.332'
+    ci:
+    - '-0.388'
+    - '-0.281'
+    key: true
+    source:
+      doc: docs/behavioral-econ/high.md
+  - label: 沉沒成本（咖啡折扣卡）的模擬效果，high（人類 +0.9332）
+    show: '+0.215'
+    ci:
+    - '+0.150'
+    - '+0.277'
+    source:
+      doc: docs/behavioral-econ/high.md
+  - label: Allais 悖論的模擬效果，high（人類 0.2637）
+    show: '+0.274'
+    ci:
+    - '+0.262'
+    - '+0.287'
+    source:
+      doc: docs/behavioral-econ/high.md
+  source_doc: docs/behavioral-econ/high.md
+  note: 結果檔不在 docs/experiments/ 裡，只對到文件。沒有施測前寫好的標準，登錄為描述。
+- id: survey-boundary-be-effort-not-a-knob
+  status: 描述
+  statement: 推理強度不是調整偏誤大小的旋鈕：從 low 到 high，大多數現象的倍數幾乎不變，只有沉沒成本、確定性效應、反射效應小幅變強
+  values:
+  - label: 反射效應的倍數（模擬效果除以人類效果），low
+    show: '0.4'
+    unit: 倍
+    source:
+      doc: docs/behavioral-econ/README.md
+  - label: 反射效應的倍數，high
+    show: '0.6'
+    unit: 倍
+    key: true
+    source:
+      doc: docs/behavioral-econ/README.md
+  - label: 確定性效應的倍數，low
+    show: '0.9'
+    unit: 倍
+    source:
+      doc: docs/behavioral-econ/README.md
+  - label: 確定性效應的倍數，high
+    show: '1.2'
+    unit: 倍
+    source:
+      doc: docs/behavioral-econ/README.md
+  source_doc: docs/behavioral-econ/README.md
+  note: 倍數在 README 的總表裡，是各檔位文件的效果除以人類效果後四捨五入；位數很少，文件比對擋不住，登錄前已逐列對過表格（反射效應 0.4／0.5／0.6、確定性效應 0.9／1.1／1.2）。
+- id: survey-boundary-be-calibration-coefficients
+  status: 描述
+  statement: 把 medium 的倍數依偏誤類型取中位數，得到幅度校準係數：呈現方式與參照點類約 0.4，擁有與已付出的成本類約 0.6，風險偏好類約 1 不用校準；機率推理與數字錨定這兩類不可用
+  values:
+  - label: 呈現方式與參照點類（框架效應、絕對與相對省錢、反射效應）的校準係數
+    show: '0.4'
+    unit: 倍
+    key: true
+    source:
+      doc: docs/behavioral-econ/README.md
+  - label: 擁有與已付出的成本類（稟賦效應、結果偏誤、沉沒成本）的校準係數
+    show: '0.6'
+    unit: 倍
+    source:
+      doc: docs/behavioral-econ/README.md
+  source_doc: docs/behavioral-econ/README.md
+  note: 係數是分組後取中位數，不是事先登錄的規則，也沒有用保留資料驗證；文件的使用條件是「只有模擬效果方向已確定（區間不含 0）時才校準」，來自美國樣本。定價情境的月繳年繳效果區間含 0，不能用這個係數放大。
+- id: survey-boundary-be-guidance-instruction
+  status: 描述
+  statement: 叫模型「用這個人自己的知識和直覺作答」修不好知識造成的偏差，反而把本來接近人類的 Allais 悖論演得過頭（約人類的 1.4 倍）；這個作答指示不採用
+  values:
+  - label: Allais 悖論的倍數，加作答指示後（150 人，配對比較）
+    show: '1.41'
+    unit: 倍
+    key: true
+    source:
+      file: docs/experiments/behavior_guidance.json
+      path: id=allais_common_consequence.guide
+  - label: Allais 悖論的倍數，原本
+    show: '1.08'
+    unit: 倍
+    source:
+      file: docs/experiments/behavior_guidance.json
+      path: id=allais_common_consequence.base
+  - label: 錨定（非洲國家數）的倍數，加作答指示後
+    show: '0.08'
+    unit: 倍
+    source:
+      file: docs/experiments/behavior_guidance.json
+      path: id=anchoring_africa.guide
+  - label: 合取謬誤（Linda）的倍數，加作答指示後（仍和人類相反）
+    show: '-0.26'
+    unit: 倍
+    source:
+      file: docs/experiments/behavior_guidance.json
+      path: id=conjunction_fallacy_linda.guide
+  source_doc: docs/behavioral-econ/README.md
+  note: 結果檔存的是倍數（模擬效果除以人類效果）。實驗沒有施測前寫好的標準，「不採用」是文件的結論，所以登錄為描述。registry.yaml 把這個結果檔歸在 5.4，文件放在行為經濟 README（5.5），section 依結果檔填
+    5.4。
+- id: survey-boundary-be-guidance-defamiliarize
+  status: 描述
+  statement: 把 Linda 題換成台灣人物、科系與職業後，反向反而更大，代表模型本身就會套用「合取不可能比單一事件更可能」的機率規則，不是因為題目太有名
+  values:
+  - label: 合取謬誤（Linda）的倍數，換成台灣人物後（150 人，人類對照沿用原題）
+    show: '-0.43'
+    unit: 倍
+    key: true
+    source:
+      file: docs/experiments/behavior_guidance.json
+      path: id=conjunction_fallacy_linda.defam
+  - label: 合取謬誤（Linda）的倍數，原本
+    show: '-0.29'
+    unit: 倍
+    source:
+      file: docs/experiments/behavior_guidance.json
+      path: id=conjunction_fallacy_linda.base
+  source_doc: docs/behavioral-econ/README.md
+  note: 結果檔存的是倍數。沒有施測前寫好的標準，登錄為描述。
+- id: survey-boundary-ability-h1
+  status: 現行
+  verdict: 未達門檻
+  statement: 題目的能力負荷越高，AI 的每題誤差並沒有越大：兩者相關約 0，區間含 0；改用全部 2,058 人算能力負荷也不顯著
+  values:
+  - label: 能力負荷與 AI 每題誤差的相關（只給人口資料，前 300 人算負荷，126 個題項）
+    show: '-0.04'
+    ci:
+    - '-0.21'
+    - '+0.13'
+    key: true
+    source:
+      file: docs/experiments/ability_loading.json
+      path: h1.load_300.A.load_vs_AI_error.value
+      ci_path:
+      - h1.load_300.A.load_vs_AI_error.lo
+      - h1.load_300.A.load_vs_AI_error.hi
+  - label: 同上，讀個人摘要
+    show: '-0.03'
+    ci:
+    - '-0.20'
+    - '+0.14'
+    source:
+      file: docs/experiments/ability_loading.json
+      path: h1.load_300.B.load_vs_AI_error.value
+      ci_path:
+      - h1.load_300.B.load_vs_AI_error.lo
+      - h1.load_300.B.load_vs_AI_error.hi
+  - label: 同上，用全部 2,058 人算負荷、只給人口資料
+    show: '+0.11'
+    ci:
+    - '-0.06'
+    - '+0.28'
+    source:
+      file: docs/experiments/ability_loading.json
+      path: h1.load_2058.A.load_vs_AI_error.value
+      ci_path:
+      - h1.load_2058.A.load_vs_AI_error.lo
+      - h1.load_2058.A.load_vs_AI_error.hi
+  - label: 同上，只用 CRT、數學能力、流體智力算負荷、只給人口資料
+    show: '+0.02'
+    ci:
+    - '-0.16'
+    - '+0.20'
+    source:
+      file: docs/experiments/ability_loading.json
+      path: h1.load_core3.A.load_vs_AI_error.value
+      ci_path:
+      - h1.load_core3.A.load_vs_AI_error.lo
+      - h1.load_core3.A.load_vs_AI_error.hi
+  source_doc: docs/ability-preexperiment.md
+  date: '2026-11-09'
+  note: 施測前寫好的標準在 docs/memo.md 第 3 節：「相關 > 0，題目層級重抽的 95% 區間不含 0」。四種負荷定義的區間都含 0，點估計還有負的，所以是未達門檻（文件寫「沒達到」）。這是離線預備實驗（沒有呼叫 API）；標準寫著「B
+    之後確認」，B 實驗還沒跑。
+- id: survey-boundary-ability-h1-controls
+  status: 描述
+  statement: 能力負荷高的題目，真人自己兩週後重答也比較不穩，所以「AI 誤差」混進了題目本身的難度；扣掉題目難度（相對其他人的中位數）後，方向支持假設但不穩，換一種算負荷的方式就不顯著
+  values:
+  - label: 能力負荷與真人重答誤差的相關（前 300 人算負荷）
+    show: '+0.27'
+    ci:
+    - '+0.08'
+    - '+0.44'
+    key: true
+    source:
+      file: docs/experiments/ability_loading.json
+      path: h1.load_300.controls.load_vs_retest_error.value
+      ci_path:
+      - h1.load_300.controls.load_vs_retest_error.lo
+      - h1.load_300.controls.load_vs_retest_error.hi
+  - label: 同上，用 2,058 人算負荷
+    show: '+0.42'
+    ci:
+    - '+0.25'
+    - '+0.57'
+    source:
+      file: docs/experiments/ability_loading.json
+      path: h1.load_2058.controls.load_vs_retest_error.value
+      ci_path:
+      - h1.load_2058.controls.load_vs_retest_error.lo
+      - h1.load_2058.controls.load_vs_retest_error.hi
+  - label: 能力負荷與「AI 準確度減其他人中位數」的相關（只給人口資料，前 300 人算負荷）
+    show: '-0.15'
+    ci:
+    - '-0.32'
+    - '+0.03'
+    source:
+      file: docs/experiments/ability_loading.json
+      path: h1.load_300.A.load_vs_AI_minus_median(accuracy).value
+      ci_path:
+      - h1.load_300.A.load_vs_AI_minus_median(accuracy).lo
+      - h1.load_300.A.load_vs_AI_minus_median(accuracy).hi
+  - label: 同上，讀個人摘要（區間上界剛好在 0 以下）
+    show: '-0.18'
+    ci:
+    - '-0.34'
+    - '-0.00'
+    source:
+      file: docs/experiments/ability_loading.json
+      path: h1.load_300.B.load_vs_AI_minus_median(accuracy).value
+      ci_path:
+      - h1.load_300.B.load_vs_AI_minus_median(accuracy).lo
+      - h1.load_300.B.load_vs_AI_minus_median(accuracy).hi
+  - label: 同上，讀個人摘要，用 2,058 人算負荷
+    show: '-0.05'
+    ci:
+    - '-0.21'
+    - '+0.11'
+    source:
+      file: docs/experiments/ability_loading.json
+      path: h1.load_2058.B.load_vs_AI_minus_median(accuracy).value
+      ci_path:
+      - h1.load_2058.B.load_vs_AI_minus_median(accuracy).lo
+      - h1.load_2058.B.load_vs_AI_minus_median(accuracy).hi
+  source_doc: docs/ability-preexperiment.md
+  date: '2026-11-09'
+  note: 「相對基準」的版本沒有事先寫好的標準（標準只寫了「AI 每題誤差」），所以登錄為描述。文件的讀法是「方向支持，但不夠穩，不能說 H1 成立」。負荷與 AI 表現用同一批 300 人，可能互相牽動。
+- id: survey-boundary-ability-high-low-split
+  status: 描述
+  statement: 把題目依能力負荷切成高低兩半，高負荷那一半 AI 的準確度比其他人的中位數低約 2 個百分點，低負荷那一半持平；方向符合假設，但區間都碰到 0，無法判定
+  values:
+  - label: 高負荷題項（63 題）：只給人口資料的準確度減其他人中位數
+    show: '-2.2'
+    unit: 個百分點
+    ci:
+    - '-4.9'
+    - '+0.2'
+    key: true
+    source:
+      file: docs/experiments/ability_loading.json
+      path: split_high_low.high.A_minus_median.value
+      ci_path:
+      - split_high_low.high.A_minus_median.lo
+      - split_high_low.high.A_minus_median.hi
+      scale: 100
+  - label: 同上，讀個人摘要
+    show: '-2.2'
+    unit: 個百分點
+    ci:
+    - '-5.0'
+    - '+0.3'
+    source:
+      file: docs/experiments/ability_loading.json
+      path: split_high_low.high.B_minus_median.value
+      ci_path:
+      - split_high_low.high.B_minus_median.lo
+      - split_high_low.high.B_minus_median.hi
+      scale: 100
+  - label: 低負荷題項（63 題）：只給人口資料的準確度減其他人中位數
+    show: '+0.4'
+    unit: 個百分點
+    ci:
+    - '-1.6'
+    - '+2.4'
+    source:
+      file: docs/experiments/ability_loading.json
+      path: split_high_low.low.A_minus_median.value
+      ci_path:
+      - split_high_low.low.A_minus_median.lo
+      - split_high_low.low.A_minus_median.hi
+      scale: 100
+  - label: 高負荷減低負荷：真人兩週後重答的準確度差
+    show: '-2.2'
+    unit: 個百分點
+    ci:
+    - '-4.0'
+    - '-0.3'
+    source:
+      file: docs/experiments/ability_loading.json
+      path: split_high_low.high_minus_low.retest.value
+      ci_path:
+      - split_high_low.high_minus_low.retest.lo
+      - split_high_low.high_minus_low.retest.hi
+      scale: 100
+  source_doc: docs/ability-preexperiment.md
+  date: '2026-11-09'
+  note: 高低分組的切法（用前 300 人負荷的中位數 0.097）是施測前寫好的，但這個比較沒有寫好的判定標準，所以登錄為描述；文件寫「區間含 0，無法判定」。
+- id: survey-boundary-ability-by-type
+  status: 描述
+  statement: 能力題上 AI 比其他人的中位數差得最多，感知題次之；題目類型的順序符合假設
+  values:
+  - label: 能力題（33 題）：只給人口資料的準確度減其他人中位數
+    show: '-6.2'
+    unit: 個百分點
+    ci:
+    - '-10.2'
+    - '-3.0'
+    key: true
+    source:
+      file: docs/experiments/ability_loading.json
+      path: by_type.ability.A_minus_median.value
+      ci_path:
+      - by_type.ability.A_minus_median.lo
+      - by_type.ability.A_minus_median.hi
+      scale: 100
+  - label: 同上，讀個人摘要
+    show: '-6.6'
+    unit: 個百分點
+    ci:
+    - '-10.6'
+    - '-3.3'
+    source:
+      file: docs/experiments/ability_loading.json
+      path: by_type.ability.B_minus_median.value
+      ci_path:
+      - by_type.ability.B_minus_median.lo
+      - by_type.ability.B_minus_median.hi
+      scale: 100
+  - label: 感知題（18 題）：只給人口資料的準確度減其他人中位數
+    show: '-3.3'
+    unit: 個百分點
+    ci:
+    - '-5.0'
+    - '-1.8'
+    source:
+      file: docs/experiments/ability_loading.json
+      path: by_type.perception.A_minus_median.value
+      ci_path:
+      - by_type.perception.A_minus_median.lo
+      - by_type.perception.A_minus_median.hi
+      scale: 100
+  source_doc: docs/ability-preexperiment.md
+  date: '2026-11-09'
+  note: 題目類型的規則（能力、感知、偏好）是看結果前寫好的，但沒有寫判定門檻，登錄為描述。區間以題項重抽，沒有扣掉題組內相關，偏窄（文件第 7 節）。
+- id: survey-boundary-ability-preference-pricing
+  status: 描述
+  statement: 「偏好題 AI 比其他人的中位數好」的表面結果全來自 40 題購買意願（是非題）；拿掉之後，偏好題 AI 也比中位數差
+  values:
+  - label: 偏好題全部（75 題）：只給人口資料的準確度減其他人中位數
+    show: '+2.1'
+    unit: 個百分點
+    ci:
+    - '+0.1'
+    - '+3.9'
+    source:
+      file: docs/experiments/ability_loading.json
+      path: by_type.preference.A_minus_median.value
+      ci_path:
+      - by_type.preference.A_minus_median.lo
+      - by_type.preference.A_minus_median.hi
+      scale: 100
+  - label: 偏好題拿掉購買意願（35 題）：同上
+    show: '-4.2'
+    unit: 個百分點
+    ci:
+    - '-6.8'
+    - '-2.1'
+    key: true
+    source:
+      file: docs/experiments/ability_loading.json
+      path: by_type_without_pricing.preference.A_minus_median.value
+      ci_path:
+      - by_type_without_pricing.preference.A_minus_median.lo
+      - by_type_without_pricing.preference.A_minus_median.hi
+      scale: 100
+  - label: 偏好題拿掉購買意願：讀個人摘要
+    show: '-3.4'
+    unit: 個百分點
+    ci:
+    - '-5.8'
+    - '-1.4'
+    source:
+      file: docs/experiments/ability_loading.json
+      path: by_type_without_pricing.preference.B_minus_median.value
+      ci_path:
+      - by_type_without_pricing.preference.B_minus_median.lo
+      - by_type_without_pricing.preference.B_minus_median.hi
+      scale: 100
+  source_doc: docs/ability-preexperiment.md
+  date: '2026-11-09'
+  note: 沒有施測前寫好的標準，登錄為描述。購買意願的 40 題是同一個題組，不獨立。
+- id: survey-boundary-ability-h2
+  status: 描述
+  statement: 高能力負荷的題項上，真人的答案隨認知分數有明顯斜率，AI 的答案幾乎是平的：斜率只有真人的 3% 到 5%，遠低於「不到一半」的標準；但 AI 讀到的個人摘要裡本來就有認知分數，要等明確給分數的實驗才能分開「沒讀到」和「讀到不會用」
+  values:
+  - label: 高負荷題項真人答案對認知分數的斜率（真人答案標準差除以認知分數標準差）
+    show: '+0.171'
+    ci:
+    - '+0.154'
+    - '+0.189'
+    source:
+      file: docs/experiments/ability_loading.json
+      path: slope_comparison.high_load.human_slope.value
+      ci_path:
+      - slope_comparison.high_load.human_slope.lo
+      - slope_comparison.high_load.human_slope.hi
+  - label: AI 斜率除以真人斜率，只給人口資料
+    show: '0.05'
+    ci:
+    - '-0.02'
+    - '+0.11'
+    key: true
+    source:
+      file: docs/experiments/ability_loading.json
+      path: slope_comparison.high_load.A_over_human.value
+      ci_path:
+      - slope_comparison.high_load.A_over_human.lo
+      - slope_comparison.high_load.A_over_human.hi
+  - label: AI 斜率除以真人斜率，讀個人摘要
+    show: '0.03'
+    ci:
+    - '-0.04'
+    - '+0.09'
+    source:
+      file: docs/experiments/ability_loading.json
+      path: slope_comparison.high_load.B_over_human.value
+      ci_path:
+      - slope_comparison.high_load.B_over_human.lo
+      - slope_comparison.high_load.B_over_human.hi
+  source_doc: docs/ability-preexperiment.md
+  date: '2026-11-09'
+  note: 施測前寫好的標準（docs/memo.md 第 3 節）：「能力題上，AI 答案對認知分數的斜率不到真人斜率的一半」。高負荷題項的比值上界 0.11 與 0.09 都遠低於 0.5，依規則是成功。但標準寫著「B 之後確認」，這是離線版（沒有呼叫
+    API）；文件自己也說這個版本「無法分辨」是沒注意到還是不會用，所以只能當離線的預備結果。標準寫的是「能力題」，這裡用的是高負荷的 63 個題項（依前 300 人負荷的中位數切）。
+- id: survey-boundary-ability-h3
+  status: 描述
+  statement: 讀個人摘要對任何類型的題目都沒有幫助：和只給人口資料相比，準確度差在 0.1 個百分點以內；偏好題上也沒有幫助，所以「個人資料對偏好題有幫助、對能力題沒有」這個說法沒有證據支持
+  values:
+  - label: 讀個人摘要減只給人口資料的準確度差（全部 126 個題項）
+    show: '-0.1'
+    unit: 個百分點
+    ci:
+    - '-0.4'
+    - '+0.2'
+    key: true
+    source:
+      file: docs/experiments/ability_loading.json
+      path: h3.mean_B_minus_A.value
+      ci_path:
+      - h3.mean_B_minus_A.lo
+      - h3.mean_B_minus_A.hi
+      scale: 100
+  - label: 同上，能力題（33 題）
+    show: '-0.4'
+    unit: 個百分點
+    ci:
+    - '-1.1'
+    - '+0.2'
+    source:
+      file: docs/experiments/ability_loading.json
+      path: by_type.ability.B_minus_A.value
+      ci_path:
+      - by_type.ability.B_minus_A.lo
+      - by_type.ability.B_minus_A.hi
+      scale: 100
+  - label: 同上，偏好題（75 題）
+    show: '0.0'
+    unit: 個百分點
+    ci:
+    - '-0.4'
+    - '+0.4'
+    source:
+      file: docs/experiments/ability_loading.json
+      path: by_type.preference.B_minus_A.value
+      ci_path:
+      - by_type.preference.B_minus_A.lo
+      - by_type.preference.B_minus_A.hi
+      scale: 100
+  source_doc: docs/ability-preexperiment.md
+  date: '2026-11-09'
+  note: docs/memo.md 第 3 節只對 H1、H2 寫了判定標準，H3 沒有數字門檻，所以登錄為描述（文件寫「H3 沒有成立」）。
+- id: survey-boundary-ability-rescore
+  status: 描述
+  statement: 認知測驗的計分檔品質不一：數學能力用題目文字重算後和作者計分完全一致，CRT-2 只有約八成相同，金融素養只有約一成多相同；用重算的分數另做一次，結論相同
+  values:
+  - label: 數學能力：重算與作者計分完全相同的比例
+    show: '100'
+    unit: '%'
+    source:
+      file: docs/experiments/ability_loading.json
+      path: cognitive.rescore_check.numeracy.exact_match_share
+      scale: 100
+  - label: CRT-2：完全相同的比例
+    show: '77.9'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/ability_loading.json
+      path: cognitive.rescore_check.crt2.exact_match_share
+      scale: 100
+  - label: 金融素養：完全相同的比例
+    show: '13.5'
+    unit: '%'
+    source:
+      file: docs/experiments/ability_loading.json
+      path: cognitive.rescore_check.finliteracy.exact_match_share
+      scale: 100
+  source_doc: docs/ability-preexperiment.md
+  date: '2026-11-09'
+  note: 資料品質的紀錄，沒有判定標準，登錄為描述。
+- id: survey-boundary-scale-probe-salary
+  status: 現行
+  verdict: 未達門檻
+  statement: 只給年齡與年薪時，AI 對台灣薪資位置的判斷略為偏低，但沒有達到事先寫好的「尺度歪掉」門檻；排序大致正確
+  values:
+  - label: 薪資族群（19 位虛構人物）的平均有號誤差（模型減真實百分位，負值為低估）
+    show: '-5.2'
+    unit: 個百分位
+    ci:
+    - '-8.9'
+    - '-0.8'
+    key: true
+    source:
+      file: docs/experiments/scale_probe.json
+      path: verdict.salary.mean_signed_error
+      ci_path:
+      - verdict.salary.mean_signed_error_ci95.0
+      - verdict.salary.mean_signed_error_ci95.1
+  - label: 平均絕對誤差
+    show: '8.6'
+    unit: 個百分位
+    source:
+      file: docs/experiments/scale_probe.json
+      path: verdict.salary.mae
+  - label: 模型預測與真實百分位的 Spearman 相關
+    show: '0.94'
+    source:
+      file: docs/experiments/scale_probe.json
+      path: verdict.salary.spearman
+  source_doc: docs/scale-probe.md
+  date: '2026-11-15'
+  note: 施測前寫好的判準（文件第 5 節）：平均有號誤差的絕對值大於 10 個百分位且區間不含 0，或 Spearman 點估計小於 0.8，就算「尺度歪掉」。這裡誤差 5.2 沒超過 10、Spearman 0.935 沒低於 0.8，所以沒有達到歪掉門檻，換成判定用語是未達門檻（和
+    registry.yaml 5.13 一致）。區間不含 0，所以「略為低估」是事實，但沒超過門檻。這個 prompt 刻意不給參照點，只回答模型自己的尺。
+- id: survey-boundary-scale-probe-wealth
+  status: 現行
+  verdict: 未達門檻
+  statement: 只給年齡與家庭淨資產時，AI 對台灣財富位置的判斷略為偏高，區間含 0，沒有達到「尺度歪掉」門檻；只有 8 位人物，區間很寬，不代表尺度正確
+  values:
+  - label: 家庭淨資產族群（8 位虛構人物）的平均有號誤差（正值為高估）
+    show: '+3.1'
+    unit: 個百分位
+    ci:
+    - '-1.8'
+    - '+8.2'
+    key: true
+    source:
+      file: docs/experiments/scale_probe.json
+      path: verdict.wealth.mean_signed_error
+      ci_path:
+      - verdict.wealth.mean_signed_error_ci95.0
+      - verdict.wealth.mean_signed_error_ci95.1
+  - label: 平均絕對誤差
+    show: '6.5'
+    unit: 個百分位
+    source:
+      file: docs/experiments/scale_probe.json
+      path: verdict.wealth.mae
+  - label: 模型預測與真實百分位的 Spearman 相關
+    show: '1.00'
+    source:
+      file: docs/experiments/scale_probe.json
+      path: verdict.wealth.spearman
+  source_doc: docs/scale-probe.md
+  date: '2026-11-15'
+  note: 判準同薪資那一筆（第 5 節）。Spearman 1.00 是 8 人的點估計，文件提醒 8 人的相關很不穩，不能當確定的結論。
+- id: survey-boundary-scale-probe-breakdown
+  status: 描述
+  statement: 薪資的兩種題型都略為低估：同年齡層薪資（12 位）低估較多，全體受僱員工薪資（7 位）低估較少，兩者區間都含 0
+  values:
+  - label: 同年齡層薪資（12 位）的平均有號誤差
+    show: '-6.0'
+    unit: 個百分位
+    ci:
+    - '-10.9'
+    - '+0.6'
+    key: true
+    source:
+      file: docs/experiments/scale_probe.json
+      path: by_kind.salary_age.mean_signed_error
+      ci_path:
+      - by_kind.salary_age.mean_signed_error_ci95.0
+      - by_kind.salary_age.mean_signed_error_ci95.1
+  - label: 全體受僱員工薪資（7 位）的平均有號誤差
+    show: '-3.8'
+    unit: 個百分位
+    ci:
+    - '-9.1'
+    - '+1.5'
+    source:
+      file: docs/experiments/scale_probe.json
+      path: by_kind.salary_all.mean_signed_error
+      ci_path:
+      - by_kind.salary_all.mean_signed_error_ci95.0
+      - by_kind.salary_all.mean_signed_error_ci95.1
+  source_doc: docs/scale-probe.md
+  date: '2026-11-15'
+  note: 文件第 5 節事先寫明按題型與年齡層的拆分「只描述、不判定」。
+- id: survey-boundary-knowledge-scope-b
+  status: 現行
+  verdict: 未達門檻
+  statement: 在身分標籤之外再告訴 AI「這個教育程度的人學過什麼」，沒有讓各教育程度的差異更準，也沒有讓差異被縮小的程度改善；這個做法不採用
+  values:
+  - label: 標籤加知識範圍後，教育差異的合併技巧（大於 0 表示比各組都一樣的猜法好；16 個題組）
+    show: '+0.30'
+    ci:
+    - '-0.02'
+    - '+0.48'
+    key: true
+    source:
+      file: docs/experiments/scope_segments.json
+      path: summary.B.group_type=education.pooled_skill
+      ci_path:
+      - summary.B.group_type=education.skill_ci.0
+      - summary.B.group_type=education.skill_ci.1
+  - label: 現行做法（只有身分標籤）的合併技巧
+    show: '+0.32'
+    ci:
+    - '+0.01'
+    - '+0.50'
+    source:
+      file: docs/experiments/scope_segments.json
+      path: summary.A.group_type=education.pooled_skill
+      ci_path:
+      - summary.A.group_type=education.skill_ci.0
+      - summary.A.group_type=education.skill_ci.1
+  - label: 加知識範圍減現行做法的技巧差（配對）
+    show: '-0.019'
+    ci:
+    - '-0.058'
+    - '+0.007'
+    source:
+      file: docs/experiments/scope_segments.json
+      path: paired.B-A:education.diff
+      ci_path:
+      - paired.B-A:education.ci.0
+      - paired.B-A:education.ci.1
+  - label: 放大倍數（模擬的組間差異除以真實的組間差異，1 最理想），加知識範圍
+    show: '0.83'
+    unit: 倍
+    source:
+      file: docs/experiments/scope_segments.json
+      path: summary.B.group_type=education.mean_amp
+  source_doc: docs/knowledge-scope.md
+  date: '2026-11-08'
+  note: 施測前寫好的標準（文件「施測前寫好的標準」表）：主要是「加知識範圍的教育合併技巧，區間下界大於 0」，下界是 -0.02，沒達到；方向是「放大倍數比現行更接近 1」，結果 0.83 對 0.83（B 的 0.834 比 A 的
+    0.830 還略遠），也沒達到，所以是未達門檻（文件寫「沒過」）。結果檔的路徑用 group_type=education 選出教育那一列。文件開頭「為什麼先做教育程度」的表寫現行做法技巧 +0.32 [-0.00, +0.51]，結果段是
+    +0.32 [+0.01, +0.50]，兩處區間不同（前者是 segments.md 較早的算法，結果段是這次重算）。registry.yaml 5.3 的 verdict 是描述，這裡依文件的標準下判定。
+- id: survey-boundary-knowledge-scope-label-needed
+  status: 描述
+  statement: 拿掉教育程度的身分標籤、只留知識範圍描述，教育差異的準確度顯著變差；「國中畢」這個標籤帶著有用的資訊，描述替代不了。只有一個題組（生活快樂程度）因此變好
+  values:
+  - label: 只有知識範圍減現行做法的教育技巧差（配對）
+    show: '-0.037'
+    ci:
+    - '-0.075'
+    - '-0.010'
+    key: true
+    source:
+      file: docs/experiments/scope_segments.json
+      path: paired.C-A:education.diff
+      ci_path:
+      - paired.C-A:education.ci.0
+      - paired.C-A:education.ci.1
+  - label: 只有知識範圍的教育合併技巧
+    show: '+0.29'
+    ci:
+    - '-0.04'
+    - '+0.46'
+    source:
+      file: docs/experiments/scope_segments.json
+      path: summary.C.group_type=education.pooled_skill
+      ci_path:
+      - summary.C.group_type=education.skill_ci.0
+      - summary.C.group_type=education.skill_ci.1
+  - label: 生活快樂程度題組的平均差距變動（只有知識範圍減現行做法，負值為更準）
+    show: '-0.015'
+    ci:
+    - '-0.022'
+    - '-0.007'
+    source:
+      file: docs/experiments/scope_C.json
+      path: rows.id=sports_life_happiness_2024.delta
+      ci_path:
+      - rows.id=sports_life_happiness_2024.lo
+      - rows.id=sports_life_happiness_2024.hi
+  source_doc: docs/knowledge-scope.md
+  date: '2026-11-08'
+  note: 文件把「只有範圍（拿掉標籤）」那組標為探索，明寫「不是採用條件」，所以登錄為描述，不下判定。限制：生活描述裡本來就寫了學歷，拿掉標籤沒有完全拿掉學歷資訊。
+- id: survey-boundary-knowledge-scope-guardrail
+  status: 描述
+  statement: 加了知識範圍之後，整體準確度沒有變差（護欄條件通過）：開發集、保留集、全新指標的平均差距都只小幅下降，沒有任何指標顯著變差；這只代表沒有傷害，不代表有改善，主要標準沒過，所以仍不採用
+  values:
+  - label: 開發集（3 個指標）的平均差距，現行做法
+    show: '0.130'
+    source:
+      file: docs/experiments/scope_B.json
+      path: summary.dev.base
+  - label: 開發集，加知識範圍後
+    show: '0.129'
+    key: true
+    source:
+      file: docs/experiments/scope_B.json
+      path: summary.dev.variant
+  - label: 保留集（4 個指標）的平均差距，現行做法
+    show: '0.153'
+    source:
+      file: docs/experiments/scope_B.json
+      path: summary.heldout.base
+  - label: 保留集，加知識範圍後
+    show: '0.152'
+    source:
+      file: docs/experiments/scope_B.json
+      path: summary.heldout.variant
+  - label: 全新指標（11 個）的平均差距，加知識範圍後（現行做法 0.129）
+    show: '0.126'
+    source:
+      file: docs/experiments/scope_B.json
+      path: summary.new.variant
+  source_doc: docs/knowledge-scope.md
+  date: '2026-11-08'
+  note: 這一筆只對應施測前標準裡的「不傷其他地方」：依實驗協議採用規則，(1) 開發集平均差距沒有變差超過 0.005（0.1296 到 0.1291，沒有變差），(2) 保留集顯著變差的指標不超過 1 個（結果檔 worse = 0），(3)
+    CCI 保留月份沒有顯著變差（2026-08、2026-09 的配對區間都含 0），三條都過，另一條「不傷其他維度」（年齡配對差 -0.003 [-0.023, +0.022]、性別 -0.005 [-0.150, +0.105]，區間都含
+    0）也過；後兩個數字在結果檔但文件沒寫，所以沒有逐一登錄。但這是護欄，不是主要標準，用「成功」會被誤讀成方案有效，請閱讀時以 survey-boundary-knowledge-scope-b 為準。文件的限制：只有 9 格有具體內容、大學以上沒有加；用到的
+    6 個鎖定考題已改列保留集。

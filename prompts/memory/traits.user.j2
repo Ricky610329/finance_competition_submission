@@ -1,0 +1,13 @@
+---
+version: 1
+description: 單一人格的特質推估輸入
+variables: [persona, narrative, card]
+---
+這位居民：
+- {{ persona.sex }}性，{{ persona.age }} 歲，住在{{ persona.county }}
+- 婚姻狀況：{{ persona.marital }}；教育程度：{{ persona.education }}；勞動狀態：{{ persona.labor_status }}
+
+{{ narrative.narrative }}
+{% for label, text in card %}
+- {{ label }}：{{ text }}
+{% endfor %}

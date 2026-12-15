@@ -1,0 +1,44 @@
+# 情境：信用卡回饋方案的三選一（現金回饋 vs 指定通路高回饋 vs 哩程）。沒有真實的選擇比例，只有方向性的外部對照。
+# 因子：cash_bp＝現金回饋卡的一般消費回饋率（基點，100 基點＝1%）；layout＝三張卡的列示順序（抗位置偏誤，也當作偏誤檢查）。
+# 指定通路卡與哩程卡的條件固定，所以「現金回饋卡被選的比例」會隨回饋率改變，其他兩張卡的比例是被搶走或讓出的部分。
+# 設計假設（沒有官方來源，施測前要和永豐的卡片部門確認是否貼近實際商品）：
+#   指定通路 5%、其他 0.5%、每月上限 300 元；哩程每 30 元 1 哩。見 docs/scenarios/applications.md。
+id: card_rebate_choice
+prefix: sc_cardreb
+title: 信用卡回饋方案的三選一
+domain: economy
+survey:
+  mode: web
+  population: 20 到 65 歲台灣民眾（可申辦信用卡的成年人）
+  age_min: 20
+  age_max: 65
+  period: 2026-11
+factors:
+  cash_bp: [50, 100, 150, 200, 300]  # 現金回饋卡的一般消費回饋率（基點）：0.5%、1%、1.5%、2%、3%
+  layout: [cash_first, cash_last]  # 現金回饋卡列在最前面，或最後面
+questions:
+  - key: existing
+    text: 請問您目前最常使用的信用卡，主要的回饋方式是哪一種？
+    options: [現金回饋, 紅利點數, 哩程, 指定通路高回饋, 其他或不確定, 沒有信用卡]
+  - key: choice
+    text: >-
+      假設您正在考慮申辦一張新的信用卡。有三家銀行各推出一張卡，三張卡都是首年免年費、次年起刷卡達一定次數即可免年費，申辦條件與其他服務也大致相同，只有回饋方式不同。
+      {% set cash = "「現金回饋卡」：國內外一般消費一律回饋 " ~ ("%g"|format(cash_bp / 100)) ~ "% 現金，沒有通路限制，次月自動折抵帳單" %}
+      {% set channel = "「指定通路高回饋卡」：在超商、電商平台、外送平台等指定通路消費回饋 5%，其他消費回饋 0.5%，每月回饋上限 300 元" %}
+      {% set mile = "「哩程卡」：一般消費每 30 元累積 1 哩，沒有通路限制，哩程可兌換航空公司機票" %}
+      {% set offers = [cash, channel, mile] if layout == "cash_first" else [mile, channel, cash] %}
+      {% for o in offers %}（{{ loop.index }}）{{ o }}{{ "；" if not loop.last else "。" }}{% endfor %}
+      如果只能選一張申辦，您會怎麼做？
+    options: [現金回饋卡, 指定通路高回饋卡, 哩程卡, 三張都不會申辦]
+analysis:
+  question: choice
+  accept: [現金回饋卡]  # 接受度＝選現金回饋卡的機率
+  curve: cash_bp  # 橫軸因子
+  contrast: layout  # 配對比較的因子：第二個水準 − 第一個水準（列示順序的偏誤檢查）
+  labels: {cash_first: 現金回饋卡列在最前, cash_last: 現金回饋卡列在最後}
+  holding_question: existing
+  holding_option: 現金回饋
+  # 以下是 run_scenario.py 目前會忽略的鍵（見 docs/scenarios/applications.md 的「需要的程式改動」）
+  curve_label: 現金回饋卡的一般消費回饋率（基點，100＝1%）
+  holding_label: 目前最常用現金回饋卡
+  show_options: [現金回饋卡, 指定通路高回饋卡, 哩程卡, 三張都不會申辦]  # 輸出所有選項的比例，不只是 accept

@@ -1,0 +1,24 @@
+{
+  "_說明": "FAR-Trans 原始檔的 sha256（2026-11-17 下載）。scripts/experiments/far_panel.py 的 load_raw 讀預設位置時會核對；資料來源與下載方式見 docs/far-trans-data.md。",
+  "source": "https://doi.org/10.5525/gla.researchdata.1658",
+  "license": "CC BY 4.0",
+  "downloaded": "2026-11-17",
+  "archive": {
+    "FAR-Trans.zip": "d0d6cfe027732bab45fdcf9af80eff4fefddc789aedae9bdce0d3d6cfd05cfb6"
+  },
+  "files": {
+    "asset_information.csv": "33f9897b14087068fba53a0bc9e24a0031b096bd3ad3e977e534153f29b7a590",
+    "close_prices.csv": "6ba1fe8390b31dfb3ab4e3e824910f9e8da4684cb6074cdb82eb6422a323656d",
+    "customer_information.csv": "c4ad52ebca90e32bf3df5eb64f362b7a3437b77d978b22627cc46927fe7064af",
+    "limit_prices.csv": "b5a9bc304e2a4a31f5e3d0959b22c5c6135b69f13ce6f92123fc7e1e92600c8f",
+    "markets.csv": "009d5764b5eb59e979d8c22954482cf7bb8ed5fdb3382a6fb03f3c6cd1316960",
+    "questionnaires.csv": "f4a902f7ac344f70708433a40d33163972da1652d6f91a42e3e280b17eedcea0",
+    "transactions.csv": "358871fa1311a802799df86e56c3d633513566965b01412d058e0f8fbe6cd54b"
+  },
+  "holdouts": {
+    "_說明": "由完整面板（data/curated/far_trans/panel.parquet）的群算出的保留群指紋：排序後的群編號用逗號串起來取 sha256。far_horizon.phase1_holdout／double_holdout 在完整面板上會核對，不符就停（面板或 numpy 的抽樣改了，最後驗收的客戶就換了）。",
+    "panel_clusters": 25035,
+    "phase1_holdout_sha256": "f90810702d682831c738fe7b6165213ad863e252da8d762b4a3498723d9d91e9",
+    "dh_sha256": "38a4243e706a2123b3d4edb85a3d0afc44ddf2c56e32febf3646bdf869e4c627"
+  }
+}

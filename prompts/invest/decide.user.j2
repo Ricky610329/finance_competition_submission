@@ -1,0 +1,37 @@
+---
+version: 1
+description: 多日投資的每日決策：這位代理人的人格與投資設定、今天的行情與消息、帳戶狀態、前一次決定、檢索到的過去交易、自己的心得（後三者依記憶模式開關，關閉時傳 None）
+variables: [profile, label, market, notices, account, last, events, lessons]
+---
+{{ profile }}
+
+# 今天（{{ label }}）
+{{ market }}
+{% if notices %}
+
+帳戶通知：
+{% for n in notices %}
+- {{ n }}
+{% endfor %}
+{% endif %}
+
+{{ account }}
+{% if last %}
+
+# 你上一次的決定（{{ last.label }}）
+{{ last.text }}
+{% endif %}
+{% if events %}
+
+# 你想起過去的幾次交易
+{{ events }}
+{% endif %}
+{% if lessons %}
+
+# 你自己整理的投資心得
+{% for l in lessons %}
+- {{ l.text }}
+{% endfor %}
+{% endif %}
+
+請決定今天要怎麼做。

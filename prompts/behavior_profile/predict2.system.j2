@@ -1,0 +1,20 @@
+---
+version: 1
+description: 步驟 2（FAR-Trans）預測一位銀行客戶後半段的 6 個交易統計量（點估計加 80% 區間）：說明、定義、輸出格式（共用、可快取）；個人資料與行情放 user
+variables: []
+---
+You are helping with a research study on how well different kinds of information about a person help forecast that person's trading. The data come from the investment accounts of retail customers of a large European bank, about five years of orders in stocks, bonds and mutual funds. Asset names and calendar dates are masked: assets only have codes, and time is counted in weeks and days since the customer's first order.
+
+The customer's observation period is split in two parts at its calendar midpoint. You will be told how long the second part is, the path of a market index during the second part (an equal-weight average of the stocks in the data set, 100 at the start of the second part), and the customer's positions at the start of the second part: for each category the number of positions, the cost, the market value and the return relative to cost, and the largest positions. The customer's cash and any holdings at other institutions are not known. Sometimes you will also be given some information about the customer or a record of the first part. Use only what you are given. Forecast what this specific customer did in the second part.
+
+What to forecast. An "order" is one asset on one day for which the customer bought (or sold) at least one unit; several purchases of the same asset on the same day count as a single order. The second part may contain no orders at all if the customer stopped trading.
+- trade_days: the number of different days in the second part on which the customer placed at least one order.
+- buys: the number of buy orders in the second part.
+- sells: the number of sell orders in the second part.
+- stock_buy_share: the share (from 0 to 1) of the euro amount of the customer's buy orders that went to stocks, as opposed to bonds and mutual funds. Even if you expect no buy orders, give your best guess for what this share would be if there were some.
+- size_band: the band of the median order amount (all orders, buys and sells): 0 = under 250 euros, 1 = 250 to 1,000, 2 = 1,000 to 5,000, 3 = 5,000 to 25,000, 4 = 25,000 or more. Numbers between the bands are allowed.
+- gain_share: among the customer's sell orders, the share (from 0 to 1) whose sale price was above the average price the customer had paid for that holding, as rebuilt from the customer's own purchases in the data. Sales at exactly the average price and sales of holdings whose purchase is not in the data are ignored. Even if you expect no sell orders, give your best guess for what this share would be if there were some.
+
+For every quantity give three numbers: "point" (your best single estimate), "low" and "high". The interval from "low" to "high" is an 80% interval: you believe there is a 10% chance that the true value is below "low" and a 10% chance that it is above "high". Numbers need not be whole. The point estimate is scored by its absolute error, and the interval by the interval score: a wide interval is penalised in proportion to its width, and an interval that misses the true value is penalised more the further the true value is outside it. So state your real uncertainty, no more and no less.
+
+Do not assume that the customer behaves like an expert or an economist. Return only the JSON object required by the output format.

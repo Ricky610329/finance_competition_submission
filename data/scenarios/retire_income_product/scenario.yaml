@@ -1,0 +1,41 @@
+# 情境：用 100 萬元準備退休後的每月固定收入，在定存、月配息 ETF、年金保險之間三選一。重點看不同年齡層的選擇。
+# 因子：annuity_monthly＝年金保險從 65 歲起每月領的金額（元）；etf_yield＝月配息 ETF 的預估年配息率（%）。
+# 定存利率取自臺灣銀行牌告（2026-11-08 一年期固定 1.700%）。年金給付金額與 ETF 配息率是設計假設，見 docs/scenarios/applications.md。
+# 客群拆分：run_scenario.py 的 segment_of 已有年齡（20-34、35-49、50-64、65-70）。
+id: retire_income_product
+prefix: sc_retire
+title: 退休每月固定收入商品的三選一
+domain: savings
+survey:
+  mode: web
+  population: 25 到 70 歲台灣民眾
+  age_min: 25
+  age_max: 70
+  period: 2026-11
+factors:
+  annuity_monthly: [3000, 4000, 5000, 6000]  # 年金保險每月領的金額（元）
+  etf_yield: [5, 8]  # 月配息 ETF 的預估年配息率（%）
+questions:
+  - key: existing
+    text: 請問您目前有沒有投資 ETF（包含定期定額買進）？
+    options: [有, 沒有, 不確定]
+  - key: choice
+    text: >-
+      假設您有一筆 100 萬元的閒置資金，打算用來讓自己退休後每個月多一筆固定收入。您考慮下面三種做法。
+      （1）「定期存款」：存一年期定存，年利率 1.7%（固定），本金不會虧損，每月可領利息約 1,400 元。
+      （2）「月配息 ETF」：買進追蹤高股息股票的 ETF，預估年配息率約 {{ etf_yield }}%，平均每月約配息 {{ "{:,}".format((1000000 * etf_yield / 100 / 12) | round(-2) | int) }} 元；配息金額每月不同、沒有保證，ETF 價格也會漲跌，本金可能虧損。
+      （3）「年金保險」：一次繳 100 萬元，從 65 歲起每月領 {{ "{:,}".format(annuity_monthly) }} 元，領到過世為止（已滿 65 歲者從現在開始領）；中途解約可能拿回比 100 萬元少的錢。
+      請問您會選哪一種？
+    options: [定期存款, 月配息 ETF, 年金保險, 三種都不選]
+analysis:
+  question: choice
+  accept: [年金保險]  # 接受度＝選年金保險的機率（另外的選項比例見 show_options）
+  curve: annuity_monthly
+  contrast: etf_yield  # 第二個水準（8%）− 第一個水準（5%）
+  labels: {5: ETF 預估配息率 5%, 8: ETF 預估配息率 8%}
+  holding_question: existing
+  holding_option: 有
+  # 以下是 run_scenario.py 目前會忽略的鍵
+  curve_label: 年金保險每月給付金額（元）
+  holding_label: 目前有投資 ETF
+  show_options: [定期存款, 月配息 ETF, 年金保險, 三種都不選]

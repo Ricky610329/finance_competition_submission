@@ -1,0 +1,4659 @@
+{
+  "attention_rho": {
+    "investing": 0.4
+  },
+  "cells": {
+    "20-24 歲|女|國中以下|沒有工作|未婚": {
+      "caregiving": 0.12,
+      "consumer_debt": 0.12,
+      "home_owner": 0.685,
+      "income": [
+        0.865,
+        0.09,
+        0.03,
+        0.01,
+        0.005
+      ],
+      "investing": 0.025,
+      "minor_children": 0.035,
+      "mortgage": 0.02,
+      "vehicle": 0.575
+    },
+    "20-24 歲|女|大專以上|有工作|未婚": {
+      "caregiving": 0.08,
+      "consumer_debt": 0.435,
+      "home_owner": 0.65,
+      "income": [
+        0.02,
+        0.475,
+        0.37,
+        0.11,
+        0.025
+      ],
+      "investing": 0.375,
+      "minor_children": 0.0,
+      "mortgage": 0.03,
+      "vehicle": 0.75
+    },
+    "20-24 歲|女|大專以上|沒有工作|未婚": {
+      "caregiving": 0.08,
+      "consumer_debt": 0.325,
+      "home_owner": 0.75,
+      "income": [
+        0.7,
+        0.25,
+        0.03,
+        0.015,
+        0.005
+      ],
+      "investing": 0.115,
+      "minor_children": 0.0,
+      "mortgage": 0.03,
+      "vehicle": 0.71
+    },
+    "20-24 歲|女|高中職|有工作|有偶": {
+      "caregiving": 0.135,
+      "consumer_debt": 0.45,
+      "home_owner": 0.375,
+      "income": [
+        0.02,
+        0.515,
+        0.355,
+        0.09,
+        0.02
+      ],
+      "investing": 0.15,
+      "minor_children": 0.375,
+      "mortgage": 0.08,
+      "vehicle": 0.825
+    },
+    "20-24 歲|女|高中職|有工作|未婚": {
+      "caregiving": 0.09,
+      "consumer_debt": 0.3,
+      "home_owner": 0.735,
+      "income": [
+        0.02,
+        0.575,
+        0.315,
+        0.07,
+        0.02
+      ],
+      "investing": 0.225,
+      "minor_children": 0.015,
+      "mortgage": 0.04,
+      "vehicle": 0.8
+    },
+    "20-24 歲|女|高中職|沒有工作|未婚": {
+      "caregiving": 0.1,
+      "consumer_debt": 0.25,
+      "home_owner": 0.775,
+      "income": [
+        0.75,
+        0.2,
+        0.035,
+        0.015,
+        0.0
+      ],
+      "investing": 0.08,
+      "minor_children": 0.01,
+      "mortgage": 0.025,
+      "vehicle": 0.775
+    },
+    "20-24 歲|男|國中以下|有工作|未婚": {
+      "caregiving": 0.065,
+      "consumer_debt": 0.325,
+      "home_owner": 0.55,
+      "income": [
+        0.015,
+        0.525,
+        0.35,
+        0.085,
+        0.025
+      ],
+      "investing": 0.1,
+      "minor_children": 0.015,
+      "mortgage": 0.025,
+      "vehicle": 0.85
+    },
+    "20-24 歲|男|國中以下|沒有工作|未婚": {
+      "caregiving": 0.08,
+      "consumer_debt": 0.25,
+      "home_owner": 0.65,
+      "income": [
+        0.85,
+        0.11,
+        0.03,
+        0.01,
+        0.0
+      ],
+      "investing": 0.045,
+      "minor_children": 0.025,
+      "mortgage": 0.035,
+      "vehicle": 0.76
+    },
+    "20-24 歲|男|大專以上|有工作|未婚": {
+      "caregiving": 0.065,
+      "consumer_debt": 0.4,
+      "home_owner": 0.685,
+      "income": [
+        0.02,
+        0.5,
+        0.345,
+        0.11,
+        0.025
+      ],
+      "investing": 0.425,
+      "minor_children": 0.0,
+      "mortgage": 0.05,
+      "vehicle": 0.825
+    },
+    "20-24 歲|男|大專以上|沒有工作|未婚": {
+      "caregiving": 0.055,
+      "consumer_debt": 0.3,
+      "home_owner": 0.65,
+      "income": [
+        0.825,
+        0.14,
+        0.02,
+        0.01,
+        0.005
+      ],
+      "investing": 0.175,
+      "minor_children": 0.005,
+      "mortgage": 0.025,
+      "vehicle": 0.71
+    },
+    "20-24 歲|男|高中職|有工作|未婚": {
+      "caregiving": 0.05,
+      "consumer_debt": 0.275,
+      "home_owner": 0.775,
+      "income": [
+        0.015,
+        0.425,
+        0.425,
+        0.115,
+        0.02
+      ],
+      "investing": 0.3,
+      "minor_children": 0.005,
+      "mortgage": 0.035,
+      "vehicle": 0.835
+    },
+    "20-24 歲|男|高中職|沒有工作|未婚": {
+      "caregiving": 0.085,
+      "consumer_debt": 0.21,
+      "home_owner": 0.725,
+      "income": [
+        0.725,
+        0.205,
+        0.045,
+        0.015,
+        0.01
+      ],
+      "investing": 0.09,
+      "minor_children": 0.005,
+      "mortgage": 0.03,
+      "vehicle": 0.85
+    },
+    "25-29 歲|女|國中以下|有工作|有偶": {
+      "caregiving": 0.275,
+      "consumer_debt": 0.475,
+      "home_owner": 0.5,
+      "income": [
+        0.015,
+        0.515,
+        0.345,
+        0.1,
+        0.025
+      ],
+      "investing": 0.12,
+      "minor_children": 0.615,
+      "mortgage": 0.225,
+      "vehicle": 0.85
+    },
+    "25-29 歲|女|國中以下|有工作|離婚或喪偶": {
+      "caregiving": 0.225,
+      "consumer_debt": 0.525,
+      "home_owner": 0.425,
+      "income": [
+        0.035,
+        0.475,
+        0.365,
+        0.105,
+        0.02
+      ],
+      "investing": 0.08,
+      "minor_children": 0.575,
+      "mortgage": 0.08,
+      "vehicle": 0.725
+    },
+    "25-29 歲|女|大專以上|有工作|有偶": {
+      "caregiving": 0.175,
+      "consumer_debt": 0.45,
+      "home_owner": 0.35,
+      "income": [
+        0.015,
+        0.29,
+        0.435,
+        0.205,
+        0.055
+      ],
+      "investing": 0.425,
+      "minor_children": 0.375,
+      "mortgage": 0.235,
+      "vehicle": 0.825
+    },
+    "25-29 歲|女|大專以上|有工作|未婚": {
+      "caregiving": 0.08,
+      "consumer_debt": 0.4,
+      "home_owner": 0.6,
+      "income": [
+        0.015,
+        0.275,
+        0.435,
+        0.21,
+        0.065
+      ],
+      "investing": 0.375,
+      "minor_children": 0.01,
+      "mortgage": 0.11,
+      "vehicle": 0.75
+    },
+    "25-29 歲|女|大專以上|有工作|離婚或喪偶": {
+      "caregiving": 0.135,
+      "consumer_debt": 0.475,
+      "home_owner": 0.425,
+      "income": [
+        0.02,
+        0.325,
+        0.4,
+        0.195,
+        0.06
+      ],
+      "investing": 0.275,
+      "minor_children": 0.35,
+      "mortgage": 0.125,
+      "vehicle": 0.625
+    },
+    "25-29 歲|女|大專以上|沒有工作|未婚": {
+      "caregiving": 0.09,
+      "consumer_debt": 0.325,
+      "home_owner": 0.625,
+      "income": [
+        0.71,
+        0.225,
+        0.045,
+        0.015,
+        0.005
+      ],
+      "investing": 0.13,
+      "minor_children": 0.01,
+      "mortgage": 0.04,
+      "vehicle": 0.7
+    },
+    "25-29 歲|女|高中職|有工作|有偶": {
+      "caregiving": 0.185,
+      "consumer_debt": 0.55,
+      "home_owner": 0.425,
+      "income": [
+        0.025,
+        0.45,
+        0.365,
+        0.125,
+        0.035
+      ],
+      "investing": 0.325,
+      "minor_children": 0.425,
+      "mortgage": 0.275,
+      "vehicle": 0.825
+    },
+    "25-29 歲|女|高中職|有工作|未婚": {
+      "caregiving": 0.11,
+      "consumer_debt": 0.4,
+      "home_owner": 0.675,
+      "income": [
+        0.015,
+        0.4,
+        0.425,
+        0.135,
+        0.025
+      ],
+      "investing": 0.325,
+      "minor_children": 0.02,
+      "mortgage": 0.1,
+      "vehicle": 0.825
+    },
+    "25-29 歲|女|高中職|沒有工作|未婚": {
+      "caregiving": 0.15,
+      "consumer_debt": 0.25,
+      "home_owner": 0.625,
+      "income": [
+        0.775,
+        0.16,
+        0.04,
+        0.02,
+        0.005
+      ],
+      "investing": 0.075,
+      "minor_children": 0.02,
+      "mortgage": 0.03,
+      "vehicle": 0.675
+    },
+    "25-29 歲|男|國中以下|有工作|有偶": {
+      "caregiving": 0.22,
+      "consumer_debt": 0.555,
+      "home_owner": 0.515,
+      "income": [
+        0.01,
+        0.215,
+        0.485,
+        0.23,
+        0.06
+      ],
+      "investing": 0.11,
+      "minor_children": 0.48,
+      "mortgage": 0.195,
+      "vehicle": 0.88
+    },
+    "25-29 歲|男|國中以下|有工作|未婚": {
+      "caregiving": 0.09,
+      "consumer_debt": 0.35,
+      "home_owner": 0.525,
+      "income": [
+        0.01,
+        0.395,
+        0.4,
+        0.16,
+        0.035
+      ],
+      "investing": 0.12,
+      "minor_children": 0.03,
+      "mortgage": 0.08,
+      "vehicle": 0.89
+    },
+    "25-29 歲|男|大專以上|有工作|有偶": {
+      "caregiving": 0.15,
+      "consumer_debt": 0.475,
+      "home_owner": 0.475,
+      "income": [
+        0.01,
+        0.305,
+        0.365,
+        0.235,
+        0.085
+      ],
+      "investing": 0.425,
+      "minor_children": 0.375,
+      "mortgage": 0.315,
+      "vehicle": 0.85
+    },
+    "25-29 歲|男|大專以上|有工作|未婚": {
+      "caregiving": 0.06,
+      "consumer_debt": 0.435,
+      "home_owner": 0.575,
+      "income": [
+        0.005,
+        0.235,
+        0.425,
+        0.255,
+        0.08
+      ],
+      "investing": 0.475,
+      "minor_children": 0.01,
+      "mortgage": 0.1,
+      "vehicle": 0.825
+    },
+    "25-29 歲|男|大專以上|沒有工作|有偶": {
+      "caregiving": 0.09,
+      "consumer_debt": 0.4,
+      "home_owner": 0.35,
+      "income": [
+        0.775,
+        0.135,
+        0.055,
+        0.02,
+        0.015
+      ],
+      "investing": 0.115,
+      "minor_children": 0.21,
+      "mortgage": 0.15,
+      "vehicle": 0.6
+    },
+    "25-29 歲|男|大專以上|沒有工作|未婚": {
+      "caregiving": 0.08,
+      "consumer_debt": 0.275,
+      "home_owner": 0.685,
+      "income": [
+        0.8,
+        0.14,
+        0.035,
+        0.015,
+        0.01
+      ],
+      "investing": 0.11,
+      "minor_children": 0.015,
+      "mortgage": 0.04,
+      "vehicle": 0.74
+    },
+    "25-29 歲|男|高中職|有工作|有偶": {
+      "caregiving": 0.15,
+      "consumer_debt": 0.45,
+      "home_owner": 0.4,
+      "income": [
+        0.01,
+        0.31,
+        0.44,
+        0.19,
+        0.05
+      ],
+      "investing": 0.25,
+      "minor_children": 0.45,
+      "mortgage": 0.185,
+      "vehicle": 0.875
+    },
+    "25-29 歲|男|高中職|有工作|未婚": {
+      "caregiving": 0.08,
+      "consumer_debt": 0.375,
+      "home_owner": 0.675,
+      "income": [
+        0.01,
+        0.4,
+        0.42,
+        0.14,
+        0.03
+      ],
+      "investing": 0.335,
+      "minor_children": 0.02,
+      "mortgage": 0.065,
+      "vehicle": 0.85
+    },
+    "25-29 歲|男|高中職|沒有工作|未婚": {
+      "caregiving": 0.08,
+      "consumer_debt": 0.25,
+      "home_owner": 0.7,
+      "income": [
+        0.75,
+        0.19,
+        0.04,
+        0.015,
+        0.005
+      ],
+      "investing": 0.09,
+      "minor_children": 0.005,
+      "mortgage": 0.035,
+      "vehicle": 0.875
+    },
+    "30-34 歲|女|國中以下|有工作|有偶": {
+      "caregiving": 0.3,
+      "consumer_debt": 0.525,
+      "home_owner": 0.6,
+      "income": [
+        0.015,
+        0.375,
+        0.4,
+        0.17,
+        0.04
+      ],
+      "investing": 0.11,
+      "minor_children": 0.765,
+      "mortgage": 0.3,
+      "vehicle": 0.9
+    },
+    "30-34 歲|女|國中以下|有工作|未婚": {
+      "caregiving": 0.235,
+      "consumer_debt": 0.375,
+      "home_owner": 0.625,
+      "income": [
+        0.015,
+        0.435,
+        0.41,
+        0.115,
+        0.025
+      ],
+      "investing": 0.16,
+      "minor_children": 0.035,
+      "mortgage": 0.1,
+      "vehicle": 0.785
+    },
+    "30-34 歲|女|大專以上|有工作|有偶": {
+      "caregiving": 0.19,
+      "consumer_debt": 0.525,
+      "home_owner": 0.6,
+      "income": [
+        0.015,
+        0.225,
+        0.39,
+        0.28,
+        0.09
+      ],
+      "investing": 0.5,
+      "minor_children": 0.65,
+      "mortgage": 0.425,
+      "vehicle": 0.875
+    },
+    "30-34 歲|女|大專以上|有工作|未婚": {
+      "caregiving": 0.15,
+      "consumer_debt": 0.45,
+      "home_owner": 0.475,
+      "income": [
+        0.015,
+        0.255,
+        0.425,
+        0.235,
+        0.07
+      ],
+      "investing": 0.425,
+      "minor_children": 0.02,
+      "mortgage": 0.12,
+      "vehicle": 0.725
+    },
+    "30-34 歲|女|大專以上|有工作|離婚或喪偶": {
+      "caregiving": 0.265,
+      "consumer_debt": 0.505,
+      "home_owner": 0.515,
+      "income": [
+        0.015,
+        0.34,
+        0.385,
+        0.195,
+        0.065
+      ],
+      "investing": 0.305,
+      "minor_children": 0.475,
+      "mortgage": 0.23,
+      "vehicle": 0.8
+    },
+    "30-34 歲|女|大專以上|沒有工作|有偶": {
+      "caregiving": 0.18,
+      "consumer_debt": 0.365,
+      "home_owner": 0.5,
+      "income": [
+        0.85,
+        0.08,
+        0.04,
+        0.02,
+        0.01
+      ],
+      "investing": 0.17,
+      "minor_children": 0.655,
+      "mortgage": 0.35,
+      "vehicle": 0.81
+    },
+    "30-34 歲|女|大專以上|沒有工作|未婚": {
+      "caregiving": 0.185,
+      "consumer_debt": 0.325,
+      "home_owner": 0.625,
+      "income": [
+        0.815,
+        0.12,
+        0.04,
+        0.015,
+        0.01
+      ],
+      "investing": 0.17,
+      "minor_children": 0.015,
+      "mortgage": 0.05,
+      "vehicle": 0.675
+    },
+    "30-34 歲|女|高中職|有工作|有偶": {
+      "caregiving": 0.15,
+      "consumer_debt": 0.51,
+      "home_owner": 0.625,
+      "income": [
+        0.025,
+        0.35,
+        0.37,
+        0.195,
+        0.06
+      ],
+      "investing": 0.275,
+      "minor_children": 0.625,
+      "mortgage": 0.435,
+      "vehicle": 0.85
+    },
+    "30-34 歲|女|高中職|有工作|未婚": {
+      "caregiving": 0.19,
+      "consumer_debt": 0.425,
+      "home_owner": 0.55,
+      "income": [
+        0.015,
+        0.41,
+        0.415,
+        0.13,
+        0.03
+      ],
+      "investing": 0.275,
+      "minor_children": 0.025,
+      "mortgage": 0.12,
+      "vehicle": 0.835
+    },
+    "30-34 歲|男|國中以下|有工作|有偶": {
+      "caregiving": 0.225,
+      "consumer_debt": 0.575,
+      "home_owner": 0.55,
+      "income": [
+        0.01,
+        0.25,
+        0.45,
+        0.225,
+        0.065
+      ],
+      "investing": 0.12,
+      "minor_children": 0.61,
+      "mortgage": 0.35,
+      "vehicle": 0.91
+    },
+    "30-34 歲|男|國中以下|有工作|未婚": {
+      "caregiving": 0.19,
+      "consumer_debt": 0.45,
+      "home_owner": 0.625,
+      "income": [
+        0.01,
+        0.325,
+        0.425,
+        0.19,
+        0.05
+      ],
+      "investing": 0.135,
+      "minor_children": 0.03,
+      "mortgage": 0.1,
+      "vehicle": 0.85
+    },
+    "30-34 歲|男|國中以下|有工作|離婚或喪偶": {
+      "caregiving": 0.225,
+      "consumer_debt": 0.525,
+      "home_owner": 0.375,
+      "income": [
+        0.01,
+        0.305,
+        0.425,
+        0.19,
+        0.07
+      ],
+      "investing": 0.09,
+      "minor_children": 0.325,
+      "mortgage": 0.12,
+      "vehicle": 0.85
+    },
+    "30-34 歲|男|大專以上|有工作|有偶": {
+      "caregiving": 0.135,
+      "consumer_debt": 0.475,
+      "home_owner": 0.6,
+      "income": [
+        0.01,
+        0.135,
+        0.39,
+        0.345,
+        0.12
+      ],
+      "investing": 0.55,
+      "minor_children": 0.55,
+      "mortgage": 0.475,
+      "vehicle": 0.865
+    },
+    "30-34 歲|男|大專以上|有工作|未婚": {
+      "caregiving": 0.1,
+      "consumer_debt": 0.45,
+      "home_owner": 0.625,
+      "income": [
+        0.01,
+        0.17,
+        0.395,
+        0.315,
+        0.11
+      ],
+      "investing": 0.5,
+      "minor_children": 0.02,
+      "mortgage": 0.18,
+      "vehicle": 0.85
+    },
+    "30-34 歲|男|大專以上|有工作|離婚或喪偶": {
+      "caregiving": 0.175,
+      "consumer_debt": 0.45,
+      "home_owner": 0.4,
+      "income": [
+        0.01,
+        0.21,
+        0.4,
+        0.285,
+        0.095
+      ],
+      "investing": 0.45,
+      "minor_children": 0.325,
+      "mortgage": 0.21,
+      "vehicle": 0.825
+    },
+    "30-34 歲|男|大專以上|沒有工作|有偶": {
+      "caregiving": 0.15,
+      "consumer_debt": 0.4,
+      "home_owner": 0.425,
+      "income": [
+        0.75,
+        0.125,
+        0.065,
+        0.04,
+        0.02
+      ],
+      "investing": 0.2,
+      "minor_children": 0.525,
+      "mortgage": 0.275,
+      "vehicle": 0.725
+    },
+    "30-34 歲|男|高中職|有工作|有偶": {
+      "caregiving": 0.2,
+      "consumer_debt": 0.55,
+      "home_owner": 0.575,
+      "income": [
+        0.01,
+        0.25,
+        0.4,
+        0.245,
+        0.095
+      ],
+      "investing": 0.415,
+      "minor_children": 0.625,
+      "mortgage": 0.425,
+      "vehicle": 0.9
+    },
+    "30-34 歲|男|高中職|有工作|未婚": {
+      "caregiving": 0.12,
+      "consumer_debt": 0.475,
+      "home_owner": 0.6,
+      "income": [
+        0.025,
+        0.235,
+        0.425,
+        0.23,
+        0.085
+      ],
+      "investing": 0.4,
+      "minor_children": 0.03,
+      "mortgage": 0.135,
+      "vehicle": 0.875
+    },
+    "30-34 歲|男|高中職|有工作|離婚或喪偶": {
+      "caregiving": 0.2,
+      "consumer_debt": 0.55,
+      "home_owner": 0.375,
+      "income": [
+        0.025,
+        0.24,
+        0.455,
+        0.23,
+        0.05
+      ],
+      "investing": 0.25,
+      "minor_children": 0.35,
+      "mortgage": 0.21,
+      "vehicle": 0.85
+    },
+    "30-34 歲|男|高中職|沒有工作|有偶": {
+      "caregiving": 0.165,
+      "consumer_debt": 0.45,
+      "home_owner": 0.475,
+      "income": [
+        0.735,
+        0.16,
+        0.06,
+        0.03,
+        0.015
+      ],
+      "investing": 0.095,
+      "minor_children": 0.56,
+      "mortgage": 0.315,
+      "vehicle": 0.765
+    },
+    "35-39 歲|女|國中以下|有工作|有偶": {
+      "caregiving": 0.3,
+      "consumer_debt": 0.45,
+      "home_owner": 0.725,
+      "income": [
+        0.025,
+        0.425,
+        0.355,
+        0.145,
+        0.05
+      ],
+      "investing": 0.135,
+      "minor_children": 0.6,
+      "mortgage": 0.375,
+      "vehicle": 0.85
+    },
+    "35-39 歲|女|國中以下|沒有工作|未婚": {
+      "caregiving": 0.325,
+      "consumer_debt": 0.26,
+      "home_owner": 0.6,
+      "income": [
+        0.7,
+        0.225,
+        0.055,
+        0.02,
+        0.0
+      ],
+      "investing": 0.05,
+      "minor_children": 0.06,
+      "mortgage": 0.055,
+      "vehicle": 0.6
+    },
+    "35-39 歲|女|大專以上|有工作|有偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.475,
+      "home_owner": 0.735,
+      "income": [
+        0.01,
+        0.25,
+        0.4,
+        0.25,
+        0.09
+      ],
+      "investing": 0.5,
+      "minor_children": 0.685,
+      "mortgage": 0.5,
+      "vehicle": 0.91
+    },
+    "35-39 歲|女|大專以上|有工作|未婚": {
+      "caregiving": 0.235,
+      "consumer_debt": 0.4,
+      "home_owner": 0.61,
+      "income": [
+        0.01,
+        0.135,
+        0.4,
+        0.315,
+        0.14
+      ],
+      "investing": 0.49,
+      "minor_children": 0.03,
+      "mortgage": 0.235,
+      "vehicle": 0.8
+    },
+    "35-39 歲|女|大專以上|有工作|離婚或喪偶": {
+      "caregiving": 0.275,
+      "consumer_debt": 0.45,
+      "home_owner": 0.55,
+      "income": [
+        0.015,
+        0.225,
+        0.4,
+        0.26,
+        0.1
+      ],
+      "investing": 0.425,
+      "minor_children": 0.525,
+      "mortgage": 0.3,
+      "vehicle": 0.775
+    },
+    "35-39 歲|女|大專以上|沒有工作|有偶": {
+      "caregiving": 0.275,
+      "consumer_debt": 0.4,
+      "home_owner": 0.75,
+      "income": [
+        0.82,
+        0.1,
+        0.04,
+        0.025,
+        0.015
+      ],
+      "investing": 0.2,
+      "minor_children": 0.665,
+      "mortgage": 0.5,
+      "vehicle": 0.8
+    },
+    "35-39 歲|女|大專以上|沒有工作|未婚": {
+      "caregiving": 0.325,
+      "consumer_debt": 0.325,
+      "home_owner": 0.575,
+      "income": [
+        0.65,
+        0.225,
+        0.07,
+        0.04,
+        0.015
+      ],
+      "investing": 0.185,
+      "minor_children": 0.05,
+      "mortgage": 0.085,
+      "vehicle": 0.7
+    },
+    "35-39 歲|女|大專以上|沒有工作|離婚或喪偶": {
+      "caregiving": 0.325,
+      "consumer_debt": 0.39,
+      "home_owner": 0.45,
+      "income": [
+        0.6,
+        0.275,
+        0.08,
+        0.035,
+        0.01
+      ],
+      "investing": 0.135,
+      "minor_children": 0.535,
+      "mortgage": 0.185,
+      "vehicle": 0.635
+    },
+    "35-39 歲|女|高中職|有工作|有偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.475,
+      "home_owner": 0.765,
+      "income": [
+        0.025,
+        0.275,
+        0.375,
+        0.23,
+        0.095
+      ],
+      "investing": 0.3,
+      "minor_children": 0.675,
+      "mortgage": 0.535,
+      "vehicle": 0.875
+    },
+    "35-39 歲|女|高中職|有工作|未婚": {
+      "caregiving": 0.21,
+      "consumer_debt": 0.425,
+      "home_owner": 0.675,
+      "income": [
+        0.025,
+        0.265,
+        0.41,
+        0.22,
+        0.08
+      ],
+      "investing": 0.35,
+      "minor_children": 0.045,
+      "mortgage": 0.215,
+      "vehicle": 0.85
+    },
+    "35-39 歲|女|高中職|有工作|離婚或喪偶": {
+      "caregiving": 0.3,
+      "consumer_debt": 0.45,
+      "home_owner": 0.65,
+      "income": [
+        0.03,
+        0.375,
+        0.4,
+        0.15,
+        0.045
+      ],
+      "investing": 0.275,
+      "minor_children": 0.475,
+      "mortgage": 0.25,
+      "vehicle": 0.8
+    },
+    "35-39 歲|男|國中以下|有工作|有偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.55,
+      "home_owner": 0.735,
+      "income": [
+        0.015,
+        0.275,
+        0.425,
+        0.22,
+        0.065
+      ],
+      "investing": 0.13,
+      "minor_children": 0.7,
+      "mortgage": 0.41,
+      "vehicle": 0.92
+    },
+    "35-39 歲|男|國中以下|有工作|未婚": {
+      "caregiving": 0.205,
+      "consumer_debt": 0.4,
+      "home_owner": 0.585,
+      "income": [
+        0.02,
+        0.35,
+        0.4,
+        0.18,
+        0.05
+      ],
+      "investing": 0.14,
+      "minor_children": 0.04,
+      "mortgage": 0.12,
+      "vehicle": 0.865
+    },
+    "35-39 歲|男|國中以下|有工作|離婚或喪偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.5,
+      "home_owner": 0.525,
+      "income": [
+        0.03,
+        0.35,
+        0.4,
+        0.17,
+        0.05
+      ],
+      "investing": 0.1,
+      "minor_children": 0.375,
+      "mortgage": 0.21,
+      "vehicle": 0.875
+    },
+    "35-39 歲|男|大專以上|有工作|有偶": {
+      "caregiving": 0.2,
+      "consumer_debt": 0.525,
+      "home_owner": 0.79,
+      "income": [
+        0.01,
+        0.065,
+        0.325,
+        0.41,
+        0.19
+      ],
+      "investing": 0.5,
+      "minor_children": 0.65,
+      "mortgage": 0.575,
+      "vehicle": 0.91
+    },
+    "35-39 歲|男|大專以上|有工作|未婚": {
+      "caregiving": 0.15,
+      "consumer_debt": 0.475,
+      "home_owner": 0.5,
+      "income": [
+        0.01,
+        0.11,
+        0.38,
+        0.33,
+        0.17
+      ],
+      "investing": 0.45,
+      "minor_children": 0.025,
+      "mortgage": 0.225,
+      "vehicle": 0.8
+    },
+    "35-39 歲|男|大專以上|有工作|離婚或喪偶": {
+      "caregiving": 0.2,
+      "consumer_debt": 0.5,
+      "home_owner": 0.475,
+      "income": [
+        0.015,
+        0.135,
+        0.35,
+        0.34,
+        0.16
+      ],
+      "investing": 0.4,
+      "minor_children": 0.35,
+      "mortgage": 0.3,
+      "vehicle": 0.825
+    },
+    "35-39 歲|男|大專以上|沒有工作|有偶": {
+      "caregiving": 0.16,
+      "consumer_debt": 0.42,
+      "home_owner": 0.575,
+      "income": [
+        0.71,
+        0.15,
+        0.07,
+        0.045,
+        0.025
+      ],
+      "investing": 0.235,
+      "minor_children": 0.63,
+      "mortgage": 0.38,
+      "vehicle": 0.745
+    },
+    "35-39 歲|男|大專以上|沒有工作|未婚": {
+      "caregiving": 0.185,
+      "consumer_debt": 0.35,
+      "home_owner": 0.55,
+      "income": [
+        0.815,
+        0.115,
+        0.045,
+        0.02,
+        0.005
+      ],
+      "investing": 0.17,
+      "minor_children": 0.025,
+      "mortgage": 0.09,
+      "vehicle": 0.6
+    },
+    "35-39 歲|男|高中職|有工作|有偶": {
+      "caregiving": 0.175,
+      "consumer_debt": 0.525,
+      "home_owner": 0.745,
+      "income": [
+        0.01,
+        0.21,
+        0.415,
+        0.285,
+        0.08
+      ],
+      "investing": 0.375,
+      "minor_children": 0.655,
+      "mortgage": 0.54,
+      "vehicle": 0.92
+    },
+    "35-39 歲|男|高中職|有工作|未婚": {
+      "caregiving": 0.15,
+      "consumer_debt": 0.45,
+      "home_owner": 0.6,
+      "income": [
+        0.01,
+        0.33,
+        0.405,
+        0.205,
+        0.05
+      ],
+      "investing": 0.35,
+      "minor_children": 0.035,
+      "mortgage": 0.165,
+      "vehicle": 0.865
+    },
+    "35-39 歲|男|高中職|有工作|離婚或喪偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.475,
+      "home_owner": 0.64,
+      "income": [
+        0.02,
+        0.235,
+        0.425,
+        0.24,
+        0.08
+      ],
+      "investing": 0.25,
+      "minor_children": 0.375,
+      "mortgage": 0.275,
+      "vehicle": 0.825
+    },
+    "40-44 歲|女|國中以下|有工作|有偶": {
+      "caregiving": 0.3,
+      "consumer_debt": 0.475,
+      "home_owner": 0.82,
+      "income": [
+        0.025,
+        0.4,
+        0.375,
+        0.155,
+        0.045
+      ],
+      "investing": 0.165,
+      "minor_children": 0.525,
+      "mortgage": 0.41,
+      "vehicle": 0.915
+    },
+    "40-44 歲|女|國中以下|有工作|未婚": {
+      "caregiving": 0.375,
+      "consumer_debt": 0.35,
+      "home_owner": 0.66,
+      "income": [
+        0.02,
+        0.475,
+        0.35,
+        0.125,
+        0.03
+      ],
+      "investing": 0.135,
+      "minor_children": 0.09,
+      "mortgage": 0.19,
+      "vehicle": 0.85
+    },
+    "40-44 歲|女|國中以下|有工作|離婚或喪偶": {
+      "caregiving": 0.325,
+      "consumer_debt": 0.475,
+      "home_owner": 0.625,
+      "income": [
+        0.025,
+        0.375,
+        0.385,
+        0.165,
+        0.05
+      ],
+      "investing": 0.1,
+      "minor_children": 0.275,
+      "mortgage": 0.235,
+      "vehicle": 0.85
+    },
+    "40-44 歲|女|大專以上|有工作|有偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.475,
+      "home_owner": 0.835,
+      "income": [
+        0.01,
+        0.15,
+        0.375,
+        0.315,
+        0.15
+      ],
+      "investing": 0.575,
+      "minor_children": 0.65,
+      "mortgage": 0.575,
+      "vehicle": 0.875
+    },
+    "40-44 歲|女|大專以上|有工作|未婚": {
+      "caregiving": 0.3,
+      "consumer_debt": 0.45,
+      "home_owner": 0.685,
+      "income": [
+        0.005,
+        0.23,
+        0.405,
+        0.26,
+        0.1
+      ],
+      "investing": 0.515,
+      "minor_children": 0.045,
+      "mortgage": 0.315,
+      "vehicle": 0.835
+    },
+    "40-44 歲|女|大專以上|有工作|離婚或喪偶": {
+      "caregiving": 0.275,
+      "consumer_debt": 0.45,
+      "home_owner": 0.635,
+      "income": [
+        0.01,
+        0.235,
+        0.39,
+        0.255,
+        0.11
+      ],
+      "investing": 0.425,
+      "minor_children": 0.375,
+      "mortgage": 0.25,
+      "vehicle": 0.865
+    },
+    "40-44 歲|女|大專以上|沒有工作|有偶": {
+      "caregiving": 0.35,
+      "consumer_debt": 0.35,
+      "home_owner": 0.8,
+      "income": [
+        0.785,
+        0.13,
+        0.05,
+        0.025,
+        0.01
+      ],
+      "investing": 0.275,
+      "minor_children": 0.65,
+      "mortgage": 0.45,
+      "vehicle": 0.85
+    },
+    "40-44 歲|女|大專以上|沒有工作|未婚": {
+      "caregiving": 0.3,
+      "consumer_debt": 0.275,
+      "home_owner": 0.6,
+      "income": [
+        0.65,
+        0.225,
+        0.07,
+        0.035,
+        0.02
+      ],
+      "investing": 0.165,
+      "minor_children": 0.04,
+      "mortgage": 0.1,
+      "vehicle": 0.55
+    },
+    "40-44 歲|女|大專以上|沒有工作|離婚或喪偶": {
+      "caregiving": 0.3,
+      "consumer_debt": 0.385,
+      "home_owner": 0.615,
+      "income": [
+        0.535,
+        0.315,
+        0.09,
+        0.04,
+        0.02
+      ],
+      "investing": 0.13,
+      "minor_children": 0.425,
+      "mortgage": 0.215,
+      "vehicle": 0.61
+    },
+    "40-44 歲|女|高中職|有工作|有偶": {
+      "caregiving": 0.265,
+      "consumer_debt": 0.465,
+      "home_owner": 0.81,
+      "income": [
+        0.02,
+        0.33,
+        0.375,
+        0.215,
+        0.06
+      ],
+      "investing": 0.365,
+      "minor_children": 0.575,
+      "mortgage": 0.485,
+      "vehicle": 0.915
+    },
+    "40-44 歲|女|高中職|有工作|未婚": {
+      "caregiving": 0.325,
+      "consumer_debt": 0.4,
+      "home_owner": 0.66,
+      "income": [
+        0.025,
+        0.35,
+        0.365,
+        0.185,
+        0.075
+      ],
+      "investing": 0.325,
+      "minor_children": 0.05,
+      "mortgage": 0.235,
+      "vehicle": 0.8
+    },
+    "40-44 歲|女|高中職|有工作|離婚或喪偶": {
+      "caregiving": 0.35,
+      "consumer_debt": 0.45,
+      "home_owner": 0.7,
+      "income": [
+        0.02,
+        0.35,
+        0.365,
+        0.185,
+        0.08
+      ],
+      "investing": 0.235,
+      "minor_children": 0.375,
+      "mortgage": 0.3,
+      "vehicle": 0.825
+    },
+    "40-44 歲|女|高中職|沒有工作|有偶": {
+      "caregiving": 0.325,
+      "consumer_debt": 0.4,
+      "home_owner": 0.8,
+      "income": [
+        0.775,
+        0.12,
+        0.06,
+        0.03,
+        0.015
+      ],
+      "investing": 0.185,
+      "minor_children": 0.535,
+      "mortgage": 0.365,
+      "vehicle": 0.885
+    },
+    "40-44 歲|男|國中以下|有工作|有偶": {
+      "caregiving": 0.225,
+      "consumer_debt": 0.475,
+      "home_owner": 0.8,
+      "income": [
+        0.0,
+        0.26,
+        0.455,
+        0.215,
+        0.07
+      ],
+      "investing": 0.235,
+      "minor_children": 0.635,
+      "mortgage": 0.475,
+      "vehicle": 0.935
+    },
+    "40-44 歲|男|國中以下|有工作|未婚": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.4,
+      "home_owner": 0.675,
+      "income": [
+        0.025,
+        0.275,
+        0.415,
+        0.22,
+        0.065
+      ],
+      "investing": 0.135,
+      "minor_children": 0.07,
+      "mortgage": 0.21,
+      "vehicle": 0.885
+    },
+    "40-44 歲|男|國中以下|有工作|離婚或喪偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.475,
+      "home_owner": 0.6,
+      "income": [
+        0.03,
+        0.3,
+        0.4,
+        0.21,
+        0.06
+      ],
+      "investing": 0.135,
+      "minor_children": 0.325,
+      "mortgage": 0.25,
+      "vehicle": 0.9
+    },
+    "40-44 歲|男|大專以上|有工作|有偶": {
+      "caregiving": 0.19,
+      "consumer_debt": 0.475,
+      "home_owner": 0.87,
+      "income": [
+        0.01,
+        0.07,
+        0.34,
+        0.41,
+        0.17
+      ],
+      "investing": 0.565,
+      "minor_children": 0.675,
+      "mortgage": 0.585,
+      "vehicle": 0.935
+    },
+    "40-44 歲|男|大專以上|有工作|未婚": {
+      "caregiving": 0.175,
+      "consumer_debt": 0.425,
+      "home_owner": 0.6,
+      "income": [
+        0.01,
+        0.15,
+        0.4,
+        0.325,
+        0.115
+      ],
+      "investing": 0.5,
+      "minor_children": 0.025,
+      "mortgage": 0.325,
+      "vehicle": 0.825
+    },
+    "40-44 歲|男|大專以上|有工作|離婚或喪偶": {
+      "caregiving": 0.225,
+      "consumer_debt": 0.45,
+      "home_owner": 0.635,
+      "income": [
+        0.015,
+        0.125,
+        0.35,
+        0.345,
+        0.165
+      ],
+      "investing": 0.375,
+      "minor_children": 0.35,
+      "mortgage": 0.3,
+      "vehicle": 0.85
+    },
+    "40-44 歲|男|大專以上|沒有工作|有偶": {
+      "caregiving": 0.26,
+      "consumer_debt": 0.4,
+      "home_owner": 0.74,
+      "income": [
+        0.675,
+        0.185,
+        0.075,
+        0.04,
+        0.025
+      ],
+      "investing": 0.2,
+      "minor_children": 0.585,
+      "mortgage": 0.45,
+      "vehicle": 0.815
+    },
+    "40-44 歲|男|大專以上|沒有工作|未婚": {
+      "caregiving": 0.3,
+      "consumer_debt": 0.325,
+      "home_owner": 0.6,
+      "income": [
+        0.625,
+        0.235,
+        0.075,
+        0.04,
+        0.025
+      ],
+      "investing": 0.165,
+      "minor_children": 0.025,
+      "mortgage": 0.08,
+      "vehicle": 0.6
+    },
+    "40-44 歲|男|高中職|有工作|有偶": {
+      "caregiving": 0.19,
+      "consumer_debt": 0.5,
+      "home_owner": 0.855,
+      "income": [
+        0.01,
+        0.2,
+        0.425,
+        0.285,
+        0.08
+      ],
+      "investing": 0.4,
+      "minor_children": 0.675,
+      "mortgage": 0.55,
+      "vehicle": 0.95
+    },
+    "40-44 歲|男|高中職|有工作|未婚": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.45,
+      "home_owner": 0.71,
+      "income": [
+        0.005,
+        0.27,
+        0.4,
+        0.24,
+        0.085
+      ],
+      "investing": 0.39,
+      "minor_children": 0.05,
+      "mortgage": 0.235,
+      "vehicle": 0.86
+    },
+    "40-44 歲|男|高中職|有工作|離婚或喪偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.51,
+      "home_owner": 0.65,
+      "income": [
+        0.02,
+        0.265,
+        0.39,
+        0.24,
+        0.085
+      ],
+      "investing": 0.25,
+      "minor_children": 0.275,
+      "mortgage": 0.325,
+      "vehicle": 0.89
+    },
+    "40-44 歲|男|高中職|沒有工作|有偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.375,
+      "home_owner": 0.725,
+      "income": [
+        0.725,
+        0.15,
+        0.065,
+        0.04,
+        0.02
+      ],
+      "investing": 0.14,
+      "minor_children": 0.55,
+      "mortgage": 0.375,
+      "vehicle": 0.84
+    },
+    "45-49 歲|女|國中以下|有工作|有偶": {
+      "caregiving": 0.335,
+      "consumer_debt": 0.4,
+      "home_owner": 0.85,
+      "income": [
+        0.025,
+        0.42,
+        0.365,
+        0.15,
+        0.04
+      ],
+      "investing": 0.18,
+      "minor_children": 0.3,
+      "mortgage": 0.35,
+      "vehicle": 0.865
+    },
+    "45-49 歲|女|國中以下|有工作|離婚或喪偶": {
+      "caregiving": 0.365,
+      "consumer_debt": 0.41,
+      "home_owner": 0.65,
+      "income": [
+        0.015,
+        0.56,
+        0.3,
+        0.095,
+        0.03
+      ],
+      "investing": 0.125,
+      "minor_children": 0.185,
+      "mortgage": 0.19,
+      "vehicle": 0.85
+    },
+    "45-49 歲|女|大專以上|有工作|有偶": {
+      "caregiving": 0.275,
+      "consumer_debt": 0.425,
+      "home_owner": 0.865,
+      "income": [
+        0.02,
+        0.225,
+        0.35,
+        0.275,
+        0.13
+      ],
+      "investing": 0.5,
+      "minor_children": 0.41,
+      "mortgage": 0.425,
+      "vehicle": 0.91
+    },
+    "45-49 歲|女|大專以上|有工作|未婚": {
+      "caregiving": 0.35,
+      "consumer_debt": 0.4,
+      "home_owner": 0.725,
+      "income": [
+        0.015,
+        0.225,
+        0.375,
+        0.26,
+        0.125
+      ],
+      "investing": 0.5,
+      "minor_children": 0.04,
+      "mortgage": 0.335,
+      "vehicle": 0.8
+    },
+    "45-49 歲|女|大專以上|有工作|離婚或喪偶": {
+      "caregiving": 0.325,
+      "consumer_debt": 0.375,
+      "home_owner": 0.725,
+      "income": [
+        0.02,
+        0.235,
+        0.39,
+        0.265,
+        0.09
+      ],
+      "investing": 0.375,
+      "minor_children": 0.22,
+      "mortgage": 0.29,
+      "vehicle": 0.88
+    },
+    "45-49 歲|女|大專以上|沒有工作|有偶": {
+      "caregiving": 0.35,
+      "consumer_debt": 0.375,
+      "home_owner": 0.865,
+      "income": [
+        0.725,
+        0.135,
+        0.065,
+        0.045,
+        0.03
+      ],
+      "investing": 0.325,
+      "minor_children": 0.4,
+      "mortgage": 0.385,
+      "vehicle": 0.865
+    },
+    "45-49 歲|女|大專以上|沒有工作|未婚": {
+      "caregiving": 0.4,
+      "consumer_debt": 0.3,
+      "home_owner": 0.55,
+      "income": [
+        0.625,
+        0.2,
+        0.08,
+        0.05,
+        0.045
+      ],
+      "investing": 0.275,
+      "minor_children": 0.04,
+      "mortgage": 0.175,
+      "vehicle": 0.585
+    },
+    "45-49 歲|女|大專以上|沒有工作|離婚或喪偶": {
+      "caregiving": 0.275,
+      "consumer_debt": 0.35,
+      "home_owner": 0.6,
+      "income": [
+        0.45,
+        0.335,
+        0.115,
+        0.065,
+        0.035
+      ],
+      "investing": 0.21,
+      "minor_children": 0.13,
+      "mortgage": 0.185,
+      "vehicle": 0.625
+    },
+    "45-49 歲|女|高中職|有工作|有偶": {
+      "caregiving": 0.3,
+      "consumer_debt": 0.425,
+      "home_owner": 0.85,
+      "income": [
+        0.02,
+        0.36,
+        0.35,
+        0.195,
+        0.075
+      ],
+      "investing": 0.325,
+      "minor_children": 0.29,
+      "mortgage": 0.35,
+      "vehicle": 0.9
+    },
+    "45-49 歲|女|高中職|有工作|未婚": {
+      "caregiving": 0.375,
+      "consumer_debt": 0.4,
+      "home_owner": 0.675,
+      "income": [
+        0.03,
+        0.45,
+        0.35,
+        0.13,
+        0.04
+      ],
+      "investing": 0.325,
+      "minor_children": 0.05,
+      "mortgage": 0.325,
+      "vehicle": 0.8
+    },
+    "45-49 歲|女|高中職|有工作|離婚或喪偶": {
+      "caregiving": 0.325,
+      "consumer_debt": 0.4,
+      "home_owner": 0.735,
+      "income": [
+        0.02,
+        0.42,
+        0.33,
+        0.175,
+        0.055
+      ],
+      "investing": 0.25,
+      "minor_children": 0.15,
+      "mortgage": 0.275,
+      "vehicle": 0.85
+    },
+    "45-49 歲|女|高中職|沒有工作|有偶": {
+      "caregiving": 0.34,
+      "consumer_debt": 0.275,
+      "home_owner": 0.84,
+      "income": [
+        0.725,
+        0.135,
+        0.08,
+        0.04,
+        0.02
+      ],
+      "investing": 0.15,
+      "minor_children": 0.325,
+      "mortgage": 0.335,
+      "vehicle": 0.86
+    },
+    "45-49 歲|女|高中職|沒有工作|未婚": {
+      "caregiving": 0.35,
+      "consumer_debt": 0.25,
+      "home_owner": 0.675,
+      "income": [
+        0.575,
+        0.3,
+        0.07,
+        0.04,
+        0.015
+      ],
+      "investing": 0.12,
+      "minor_children": 0.03,
+      "mortgage": 0.08,
+      "vehicle": 0.575
+    },
+    "45-49 歲|女|高中職|沒有工作|離婚或喪偶": {
+      "caregiving": 0.35,
+      "consumer_debt": 0.325,
+      "home_owner": 0.575,
+      "income": [
+        0.45,
+        0.375,
+        0.1,
+        0.055,
+        0.02
+      ],
+      "investing": 0.09,
+      "minor_children": 0.125,
+      "mortgage": 0.15,
+      "vehicle": 0.625
+    },
+    "45-49 歲|男|國中以下|有工作|有偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.385,
+      "home_owner": 0.86,
+      "income": [
+        0.015,
+        0.285,
+        0.435,
+        0.205,
+        0.06
+      ],
+      "investing": 0.265,
+      "minor_children": 0.4,
+      "mortgage": 0.39,
+      "vehicle": 0.92
+    },
+    "45-49 歲|男|國中以下|有工作|未婚": {
+      "caregiving": 0.325,
+      "consumer_debt": 0.375,
+      "home_owner": 0.5,
+      "income": [
+        0.02,
+        0.315,
+        0.42,
+        0.2,
+        0.045
+      ],
+      "investing": 0.135,
+      "minor_children": 0.035,
+      "mortgage": 0.175,
+      "vehicle": 0.84
+    },
+    "45-49 歲|男|國中以下|有工作|離婚或喪偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.425,
+      "home_owner": 0.675,
+      "income": [
+        0.02,
+        0.275,
+        0.4,
+        0.235,
+        0.07
+      ],
+      "investing": 0.115,
+      "minor_children": 0.15,
+      "mortgage": 0.25,
+      "vehicle": 0.865
+    },
+    "45-49 歲|男|大專以上|有工作|有偶": {
+      "caregiving": 0.235,
+      "consumer_debt": 0.45,
+      "home_owner": 0.89,
+      "income": [
+        0.005,
+        0.105,
+        0.33,
+        0.375,
+        0.185
+      ],
+      "investing": 0.55,
+      "minor_children": 0.54,
+      "mortgage": 0.56,
+      "vehicle": 0.91
+    },
+    "45-49 歲|男|大專以上|有工作|未婚": {
+      "caregiving": 0.275,
+      "consumer_debt": 0.435,
+      "home_owner": 0.72,
+      "income": [
+        0.015,
+        0.12,
+        0.375,
+        0.33,
+        0.16
+      ],
+      "investing": 0.535,
+      "minor_children": 0.035,
+      "mortgage": 0.355,
+      "vehicle": 0.85
+    },
+    "45-49 歲|男|大專以上|有工作|離婚或喪偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.375,
+      "home_owner": 0.725,
+      "income": [
+        0.02,
+        0.2,
+        0.35,
+        0.3,
+        0.13
+      ],
+      "investing": 0.4,
+      "minor_children": 0.225,
+      "mortgage": 0.3,
+      "vehicle": 0.85
+    },
+    "45-49 歲|男|大專以上|沒有工作|有偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.41,
+      "home_owner": 0.825,
+      "income": [
+        0.6,
+        0.235,
+        0.08,
+        0.055,
+        0.03
+      ],
+      "investing": 0.35,
+      "minor_children": 0.475,
+      "mortgage": 0.415,
+      "vehicle": 0.825
+    },
+    "45-49 歲|男|大專以上|沒有工作|未婚": {
+      "caregiving": 0.3,
+      "consumer_debt": 0.325,
+      "home_owner": 0.575,
+      "income": [
+        0.7,
+        0.15,
+        0.07,
+        0.05,
+        0.03
+      ],
+      "investing": 0.19,
+      "minor_children": 0.05,
+      "mortgage": 0.135,
+      "vehicle": 0.585
+    },
+    "45-49 歲|男|高中職|有工作|有偶": {
+      "caregiving": 0.225,
+      "consumer_debt": 0.45,
+      "home_owner": 0.855,
+      "income": [
+        0.01,
+        0.17,
+        0.385,
+        0.31,
+        0.125
+      ],
+      "investing": 0.4,
+      "minor_children": 0.475,
+      "mortgage": 0.475,
+      "vehicle": 0.925
+    },
+    "45-49 歲|男|高中職|有工作|未婚": {
+      "caregiving": 0.275,
+      "consumer_debt": 0.425,
+      "home_owner": 0.6,
+      "income": [
+        0.02,
+        0.26,
+        0.37,
+        0.25,
+        0.1
+      ],
+      "investing": 0.325,
+      "minor_children": 0.035,
+      "mortgage": 0.275,
+      "vehicle": 0.885
+    },
+    "45-49 歲|男|高中職|有工作|離婚或喪偶": {
+      "caregiving": 0.26,
+      "consumer_debt": 0.435,
+      "home_owner": 0.69,
+      "income": [
+        0.02,
+        0.195,
+        0.415,
+        0.275,
+        0.095
+      ],
+      "investing": 0.285,
+      "minor_children": 0.265,
+      "mortgage": 0.28,
+      "vehicle": 0.88
+    },
+    "45-49 歲|男|高中職|沒有工作|有偶": {
+      "caregiving": 0.265,
+      "consumer_debt": 0.375,
+      "home_owner": 0.795,
+      "income": [
+        0.7,
+        0.165,
+        0.07,
+        0.045,
+        0.02
+      ],
+      "investing": 0.18,
+      "minor_children": 0.325,
+      "mortgage": 0.295,
+      "vehicle": 0.865
+    },
+    "45-49 歲|男|高中職|沒有工作|未婚": {
+      "caregiving": 0.325,
+      "consumer_debt": 0.35,
+      "home_owner": 0.55,
+      "income": [
+        0.615,
+        0.26,
+        0.07,
+        0.04,
+        0.015
+      ],
+      "investing": 0.11,
+      "minor_children": 0.05,
+      "mortgage": 0.14,
+      "vehicle": 0.675
+    },
+    "50-54 歲|女|國中以下|有工作|有偶": {
+      "caregiving": 0.3,
+      "consumer_debt": 0.35,
+      "home_owner": 0.865,
+      "income": [
+        0.025,
+        0.49,
+        0.34,
+        0.11,
+        0.035
+      ],
+      "investing": 0.165,
+      "minor_children": 0.055,
+      "mortgage": 0.24,
+      "vehicle": 0.885
+    },
+    "50-54 歲|女|國中以下|有工作|離婚或喪偶": {
+      "caregiving": 0.325,
+      "consumer_debt": 0.35,
+      "home_owner": 0.735,
+      "income": [
+        0.025,
+        0.5,
+        0.325,
+        0.12,
+        0.03
+      ],
+      "investing": 0.115,
+      "minor_children": 0.045,
+      "mortgage": 0.2,
+      "vehicle": 0.825
+    },
+    "50-54 歲|女|國中以下|沒有工作|未婚": {
+      "caregiving": 0.375,
+      "consumer_debt": 0.25,
+      "home_owner": 0.665,
+      "income": [
+        0.65,
+        0.24,
+        0.065,
+        0.035,
+        0.01
+      ],
+      "investing": 0.055,
+      "minor_children": 0.025,
+      "mortgage": 0.09,
+      "vehicle": 0.65
+    },
+    "50-54 歲|女|國中以下|沒有工作|離婚或喪偶": {
+      "caregiving": 0.3,
+      "consumer_debt": 0.35,
+      "home_owner": 0.675,
+      "income": [
+        0.525,
+        0.35,
+        0.08,
+        0.035,
+        0.01
+      ],
+      "investing": 0.08,
+      "minor_children": 0.03,
+      "mortgage": 0.135,
+      "vehicle": 0.625
+    },
+    "50-54 歲|女|大專以上|有工作|有偶": {
+      "caregiving": 0.3,
+      "consumer_debt": 0.4,
+      "home_owner": 0.88,
+      "income": [
+        0.015,
+        0.21,
+        0.38,
+        0.28,
+        0.115
+      ],
+      "investing": 0.45,
+      "minor_children": 0.125,
+      "mortgage": 0.35,
+      "vehicle": 0.9
+    },
+    "50-54 歲|女|大專以上|有工作|未婚": {
+      "caregiving": 0.35,
+      "consumer_debt": 0.375,
+      "home_owner": 0.8,
+      "income": [
+        0.01,
+        0.26,
+        0.355,
+        0.265,
+        0.11
+      ],
+      "investing": 0.45,
+      "minor_children": 0.02,
+      "mortgage": 0.325,
+      "vehicle": 0.825
+    },
+    "50-54 歲|女|大專以上|有工作|離婚或喪偶": {
+      "caregiving": 0.35,
+      "consumer_debt": 0.35,
+      "home_owner": 0.7,
+      "income": [
+        0.02,
+        0.235,
+        0.36,
+        0.265,
+        0.12
+      ],
+      "investing": 0.475,
+      "minor_children": 0.04,
+      "mortgage": 0.2,
+      "vehicle": 0.775
+    },
+    "50-54 歲|女|大專以上|沒有工作|有偶": {
+      "caregiving": 0.325,
+      "consumer_debt": 0.24,
+      "home_owner": 0.86,
+      "income": [
+        0.69,
+        0.19,
+        0.07,
+        0.03,
+        0.02
+      ],
+      "investing": 0.275,
+      "minor_children": 0.085,
+      "mortgage": 0.275,
+      "vehicle": 0.81
+    },
+    "50-54 歲|女|大專以上|沒有工作|未婚": {
+      "caregiving": 0.375,
+      "consumer_debt": 0.275,
+      "home_owner": 0.625,
+      "income": [
+        0.475,
+        0.325,
+        0.105,
+        0.055,
+        0.04
+      ],
+      "investing": 0.325,
+      "minor_children": 0.02,
+      "mortgage": 0.175,
+      "vehicle": 0.675
+    },
+    "50-54 歲|女|高中職|有工作|有偶": {
+      "caregiving": 0.275,
+      "consumer_debt": 0.375,
+      "home_owner": 0.85,
+      "income": [
+        0.03,
+        0.425,
+        0.325,
+        0.15,
+        0.07
+      ],
+      "investing": 0.3,
+      "minor_children": 0.125,
+      "mortgage": 0.29,
+      "vehicle": 0.885
+    },
+    "50-54 歲|女|高中職|有工作|未婚": {
+      "caregiving": 0.325,
+      "consumer_debt": 0.325,
+      "home_owner": 0.7,
+      "income": [
+        0.03,
+        0.45,
+        0.35,
+        0.135,
+        0.035
+      ],
+      "investing": 0.35,
+      "minor_children": 0.01,
+      "mortgage": 0.225,
+      "vehicle": 0.775
+    },
+    "50-54 歲|女|高中職|有工作|離婚或喪偶": {
+      "caregiving": 0.35,
+      "consumer_debt": 0.35,
+      "home_owner": 0.765,
+      "income": [
+        0.02,
+        0.365,
+        0.39,
+        0.165,
+        0.06
+      ],
+      "investing": 0.275,
+      "minor_children": 0.035,
+      "mortgage": 0.225,
+      "vehicle": 0.825
+    },
+    "50-54 歲|女|高中職|沒有工作|有偶": {
+      "caregiving": 0.325,
+      "consumer_debt": 0.3,
+      "home_owner": 0.85,
+      "income": [
+        0.685,
+        0.215,
+        0.06,
+        0.025,
+        0.015
+      ],
+      "investing": 0.2,
+      "minor_children": 0.08,
+      "mortgage": 0.29,
+      "vehicle": 0.85
+    },
+    "50-54 歲|女|高中職|沒有工作|未婚": {
+      "caregiving": 0.375,
+      "consumer_debt": 0.3,
+      "home_owner": 0.725,
+      "income": [
+        0.55,
+        0.325,
+        0.08,
+        0.035,
+        0.01
+      ],
+      "investing": 0.175,
+      "minor_children": 0.02,
+      "mortgage": 0.14,
+      "vehicle": 0.625
+    },
+    "50-54 歲|女|高中職|沒有工作|離婚或喪偶": {
+      "caregiving": 0.325,
+      "consumer_debt": 0.295,
+      "home_owner": 0.72,
+      "income": [
+        0.535,
+        0.325,
+        0.08,
+        0.045,
+        0.015
+      ],
+      "investing": 0.1,
+      "minor_children": 0.03,
+      "mortgage": 0.16,
+      "vehicle": 0.685
+    },
+    "50-54 歲|男|國中以下|有工作|有偶": {
+      "caregiving": 0.225,
+      "consumer_debt": 0.415,
+      "home_owner": 0.865,
+      "income": [
+        0.015,
+        0.325,
+        0.42,
+        0.195,
+        0.045
+      ],
+      "investing": 0.215,
+      "minor_children": 0.145,
+      "mortgage": 0.29,
+      "vehicle": 0.935
+    },
+    "50-54 歲|男|國中以下|有工作|未婚": {
+      "caregiving": 0.3,
+      "consumer_debt": 0.375,
+      "home_owner": 0.6,
+      "income": [
+        0.03,
+        0.35,
+        0.375,
+        0.195,
+        0.05
+      ],
+      "investing": 0.15,
+      "minor_children": 0.04,
+      "mortgage": 0.175,
+      "vehicle": 0.875
+    },
+    "50-54 歲|男|國中以下|有工作|離婚或喪偶": {
+      "caregiving": 0.235,
+      "consumer_debt": 0.4,
+      "home_owner": 0.675,
+      "income": [
+        0.025,
+        0.35,
+        0.4,
+        0.175,
+        0.05
+      ],
+      "investing": 0.13,
+      "minor_children": 0.08,
+      "mortgage": 0.225,
+      "vehicle": 0.865
+    },
+    "50-54 歲|男|國中以下|沒有工作|有偶": {
+      "caregiving": 0.3,
+      "consumer_debt": 0.35,
+      "home_owner": 0.85,
+      "income": [
+        0.5,
+        0.365,
+        0.08,
+        0.04,
+        0.015
+      ],
+      "investing": 0.055,
+      "minor_children": 0.09,
+      "mortgage": 0.2,
+      "vehicle": 0.85
+    },
+    "50-54 歲|男|國中以下|沒有工作|未婚": {
+      "caregiving": 0.275,
+      "consumer_debt": 0.35,
+      "home_owner": 0.55,
+      "income": [
+        0.525,
+        0.35,
+        0.08,
+        0.035,
+        0.01
+      ],
+      "investing": 0.08,
+      "minor_children": 0.03,
+      "mortgage": 0.11,
+      "vehicle": 0.65
+    },
+    "50-54 歲|男|大專以上|有工作|有偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.425,
+      "home_owner": 0.88,
+      "income": [
+        0.015,
+        0.09,
+        0.34,
+        0.37,
+        0.185
+      ],
+      "investing": 0.55,
+      "minor_children": 0.3,
+      "mortgage": 0.41,
+      "vehicle": 0.925
+    },
+    "50-54 歲|男|大專以上|有工作|未婚": {
+      "caregiving": 0.26,
+      "consumer_debt": 0.37,
+      "home_owner": 0.71,
+      "income": [
+        0.01,
+        0.135,
+        0.34,
+        0.345,
+        0.17
+      ],
+      "investing": 0.505,
+      "minor_children": 0.025,
+      "mortgage": 0.27,
+      "vehicle": 0.87
+    },
+    "50-54 歲|男|大專以上|有工作|離婚或喪偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.4,
+      "home_owner": 0.735,
+      "income": [
+        0.02,
+        0.11,
+        0.3,
+        0.37,
+        0.2
+      ],
+      "investing": 0.425,
+      "minor_children": 0.08,
+      "mortgage": 0.24,
+      "vehicle": 0.885
+    },
+    "50-54 歲|男|大專以上|沒有工作|有偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.325,
+      "home_owner": 0.865,
+      "income": [
+        0.45,
+        0.275,
+        0.15,
+        0.085,
+        0.04
+      ],
+      "investing": 0.375,
+      "minor_children": 0.12,
+      "mortgage": 0.275,
+      "vehicle": 0.85
+    },
+    "50-54 歲|男|高中職|有工作|有偶": {
+      "caregiving": 0.225,
+      "consumer_debt": 0.39,
+      "home_owner": 0.88,
+      "income": [
+        0.02,
+        0.2,
+        0.38,
+        0.29,
+        0.11
+      ],
+      "investing": 0.4,
+      "minor_children": 0.275,
+      "mortgage": 0.35,
+      "vehicle": 0.925
+    },
+    "50-54 歲|男|高中職|有工作|未婚": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.4,
+      "home_owner": 0.75,
+      "income": [
+        0.02,
+        0.21,
+        0.425,
+        0.27,
+        0.075
+      ],
+      "investing": 0.375,
+      "minor_children": 0.03,
+      "mortgage": 0.265,
+      "vehicle": 0.84
+    },
+    "50-54 歲|男|高中職|有工作|離婚或喪偶": {
+      "caregiving": 0.225,
+      "consumer_debt": 0.375,
+      "home_owner": 0.7,
+      "income": [
+        0.02,
+        0.25,
+        0.4,
+        0.25,
+        0.08
+      ],
+      "investing": 0.3,
+      "minor_children": 0.1,
+      "mortgage": 0.25,
+      "vehicle": 0.85
+    },
+    "50-54 歲|男|高中職|沒有工作|有偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.325,
+      "home_owner": 0.85,
+      "income": [
+        0.5,
+        0.3,
+        0.1,
+        0.06,
+        0.04
+      ],
+      "investing": 0.19,
+      "minor_children": 0.135,
+      "mortgage": 0.275,
+      "vehicle": 0.85
+    },
+    "50-54 歲|男|高中職|沒有工作|未婚": {
+      "caregiving": 0.3,
+      "consumer_debt": 0.35,
+      "home_owner": 0.625,
+      "income": [
+        0.55,
+        0.325,
+        0.07,
+        0.04,
+        0.015
+      ],
+      "investing": 0.11,
+      "minor_children": 0.035,
+      "mortgage": 0.125,
+      "vehicle": 0.7
+    },
+    "55-59 歲|女|國中以下|有工作|有偶": {
+      "caregiving": 0.3,
+      "consumer_debt": 0.35,
+      "home_owner": 0.85,
+      "income": [
+        0.025,
+        0.4,
+        0.375,
+        0.155,
+        0.045
+      ],
+      "investing": 0.16,
+      "minor_children": 0.045,
+      "mortgage": 0.21,
+      "vehicle": 0.85
+    },
+    "55-59 歲|女|國中以下|有工作|離婚或喪偶": {
+      "caregiving": 0.275,
+      "consumer_debt": 0.325,
+      "home_owner": 0.7,
+      "income": [
+        0.035,
+        0.515,
+        0.285,
+        0.12,
+        0.045
+      ],
+      "investing": 0.1,
+      "minor_children": 0.015,
+      "mortgage": 0.15,
+      "vehicle": 0.79
+    },
+    "55-59 歲|女|國中以下|沒有工作|有偶": {
+      "caregiving": 0.335,
+      "consumer_debt": 0.215,
+      "home_owner": 0.865,
+      "income": [
+        0.74,
+        0.17,
+        0.055,
+        0.025,
+        0.01
+      ],
+      "investing": 0.1,
+      "minor_children": 0.025,
+      "mortgage": 0.17,
+      "vehicle": 0.785
+    },
+    "55-59 歲|女|國中以下|沒有工作|未婚": {
+      "caregiving": 0.325,
+      "consumer_debt": 0.2,
+      "home_owner": 0.765,
+      "income": [
+        0.64,
+        0.285,
+        0.045,
+        0.025,
+        0.005
+      ],
+      "investing": 0.055,
+      "minor_children": 0.01,
+      "mortgage": 0.07,
+      "vehicle": 0.615
+    },
+    "55-59 歲|女|國中以下|沒有工作|離婚或喪偶": {
+      "caregiving": 0.375,
+      "consumer_debt": 0.265,
+      "home_owner": 0.735,
+      "income": [
+        0.55,
+        0.33,
+        0.065,
+        0.04,
+        0.015
+      ],
+      "investing": 0.085,
+      "minor_children": 0.03,
+      "mortgage": 0.09,
+      "vehicle": 0.66
+    },
+    "55-59 歲|女|大專以上|有工作|有偶": {
+      "caregiving": 0.29,
+      "consumer_debt": 0.375,
+      "home_owner": 0.875,
+      "income": [
+        0.025,
+        0.26,
+        0.365,
+        0.24,
+        0.11
+      ],
+      "investing": 0.45,
+      "minor_children": 0.045,
+      "mortgage": 0.335,
+      "vehicle": 0.875
+    },
+    "55-59 歲|女|大專以上|有工作|未婚": {
+      "caregiving": 0.35,
+      "consumer_debt": 0.325,
+      "home_owner": 0.775,
+      "income": [
+        0.025,
+        0.26,
+        0.35,
+        0.25,
+        0.115
+      ],
+      "investing": 0.45,
+      "minor_children": 0.005,
+      "mortgage": 0.2,
+      "vehicle": 0.775
+    },
+    "55-59 歲|女|大專以上|有工作|離婚或喪偶": {
+      "caregiving": 0.35,
+      "consumer_debt": 0.325,
+      "home_owner": 0.765,
+      "income": [
+        0.025,
+        0.325,
+        0.325,
+        0.225,
+        0.1
+      ],
+      "investing": 0.375,
+      "minor_children": 0.025,
+      "mortgage": 0.2,
+      "vehicle": 0.825
+    },
+    "55-59 歲|女|大專以上|沒有工作|有偶": {
+      "caregiving": 0.325,
+      "consumer_debt": 0.235,
+      "home_owner": 0.865,
+      "income": [
+        0.575,
+        0.25,
+        0.09,
+        0.06,
+        0.025
+      ],
+      "investing": 0.365,
+      "minor_children": 0.02,
+      "mortgage": 0.19,
+      "vehicle": 0.85
+    },
+    "55-59 歲|女|大專以上|沒有工作|未婚": {
+      "caregiving": 0.35,
+      "consumer_debt": 0.2,
+      "home_owner": 0.65,
+      "income": [
+        0.525,
+        0.275,
+        0.09,
+        0.065,
+        0.045
+      ],
+      "investing": 0.3,
+      "minor_children": 0.01,
+      "mortgage": 0.12,
+      "vehicle": 0.575
+    },
+    "55-59 歲|女|大專以上|沒有工作|離婚或喪偶": {
+      "caregiving": 0.275,
+      "consumer_debt": 0.25,
+      "home_owner": 0.75,
+      "income": [
+        0.425,
+        0.325,
+        0.125,
+        0.075,
+        0.05
+      ],
+      "investing": 0.3,
+      "minor_children": 0.025,
+      "mortgage": 0.15,
+      "vehicle": 0.75
+    },
+    "55-59 歲|女|高中職|有工作|有偶": {
+      "caregiving": 0.285,
+      "consumer_debt": 0.35,
+      "home_owner": 0.865,
+      "income": [
+        0.025,
+        0.375,
+        0.325,
+        0.2,
+        0.075
+      ],
+      "investing": 0.305,
+      "minor_children": 0.025,
+      "mortgage": 0.25,
+      "vehicle": 0.865
+    },
+    "55-59 歲|女|高中職|有工作|未婚": {
+      "caregiving": 0.38,
+      "consumer_debt": 0.29,
+      "home_owner": 0.745,
+      "income": [
+        0.02,
+        0.435,
+        0.365,
+        0.135,
+        0.045
+      ],
+      "investing": 0.33,
+      "minor_children": 0.015,
+      "mortgage": 0.19,
+      "vehicle": 0.845
+    },
+    "55-59 歲|女|高中職|有工作|離婚或喪偶": {
+      "caregiving": 0.325,
+      "consumer_debt": 0.28,
+      "home_owner": 0.785,
+      "income": [
+        0.025,
+        0.525,
+        0.315,
+        0.105,
+        0.03
+      ],
+      "investing": 0.2,
+      "minor_children": 0.015,
+      "mortgage": 0.16,
+      "vehicle": 0.825
+    },
+    "55-59 歲|女|高中職|沒有工作|有偶": {
+      "caregiving": 0.26,
+      "consumer_debt": 0.25,
+      "home_owner": 0.88,
+      "income": [
+        0.7,
+        0.205,
+        0.05,
+        0.03,
+        0.015
+      ],
+      "investing": 0.125,
+      "minor_children": 0.03,
+      "mortgage": 0.18,
+      "vehicle": 0.83
+    },
+    "55-59 歲|女|高中職|沒有工作|未婚": {
+      "caregiving": 0.35,
+      "consumer_debt": 0.175,
+      "home_owner": 0.65,
+      "income": [
+        0.535,
+        0.325,
+        0.09,
+        0.04,
+        0.01
+      ],
+      "investing": 0.125,
+      "minor_children": 0.005,
+      "mortgage": 0.11,
+      "vehicle": 0.525
+    },
+    "55-59 歲|女|高中職|沒有工作|離婚或喪偶": {
+      "caregiving": 0.275,
+      "consumer_debt": 0.215,
+      "home_owner": 0.725,
+      "income": [
+        0.45,
+        0.35,
+        0.125,
+        0.055,
+        0.02
+      ],
+      "investing": 0.165,
+      "minor_children": 0.025,
+      "mortgage": 0.13,
+      "vehicle": 0.65
+    },
+    "55-59 歲|男|國中以下|有工作|有偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.35,
+      "home_owner": 0.88,
+      "income": [
+        0.015,
+        0.35,
+        0.4,
+        0.18,
+        0.055
+      ],
+      "investing": 0.21,
+      "minor_children": 0.05,
+      "mortgage": 0.235,
+      "vehicle": 0.9
+    },
+    "55-59 歲|男|國中以下|有工作|未婚": {
+      "caregiving": 0.275,
+      "consumer_debt": 0.35,
+      "home_owner": 0.65,
+      "income": [
+        0.02,
+        0.415,
+        0.395,
+        0.14,
+        0.03
+      ],
+      "investing": 0.17,
+      "minor_children": 0.025,
+      "mortgage": 0.145,
+      "vehicle": 0.84
+    },
+    "55-59 歲|男|國中以下|有工作|離婚或喪偶": {
+      "caregiving": 0.2,
+      "consumer_debt": 0.375,
+      "home_owner": 0.735,
+      "income": [
+        0.025,
+        0.35,
+        0.375,
+        0.18,
+        0.07
+      ],
+      "investing": 0.17,
+      "minor_children": 0.03,
+      "mortgage": 0.15,
+      "vehicle": 0.875
+    },
+    "55-59 歲|男|國中以下|沒有工作|有偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.35,
+      "home_owner": 0.825,
+      "income": [
+        0.45,
+        0.375,
+        0.11,
+        0.05,
+        0.015
+      ],
+      "investing": 0.07,
+      "minor_children": 0.04,
+      "mortgage": 0.2,
+      "vehicle": 0.75
+    },
+    "55-59 歲|男|大專以上|有工作|有偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.375,
+      "home_owner": 0.9,
+      "income": [
+        0.01,
+        0.105,
+        0.325,
+        0.365,
+        0.195
+      ],
+      "investing": 0.6,
+      "minor_children": 0.08,
+      "mortgage": 0.35,
+      "vehicle": 0.925
+    },
+    "55-59 歲|男|大專以上|有工作|未婚": {
+      "caregiving": 0.275,
+      "consumer_debt": 0.35,
+      "home_owner": 0.725,
+      "income": [
+        0.01,
+        0.12,
+        0.35,
+        0.355,
+        0.165
+      ],
+      "investing": 0.475,
+      "minor_children": 0.025,
+      "mortgage": 0.19,
+      "vehicle": 0.85
+    },
+    "55-59 歲|男|大專以上|有工作|離婚或喪偶": {
+      "caregiving": 0.225,
+      "consumer_debt": 0.325,
+      "home_owner": 0.775,
+      "income": [
+        0.015,
+        0.175,
+        0.355,
+        0.31,
+        0.145
+      ],
+      "investing": 0.4,
+      "minor_children": 0.055,
+      "mortgage": 0.25,
+      "vehicle": 0.875
+    },
+    "55-59 歲|男|大專以上|沒有工作|有偶": {
+      "caregiving": 0.225,
+      "consumer_debt": 0.275,
+      "home_owner": 0.88,
+      "income": [
+        0.375,
+        0.325,
+        0.15,
+        0.095,
+        0.055
+      ],
+      "investing": 0.41,
+      "minor_children": 0.04,
+      "mortgage": 0.225,
+      "vehicle": 0.89
+    },
+    "55-59 歲|男|大專以上|沒有工作|離婚或喪偶": {
+      "caregiving": 0.225,
+      "consumer_debt": 0.29,
+      "home_owner": 0.7,
+      "income": [
+        0.425,
+        0.3,
+        0.11,
+        0.095,
+        0.07
+      ],
+      "investing": 0.275,
+      "minor_children": 0.035,
+      "mortgage": 0.215,
+      "vehicle": 0.75
+    },
+    "55-59 歲|男|高中職|有工作|有偶": {
+      "caregiving": 0.215,
+      "consumer_debt": 0.35,
+      "home_owner": 0.88,
+      "income": [
+        0.025,
+        0.315,
+        0.325,
+        0.225,
+        0.11
+      ],
+      "investing": 0.45,
+      "minor_children": 0.095,
+      "mortgage": 0.265,
+      "vehicle": 0.92
+    },
+    "55-59 歲|男|高中職|有工作|未婚": {
+      "caregiving": 0.3,
+      "consumer_debt": 0.35,
+      "home_owner": 0.775,
+      "income": [
+        0.02,
+        0.25,
+        0.4,
+        0.24,
+        0.09
+      ],
+      "investing": 0.385,
+      "minor_children": 0.025,
+      "mortgage": 0.24,
+      "vehicle": 0.875
+    },
+    "55-59 歲|男|高中職|有工作|離婚或喪偶": {
+      "caregiving": 0.2,
+      "consumer_debt": 0.325,
+      "home_owner": 0.8,
+      "income": [
+        0.02,
+        0.275,
+        0.35,
+        0.24,
+        0.115
+      ],
+      "investing": 0.34,
+      "minor_children": 0.03,
+      "mortgage": 0.165,
+      "vehicle": 0.89
+    },
+    "55-59 歲|男|高中職|沒有工作|有偶": {
+      "caregiving": 0.235,
+      "consumer_debt": 0.3,
+      "home_owner": 0.865,
+      "income": [
+        0.55,
+        0.3,
+        0.08,
+        0.045,
+        0.025
+      ],
+      "investing": 0.265,
+      "minor_children": 0.025,
+      "mortgage": 0.2,
+      "vehicle": 0.875
+    },
+    "55-59 歲|男|高中職|沒有工作|離婚或喪偶": {
+      "caregiving": 0.21,
+      "consumer_debt": 0.35,
+      "home_owner": 0.71,
+      "income": [
+        0.475,
+        0.35,
+        0.095,
+        0.055,
+        0.025
+      ],
+      "investing": 0.12,
+      "minor_children": 0.025,
+      "mortgage": 0.15,
+      "vehicle": 0.685
+    },
+    "60-64 歲|女|國中以下|有工作|有偶": {
+      "caregiving": 0.275,
+      "consumer_debt": 0.25,
+      "home_owner": 0.85,
+      "income": [
+        0.025,
+        0.575,
+        0.275,
+        0.095,
+        0.03
+      ],
+      "investing": 0.15,
+      "minor_children": 0.01,
+      "mortgage": 0.11,
+      "vehicle": 0.85
+    },
+    "60-64 歲|女|國中以下|有工作|離婚或喪偶": {
+      "caregiving": 0.29,
+      "consumer_debt": 0.265,
+      "home_owner": 0.74,
+      "income": [
+        0.025,
+        0.565,
+        0.275,
+        0.1,
+        0.035
+      ],
+      "investing": 0.12,
+      "minor_children": 0.02,
+      "mortgage": 0.12,
+      "vehicle": 0.775
+    },
+    "60-64 歲|女|國中以下|沒有工作|有偶": {
+      "caregiving": 0.29,
+      "consumer_debt": 0.25,
+      "home_owner": 0.865,
+      "income": [
+        0.585,
+        0.34,
+        0.05,
+        0.02,
+        0.005
+      ],
+      "investing": 0.075,
+      "minor_children": 0.015,
+      "mortgage": 0.11,
+      "vehicle": 0.71
+    },
+    "60-64 歲|女|國中以下|沒有工作|離婚或喪偶": {
+      "caregiving": 0.225,
+      "consumer_debt": 0.175,
+      "home_owner": 0.75,
+      "income": [
+        0.425,
+        0.425,
+        0.09,
+        0.045,
+        0.015
+      ],
+      "investing": 0.1,
+      "minor_children": 0.01,
+      "mortgage": 0.08,
+      "vehicle": 0.575
+    },
+    "60-64 歲|女|大專以上|有工作|有偶": {
+      "caregiving": 0.26,
+      "consumer_debt": 0.29,
+      "home_owner": 0.88,
+      "income": [
+        0.025,
+        0.3,
+        0.35,
+        0.22,
+        0.105
+      ],
+      "investing": 0.435,
+      "minor_children": 0.02,
+      "mortgage": 0.215,
+      "vehicle": 0.89
+    },
+    "60-64 歲|女|大專以上|沒有工作|有偶": {
+      "caregiving": 0.235,
+      "consumer_debt": 0.19,
+      "home_owner": 0.865,
+      "income": [
+        0.475,
+        0.35,
+        0.105,
+        0.05,
+        0.02
+      ],
+      "investing": 0.285,
+      "minor_children": 0.01,
+      "mortgage": 0.12,
+      "vehicle": 0.835
+    },
+    "60-64 歲|女|大專以上|沒有工作|未婚": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.15,
+      "home_owner": 0.725,
+      "income": [
+        0.4,
+        0.325,
+        0.135,
+        0.09,
+        0.05
+      ],
+      "investing": 0.35,
+      "minor_children": 0.0,
+      "mortgage": 0.09,
+      "vehicle": 0.65
+    },
+    "60-64 歲|女|大專以上|沒有工作|離婚或喪偶": {
+      "caregiving": 0.265,
+      "consumer_debt": 0.19,
+      "home_owner": 0.825,
+      "income": [
+        0.485,
+        0.31,
+        0.1,
+        0.065,
+        0.04
+      ],
+      "investing": 0.25,
+      "minor_children": 0.005,
+      "mortgage": 0.1,
+      "vehicle": 0.65
+    },
+    "60-64 歲|女|高中職|有工作|有偶": {
+      "caregiving": 0.235,
+      "consumer_debt": 0.275,
+      "home_owner": 0.865,
+      "income": [
+        0.025,
+        0.475,
+        0.31,
+        0.14,
+        0.05
+      ],
+      "investing": 0.315,
+      "minor_children": 0.02,
+      "mortgage": 0.175,
+      "vehicle": 0.865
+    },
+    "60-64 歲|女|高中職|有工作|離婚或喪偶": {
+      "caregiving": 0.275,
+      "consumer_debt": 0.225,
+      "home_owner": 0.785,
+      "income": [
+        0.03,
+        0.45,
+        0.315,
+        0.15,
+        0.055
+      ],
+      "investing": 0.2,
+      "minor_children": 0.015,
+      "mortgage": 0.12,
+      "vehicle": 0.75
+    },
+    "60-64 歲|女|高中職|沒有工作|有偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.19,
+      "home_owner": 0.85,
+      "income": [
+        0.45,
+        0.405,
+        0.1,
+        0.035,
+        0.01
+      ],
+      "investing": 0.19,
+      "minor_children": 0.005,
+      "mortgage": 0.125,
+      "vehicle": 0.765
+    },
+    "60-64 歲|女|高中職|沒有工作|未婚": {
+      "caregiving": 0.3,
+      "consumer_debt": 0.175,
+      "home_owner": 0.725,
+      "income": [
+        0.45,
+        0.385,
+        0.09,
+        0.05,
+        0.025
+      ],
+      "investing": 0.135,
+      "minor_children": 0.005,
+      "mortgage": 0.09,
+      "vehicle": 0.525
+    },
+    "60-64 歲|女|高中職|沒有工作|離婚或喪偶": {
+      "caregiving": 0.225,
+      "consumer_debt": 0.15,
+      "home_owner": 0.78,
+      "income": [
+        0.375,
+        0.46,
+        0.09,
+        0.05,
+        0.025
+      ],
+      "investing": 0.11,
+      "minor_children": 0.005,
+      "mortgage": 0.07,
+      "vehicle": 0.6
+    },
+    "60-64 歲|男|國中以下|有工作|有偶": {
+      "caregiving": 0.2,
+      "consumer_debt": 0.29,
+      "home_owner": 0.865,
+      "income": [
+        0.02,
+        0.4,
+        0.37,
+        0.145,
+        0.065
+      ],
+      "investing": 0.2,
+      "minor_children": 0.02,
+      "mortgage": 0.16,
+      "vehicle": 0.92
+    },
+    "60-64 歲|男|國中以下|有工作|未婚": {
+      "caregiving": 0.16,
+      "consumer_debt": 0.25,
+      "home_owner": 0.69,
+      "income": [
+        0.02,
+        0.485,
+        0.35,
+        0.105,
+        0.04
+      ],
+      "investing": 0.17,
+      "minor_children": 0.015,
+      "mortgage": 0.1,
+      "vehicle": 0.85
+    },
+    "60-64 歲|男|國中以下|有工作|離婚或喪偶": {
+      "caregiving": 0.225,
+      "consumer_debt": 0.3,
+      "home_owner": 0.75,
+      "income": [
+        0.02,
+        0.465,
+        0.315,
+        0.14,
+        0.06
+      ],
+      "investing": 0.165,
+      "minor_children": 0.03,
+      "mortgage": 0.135,
+      "vehicle": 0.85
+    },
+    "60-64 歲|男|國中以下|沒有工作|有偶": {
+      "caregiving": 0.215,
+      "consumer_debt": 0.23,
+      "home_owner": 0.865,
+      "income": [
+        0.375,
+        0.475,
+        0.09,
+        0.045,
+        0.015
+      ],
+      "investing": 0.095,
+      "minor_children": 0.025,
+      "mortgage": 0.13,
+      "vehicle": 0.79
+    },
+    "60-64 歲|男|國中以下|沒有工作|未婚": {
+      "caregiving": 0.21,
+      "consumer_debt": 0.235,
+      "home_owner": 0.575,
+      "income": [
+        0.5,
+        0.35,
+        0.09,
+        0.04,
+        0.02
+      ],
+      "investing": 0.08,
+      "minor_children": 0.01,
+      "mortgage": 0.09,
+      "vehicle": 0.61
+    },
+    "60-64 歲|男|國中以下|沒有工作|離婚或喪偶": {
+      "caregiving": 0.22,
+      "consumer_debt": 0.32,
+      "home_owner": 0.745,
+      "income": [
+        0.435,
+        0.415,
+        0.085,
+        0.045,
+        0.02
+      ],
+      "investing": 0.07,
+      "minor_children": 0.035,
+      "mortgage": 0.11,
+      "vehicle": 0.78
+    },
+    "60-64 歲|男|大專以上|有工作|有偶": {
+      "caregiving": 0.235,
+      "consumer_debt": 0.31,
+      "home_owner": 0.89,
+      "income": [
+        0.025,
+        0.195,
+        0.325,
+        0.305,
+        0.15
+      ],
+      "investing": 0.515,
+      "minor_children": 0.05,
+      "mortgage": 0.265,
+      "vehicle": 0.91
+    },
+    "60-64 歲|男|大專以上|有工作|離婚或喪偶": {
+      "caregiving": 0.175,
+      "consumer_debt": 0.25,
+      "home_owner": 0.8,
+      "income": [
+        0.02,
+        0.25,
+        0.35,
+        0.26,
+        0.12
+      ],
+      "investing": 0.475,
+      "minor_children": 0.025,
+      "mortgage": 0.175,
+      "vehicle": 0.85
+    },
+    "60-64 歲|男|大專以上|沒有工作|有偶": {
+      "caregiving": 0.15,
+      "consumer_debt": 0.215,
+      "home_owner": 0.88,
+      "income": [
+        0.275,
+        0.375,
+        0.175,
+        0.115,
+        0.06
+      ],
+      "investing": 0.35,
+      "minor_children": 0.02,
+      "mortgage": 0.12,
+      "vehicle": 0.85
+    },
+    "60-64 歲|男|高中職|有工作|有偶": {
+      "caregiving": 0.2,
+      "consumer_debt": 0.275,
+      "home_owner": 0.88,
+      "income": [
+        0.025,
+        0.275,
+        0.38,
+        0.225,
+        0.095
+      ],
+      "investing": 0.35,
+      "minor_children": 0.025,
+      "mortgage": 0.225,
+      "vehicle": 0.91
+    },
+    "60-64 歲|男|高中職|有工作|未婚": {
+      "caregiving": 0.225,
+      "consumer_debt": 0.3,
+      "home_owner": 0.685,
+      "income": [
+        0.025,
+        0.375,
+        0.35,
+        0.175,
+        0.075
+      ],
+      "investing": 0.315,
+      "minor_children": 0.015,
+      "mortgage": 0.13,
+      "vehicle": 0.875
+    },
+    "60-64 歲|男|高中職|有工作|離婚或喪偶": {
+      "caregiving": 0.175,
+      "consumer_debt": 0.275,
+      "home_owner": 0.775,
+      "income": [
+        0.02,
+        0.325,
+        0.35,
+        0.21,
+        0.095
+      ],
+      "investing": 0.275,
+      "minor_children": 0.025,
+      "mortgage": 0.12,
+      "vehicle": 0.875
+    },
+    "60-64 歲|男|高中職|沒有工作|有偶": {
+      "caregiving": 0.215,
+      "consumer_debt": 0.2,
+      "home_owner": 0.865,
+      "income": [
+        0.325,
+        0.4,
+        0.165,
+        0.075,
+        0.035
+      ],
+      "investing": 0.265,
+      "minor_children": 0.025,
+      "mortgage": 0.17,
+      "vehicle": 0.865
+    },
+    "60-64 歲|男|高中職|沒有工作|未婚": {
+      "caregiving": 0.185,
+      "consumer_debt": 0.15,
+      "home_owner": 0.7,
+      "income": [
+        0.45,
+        0.375,
+        0.11,
+        0.05,
+        0.015
+      ],
+      "investing": 0.165,
+      "minor_children": 0.01,
+      "mortgage": 0.08,
+      "vehicle": 0.7
+    },
+    "60-64 歲|男|高中職|沒有工作|離婚或喪偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.25,
+      "home_owner": 0.75,
+      "income": [
+        0.4,
+        0.425,
+        0.1,
+        0.055,
+        0.02
+      ],
+      "investing": 0.135,
+      "minor_children": 0.03,
+      "mortgage": 0.125,
+      "vehicle": 0.675
+    },
+    "65-69 歲|女|國中以下|有工作|有偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.215,
+      "home_owner": 0.85,
+      "income": [
+        0.035,
+        0.63,
+        0.235,
+        0.075,
+        0.025
+      ],
+      "investing": 0.115,
+      "minor_children": 0.01,
+      "mortgage": 0.135,
+      "vehicle": 0.85
+    },
+    "65-69 歲|女|國中以下|有工作|未婚": {
+      "caregiving": 0.2,
+      "consumer_debt": 0.185,
+      "home_owner": 0.725,
+      "income": [
+        0.055,
+        0.55,
+        0.27,
+        0.1,
+        0.025
+      ],
+      "investing": 0.1,
+      "minor_children": 0.01,
+      "mortgage": 0.065,
+      "vehicle": 0.64
+    },
+    "65-69 歲|女|國中以下|沒有工作|有偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.14,
+      "home_owner": 0.88,
+      "income": [
+        0.4,
+        0.53,
+        0.045,
+        0.02,
+        0.005
+      ],
+      "investing": 0.065,
+      "minor_children": 0.01,
+      "mortgage": 0.07,
+      "vehicle": 0.725
+    },
+    "65-69 歲|女|國中以下|沒有工作|未婚": {
+      "caregiving": 0.185,
+      "consumer_debt": 0.125,
+      "home_owner": 0.765,
+      "income": [
+        0.375,
+        0.525,
+        0.06,
+        0.03,
+        0.01
+      ],
+      "investing": 0.065,
+      "minor_children": 0.0,
+      "mortgage": 0.06,
+      "vehicle": 0.525
+    },
+    "65-69 歲|女|國中以下|沒有工作|離婚或喪偶": {
+      "caregiving": 0.175,
+      "consumer_debt": 0.13,
+      "home_owner": 0.8,
+      "income": [
+        0.385,
+        0.54,
+        0.045,
+        0.02,
+        0.01
+      ],
+      "investing": 0.08,
+      "minor_children": 0.005,
+      "mortgage": 0.055,
+      "vehicle": 0.575
+    },
+    "65-69 歲|女|大專以上|沒有工作|有偶": {
+      "caregiving": 0.17,
+      "consumer_debt": 0.13,
+      "home_owner": 0.88,
+      "income": [
+        0.375,
+        0.35,
+        0.14,
+        0.08,
+        0.055
+      ],
+      "investing": 0.275,
+      "minor_children": 0.005,
+      "mortgage": 0.1,
+      "vehicle": 0.75
+    },
+    "65-69 歲|女|大專以上|沒有工作|未婚": {
+      "caregiving": 0.135,
+      "consumer_debt": 0.11,
+      "home_owner": 0.765,
+      "income": [
+        0.185,
+        0.525,
+        0.185,
+        0.075,
+        0.03
+      ],
+      "investing": 0.325,
+      "minor_children": 0.005,
+      "mortgage": 0.08,
+      "vehicle": 0.6
+    },
+    "65-69 歲|女|大專以上|沒有工作|離婚或喪偶": {
+      "caregiving": 0.145,
+      "consumer_debt": 0.135,
+      "home_owner": 0.81,
+      "income": [
+        0.3,
+        0.45,
+        0.145,
+        0.075,
+        0.03
+      ],
+      "investing": 0.275,
+      "minor_children": 0.0,
+      "mortgage": 0.075,
+      "vehicle": 0.675
+    },
+    "65-69 歲|女|高中職|沒有工作|有偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.165,
+      "home_owner": 0.865,
+      "income": [
+        0.45,
+        0.375,
+        0.105,
+        0.05,
+        0.02
+      ],
+      "investing": 0.215,
+      "minor_children": 0.02,
+      "mortgage": 0.1,
+      "vehicle": 0.715
+    },
+    "65-69 歲|女|高中職|沒有工作|未婚": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.11,
+      "home_owner": 0.775,
+      "income": [
+        0.3,
+        0.55,
+        0.1,
+        0.035,
+        0.015
+      ],
+      "investing": 0.19,
+      "minor_children": 0.0,
+      "mortgage": 0.05,
+      "vehicle": 0.515
+    },
+    "65-69 歲|女|高中職|沒有工作|離婚或喪偶": {
+      "caregiving": 0.185,
+      "consumer_debt": 0.13,
+      "home_owner": 0.81,
+      "income": [
+        0.33,
+        0.525,
+        0.09,
+        0.04,
+        0.015
+      ],
+      "investing": 0.115,
+      "minor_children": 0.005,
+      "mortgage": 0.065,
+      "vehicle": 0.66
+    },
+    "65-69 歲|男|國中以下|沒有工作|有偶": {
+      "caregiving": 0.2,
+      "consumer_debt": 0.2,
+      "home_owner": 0.89,
+      "income": [
+        0.3,
+        0.5,
+        0.125,
+        0.055,
+        0.02
+      ],
+      "investing": 0.11,
+      "minor_children": 0.02,
+      "mortgage": 0.11,
+      "vehicle": 0.8
+    },
+    "65-69 歲|男|國中以下|沒有工作|未婚": {
+      "caregiving": 0.13,
+      "consumer_debt": 0.195,
+      "home_owner": 0.69,
+      "income": [
+        0.315,
+        0.485,
+        0.12,
+        0.055,
+        0.025
+      ],
+      "investing": 0.08,
+      "minor_children": 0.01,
+      "mortgage": 0.07,
+      "vehicle": 0.575
+    },
+    "65-69 歲|男|國中以下|沒有工作|離婚或喪偶": {
+      "caregiving": 0.19,
+      "consumer_debt": 0.25,
+      "home_owner": 0.785,
+      "income": [
+        0.325,
+        0.515,
+        0.1,
+        0.045,
+        0.015
+      ],
+      "investing": 0.08,
+      "minor_children": 0.025,
+      "mortgage": 0.08,
+      "vehicle": 0.61
+    },
+    "65-69 歲|男|大專以上|有工作|有偶": {
+      "caregiving": 0.19,
+      "consumer_debt": 0.265,
+      "home_owner": 0.88,
+      "income": [
+        0.02,
+        0.325,
+        0.3,
+        0.235,
+        0.12
+      ],
+      "investing": 0.5,
+      "minor_children": 0.02,
+      "mortgage": 0.2,
+      "vehicle": 0.91
+    },
+    "65-69 歲|男|大專以上|有工作|離婚或喪偶": {
+      "caregiving": 0.145,
+      "consumer_debt": 0.215,
+      "home_owner": 0.815,
+      "income": [
+        0.04,
+        0.3,
+        0.3,
+        0.225,
+        0.135
+      ],
+      "investing": 0.365,
+      "minor_children": 0.02,
+      "mortgage": 0.145,
+      "vehicle": 0.815
+    },
+    "65-69 歲|男|大專以上|沒有工作|有偶": {
+      "caregiving": 0.15,
+      "consumer_debt": 0.19,
+      "home_owner": 0.9,
+      "income": [
+        0.2,
+        0.45,
+        0.22,
+        0.1,
+        0.03
+      ],
+      "investing": 0.4,
+      "minor_children": 0.02,
+      "mortgage": 0.1,
+      "vehicle": 0.835
+    },
+    "65-69 歲|男|大專以上|沒有工作|離婚或喪偶": {
+      "caregiving": 0.15,
+      "consumer_debt": 0.15,
+      "home_owner": 0.8,
+      "income": [
+        0.2,
+        0.45,
+        0.19,
+        0.105,
+        0.055
+      ],
+      "investing": 0.325,
+      "minor_children": 0.025,
+      "mortgage": 0.08,
+      "vehicle": 0.75
+    },
+    "65-69 歲|男|高中職|有工作|有偶": {
+      "caregiving": 0.195,
+      "consumer_debt": 0.235,
+      "home_owner": 0.865,
+      "income": [
+        0.025,
+        0.425,
+        0.325,
+        0.155,
+        0.07
+      ],
+      "investing": 0.325,
+      "minor_children": 0.02,
+      "mortgage": 0.165,
+      "vehicle": 0.89
+    },
+    "65-69 歲|男|高中職|有工作|離婚或喪偶": {
+      "caregiving": 0.175,
+      "consumer_debt": 0.25,
+      "home_owner": 0.775,
+      "income": [
+        0.03,
+        0.375,
+        0.325,
+        0.185,
+        0.085
+      ],
+      "investing": 0.275,
+      "minor_children": 0.025,
+      "mortgage": 0.1,
+      "vehicle": 0.825
+    },
+    "65-69 歲|男|高中職|沒有工作|有偶": {
+      "caregiving": 0.2,
+      "consumer_debt": 0.185,
+      "home_owner": 0.88,
+      "income": [
+        0.225,
+        0.5,
+        0.17,
+        0.075,
+        0.03
+      ],
+      "investing": 0.265,
+      "minor_children": 0.025,
+      "mortgage": 0.11,
+      "vehicle": 0.865
+    },
+    "65-69 歲|男|高中職|沒有工作|未婚": {
+      "caregiving": 0.175,
+      "consumer_debt": 0.15,
+      "home_owner": 0.675,
+      "income": [
+        0.25,
+        0.525,
+        0.115,
+        0.075,
+        0.035
+      ],
+      "investing": 0.135,
+      "minor_children": 0.01,
+      "mortgage": 0.08,
+      "vehicle": 0.7
+    },
+    "65-69 歲|男|高中職|沒有工作|離婚或喪偶": {
+      "caregiving": 0.135,
+      "consumer_debt": 0.175,
+      "home_owner": 0.785,
+      "income": [
+        0.3,
+        0.5,
+        0.125,
+        0.055,
+        0.02
+      ],
+      "investing": 0.16,
+      "minor_children": 0.02,
+      "mortgage": 0.08,
+      "vehicle": 0.7
+    },
+    "70-74 歲|女|國中以下|有工作|離婚或喪偶": {
+      "caregiving": 0.2,
+      "consumer_debt": 0.15,
+      "home_owner": 0.8,
+      "income": [
+        0.05,
+        0.6,
+        0.225,
+        0.1,
+        0.025
+      ],
+      "investing": 0.09,
+      "minor_children": 0.0,
+      "mortgage": 0.09,
+      "vehicle": 0.7
+    },
+    "70-74 歲|女|國中以下|沒有工作|有偶": {
+      "caregiving": 0.225,
+      "consumer_debt": 0.11,
+      "home_owner": 0.89,
+      "income": [
+        0.425,
+        0.475,
+        0.06,
+        0.03,
+        0.01
+      ],
+      "investing": 0.085,
+      "minor_children": 0.0,
+      "mortgage": 0.045,
+      "vehicle": 0.685
+    },
+    "70-74 歲|女|國中以下|沒有工作|未婚": {
+      "caregiving": 0.13,
+      "consumer_debt": 0.12,
+      "home_owner": 0.75,
+      "income": [
+        0.375,
+        0.535,
+        0.055,
+        0.025,
+        0.01
+      ],
+      "investing": 0.055,
+      "minor_children": 0.005,
+      "mortgage": 0.04,
+      "vehicle": 0.44
+    },
+    "70-74 歲|女|國中以下|沒有工作|離婚或喪偶": {
+      "caregiving": 0.135,
+      "consumer_debt": 0.11,
+      "home_owner": 0.775,
+      "income": [
+        0.275,
+        0.625,
+        0.06,
+        0.03,
+        0.01
+      ],
+      "investing": 0.06,
+      "minor_children": 0.005,
+      "mortgage": 0.05,
+      "vehicle": 0.55
+    },
+    "70-74 歲|女|大專以上|沒有工作|有偶": {
+      "caregiving": 0.175,
+      "consumer_debt": 0.09,
+      "home_owner": 0.88,
+      "income": [
+        0.275,
+        0.425,
+        0.15,
+        0.095,
+        0.055
+      ],
+      "investing": 0.3,
+      "minor_children": 0.0,
+      "mortgage": 0.065,
+      "vehicle": 0.71
+    },
+    "70-74 歲|女|大專以上|沒有工作|離婚或喪偶": {
+      "caregiving": 0.15,
+      "consumer_debt": 0.12,
+      "home_owner": 0.82,
+      "income": [
+        0.29,
+        0.425,
+        0.14,
+        0.09,
+        0.055
+      ],
+      "investing": 0.175,
+      "minor_children": 0.0,
+      "mortgage": 0.065,
+      "vehicle": 0.51
+    },
+    "70-74 歲|女|高中職|有工作|有偶": {
+      "caregiving": 0.215,
+      "consumer_debt": 0.165,
+      "home_owner": 0.88,
+      "income": [
+        0.05,
+        0.565,
+        0.235,
+        0.105,
+        0.045
+      ],
+      "investing": 0.21,
+      "minor_children": 0.005,
+      "mortgage": 0.1,
+      "vehicle": 0.815
+    },
+    "70-74 歲|女|高中職|沒有工作|有偶": {
+      "caregiving": 0.215,
+      "consumer_debt": 0.135,
+      "home_owner": 0.89,
+      "income": [
+        0.385,
+        0.485,
+        0.08,
+        0.035,
+        0.015
+      ],
+      "investing": 0.135,
+      "minor_children": 0.0,
+      "mortgage": 0.045,
+      "vehicle": 0.71
+    },
+    "70-74 歲|女|高中職|沒有工作|離婚或喪偶": {
+      "caregiving": 0.15,
+      "consumer_debt": 0.11,
+      "home_owner": 0.81,
+      "income": [
+        0.325,
+        0.55,
+        0.085,
+        0.03,
+        0.01
+      ],
+      "investing": 0.145,
+      "minor_children": 0.005,
+      "mortgage": 0.045,
+      "vehicle": 0.61
+    },
+    "70-74 歲|男|國中以下|有工作|有偶": {
+      "caregiving": 0.215,
+      "consumer_debt": 0.19,
+      "home_owner": 0.88,
+      "income": [
+        0.025,
+        0.56,
+        0.275,
+        0.11,
+        0.03
+      ],
+      "investing": 0.17,
+      "minor_children": 0.005,
+      "mortgage": 0.08,
+      "vehicle": 0.88
+    },
+    "70-74 歲|男|國中以下|沒有工作|有偶": {
+      "caregiving": 0.21,
+      "consumer_debt": 0.12,
+      "home_owner": 0.865,
+      "income": [
+        0.175,
+        0.635,
+        0.12,
+        0.05,
+        0.02
+      ],
+      "investing": 0.13,
+      "minor_children": 0.005,
+      "mortgage": 0.07,
+      "vehicle": 0.785
+    },
+    "70-74 歲|男|國中以下|沒有工作|離婚或喪偶": {
+      "caregiving": 0.125,
+      "consumer_debt": 0.165,
+      "home_owner": 0.81,
+      "income": [
+        0.35,
+        0.525,
+        0.08,
+        0.035,
+        0.01
+      ],
+      "investing": 0.1,
+      "minor_children": 0.005,
+      "mortgage": 0.05,
+      "vehicle": 0.65
+    },
+    "70-74 歲|男|大專以上|沒有工作|有偶": {
+      "caregiving": 0.12,
+      "consumer_debt": 0.12,
+      "home_owner": 0.9,
+      "income": [
+        0.175,
+        0.4,
+        0.235,
+        0.13,
+        0.06
+      ],
+      "investing": 0.375,
+      "minor_children": 0.005,
+      "mortgage": 0.08,
+      "vehicle": 0.85
+    },
+    "70-74 歲|男|大專以上|沒有工作|離婚或喪偶": {
+      "caregiving": 0.14,
+      "consumer_debt": 0.12,
+      "home_owner": 0.81,
+      "income": [
+        0.295,
+        0.35,
+        0.195,
+        0.11,
+        0.05
+      ],
+      "investing": 0.265,
+      "minor_children": 0.01,
+      "mortgage": 0.075,
+      "vehicle": 0.765
+    },
+    "70-74 歲|男|高中職|有工作|有偶": {
+      "caregiving": 0.19,
+      "consumer_debt": 0.16,
+      "home_owner": 0.88,
+      "income": [
+        0.025,
+        0.525,
+        0.275,
+        0.115,
+        0.06
+      ],
+      "investing": 0.26,
+      "minor_children": 0.015,
+      "mortgage": 0.09,
+      "vehicle": 0.875
+    },
+    "70-74 歲|男|高中職|沒有工作|有偶": {
+      "caregiving": 0.2,
+      "consumer_debt": 0.135,
+      "home_owner": 0.9,
+      "income": [
+        0.275,
+        0.475,
+        0.165,
+        0.065,
+        0.02
+      ],
+      "investing": 0.215,
+      "minor_children": 0.0,
+      "mortgage": 0.09,
+      "vehicle": 0.85
+    },
+    "70-74 歲|男|高中職|沒有工作|離婚或喪偶": {
+      "caregiving": 0.12,
+      "consumer_debt": 0.135,
+      "home_owner": 0.8,
+      "income": [
+        0.325,
+        0.525,
+        0.1,
+        0.04,
+        0.01
+      ],
+      "investing": 0.185,
+      "minor_children": 0.005,
+      "mortgage": 0.08,
+      "vehicle": 0.675
+    },
+    "75-79 歲|女|國中以下|有工作|離婚或喪偶": {
+      "caregiving": 0.2,
+      "consumer_debt": 0.11,
+      "home_owner": 0.8,
+      "income": [
+        0.095,
+        0.66,
+        0.18,
+        0.055,
+        0.01
+      ],
+      "investing": 0.055,
+      "minor_children": 0.0,
+      "mortgage": 0.035,
+      "vehicle": 0.6
+    },
+    "75-79 歲|女|國中以下|沒有工作|有偶": {
+      "caregiving": 0.235,
+      "consumer_debt": 0.09,
+      "home_owner": 0.865,
+      "income": [
+        0.51,
+        0.395,
+        0.055,
+        0.03,
+        0.01
+      ],
+      "investing": 0.075,
+      "minor_children": 0.0,
+      "mortgage": 0.05,
+      "vehicle": 0.5
+    },
+    "75-79 歲|女|國中以下|沒有工作|未婚": {
+      "caregiving": 0.11,
+      "consumer_debt": 0.075,
+      "home_owner": 0.81,
+      "income": [
+        0.29,
+        0.63,
+        0.05,
+        0.02,
+        0.01
+      ],
+      "investing": 0.065,
+      "minor_children": 0.0,
+      "mortgage": 0.035,
+      "vehicle": 0.3
+    },
+    "75-79 歲|女|國中以下|沒有工作|離婚或喪偶": {
+      "caregiving": 0.11,
+      "consumer_debt": 0.09,
+      "home_owner": 0.85,
+      "income": [
+        0.425,
+        0.475,
+        0.06,
+        0.03,
+        0.01
+      ],
+      "investing": 0.07,
+      "minor_children": 0.0,
+      "mortgage": 0.05,
+      "vehicle": 0.375
+    },
+    "75-79 歲|女|大專以上|沒有工作|有偶": {
+      "caregiving": 0.19,
+      "consumer_debt": 0.09,
+      "home_owner": 0.89,
+      "income": [
+        0.485,
+        0.3,
+        0.12,
+        0.065,
+        0.03
+      ],
+      "investing": 0.25,
+      "minor_children": 0.0,
+      "mortgage": 0.05,
+      "vehicle": 0.685
+    },
+    "75-79 歲|女|大專以上|沒有工作|離婚或喪偶": {
+      "caregiving": 0.11,
+      "consumer_debt": 0.09,
+      "home_owner": 0.835,
+      "income": [
+        0.25,
+        0.465,
+        0.16,
+        0.09,
+        0.035
+      ],
+      "investing": 0.235,
+      "minor_children": 0.0,
+      "mortgage": 0.05,
+      "vehicle": 0.525
+    },
+    "75-79 歲|女|高中職|有工作|有偶": {
+      "caregiving": 0.21,
+      "consumer_debt": 0.135,
+      "home_owner": 0.88,
+      "income": [
+        0.04,
+        0.6,
+        0.225,
+        0.09,
+        0.045
+      ],
+      "investing": 0.21,
+      "minor_children": 0.0,
+      "mortgage": 0.07,
+      "vehicle": 0.735
+    },
+    "75-79 歲|女|高中職|沒有工作|有偶": {
+      "caregiving": 0.2,
+      "consumer_debt": 0.11,
+      "home_owner": 0.89,
+      "income": [
+        0.375,
+        0.525,
+        0.065,
+        0.025,
+        0.01
+      ],
+      "investing": 0.13,
+      "minor_children": 0.0,
+      "mortgage": 0.05,
+      "vehicle": 0.66
+    },
+    "75-79 歲|女|高中職|沒有工作|離婚或喪偶": {
+      "caregiving": 0.125,
+      "consumer_debt": 0.115,
+      "home_owner": 0.85,
+      "income": [
+        0.25,
+        0.61,
+        0.09,
+        0.03,
+        0.02
+      ],
+      "investing": 0.12,
+      "minor_children": 0.0,
+      "mortgage": 0.045,
+      "vehicle": 0.575
+    },
+    "75-79 歲|男|國中以下|有工作|有偶": {
+      "caregiving": 0.235,
+      "consumer_debt": 0.14,
+      "home_owner": 0.88,
+      "income": [
+        0.05,
+        0.61,
+        0.235,
+        0.08,
+        0.025
+      ],
+      "investing": 0.13,
+      "minor_children": 0.0,
+      "mortgage": 0.06,
+      "vehicle": 0.8
+    },
+    "75-79 歲|男|國中以下|有工作|離婚或喪偶": {
+      "caregiving": 0.14,
+      "consumer_debt": 0.165,
+      "home_owner": 0.81,
+      "income": [
+        0.025,
+        0.6,
+        0.26,
+        0.09,
+        0.025
+      ],
+      "investing": 0.1,
+      "minor_children": 0.005,
+      "mortgage": 0.07,
+      "vehicle": 0.775
+    },
+    "75-79 歲|男|國中以下|沒有工作|有偶": {
+      "caregiving": 0.215,
+      "consumer_debt": 0.12,
+      "home_owner": 0.875,
+      "income": [
+        0.19,
+        0.65,
+        0.105,
+        0.04,
+        0.015
+      ],
+      "investing": 0.09,
+      "minor_children": 0.0,
+      "mortgage": 0.07,
+      "vehicle": 0.775
+    },
+    "75-79 歲|男|國中以下|沒有工作|離婚或喪偶": {
+      "caregiving": 0.135,
+      "consumer_debt": 0.125,
+      "home_owner": 0.81,
+      "income": [
+        0.3,
+        0.54,
+        0.095,
+        0.045,
+        0.02
+      ],
+      "investing": 0.08,
+      "minor_children": 0.01,
+      "mortgage": 0.045,
+      "vehicle": 0.625
+    },
+    "75-79 歲|男|大專以上|沒有工作|有偶": {
+      "caregiving": 0.175,
+      "consumer_debt": 0.12,
+      "home_owner": 0.9,
+      "income": [
+        0.225,
+        0.5,
+        0.17,
+        0.07,
+        0.035
+      ],
+      "investing": 0.35,
+      "minor_children": 0.005,
+      "mortgage": 0.06,
+      "vehicle": 0.865
+    },
+    "75-79 歲|男|大專以上|沒有工作|離婚或喪偶": {
+      "caregiving": 0.125,
+      "consumer_debt": 0.1,
+      "home_owner": 0.825,
+      "income": [
+        0.4,
+        0.385,
+        0.13,
+        0.055,
+        0.03
+      ],
+      "investing": 0.25,
+      "minor_children": 0.0,
+      "mortgage": 0.055,
+      "vehicle": 0.65
+    },
+    "75-79 歲|男|高中職|沒有工作|有偶": {
+      "caregiving": 0.2,
+      "consumer_debt": 0.12,
+      "home_owner": 0.875,
+      "income": [
+        0.275,
+        0.5,
+        0.14,
+        0.06,
+        0.025
+      ],
+      "investing": 0.2,
+      "minor_children": 0.0,
+      "mortgage": 0.045,
+      "vehicle": 0.8
+    },
+    "75-79 歲|男|高中職|沒有工作|離婚或喪偶": {
+      "caregiving": 0.1,
+      "consumer_debt": 0.135,
+      "home_owner": 0.825,
+      "income": [
+        0.25,
+        0.525,
+        0.135,
+        0.065,
+        0.025
+      ],
+      "investing": 0.11,
+      "minor_children": 0.0,
+      "mortgage": 0.05,
+      "vehicle": 0.625
+    },
+    "80-84 歲|女|國中以下|有工作|有偶": {
+      "caregiving": 0.225,
+      "consumer_debt": 0.1,
+      "home_owner": 0.875,
+      "income": [
+        0.065,
+        0.725,
+        0.135,
+        0.05,
+        0.025
+      ],
+      "investing": 0.065,
+      "minor_children": 0.0,
+      "mortgage": 0.05,
+      "vehicle": 0.675
+    },
+    "80-84 歲|女|國中以下|有工作|離婚或喪偶": {
+      "caregiving": 0.175,
+      "consumer_debt": 0.1,
+      "home_owner": 0.825,
+      "income": [
+        0.075,
+        0.735,
+        0.125,
+        0.05,
+        0.015
+      ],
+      "investing": 0.035,
+      "minor_children": 0.0,
+      "mortgage": 0.035,
+      "vehicle": 0.5
+    },
+    "80-84 歲|女|國中以下|沒有工作|有偶": {
+      "caregiving": 0.215,
+      "consumer_debt": 0.08,
+      "home_owner": 0.85,
+      "income": [
+        0.525,
+        0.385,
+        0.055,
+        0.025,
+        0.01
+      ],
+      "investing": 0.085,
+      "minor_children": 0.0,
+      "mortgage": 0.03,
+      "vehicle": 0.575
+    },
+    "80-84 歲|女|國中以下|沒有工作|離婚或喪偶": {
+      "caregiving": 0.1,
+      "consumer_debt": 0.08,
+      "home_owner": 0.825,
+      "income": [
+        0.4,
+        0.555,
+        0.03,
+        0.01,
+        0.005
+      ],
+      "investing": 0.045,
+      "minor_children": 0.0,
+      "mortgage": 0.035,
+      "vehicle": 0.475
+    },
+    "80-84 歲|女|大專以上|沒有工作|離婚或喪偶": {
+      "caregiving": 0.11,
+      "consumer_debt": 0.08,
+      "home_owner": 0.825,
+      "income": [
+        0.3,
+        0.415,
+        0.16,
+        0.085,
+        0.04
+      ],
+      "investing": 0.2,
+      "minor_children": 0.0,
+      "mortgage": 0.04,
+      "vehicle": 0.45
+    },
+    "80-84 歲|女|高中職|沒有工作|有偶": {
+      "caregiving": 0.2,
+      "consumer_debt": 0.09,
+      "home_owner": 0.88,
+      "income": [
+        0.375,
+        0.525,
+        0.065,
+        0.025,
+        0.01
+      ],
+      "investing": 0.08,
+      "minor_children": 0.0,
+      "mortgage": 0.05,
+      "vehicle": 0.5
+    },
+    "80-84 歲|女|高中職|沒有工作|離婚或喪偶": {
+      "caregiving": 0.085,
+      "consumer_debt": 0.06,
+      "home_owner": 0.81,
+      "income": [
+        0.4,
+        0.55,
+        0.035,
+        0.01,
+        0.005
+      ],
+      "investing": 0.06,
+      "minor_children": 0.0,
+      "mortgage": 0.035,
+      "vehicle": 0.45
+    },
+    "80-84 歲|男|國中以下|有工作|有偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.12,
+      "home_owner": 0.89,
+      "income": [
+        0.065,
+        0.625,
+        0.185,
+        0.085,
+        0.04
+      ],
+      "investing": 0.1,
+      "minor_children": 0.005,
+      "mortgage": 0.05,
+      "vehicle": 0.735
+    },
+    "80-84 歲|男|國中以下|沒有工作|有偶": {
+      "caregiving": 0.25,
+      "consumer_debt": 0.11,
+      "home_owner": 0.89,
+      "income": [
+        0.275,
+        0.575,
+        0.09,
+        0.045,
+        0.015
+      ],
+      "investing": 0.1,
+      "minor_children": 0.0,
+      "mortgage": 0.04,
+      "vehicle": 0.635
+    },
+    "80-84 歲|男|國中以下|沒有工作|離婚或喪偶": {
+      "caregiving": 0.1,
+      "consumer_debt": 0.1,
+      "home_owner": 0.8,
+      "income": [
+        0.275,
+        0.6,
+        0.075,
+        0.035,
+        0.015
+      ],
+      "investing": 0.06,
+      "minor_children": 0.0,
+      "mortgage": 0.035,
+      "vehicle": 0.425
+    },
+    "80-84 歲|男|大專以上|有工作|有偶": {
+      "caregiving": 0.2,
+      "consumer_debt": 0.125,
+      "home_owner": 0.91,
+      "income": [
+        0.025,
+        0.5,
+        0.25,
+        0.15,
+        0.075
+      ],
+      "investing": 0.325,
+      "minor_children": 0.0,
+      "mortgage": 0.08,
+      "vehicle": 0.815
+    },
+    "80-84 歲|男|大專以上|沒有工作|有偶": {
+      "caregiving": 0.225,
+      "consumer_debt": 0.09,
+      "home_owner": 0.89,
+      "income": [
+        0.17,
+        0.375,
+        0.23,
+        0.145,
+        0.08
+      ],
+      "investing": 0.27,
+      "minor_children": 0.0,
+      "mortgage": 0.045,
+      "vehicle": 0.685
+    },
+    "80-84 歲|男|高中職|有工作|有偶": {
+      "caregiving": 0.2,
+      "consumer_debt": 0.11,
+      "home_owner": 0.89,
+      "income": [
+        0.02,
+        0.65,
+        0.225,
+        0.08,
+        0.025
+      ],
+      "investing": 0.18,
+      "minor_children": 0.0,
+      "mortgage": 0.055,
+      "vehicle": 0.785
+    },
+    "85 歲以上|女|國中以下|沒有工作|有偶": {
+      "caregiving": 0.215,
+      "consumer_debt": 0.06,
+      "home_owner": 0.865,
+      "income": [
+        0.6,
+        0.32,
+        0.045,
+        0.025,
+        0.01
+      ],
+      "investing": 0.035,
+      "minor_children": 0.0,
+      "mortgage": 0.04,
+      "vehicle": 0.375
+    },
+    "85 歲以上|女|國中以下|沒有工作|離婚或喪偶": {
+      "caregiving": 0.075,
+      "consumer_debt": 0.05,
+      "home_owner": 0.84,
+      "income": [
+        0.5,
+        0.45,
+        0.03,
+        0.015,
+        0.005
+      ],
+      "investing": 0.04,
+      "minor_children": 0.0,
+      "mortgage": 0.03,
+      "vehicle": 0.35
+    },
+    "85 歲以上|女|高中職|沒有工作|離婚或喪偶": {
+      "caregiving": 0.075,
+      "consumer_debt": 0.08,
+      "home_owner": 0.8,
+      "income": [
+        0.3,
+        0.585,
+        0.07,
+        0.03,
+        0.015
+      ],
+      "investing": 0.045,
+      "minor_children": 0.0,
+      "mortgage": 0.04,
+      "vehicle": 0.35
+    },
+    "85 歲以上|男|國中以下|沒有工作|有偶": {
+      "caregiving": 0.185,
+      "consumer_debt": 0.07,
+      "home_owner": 0.88,
+      "income": [
+        0.3,
+        0.525,
+        0.105,
+        0.05,
+        0.02
+      ],
+      "investing": 0.045,
+      "minor_children": 0.0,
+      "mortgage": 0.03,
+      "vehicle": 0.425
+    },
+    "85 歲以上|男|國中以下|沒有工作|離婚或喪偶": {
+      "caregiving": 0.07,
+      "consumer_debt": 0.09,
+      "home_owner": 0.825,
+      "income": [
+        0.35,
+        0.55,
+        0.065,
+        0.025,
+        0.01
+      ],
+      "investing": 0.05,
+      "minor_children": 0.0,
+      "mortgage": 0.045,
+      "vehicle": 0.35
+    },
+    "85 歲以上|男|大專以上|沒有工作|離婚或喪偶": {
+      "caregiving": 0.04,
+      "consumer_debt": 0.075,
+      "home_owner": 0.835,
+      "income": [
+        0.225,
+        0.475,
+        0.175,
+        0.085,
+        0.04
+      ],
+      "investing": 0.11,
+      "minor_children": 0.0,
+      "mortgage": 0.045,
+      "vehicle": 0.4
+    },
+    "85 歲以上|男|高中職|沒有工作|有偶": {
+      "caregiving": 0.11,
+      "consumer_debt": 0.075,
+      "home_owner": 0.88,
+      "income": [
+        0.285,
+        0.525,
+        0.105,
+        0.055,
+        0.03
+      ],
+      "investing": 0.065,
+      "minor_children": 0.0,
+      "mortgage": 0.035,
+      "vehicle": 0.425
+    }
+  },
+  "effort": "high",
+  "holdings_layer": "holdings-v1",
+  "income_bands": [
+    "沒有收入",
+    "3 萬元以下",
+    "3 到 5 萬元",
+    "5 到 8 萬元",
+    "8 萬元以上"
+  ],
+  "income_rho": 0.3,
+  "layer_id": "life-v1",
+  "model": "claude-haiku-5-5",
+  "n": 1000,
+  "persona_set": "tw-adult-v2",
+  "prompt_versions": {
+    "memory/life.system": 1,
+    "memory/life.user": 1,
+    "shared/simulator_background.system": 2
+  },
+  "records_sha256": "8b540b11742cfce7c9ced7ec2e7116f32a1bc27f56469cd63858d2db17aab80c",
+  "reps": 2,
+  "traits_layer": "traits-v1",
+  "usage": {
+    "cache_read": 745620,
+    "calls": 578,
+    "input": 34176,
+    "output": 448987
+  }
+}

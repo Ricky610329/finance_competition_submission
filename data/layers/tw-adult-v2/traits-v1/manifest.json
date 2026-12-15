@@ -1,0 +1,19 @@
+{
+  "effort": "low",
+  "layer_id": "traits-v1",
+  "model": "claude-haiku-5-5",
+  "n": 1000,
+  "persona_set": "tw-adult-v2",
+  "prompt_versions": {
+    "memory/traits.system": 2,
+    "memory/traits.user": 1,
+    "shared/simulator_background.system": 2
+  },
+  "records_sha256": "ccb99029b47b8daf450961881630e507ec329bc656b8fd1897f2fab4b7676ca0",
+  "usage": {
+    "cache_read": 918000,
+    "calls": 1000,
+    "input": 1241734,
+    "output": 281494
+  }
+}

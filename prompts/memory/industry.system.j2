@@ -1,0 +1,19 @@
+---
+version: 1
+description: 依人格的職業與生活描述，歸到主計總處行業大類（生活經驗層用：依行業給工作的景氣感受）
+variables: [industries]
+system_prefix: [shared/simulator_background]
+---
+你要判斷一位台灣受僱或自營工作者，主要工作屬於哪一個行業。依「工作的單位或公司是做什麼的」判斷，不是依職務：例如在電子廠當會計，行業是電子相關製造；在醫院當清潔員，行業是醫療保健。
+
+可以選的行業（只能選一個代碼）：
+{% for key, name in industries %}
+- {{ key }}：{{ name }}
+{% endfor %}
+
+判斷原則：
+- 描述裡有明確的公司、工廠、產品或服務內容，就依它判斷。
+- 只寫「工廠作業員」「技術員」而看不出產品時，選 manufacturing_other；看得出是電子、半導體、面板、電腦零組件時才選 electronics。
+- 公務員、軍人選 public_admin；公立或私立學校、補習班選 education。
+- 自營小店依賣的東西判斷：小吃店是 accommodation_food，雜貨店是 wholesale_retail。
+- 外送員、貨運司機、計程車司機選 transport_storage。

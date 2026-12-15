@@ -1,0 +1,9 @@
+---
+version: 1
+description: 多日投資的交易紀錄條列（記憶的事件紀錄）：哪天做了什麼、當時的理由與把握、之後到今天的漲跌（由行情計算）
+variables: [events]
+---
+{% for e in events %}
+- {{ e.label }}：{% if not e.valid %}想要下單但不符合規則，沒有成交{% elif e.fills %}{% for f in e.fills %}{{ "買進" if f.side == "buy" else "賣出" }} {{ f.name }} {{ "{:,}".format(f.shares) }} 股（每股 {{ "%.2f"|format(f.price) }} 元）{% if not loop.last %}、{% endif %}{% endfor %}{% else %}沒有買賣{% endif %}。當時的想法：「{{ e.reason }}」（把握 {{ e.confidence|int if e.confidence is not none else "?" }}）。{% if e.since %}之後到今天：{% for s in e.since %}{{ s.name }} {{ "%+.1f"|format(s.pct) }}%{% if not loop.last %}、{% endif %}{% endfor %}。{% endif %}
+
+{% endfor %}

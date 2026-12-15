@@ -1,0 +1,15 @@
+---
+version: 1
+description: 單一月份、單一族群焦點的記憶池生成輸入
+variables: [month, focus, public_count, personal_count, anchors]
+---
+月份：{{ month }}
+這一批的焦點：{{ focus }}
+請列出 {{ public_count }} 則 public 記憶與 {{ personal_count }} 則 personal 記憶；financial 與 general 大約各半，彼此不要重複。
+{% if anchors %}
+
+這個月經查證的真實事件（可以參考）：
+{% for a in anchors %}
+- {{ a.date }}｜{{ a.title }}：{{ a.facts }}
+{% endfor %}
+{% endif %}

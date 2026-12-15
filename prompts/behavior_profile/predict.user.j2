@@ -1,0 +1,36 @@
+---
+version: 1
+description: 預測後半段的個人交易統計量：排名規則、條件資訊（輪廓或前半段紀錄，可關閉）、後半段行情、後半段開頭的持股與成本
+variables: [ranking, profile, record, market, start]
+---
+{% if ranking %}
+# Ranking screens
+
+{{ ranking }}
+
+{% endif %}
+{% if profile %}
+# What is known about this person
+
+Answers of this person to a customer questionnaire. Only these questions are known.
+
+{% for label, answer in profile %}
+- {{ label }}: {{ answer }}
+{% endfor %}
+
+{% endif %}
+{% if record %}
+# Record of the first part
+
+{{ record }}
+
+{% endif %}
+# Prices of the second part
+
+{{ market }}
+
+# Position at the start of the second part
+
+{{ start }}
+
+Forecast this person's trading in the second part: trade_days, sells, buys, gain_share and cash_share, each with point, low and high.

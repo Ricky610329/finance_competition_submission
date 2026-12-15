@@ -1,0 +1,47 @@
+# 情境：升息後有房貸的人怎麼處理（維持、提前還款、轉貸、協商）。只問有房貸的人。
+# 因子：hike_bp＝銀行通知的房貸利率上調幅度（基點）；penalty＝提前還款是否要付違約金（綁約期）。
+# 母體限制：survey.life_filter 要求生活知識層 mortgage＝true（本人或配偶有房貸）。
+#   這個鍵目前沒有程式讀取（Indicator.eligible 只看人格欄位），見 docs/scenarios/applications.md 的「需要的程式改動」。
+#   在程式改好之前，題目第一題 existing 是篩選題，報告的「目前已有」切分可取出有房貸的人。
+# 每月應繳增加的金額由模板依「貸款餘額 600 萬元、剩餘 20 年、本息平均攤還、目前利率 2.3%」自動算出。
+id: mortgage_rate_hike
+prefix: sc_mortgage
+title: 升息後房貸戶的處理方式
+domain: economy
+survey:
+  mode: web
+  population: 20 到 70 歲、本人或配偶目前有房貸的台灣民眾
+  age_min: 20
+  age_max: 70
+  period: 2026-11
+  life_filter: {mortgage: true}
+factors:
+  hike_bp: [25, 50, 75, 100, 150]  # 利率上調幅度（基點）：0.25、0.5、0.75、1、1.5 個百分點
+  penalty: [no_penalty, penalty]  # 已過綁約期（無違約金）／仍在綁約期（要付違約金）
+questions:
+  - key: existing
+    text: 請問您或配偶目前有沒有還在繳的房屋貸款？
+    options: [有, 沒有]
+  - key: response
+    text: >-
+      {% set P = 6000000 %}{% set n = 240 %}
+      {% set i0 = 2.3 / 1200 %}{% set i1 = (2.3 + hike_bp / 100) / 1200 %}
+      {% set extra = (P * i1 / (1 - (1 + i1) ** (-n)) - P * i0 / (1 - (1 + i0) ** (-n))) | round(-2) | int %}
+      假設中央銀行升息，銀行通知您：您的房貸年利率將由目前約 2.3% 調升 {{ "%g"|format(hike_bp / 100) }} 個百分點，變成約 {{ "%g"|format(2.3 + hike_bp / 100) }}%。
+      以貸款餘額 600 萬元、剩餘 20 年、本息平均攤還為例，每月應繳的金額會增加約 {{ "{:,}".format(extra) }} 元（請依您自己的房貸情況來想）。
+      市場上其他銀行的房貸利率也跟著調升，但各家幅度不同。
+      {% if penalty == "penalty" %}您的房貸目前仍在綁約期內，提前還款（包含部分還本）需要另外支付違約金。{% else %}您的房貸已經過了綁約期，提前還款不需要支付違約金。{% endif %}
+      如果您手上有一筆可以動用的閒置資金，面對這次調升，您最可能怎麼處理？
+    options: [維持原狀繼續照繳, 提前還一部分本金, 提前還清貸款, 轉貸到其他銀行, 向原銀行協商（例如延長年限或換方案）, 其他]
+analysis:
+  question: response
+  accept: [提前還一部分本金, 提前還清貸款]  # 接受度＝提前還款（部分或全部）的機率
+  curve: hike_bp
+  contrast: penalty  # 第二個水準（有違約金）− 第一個水準（無違約金）
+  labels: {no_penalty: 已過綁約期（無違約金）, penalty: 仍在綁約期（要付違約金）}
+  holding_question: existing
+  holding_option: 有
+  # 以下是 run_scenario.py 目前會忽略的鍵
+  curve_label: 房貸利率上調幅度（基點，100＝1 個百分點）
+  holding_label: 目前有房貸
+  show_options: [維持原狀繼續照繳, 提前還一部分本金, 提前還清貸款, 轉貸到其他銀行, 向原銀行協商（例如延長年限或換方案）, 其他]

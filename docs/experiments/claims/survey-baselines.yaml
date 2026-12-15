@@ -1,0 +1,287 @@
+topic:
+  id: survey-baselines
+  title: 問卷式模擬：熵分層、上一波基準、等效真人樣本數
+  order: 12
+  docs: []
+claims:
+- id: survey-baselines-g3-skill
+  status: 描述
+  statement: 26 個題組依真實分布的熵分三層：模擬相對均勻亂猜的技巧由低熵層 0.741、中熵層 0.574 降到高熵層 0.130，但模擬的 TVD 沒有顯著上升；技巧的下降主要來自均勻基準隨熵縮小（機械效應），不能說模擬在爭議題上變差（事先登錄的句子
+    S1b）
+  values:
+  - label: 低熵層（9 組）的技巧 1 − mean(TVD 模擬) / mean(TVD 均勻)
+    show: '0.741'
+    key: true
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: g3.strata.low.skill_ratio
+  - label: 中熵層（9 組）的技巧
+    show: '0.574'
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: g3.strata.mid.skill_ratio
+  - label: 高熵層（8 組）的技巧
+    show: '0.130'
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: g3.strata.high.skill_ratio
+  - label: 技巧的差（低熵層 − 高熵層），以題組家族重抽 5,000 次的 95% 區間
+    show: '0.610'
+    ci:
+    - '0.354'
+    - '0.821'
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: g3.skill_gap_low_minus_high.point
+      ci_path:
+      - g3.skill_gap_low_minus_high.lo
+      - g3.skill_gap_low_minus_high.hi
+  - label: 模擬 TVD 的差（高熵層 − 低熵層），同上區間（含 0）
+    show: '+0.035'
+    ci:
+    - '-0.054'
+    - '+0.126'
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: g3.tvd_gap_high_minus_low.point
+      ci_path:
+      - g3.tvd_gap_high_minus_low.lo
+      - g3.tvd_gap_high_minus_low.hi
+  - label: 題組熵與題組技巧的 Spearman 相關（26 個題組，描述用）
+    show: '-0.768'
+    ci:
+    - '-0.892'
+    - '-0.496'
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: g3.spearman_entropy_skill_item.point
+      ci_path:
+      - g3.spearman_entropy_skill_item.lo
+      - g3.spearman_entropy_skill_item.hi
+  source_doc: docs/survey-baselines.md
+  date: '2026-12-03'
+  note: 事先登錄的判定是句子 S1a 到 S1d（描述，區間含 0 或不單調時才是無法判定）；結果落在 S1b。技巧與熵有機械關聯，所以不能把技巧下降讀成「模擬在高熵題變差」。26 個題組只有 24 個家族，每層 8 到 9 組，區間寬。
+- id: survey-baselines-flatness
+  status: 描述
+  statement: 各熵層的模擬分布都比真實分布更接近均勻（離均勻的 TVD 較小），符合「模擬趨向均勻」的質疑；但沒有做選項順序修正，這只是描述，不是對 Dominguez-Olmedo 等人的重現
+  values:
+  - label: 低熵層：模擬離均勻的 TVD（真實是 0.447）
+    show: '0.358'
+    key: true
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: g3.strata.low.tvd_sim_to_uniform
+  - label: 低熵層：真實離均勻的 TVD
+    show: '0.447'
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: g3.strata.low.tvd_real_to_uniform
+  - label: 中熵層：模擬離均勻的 TVD
+    show: '0.310'
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: g3.strata.mid.tvd_sim_to_uniform
+  - label: 中熵層：真實離均勻的 TVD
+    show: '0.364'
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: g3.strata.mid.tvd_real_to_uniform
+  - label: 高熵層：模擬離均勻的 TVD
+    show: '0.126'
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: g3.strata.high.tvd_sim_to_uniform
+  - label: 高熵層：真實離均勻的 TVD
+    show: '0.174'
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: g3.strata.high.tvd_real_to_uniform
+  source_doc: docs/survey-baselines.md
+  date: '2026-12-03'
+- id: survey-baselines-prev-wave
+  status: 現行
+  verdict: 較差
+  statement: CCI 2026-08、09、10 三個月，模擬（TVD 0.127）比「沿用上個月的真實分布」（TVD 0.038）差；兩個事先登錄的配對區間都在 0 以上。只有 2 個題目（2026-10 的耐久財與房地產）模擬比上一波準
+  values:
+  - label: 模擬的 TVD，24 個（月、題）平均
+    show: '0.127'
+    key: true
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: prev_wave.pooled.tvd_sim
+  - label: 沿用上一波真實分布的 TVD，同 24 個（月、題）
+    show: '0.038'
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: prev_wave.pooled.tvd_prev
+  - label: 差（TVD 模擬 − TVD 上一波），人格配對 bootstrap 5,000 次
+    show: '+0.089'
+    ci:
+    - '+0.086'
+    - '+0.092'
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: prev_wave.pooled.delta_persona_paired.point
+      ci_path:
+      - prev_wave.pooled.delta_persona_paired.lo
+      - prev_wave.pooled.delta_persona_paired.hi
+  - label: 差（TVD 模擬 − TVD 上一波），以 8 個題目重抽 5,000 次
+    show: '+0.089'
+    ci:
+    - '+0.060'
+    - '+0.118'
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: prev_wave.pooled.delta_question_cluster.point
+      ci_path:
+      - prev_wave.pooled.delta_question_cluster.lo
+      - prev_wave.pooled.delta_question_cluster.hi
+  - label: 選項平均絕對誤差，模擬（120 個選項）
+    show: '5.07'
+    unit: 個百分點
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: prev_wave.pooled.mae_sim_pp
+  - label: 選項平均絕對誤差，沿用上一波
+    show: '1.50'
+    unit: 個百分點
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: prev_wave.pooled.mae_prev_pp
+  - label: 描述用：同題其他六個月真實分布平均的 TVD
+    show: '0.038'
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: prev_wave.pooled.tvd_climatology
+  source_doc: docs/survey-baselines.md
+  date: '2026-12-03'
+  note: 事先登錄的規則是兩個配對區間的下界都 > 0 才寫「較差」。只有 CCI 是定期重複的調查，三個月彼此高度相依，CCI 又是調參用過的題組（對模擬有利），結論不能推到其他 23 個題組。判定用詞「較差」指的是模擬比這個基準差，不是整體評價。
+- id: survey-baselines-x3-equivalent-n
+  status: 描述
+  statement: 26 個題組中，模擬的 TVD 相當於約 24.5 位真人簡單隨機抽樣的誤差（中位數，家族重抽 95% 區間 8.5 到 37.5，範圍 1 到 120）；區間上界遠低於事先訂的 300 位。這是換算，不是成敗判定；真實調查有設計效應與非抽樣誤差，所以
+    n* 是對模擬樂觀的尺度
+  values:
+  - label: 26 個題組的等效真人樣本數 n* 中位數，以題組家族重抽 5,000 次
+    show: '24.5'
+    ci:
+    - '8.5'
+    - '37.5'
+    unit: 位
+    key: true
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: x3.overall.median_ci.point
+      ci_path:
+      - x3.overall.median_ci.lo
+      - x3.overall.median_ci.hi
+  - label: n* 最小值（twnic_scam_victim_2025，模擬比 1 位真人還差，被截斷）
+    show: '1'
+    unit: 位
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: x3.overall.min
+  - label: n* 最大值（mohw_elderly_family_support_2022）
+    show: '120'
+    unit: 位
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: x3.overall.max
+  - label: n* 低於 100 位的題組占比
+    show: '96'
+    unit: '%'
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: x3.overall.share_below.100
+      scale: 100
+  - label: 金融類 15 組的 n* 中位數（描述）
+    show: '24'
+    unit: 位
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: x3.by_domain_group.金融.median
+  - label: 生活與社會類 9 組的 n* 中位數（描述）
+    show: '20'
+    unit: 位
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: x3.by_domain_group.生活與社會.median
+  - label: 政治類 2 組的 n* 中位數（描述，只有 2 組）
+    show: '38.5'
+    unit: 位
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: x3.by_domain_group.政治.median
+  - label: 低熵層 9 組的 n* 中位數（描述）
+    show: '20'
+    unit: 位
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: x3.by_entropy_stratum.low.median
+  - label: 中熵層 9 組的 n* 中位數（描述）
+    show: '24'
+    unit: 位
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: x3.by_entropy_stratum.mid.median
+  - label: 高熵層 8 組的 n* 中位數（描述）
+    show: '31.5'
+    unit: 位
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: x3.by_entropy_stratum.high.median
+  source_doc: docs/survey-baselines.md
+  date: '2026-12-03'
+  note: 事先登錄的句子是「模擬的誤差相當於不到 300 位真人的簡單隨機抽樣」，中位數區間上界 37.5 < 300，故為描述。登錄時就說明這個結果大致可預期（總表的 TVD 加上 1/√n 的關係）。n* 以真實分布為母體、簡單隨機抽樣；真實調查的設計效應與非抽樣誤差未校正，而模擬
+    TVD 是對帶抽樣誤差的真實分布量的，兩個方向的偏差都沒有校正。
+- id: survey-baselines-bias-not-variance
+  status: 描述
+  statement: 26 個題組中有 21 個，人格抽樣的雜訊不到模擬誤差的 25%，剛好達到事先登錄的下限 21 個：誤差主要是偏誤，增加人格不會讓它縮小。其餘 5 個是 TVD 很小的二選一題，雜訊占比較高
+  values:
+  - label: 人格雜訊下限 / 模擬 TVD 低於 25% 的題組數（共 26 個，門檻 21 個）
+    show: '21'
+    unit: 個
+    key: true
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: persona_noise.verdict.count
+  - label: CCI 2026-08 的雜訊下限 / 模擬 TVD（最低的一組之一）
+    show: '0.039'
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: persona_noise.per_item.cci_2026_08.floor_ratio
+  - label: 比例最高的題組（mohw_elderly_insurance_2022，模擬 TVD 0.049）
+    show: '0.610'
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: persona_noise.per_item.mohw_elderly_insurance_2022.floor_ratio
+  source_doc: docs/survey-baselines.md
+  date: '2026-12-03'
+  note: 沒有涵蓋同一位人格重問一次的語言模型抽樣雜訊（每個 run 每人只問一次）。21 個剛好等於門檻，不是寬裕通過。
+- id: survey-baselines-items-vs-uniform
+  status: 描述
+  statement: 逐組看，26 個題組中有 3 組的模擬比「每個選項都猜相同比例」還差（技巧為負）：性別平等觀念、老人生活費主要來源、網路購物；退休生活費來源只比均勻好一點。整體好於亂猜，但不是每一組都好
+  values:
+  - label: 性別平等觀念（gender_attitudes_2026）的技巧 1 − TVD 模擬 / TVD 均勻
+    show: '-0.070'
+    key: true
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: items.id=gender_attitudes_2026.skill
+  - label: 老人生活費主要來源（mohw_elderly_income_source_2022）的技巧
+    show: '-0.087'
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: items.id=mohw_elderly_income_source_2022.skill
+  - label: 網路購物（twnic_online_shopping_2025）的技巧
+    show: '-0.299'
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: items.id=twnic_online_shopping_2025.skill
+  - label: 退休生活費來源（labor_retirement_plan_2025）的技巧
+    show: '0.035'
+    source:
+      file: docs/experiments/survey_baselines.json
+      path: items.id=labor_retirement_plan_2025.skill
+  source_doc: docs/survey-baselines.md
+  date: '2026-12-06'
+  note: 事後的逐組描述，不是事先登錄的判定；為論文的逐組圖（scripts/paper_figures.py 的 fig8_survey_items）登錄。技巧用 TVD 算，和逐選項平均絕對誤差的排序相同。

@@ -1,0 +1,1694 @@
+{
+ "figures": {
+  "fig1_system_agents": {
+   "source": [
+    "研究架構 2.1–2.2 節、附錄 A"
+   ],
+   "notes": "三套對照系統與代理人架構整合圖：同步呈現研究對照流程與兩套代理人的內部模組設計。",
+   "data": {
+    "tracks": [
+     "問卷代理人（凍結人格＋外加資料層＋機率輸出）",
+     "多日投資代理人（5 客群遮蔽行情＋九條合規＋跨日記憶閉環）",
+     "交易紀錄統計模型（梯度提升樹＋選用有界微調）"
+    ]
+   }
+  },
+  "fig2_survey_items": {
+   "source": [
+    "docs/experiments/survey_baselines.json",
+    "docs/experiments/claims/survey-accuracy.yaml、survey-baselines.yaml"
+   ],
+   "notes": "26 組台灣公開調查逐組平均絕對差，加標「題組角色」並對齊磚紅菱形與 † 標記。",
+   "data": {
+    "sim_mae_pp_all": 6.38,
+    "uniform_mae_pp_all": 15.51,
+    "rows": [
+     {
+      "id": "twnic_crypto_holding_2025",
+      "group": "金融",
+      "role": "保留集（驗證過）",
+      "n_options": 2,
+      "sim_mae_pp": 2.15,
+      "uniform_mae_pp": 47.0,
+      "skill": 0.954
+     },
+     {
+      "id": "mohw_elderly_family_support_2022",
+      "group": "金融",
+      "role": "保留集（驗證過）",
+      "n_options": 2,
+      "sim_mae_pp": 2.54,
+      "uniform_mae_pp": 35.96,
+      "skill": 0.929
+     },
+     {
+      "id": "cci_2026_10",
+      "group": "金融",
+      "role": "開發集（調參用）",
+      "n_options": 40,
+      "sim_mae_pp": 4.44,
+      "uniform_mae_pp": 15.49,
+      "skill": 0.713
+     },
+     {
+      "id": "mohw_elderly_insurance_2022",
+      "group": "金融",
+      "role": "開發集（調參用）",
+      "n_options": 2,
+      "sim_mae_pp": 4.86,
+      "uniform_mae_pp": 5.87,
+      "skill": 0.173
+     },
+     {
+      "id": "cci_2026_09",
+      "group": "金融",
+      "role": "保留集（驗證過）",
+      "n_options": 40,
+      "sim_mae_pp": 5.38,
+      "uniform_mae_pp": 15.79,
+      "skill": 0.659
+     },
+     {
+      "id": "cci_2026_08",
+      "group": "金融",
+      "role": "保留集（驗證過）",
+      "n_options": 40,
+      "sim_mae_pp": 5.38,
+      "uniform_mae_pp": 15.78,
+      "skill": 0.659
+     },
+     {
+      "id": "mohw_elderly_living_cost_2022",
+      "group": "金融",
+      "role": "保留集（驗證過）",
+      "n_options": 4,
+      "sim_mae_pp": 5.53,
+      "uniform_mae_pp": 19.38,
+      "skill": 0.715
+     },
+     {
+      "id": "tfls_financial_literacy_2024",
+      "group": "金融",
+      "role": "全新（未調參）",
+      "n_options": 8,
+      "sim_mae_pp": 6.27,
+      "uniform_mae_pp": 12.56,
+      "skill": 0.501
+     },
+     {
+      "id": "twnic_scam_victim_2025",
+      "group": "金融",
+      "role": "保留集（驗證過）",
+      "n_options": 2,
+      "sim_mae_pp": 6.28,
+      "uniform_mae_pp": 47.06,
+      "skill": 0.867
+     },
+     {
+      "id": "mohw_elderly_income_source_2022",
+      "group": "金融",
+      "role": "保留集（驗證過）",
+      "n_options": 9,
+      "sim_mae_pp": 7.03,
+      "uniform_mae_pp": 6.47,
+      "skill": -0.087
+     },
+     {
+      "id": "tfls_insurance_2024",
+      "group": "金融",
+      "role": "保留集（驗證過）",
+      "n_options": 5,
+      "sim_mae_pp": 9.38,
+      "uniform_mae_pp": 13.85,
+      "skill": 0.322
+     },
+     {
+      "id": "labor_retirement_age_2025",
+      "group": "金融",
+      "role": "保留集（驗證過）",
+      "n_options": 3,
+      "sim_mae_pp": 11.98,
+      "uniform_mae_pp": 32.44,
+      "skill": 0.631
+     },
+     {
+      "id": "tfls_savings_2024",
+      "group": "金融",
+      "role": "保留集（驗證過）",
+      "n_options": 5,
+      "sim_mae_pp": 12.85,
+      "uniform_mae_pp": 31.97,
+      "skill": 0.598
+     },
+     {
+      "id": "mohw_elderly_savings_2022",
+      "group": "金融",
+      "role": "保留集（驗證過）",
+      "n_options": 2,
+      "sim_mae_pp": 13.94,
+      "uniform_mae_pp": 27.21,
+      "skill": 0.488
+     },
+     {
+      "id": "labor_retirement_plan_2025",
+      "group": "金融",
+      "role": "保留集（驗證過）",
+      "n_options": 2,
+      "sim_mae_pp": 20.27,
+      "uniform_mae_pp": 21.0,
+      "skill": 0.035
+     },
+     {
+      "id": "transport_commute_mode_2024",
+      "group": "生活與社會",
+      "role": "全新（未調參）",
+      "n_options": 10,
+      "sim_mae_pp": 3.66,
+      "uniform_mae_pp": 12.44,
+      "skill": 0.706
+     },
+     {
+      "id": "digital_internet_2025",
+      "group": "生活與社會",
+      "role": "開發集（調參用）",
+      "n_options": 2,
+      "sim_mae_pp": 3.84,
+      "uniform_mae_pp": 40.3,
+      "skill": 0.905
+     },
+     {
+      "id": "sports_exercise_freq_2024",
+      "group": "生活與社會",
+      "role": "全新（未調參）",
+      "n_options": 9,
+      "sim_mae_pp": 3.92,
+      "uniform_mae_pp": 4.67,
+      "skill": 0.16
+     },
+     {
+      "id": "twnic_mobile_payment_2025",
+      "group": "生活與社會",
+      "role": "全新（未調參）",
+      "n_options": 2,
+      "sim_mae_pp": 4.03,
+      "uniform_mae_pp": 9.68,
+      "skill": 0.583
+     },
+     {
+      "id": "twnic_online_shopping_2025",
+      "group": "生活與社會",
+      "role": "全新（未調參）",
+      "n_options": 2,
+      "sim_mae_pp": 4.26,
+      "uniform_mae_pp": 3.28,
+      "skill": -0.299
+     },
+     {
+      "id": "nhis_health_2021",
+      "group": "生活與社會",
+      "role": "開發集（調參用）",
+      "n_options": 5,
+      "sim_mae_pp": 6.34,
+      "uniform_mae_pp": 13.52,
+      "skill": 0.531
+     },
+     {
+      "id": "labor_job_satisfaction_2025",
+      "group": "生活與社會",
+      "role": "開發集（調參用）",
+      "n_options": 5,
+      "sim_mae_pp": 9.16,
+      "uniform_mae_pp": 14.76,
+      "skill": 0.38
+     },
+     {
+      "id": "sports_life_happiness_2024",
+      "group": "生活與社會",
+      "role": "全新（未調參）",
+      "n_options": 5,
+      "sim_mae_pp": 10.46,
+      "uniform_mae_pp": 17.04,
+      "skill": 0.386
+     },
+     {
+      "id": "gender_attitudes_2026",
+      "group": "生活與社會",
+      "role": "全新（未調參）",
+      "n_options": 20,
+      "sim_mae_pp": 12.86,
+      "uniform_mae_pp": 12.02,
+      "skill": -0.07
+     },
+     {
+      "id": "tongdu_2025",
+      "group": "政治",
+      "role": "保留集（驗證過）",
+      "n_options": 7,
+      "sim_mae_pp": 3.74,
+      "uniform_mae_pp": 11.12,
+      "skill": 0.663
+     },
+     {
+      "id": "party_id_2025",
+      "group": "政治",
+      "role": "保留集（驗證過）",
+      "n_options": 6,
+      "sim_mae_pp": 4.11,
+      "uniform_mae_pp": 12.77,
+      "skill": 0.678
+     }
+    ]
+   }
+  },
+  "fig3_change_scatter": {
+   "source": [
+    "docs/experiments/anchored_cci_events.json、anchored_series_events.json、event_study.json",
+    "docs/experiments/claims/survey-events.yaml"
+   ],
+   "notes": "消費者信心分項變化對變化散布圖，清楚標示三輪實驗期間與點數來源。",
+   "data": {
+    "threshold_corr": 0.4,
+    "rounds": [
+     {
+      "round": "(a) 近期新聞 2026 年 8–10 月",
+      "file": "anchored_cci_events.json",
+      "pairs": 18,
+      "corr": -0.122,
+      "claim": "survey-events-round1-recent-news",
+      "points": [
+       [
+        0.56,
+        -3.82
+       ],
+       [
+        4.6,
+        -0.08
+       ],
+       [
+        5.86,
+        2.26
+       ],
+       [
+        3.42,
+        0.77
+       ],
+       [
+        7.6,
+        2.03
+       ],
+       [
+        0.56,
+        -0.26
+       ],
+       [
+        8.74,
+        0.09
+       ],
+       [
+        3.41,
+        -0.58
+       ],
+       [
+        2.43,
+        1.28
+       ],
+       [
+        0.39,
+        -7.1
+       ],
+       [
+        -1.8,
+        0.07
+       ],
+       [
+        -4.42,
+        8.97
+       ],
+       [
+        0.9,
+        3.07
+       ],
+       [
+        0.5,
+        6.81
+       ],
+       [
+        -10.79,
+        1.56
+       ],
+       [
+        -8.15,
+        0.12
+       ],
+       [
+        -1.51,
+        0.17
+       ],
+       [
+        1.26,
+        -0.56
+       ]
+      ]
+     },
+     {
+      "round": "(b) 連續七個月 2026 年 4–10 月",
+      "file": "anchored_series_events.json",
+      "pairs": 54,
+      "corr": -0.015,
+      "claim": "survey-events-round2-series",
+      "points": [
+       [
+        0.38,
+        1.42
+       ],
+       [
+        -0.25,
+        -1.92
+       ],
+       [
+        -0.4,
+        -8.39
+       ],
+       [
+        -0.38,
+        -3.41
+       ],
+       [
+        -0.92,
+        -4.71
+       ],
+       [
+        -0.65,
+        -0.65
+       ],
+       [
+        -0.74,
+        0.0
+       ],
+       [
+        1.68,
+        1.2
+       ],
+       [
+        2.0,
+        -0.28
+       ],
+       [
+        3.1,
+        -2.78
+       ],
+       [
+        1.7,
+        -1.38
+       ],
+       [
+        1.65,
+        -5.77
+       ],
+       [
+        1.78,
+        -2.11
+       ],
+       [
+        7.73,
+        -3.13
+       ],
+       [
+        1.96,
+        -1.27
+       ],
+       [
+        1.79,
+        -1.92
+       ],
+       [
+        1.98,
+        -0.59
+       ],
+       [
+        1.8,
+        0.07
+       ],
+       [
+        0.06,
+        5.07
+       ],
+       [
+        -0.3,
+        -1.46
+       ],
+       [
+        -0.42,
+        -8.8
+       ],
+       [
+        -0.35,
+        0.43
+       ],
+       [
+        -1.73,
+        -11.01
+       ],
+       [
+        -0.16,
+        -3.02
+       ],
+       [
+        -0.3,
+        -1.84
+       ],
+       [
+        -0.09,
+        0.33
+       ],
+       [
+        0.03,
+        0.3
+       ],
+       [
+        0.64,
+        -3.13
+       ],
+       [
+        0.63,
+        8.46
+       ],
+       [
+        0.77,
+        28.26
+       ],
+       [
+        1.15,
+        10.64
+       ],
+       [
+        -0.3,
+        6.03
+       ],
+       [
+        -0.25,
+        5.69
+       ],
+       [
+        0.01,
+        4.29
+       ],
+       [
+        0.16,
+        -0.61
+       ],
+       [
+        0.54,
+        0.95
+       ],
+       [
+        0.56,
+        -4.77
+       ],
+       [
+        4.6,
+        -1.5
+       ],
+       [
+        5.86,
+        2.01
+       ],
+       [
+        3.42,
+        0.97
+       ],
+       [
+        7.6,
+        2.05
+       ],
+       [
+        0.56,
+        -1.01
+       ],
+       [
+        8.74,
+        1.17
+       ],
+       [
+        3.41,
+        0.12
+       ],
+       [
+        2.43,
+        -0.15
+       ],
+       [
+        0.39,
+        -7.21
+       ],
+       [
+        -1.8,
+        0.55
+       ],
+       [
+        -4.42,
+        9.72
+       ],
+       [
+        0.9,
+        3.52
+       ],
+       [
+        0.5,
+        7.21
+       ],
+       [
+        -10.79,
+        0.92
+       ],
+       [
+        -8.15,
+        -0.31
+       ],
+       [
+        -1.51,
+        0.24
+       ],
+       [
+        1.26,
+        0.19
+       ]
+      ]
+     },
+     {
+      "round": "(c) 四次歷史事件 2020–2025 年",
+      "file": "event_study.json",
+      "pairs": 35,
+      "corr": 0.277,
+      "claim": "survey-events-round3-shocks",
+      "points": [
+       [
+        -0.17,
+        5.19
+       ],
+       [
+        -2.45,
+        -2.97
+       ],
+       [
+        -2.81,
+        -12.96
+       ],
+       [
+        -2.25,
+        -3.53
+       ],
+       [
+        -11.3,
+        -12.56
+       ],
+       [
+        -2.9,
+        -5.73
+       ],
+       [
+        -2.75,
+        -3.76
+       ],
+       [
+        -1.66,
+        -0.84
+       ],
+       [
+        -1.47,
+        0.38
+       ],
+       [
+        4.45,
+        3.87
+       ],
+       [
+        2.92,
+        -0.04
+       ],
+       [
+        2.85,
+        -1.25
+       ],
+       [
+        3.8,
+        1.3
+       ],
+       [
+        2.5,
+        -5.97
+       ],
+       [
+        -2.45,
+        -1.07
+       ],
+       [
+        -0.56,
+        -1.24
+       ],
+       [
+        -1.15,
+        -0.55
+       ],
+       [
+        -0.71,
+        0.46
+       ],
+       [
+        -4.5,
+        6.5
+       ],
+       [
+        -4.3,
+        -3.88
+       ],
+       [
+        -3.9,
+        -10.11
+       ],
+       [
+        -1.38,
+        -10.91
+       ],
+       [
+        -11.8,
+        -1.01
+       ],
+       [
+        -6.59,
+        -4.96
+       ],
+       [
+        -8.5,
+        -0.56
+       ],
+       [
+        -5.69,
+        0.24
+       ],
+       [
+        -1.5,
+        5.11
+       ],
+       [
+        -4.56,
+        -4.56
+       ],
+       [
+        -2.45,
+        -11.19
+       ],
+       [
+        -4.05,
+        -11.02
+       ],
+       [
+        2.5,
+        0.37
+       ],
+       [
+        -16.46,
+        -3.81
+       ],
+       [
+        -2.51,
+        -2.28
+       ],
+       [
+        -2.0,
+        1.05
+       ],
+       [
+        -7.65,
+        -1.53
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "fig4_disposition": {
+   "source": [
+    "docs/experiments/numeric_checks.json",
+    "docs/experiments/claims/numeric-checks.yaml"
+   ],
+   "notes": "處分效果森林圖：清楚區分合成行情、2020 台股重播、7 輪合併與可控性測試，對照希臘銀行真實客戶。",
+   "data": {
+    "real_W_FULL": {
+     "value": 0.0442,
+     "lo": 0.0327,
+     "hi": 0.0559
+    },
+    "rows": [
+     {
+      "run": "synthetic_cycle_dall_llm-emedium_mem-full_rf10-k3",
+      "label": "合成行情 120 日：主實驗（完整記憶）",
+      "group": "預設人格卡",
+      "computable": true,
+      "value": -0.2451,
+      "lo": -0.5,
+      "hi": -0.0476,
+      "counts": {
+       "RG": 10,
+       "RL": 10,
+       "PG": 7,
+       "PL": 2
+      },
+      "verdict": "較差"
+     },
+     {
+      "run": "synthetic_cycle_dall_x2_llm-emedium_mem-full_rf10-k3_rep",
+      "label": "合成行情 120 日：主實驗另 2 次重複",
+      "group": "預設人格卡",
+      "computable": true,
+      "value": 0.0333,
+      "lo": -0.139,
+      "hi": 0.1958,
+      "counts": {
+       "RG": 28,
+       "RL": 22,
+       "PG": 12,
+       "PL": 11
+      },
+      "verdict": null
+     },
+     {
+      "run": "synthetic_cycle_dall_llm-emedium_mem-ledger",
+      "label": "合成行情 120 日：只給帳本",
+      "group": "預設人格卡",
+      "computable": true,
+      "value": -0.0509,
+      "lo": -0.1644,
+      "hi": 0.0992,
+      "counts": {
+       "RG": 69,
+       "RL": 41,
+       "PG": 58,
+       "PL": 28
+      },
+      "verdict": null
+     },
+     {
+      "run": "synthetic_cycle_dall_llm-elow_mem-ledger",
+      "label": "合成行情 120 日：只給帳本、推理 low",
+      "group": "預設人格卡",
+      "computable": true,
+      "value": -0.0655,
+      "lo": -0.2619,
+      "hi": 0.0788,
+      "counts": {
+       "RG": 46,
+       "RL": 30,
+       "PG": 42,
+       "PL": 21
+      },
+      "verdict": null
+     },
+     {
+      "run": "synthetic_cycle_dall_llm-emedium_mem-none",
+      "label": "合成行情 120 日：無記憶",
+      "group": "預設人格卡",
+      "computable": true,
+      "value": -0.053,
+      "lo": -0.272,
+      "hi": 0.108,
+      "counts": {
+       "RG": 65,
+       "RL": 48,
+       "PG": 72,
+       "PL": 43
+      },
+      "verdict": null
+     },
+     {
+      "run": "taiex_replay_dall_x2_llm-ehigh_mem-ledger_c0",
+      "label": "2020 台股重播：只給帳本",
+      "group": "預設人格卡",
+      "computable": true,
+      "value": -0.0803,
+      "lo": -0.2745,
+      "hi": 0.0746,
+      "counts": {
+       "RG": 81,
+       "RL": 92,
+       "PG": 78,
+       "PL": 64
+      },
+      "verdict": null
+     },
+     {
+      "run": "taiex_replay_dall_llm-emedium_mem-full_rf10-k3",
+      "label": "2020 台股重播：完整記憶",
+      "group": "預設人格卡",
+      "computable": false,
+      "value": -0.5758,
+      "lo": -0.7904,
+      "hi": -0.4456,
+      "counts": {
+       "RG": 0,
+       "RL": 19,
+       "PG": 1,
+       "PL": 14
+      },
+      "verdict": null
+     },
+     {
+      "run": "A3（上面 7 個合併）",
+      "label": "預設人格卡 7 輪合併",
+      "group": "合併",
+      "computable": true,
+      "value": -0.0633,
+      "lo": -0.1204,
+      "hi": 0.0138,
+      "verdict": "未達門檻"
+     },
+     {
+      "run": "taiex_replay_dall_segments_calibrated_x2_llm-ehigh_mem-ledger_tend_c1",
+      "label": "可控性測試：明寫處分傾向（第 1 次）",
+      "group": "寫入傾向",
+      "computable": true,
+      "value": 0.4852,
+      "lo": 0.4019,
+      "hi": 0.5666,
+      "counts": {
+       "RG": 91,
+       "RL": 72,
+       "PG": 37,
+       "PL": 247
+      },
+      "verdict": null
+     },
+     {
+      "run": "taiex_replay_dall_segments_calibrated_q_x2_llm-ehigh_mem-ledger_tend_c2",
+      "label": "可控性測試：明寫處分傾向（第 2 次）",
+      "group": "寫入傾向",
+      "computable": true,
+      "value": 0.4251,
+      "lo": 0.2798,
+      "hi": 0.5136,
+      "counts": {
+       "RG": 21,
+       "RL": 27,
+       "PG": 10,
+       "PL": 80
+      },
+      "verdict": null
+     }
+    ]
+   }
+  },
+  "fig5_info_ladder": {
+   "source": [
+    "docs/experiments/info_ladder.json",
+    "docs/experiments/claims/info-ladder.yaml"
+   ],
+   "notes": "資訊梯子：清楚標示第 0 階至第 5 階及同範圍統計模型參考線。",
+   "data": {
+    "rule_score": 1.4165,
+    "model_score": 1.2975,
+    "model_gain_vs_rule": 0.119,
+    "n_customers": 25,
+    "n_points": 500,
+    "rows": [
+     {
+      "rung": 0,
+      "model": "haiku",
+      "vs_rule": -0.2416,
+      "lo": -0.3655,
+      "hi": -0.1313,
+      "score": 1.6581
+     },
+     {
+      "rung": 0,
+      "model": "sonnet",
+      "vs_rule": -0.1487,
+      "lo": -0.2612,
+      "hi": -0.0469,
+      "score": 1.5652
+     },
+     {
+      "rung": 1,
+      "model": "haiku",
+      "vs_rule": -0.2191,
+      "lo": -0.3614,
+      "hi": -0.0981,
+      "score": 1.6356
+     },
+     {
+      "rung": 2,
+      "model": "haiku",
+      "vs_rule": -0.203,
+      "lo": -0.3331,
+      "hi": -0.0822,
+      "score": 1.6195
+     },
+     {
+      "rung": 3,
+      "model": "haiku",
+      "vs_rule": -0.0018,
+      "lo": -0.058,
+      "hi": 0.0543,
+      "score": 1.4183
+     },
+     {
+      "rung": 4,
+      "model": "haiku",
+      "vs_rule": 0.0446,
+      "lo": -0.0049,
+      "hi": 0.0949,
+      "score": 1.3719
+     },
+     {
+      "rung": 4,
+      "model": "sonnet",
+      "vs_rule": 0.1022,
+      "lo": 0.0513,
+      "hi": 0.1597,
+      "score": 1.3143
+     },
+     {
+      "rung": 5,
+      "model": "haiku",
+      "vs_rule": 0.0892,
+      "lo": 0.014,
+      "hi": 0.17,
+      "score": 1.3273
+     }
+    ]
+   }
+  },
+  "fig6_dose_response": {
+   "source": [
+    "docs/experiments/dose_response.json",
+    "docs/experiments/claims/dose-response.yaml"
+   ],
+   "notes": "深藍為 Haiku、磚紅為 Sonnet；實線為原題、虛線為加註隨機指派說明。",
+   "data": {
+    "haiku_235": {
+     "n": 235,
+     "plain": {
+      "levels": [
+       1500,
+       2100,
+       3000,
+       4200,
+       6000,
+       8500,
+       12000
+      ],
+      "share_pct": [
+       18.28,
+       19.46,
+       21.09,
+       18.98,
+       20.93,
+       21.34,
+       21.43
+      ],
+      "ci_pct": [
+       [
+        17.38,
+        19.19
+       ],
+       [
+        18.54,
+        20.37
+       ],
+       [
+        20.13,
+        22.05
+       ],
+       [
+        18.07,
+        19.92
+       ],
+       [
+        19.97,
+        21.89
+       ],
+       [
+        20.35,
+        22.34
+       ],
+       [
+        20.43,
+        22.43
+       ]
+      ],
+      "delta_pp": 3.14,
+      "delta_ci": [
+       2.19,
+       4.07
+      ],
+      "shape": "持平"
+     },
+     "random": {
+      "levels": [
+       1500,
+       2100,
+       3000,
+       4200,
+       6000,
+       8500,
+       12000
+      ],
+      "share_pct": [
+       20.84,
+       22.57,
+       24.12,
+       22.35,
+       27.37,
+       27.39,
+       27.43
+      ],
+      "ci_pct": [
+       [
+        19.77,
+        21.93
+       ],
+       [
+        21.45,
+        23.67
+       ],
+       [
+        23.08,
+        25.19
+       ],
+       [
+        21.25,
+        23.4
+       ],
+       [
+        26.23,
+        28.49
+       ],
+       [
+        26.27,
+        28.51
+       ],
+       [
+        26.22,
+        28.72
+       ]
+      ],
+      "delta_pp": 6.59,
+      "delta_ci": [
+       5.44,
+       7.88
+      ],
+      "shape": "持平"
+     }
+    },
+    "haiku_118": {
+     "n": 118,
+     "plain": {
+      "levels": [
+       1500,
+       3000,
+       6000,
+       12000
+      ],
+      "share_pct": [
+       18.74,
+       21.95,
+       20.96,
+       22.79
+      ],
+      "ci_pct": [
+       [
+        17.45,
+        19.98
+       ],
+       [
+        20.53,
+        23.47
+       ],
+       [
+        19.58,
+        22.4
+       ],
+       [
+        21.31,
+        24.31
+       ]
+      ],
+      "delta_pp": 4.05,
+      "delta_ci": [
+       2.65,
+       5.42
+      ],
+      "shape": "持平"
+     },
+     "random": {
+      "levels": [
+       1500,
+       3000,
+       6000,
+       12000
+      ],
+      "share_pct": [
+       21.08,
+       24.75,
+       28.26,
+       28.53
+      ],
+      "ci_pct": [
+       [
+        19.51,
+        22.62
+       ],
+       [
+        23.25,
+        26.2
+       ],
+       [
+        26.76,
+        29.86
+       ],
+       [
+        26.81,
+        30.41
+       ]
+      ],
+      "delta_pp": 7.44,
+      "delta_ci": [
+       5.53,
+       9.43
+      ],
+      "shape": "持平"
+     }
+    },
+    "sonnet_118": {
+     "n": 118,
+     "plain": {
+      "levels": [
+       1500,
+       3000,
+       6000,
+       12000
+      ],
+      "share_pct": [
+       15.21,
+       21.5,
+       27.03,
+       26.44
+      ],
+      "ci_pct": [
+       [
+        14.03,
+        16.35
+       ],
+       [
+        20.11,
+        22.86
+       ],
+       [
+        25.4,
+        28.6
+       ],
+       [
+        24.97,
+        27.92
+       ]
+      ],
+      "delta_pp": 11.23,
+      "delta_ci": [
+       10.21,
+       12.31
+      ],
+      "shape": "上升"
+     },
+     "random": {
+      "levels": [
+       1500,
+       3000,
+       6000,
+       12000
+      ],
+      "share_pct": [
+       20.83,
+       26.03,
+       38.57,
+       44.96
+      ],
+      "ci_pct": [
+       [
+        19.2,
+        22.38
+       ],
+       [
+        24.55,
+        27.64
+       ],
+       [
+        36.86,
+        40.21
+       ],
+       [
+        43.33,
+        46.58
+       ]
+      ],
+      "delta_pp": 24.13,
+      "delta_ci": [
+       22.82,
+       25.43
+      ],
+      "shape": "上升"
+     }
+    }
+   }
+  },
+  "figB1_equivalent_n": {
+   "source": [
+    "docs/experiments/survey_baselines.json",
+    "docs/experiments/claims/survey-baselines.yaml"
+   ],
+   "notes": "26 組調查之等效真人樣本數，以領域分色並標示中位數 24.5 位與模擬上限 300 位之落差。",
+   "data": {
+    "median": 24.5,
+    "median_ci": [
+     8.5,
+     37.5
+    ],
+    "threshold": 300,
+    "rows": [
+     {
+      "id": "twnic_scam_victim_2025",
+      "label": "詐騙受害",
+      "n_star": 1,
+      "censored": "lower",
+      "group": "金融",
+      "tvd_sim": 0.0628
+     },
+     {
+      "id": "labor_retirement_plan_2025",
+      "label": "已規劃退休生活費",
+      "n_star": 4,
+      "censored": null,
+      "group": "金融",
+      "tvd_sim": 0.2027
+     },
+     {
+      "id": "labor_retirement_age_2025",
+      "label": "已規劃退休年齡",
+      "n_star": 5,
+      "censored": null,
+      "group": "金融",
+      "tvd_sim": 0.1797
+     },
+     {
+      "id": "tfls_savings_2024",
+      "label": "緊急籌款與支出負擔",
+      "n_star": 5,
+      "censored": null,
+      "group": "金融",
+      "tvd_sim": 0.1606
+     },
+     {
+      "id": "sports_life_happiness_2024",
+      "label": "自覺生活快樂程度",
+      "n_star": 6,
+      "censored": null,
+      "group": "生活與社會",
+      "tvd_sim": 0.2616
+     },
+     {
+      "id": "mohw_elderly_savings_2022",
+      "label": "55 歲以上儲蓄或財產",
+      "n_star": 7,
+      "censored": null,
+      "group": "金融",
+      "tvd_sim": 0.1394
+     },
+     {
+      "id": "gender_attitudes_2026",
+      "label": "性別角色與同婚態度",
+      "n_star": 7,
+      "censored": null,
+      "group": "生活與社會",
+      "tvd_sim": 0.2572
+     },
+     {
+      "id": "labor_job_satisfaction_2025",
+      "label": "勞工整體工作滿意度",
+      "n_star": 8,
+      "censored": null,
+      "group": "生活與社會",
+      "tvd_sim": 0.229
+     },
+     {
+      "id": "tfls_insurance_2024",
+      "label": "商業保險持有與保障",
+      "n_star": 9,
+      "censored": null,
+      "group": "金融",
+      "tvd_sim": 0.2346
+     },
+     {
+      "id": "mohw_elderly_income_source_2022",
+      "label": "55 歲以上生活費主要來源",
+      "n_star": 10,
+      "censored": null,
+      "group": "金融",
+      "tvd_sim": 0.3162
+     },
+     {
+      "id": "nhis_health_2021",
+      "label": "自覺健康狀況",
+      "n_star": 19,
+      "censored": null,
+      "group": "生活與社會",
+      "tvd_sim": 0.1585
+     },
+     {
+      "id": "transport_commute_mode_2024",
+      "label": "通勤主要運具",
+      "n_star": 20,
+      "censored": null,
+      "group": "生活與社會",
+      "tvd_sim": 0.1829
+     },
+     {
+      "id": "cci_2026_09",
+      "label": "消費者信心 2026-09",
+      "n_star": 24,
+      "censored": null,
+      "group": "金融",
+      "tvd_sim": 0.1344
+     },
+     {
+      "id": "mohw_elderly_living_cost_2022",
+      "label": "55 歲以上生活費是否足夠",
+      "n_star": 25,
+      "censored": null,
+      "group": "金融",
+      "tvd_sim": 0.1105
+     },
+     {
+      "id": "cci_2026_08",
+      "label": "消費者信心 2026-08",
+      "n_star": 25,
+      "censored": null,
+      "group": "金融",
+      "tvd_sim": 0.1345
+     },
+     {
+      "id": "tfls_financial_literacy_2024",
+      "label": "金融商品了解與使用自信",
+      "n_star": 25,
+      "censored": null,
+      "group": "金融",
+      "tvd_sim": 0.1253
+     },
+     {
+      "id": "party_id_2025",
+      "label": "政黨偏好",
+      "n_star": 34,
+      "censored": null,
+      "group": "政治",
+      "tvd_sim": 0.1232
+     },
+     {
+      "id": "cci_2026_10",
+      "label": "消費者信心 2026-10",
+      "n_star": 37,
+      "censored": null,
+      "group": "金融",
+      "tvd_sim": 0.1111
+     },
+     {
+      "id": "sports_exercise_freq_2024",
+      "label": "每週運動次數",
+      "n_star": 38,
+      "censored": null,
+      "group": "生活與社會",
+      "tvd_sim": 0.1766
+     },
+     {
+      "id": "digital_internet_2025",
+      "label": "個人上網率",
+      "n_star": 39,
+      "censored": null,
+      "group": "生活與社會",
+      "tvd_sim": 0.0384
+     },
+     {
+      "id": "twnic_crypto_holding_2025",
+      "label": "持有加密貨幣",
+      "n_star": 40,
+      "censored": null,
+      "group": "金融",
+      "tvd_sim": 0.0215
+     },
+     {
+      "id": "tongdu_2025",
+      "label": "統獨立場",
+      "n_star": 43,
+      "censored": null,
+      "group": "政治",
+      "tvd_sim": 0.131
+     },
+     {
+      "id": "mohw_elderly_insurance_2022",
+      "label": "55 歲以上商業保險",
+      "n_star": 65,
+      "censored": null,
+      "group": "金融",
+      "tvd_sim": 0.0486
+     },
+     {
+      "id": "twnic_online_shopping_2025",
+      "label": "網路購物",
+      "n_star": 90,
+      "censored": null,
+      "group": "生活與社會",
+      "tvd_sim": 0.0426
+     },
+     {
+      "id": "twnic_mobile_payment_2025",
+      "label": "行動支付",
+      "n_star": 93,
+      "censored": null,
+      "group": "生活與社會",
+      "tvd_sim": 0.0403
+     },
+     {
+      "id": "mohw_elderly_family_support_2022",
+      "label": "55 歲以上提供家人經濟支援",
+      "n_star": 120,
+      "censored": null,
+      "group": "金融",
+      "tvd_sim": 0.0254
+     }
+    ]
+   }
+  },
+  "figB2_knobs": {
+   "source": [
+    "docs/experiments/sim_knobs.json",
+    "docs/experiments/claims/invest-sim.yaml"
+   ],
+   "notes": "多日模擬參數消融森林圖：突顯兩組記憶設定於兩批不重疊人格均穩定跨出 ±7 個百分點門檻。",
+   "data": {
+    "threshold_pp": 7.0,
+    "baseline_rate_pct": 27.5,
+    "rows": [
+     {
+      "label": "未改設定的兩組對照",
+      "source": "未處理人格合併 vs C0（2 對 2 的噪音列）",
+      "first": {
+       "value": 6.43,
+       "lo": 1.07,
+       "hi": 11.79
+      },
+      "second": null,
+      "second_in_preregistered_family": null
+     },
+     {
+      "label": "推理強度：high → medium",
+      "source": "推理強度 high → medium",
+      "first": {
+       "value": -6.43,
+       "lo": -12.14,
+       "hi": -1.43
+      },
+      "second": {
+       "value": -2.5,
+       "lo": -7.5,
+       "hi": 2.5
+      },
+      "second_in_preregistered_family": false
+     },
+     {
+      "label": "推理強度：high → low",
+      "source": "推理強度 high → low",
+      "first": {
+       "value": -8.93,
+       "lo": -15.36,
+       "hi": -2.86
+      },
+      "second": {
+       "value": -13.93,
+       "lo": -22.5,
+       "hi": -6.43
+      },
+      "second_in_preregistered_family": false
+     },
+     {
+      "label": "記憶：只給帳本 → 無記憶",
+      "source": "記憶 ledger → none",
+      "first": {
+       "value": 21.07,
+       "lo": 10.36,
+       "hi": 31.07
+      },
+      "second": {
+       "value": 18.93,
+       "lo": 10.0,
+       "hi": 27.5
+      },
+      "second_in_preregistered_family": true
+     },
+     {
+      "label": "記憶：只給帳本 → 完整記憶",
+      "source": "記憶 ledger → full（推理仍 high）",
+      "first": {
+       "value": -12.5,
+       "lo": -18.93,
+       "hi": -7.5
+      },
+      "second": {
+       "value": -17.14,
+       "lo": -25.36,
+       "hi": -10.0
+      },
+      "second_in_preregistered_family": true
+     },
+     {
+      "label": "提示加註「跟著直覺」",
+      "source": "作答風格 加「跟著直覺」",
+      "first": {
+       "value": 11.79,
+       "lo": 5.71,
+       "hi": 18.57
+      },
+      "second": {
+       "value": 12.5,
+       "lo": 5.36,
+       "hi": 19.64
+      },
+      "second_in_preregistered_family": false
+     },
+     {
+      "label": "關閉社群討論區",
+      "source": "討論區 關閉（2 群原本看得到）",
+      "first": {
+       "value": 13.93,
+       "lo": 8.93,
+       "hi": 19.29
+      },
+      "second": {
+       "value": 6.07,
+       "lo": -1.07,
+       "hi": 12.14
+      },
+      "second_in_preregistered_family": true
+     },
+     {
+      "label": "討論區開放全體 5 客群",
+      "source": "討論區 開給 5 群（原 2 群）",
+      "first": {
+       "value": 0.0,
+       "lo": -4.29,
+       "hi": 4.64
+      },
+      "second": {
+       "value": -1.07,
+       "lo": -8.22,
+       "hi": 5.0
+      },
+      "second_in_preregistered_family": false
+     }
+    ]
+   }
+  },
+  "figC1_pnl": {
+   "source": [
+    "figures/appendix_e_pnl_source.json（自主實驗紀錄生成）"
+   ],
+   "notes": "多日投資主實驗 20 位代理人累計損益與標的 A 收盤價。",
+   "data": {
+    "n_agents": 20,
+    "n_days": 120,
+    "worst_day": 61,
+    "representatives_day120_pct": {
+     "P0020": 3.04,
+     "P0109": 1.64,
+     "P0116": -2.79,
+     "P0152": -0.65,
+     "P0543": -3.28
+    },
+    "asset_a_day120": 98.85
+   }
+  },
+  "figD1_recommended": {
+   "source": [
+    "研究架構 4.2 節、表 D-1"
+   ],
+   "notes": "建議銀行採行之雙路徑混合系統架構。",
+   "data": {
+    "lanes": [
+     {
+      "title": "路徑一：預測下週活躍與交易名單（主體先行導入）",
+      "nodes": [
+       "每日持股、下單與同期行情",
+       "統計模型每季重新校準",
+       "下週買賣預測機率",
+       "語言模型有界微調",
+       "高潛力交易客戶名單"
+      ]
+     },
+     {
+      "title": "路徑二：新方案與文案方向初篩（輔助小規模試跑）",
+      "nodes": [
+       "新方案與文案態度題",
+       "語言模型比較方案方向",
+       "少量真人樣本校正",
+       "方案方向初步排序",
+       "真人小樣本最終驗證"
+      ]
+     }
+    ],
+    "steps": [
+     [
+      [
+       0,
+       "步驟 1"
+      ],
+      [
+       1,
+       "步驟 2"
+      ],
+      [
+       3,
+       "步驟 3（非盲測）"
+      ]
+     ],
+     [
+      [
+       1,
+       "步驟 4"
+      ],
+      [
+       2,
+       "步驟 5（未實測）"
+      ]
+     ]
+    ],
+    "side": "按客群類型詢問",
+    "gate": "步驟 7　上線與更換模型前把關：通過 4.3 節檢核與表 D-2 門檻；未過即退回調整"
+   }
+  }
+ }
+}

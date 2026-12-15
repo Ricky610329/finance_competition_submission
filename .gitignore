@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# External raw data and API outputs (not redistributed)
+data/raw/
+data/curated/
+outputs/
+logs/
+batch_results/
+*.log
+
+# Temporary generated outputs
+.tmp_pngs/
+*.pdf
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,271 @@
+# 資料來源登錄表。下載結果與雜湊記錄在 configs/sources.lock.json
+sources:
+  - id: twin2k500
+    kind: persona
+    type: hf
+    repo: LLM-Digital-Twin/Twin-2K-500
+    license: cc-by-4.0
+    use: deliverable
+    approx_size_mb: 733
+    notes: US respondents; behavioral-econ question bank for later stages.
+
+  - id: tw_college_students
+    kind: persona
+    type: hf
+    repo: krishaamer/taiwanese-college-students
+    license: apache-2.0
+    use: review
+    approx_size_mb: 5
+    notes: check personal data and consent before any use in deliverable.
+
+  - id: m_personas
+    kind: persona
+    type: hf
+    repo: BSC-LT/m-personas
+    license: apache-2.0
+    use: reference
+    approx_size_mb: 1024
+    notes: multilingual persona set, reference only.
+
+  - id: nemotron_japan
+    kind: persona
+    type: hf
+    repo: nvidia/Nemotron-Personas-Japan
+    license: cc-by-4.0
+    use: reference
+    approx_size_mb: 1730
+    notes: reference for persona schema design.
+
+  - id: nemotron_korea
+    kind: persona
+    type: hf
+    repo: nvidia/Nemotron-Personas-Korea
+    license: cc-by-4.0
+    use: reference
+    approx_size_mb: 1984
+    notes: reference for persona schema design.
+
+  - id: nemotron_singapore
+    kind: persona
+    type: hf
+    repo: nvidia/Nemotron-Personas-Singapore
+    license: cc-by-4.0
+    use: reference
+    approx_size_mb: 278
+    notes: reference for persona schema design.
+
+  - id: ris_odrp053_114
+    kind: marginal
+    type: http
+    url: https://www.ris.gov.tw/AS2/infocenter/opendata114Y051.zip
+    license: 政府資料開放授權條款第1版
+    use: deliverable
+    approx_size_mb: 49
+    notes: 15歲以上現住人口按性別、年齡、婚姻狀況及教育程度分，村里層級，民國114年底。zip 內為單一 UTF-8-BOM CSV（約 1.2 GB，第二列為中文欄名）。
+
+  - id: ris_odrp014
+    kind: marginal
+    type: ris_api
+    url: https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11509
+    license: 政府資料開放授權條款第1版
+    use: deliverable
+    approx_size_mb: 10
+    notes: 村里戶數、單一年齡人口，民國115年9月。以 ?PAGE=n 分頁（每頁 2000 筆，回應含 totalPage / responseData），合併為單一 JSON。
+
+  - id: dgbas_lf_age
+    kind: marginal
+    type: http
+    url: https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/236096/mp04018.xml
+    license: 政府資料開放授權條款第1版
+    use: deliverable
+    approx_size_mb: 1
+    notes: 人力資源調查 歷年勞動力之年齡 (data.gov.tw 31063)，單位千人。目前不直接用於推導（以就業+失業取代），保留備查。
+
+  - id: dgbas_emp_age
+    kind: marginal
+    type: http
+    url: https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/236096/mp04023.xml
+    license: 政府資料開放授權條款第1版
+    use: deliverable
+    approx_size_mb: 1
+    notes: 人力資源調查 歷年就業者之年齡 (data.gov.tw 31830)，單位千人。
+
+  - id: dgbas_unemp_age
+    kind: marginal
+    type: http
+    url: https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/236096/mp04030.xml
+    license: 政府資料開放授權條款第1版
+    use: deliverable
+    approx_size_mb: 1
+    notes: 人力資源調查 歷年失業者之年齡 (data.gov.tw 32747)，單位千人。
+
+  - id: dgbas_pop15_age
+    kind: marginal
+    type: http
+    url: https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/236096/mp04016.xml
+    license: 政府資料開放授權條款第1版
+    use: deliverable
+    approx_size_mb: 1
+    notes: 人力資源調查 歷年15歲以上民間人口之年齡，單位千人（同目錄下 mp04016）。非勞動力 = 民間人口 - 就業 - 失業。
+
+  - id: indicator_nccu_party
+    kind: indicator
+    type: http
+    url: https://esc.nccu.edu.tw/upload/44/doc/6964/Party202606.png
+    license: 未載明授權；著作權聲明：私人使用須註明出處「資料來源：國立政治大學選舉研究中心重要政治態度分佈趨勢圖」，重製須經本中心許可
+    use: reference
+    approx_size_mb: 1
+    notes: 政大選研中心 臺灣民眾政黨偏好分佈圖 (1992-2026.06)；圖檔，數值由圖上標籤人工轉錄至 data/indicators/party_id_2025。
+
+  - id: indicator_nccu_tondu
+    kind: indicator
+    type: http
+    url: https://esc.nccu.edu.tw/upload/44/doc/6962/Tondu202606.png
+    license: 未載明授權；著作權聲明同 indicator_nccu_party
+    use: reference
+    approx_size_mb: 1
+    notes: 政大選研中心 臺灣民眾統獨立場趨勢分佈圖 (1994-2026.06)；數值人工轉錄至 data/indicators/tongdu_2025。
+
+  - id: indicator_nccu_method
+    kind: indicator
+    type: http
+    url: https://esc.nccu.edu.tw/upload/44/doc/6960/%E9%87%8D%E8%A6%81%E6%94%BF%E6%B2%BB%E6%85%8B%E5%BA%A6%E5%88%86%E4%BD%88%E8%B6%A8%E5%8B%A2%E5%9C%96%E8%B3%87%E6%96%99%E7%A0%94%E7%A9%B6%E6%96%B9%E6%B3%95%E8%AA%AA%E6%98%8E(methodology)202606.pdf
+    license: 未載明授權；著作權聲明同 indicator_nccu_party
+    use: reference
+    approx_size_mb: 1
+    notes: 政大選研中心 趨勢圖資料研究方法說明 202606（題目原文、抽樣、加權、各年樣本數）。
+
+  - id: indicator_hpa_nhis_selfhealth
+    kind: indicator
+    type: http
+    url: https://www.hpa.gov.tw/Pages/ashx/GetFile.ashx?lang=c&type=1&sid=7fa48f36430a45a4b14388ac19c81622
+    license: 政府資料開放授權條款-第1版
+    use: reference
+    approx_size_mb: 1
+    notes: 國民健康署 18歲以上國人自覺目前健康狀況百分比（data.gov.tw 173397 的 ODS 附檔，91-110年各一工作表，性別×年齡）。
+
+  - id: indicator_hpa_nhis_report110
+    kind: indicator
+    type: http
+    url: https://www.hpa.gov.tw/Pages/ashx/GetFile.ashx?lang=c&type=1&sid=7bdbac4973314a5e83120f326f400d34
+    license: 政府資料開放授權條款-第1版
+    use: reference
+    approx_size_mb: 12
+    notes: 110年國民健康訪問調查報告 PDF（調查設計、期間、加權；2024-10-28 發布）。
+
+  - id: indicator_moda_digital_access
+    kind: indicator
+    type: http
+    url: https://www-api.moda.gov.tw/OpenData/Files/4303
+    license: 政府資料開放授權條款-第1版
+    use: reference
+    approx_size_mb: 1
+    notes: 數發部 數位近用調查歷年結果 CSV（data.gov.tw 5960；Big5 編碼；性別、年齡、縣市網路使用率）。
+
+  - id: indicator_moda_digital_report114
+    kind: indicator
+    type: http
+    url: https://www-api.moda.gov.tw/File/Get/moda/zh-tw/cdwPJ6nenJuqfxN
+    license: 政府資料開放授權條款-第1版
+    use: reference
+    approx_size_mb: 5
+    notes: 數發部 114年數位近用調查報告 PDF（調查設計、期間、樣本、指標定義）。
+
+  - id: indicator_mol_labor_report114
+    kind: indicator
+    type: http
+    url: https://statdb.mol.gov.tw/html/s2/svy14/1423all.pdf
+    license: 政府資料開放授權條款-第1版
+    use: reference
+    approx_size_mb: 3
+    notes: 勞動部 114年勞工生活及就業狀況調查報告（含問卷、表12 整體工作滿意度 by 性別/年齡/教育）；依勞動部網站資料開放宣告採政府資料開放授權條款第1版。另有 labor_retirement_age_2025（表45 退休年齡規劃，pp.122-124）為 2026-11-08 新增的鎖定測試組。
+
+  - id: indicator_tabf_tfls2024_slides
+    kind: indicator
+    type: http
+    url: https://if.tabf.org.tw/api/Material/File/material?id=1014&materialName=3fa9352d-e038-4e68-8ab9-e1076a9e3a0b.pdf
+    license: 未載明，引用須註明出處（台灣金融研訓院）
+    use: reference
+    approx_size_mb: 4
+    notes: 2024台灣金融生活調查 發布會簡報（僅總計；完整報告須 email 索取）。投影片 17（金融商品服務的了解、使用自信程度）為 tfls_financial_literacy_2024 的來源（2026-11-08 新增的鎖定測試組）。
+
+  - id: indicator_twnic_report2025
+    kind: indicator
+    type: http
+    url: https://report.twnic.tw/2025/assets/download/TWNIC_TaiwanInternetReport_2025_CH_all.pdf
+    license: 引用須註明出處（TWNIC 2025 台灣網路報告）；專案授權另須向 info@twnic.tw 申請
+    use: reference
+    approx_size_mb: 6
+    notes: TWNIC 2025 台灣網路報告全文（表四-18/19/20：網路購物、行動支付 by 性別、年齡、教育、地區；市話樣本 n=1,070）。對應 data/indicators/twnic_mobile_payment_2025 與 twnic_online_shopping_2025；另有 twnic_crypto_holding_2025（表四-20 持有加密貨幣欄，p.53）與 twnic_scam_victim_2025（表四-98/99 遇到詐騙訊息且受騙，pp.229-231；問卷 Q8、Q50 見附錄一）。
+
+  - id: indicator_twnic_trend2025
+    kind: indicator
+    type: http
+    url: https://report.twnic.tw/2025/TWNIC_RP_2025c.pdf
+    license: 同 indicator_twnic_report2025
+    use: reference
+    approx_size_mb: 1
+    notes: TWNIC 歷年個人上網行為趨勢分析（2025-12；網路族為基數的行動支付 46.78%，供對照基數差異）。
+
+  - id: indicator_twnic_data2025
+    kind: indicator
+    type: http
+    url: https://report.twnic.tw/2025/assets/download/TWNIC_TaiwanInternetReport_2025_CH_data.xlsx
+    license: 同 indicator_twnic_report2025（未加權原始資料，僅查驗；指標數值取自已發布的加權報表）
+    use: reference
+    approx_size_mb: 3.5
+    notes: TWNIC 2025 調查未加權資料與變數清單（Big5 編碼的 xlsx；本庫未使用其數值）。
+
+  - id: indicator_twnic_license
+    kind: indicator
+    type: http
+    url: https://report.twnic.tw/au.html
+    license: 同 indicator_twnic_report2025
+    use: reference
+    approx_size_mb: 0.01
+    notes: TWNIC 報告引用與授權說明頁（『要引用本報告內容，請註明引用出處』）。
+
+  - id: indicator_mohw_elderly111
+    kind: indicator
+    type: http
+    url: https://mohw.gov.tw/dl-87307-f5227573-4ceb-42b3-9325-f5a57b4981f6.html
+    license: 政府資料開放授權條款-第1版（衛福部網站資料開放宣告 https://mohw.gov.tw/cp-81-155-1.html）
+    use: reference
+    approx_size_mb: 3
+    notes: 衛福部 111年老人狀況調查報告全冊 PDF（URL 實際回傳 PDF；表56/57 儲蓄或財產、表63/64 商業保險，55歲以上 n=6,803 面訪）。對應 data/indicators/mohw_elderly_insurance_2022 與 mohw_elderly_savings_2022；表54/55 經濟來源『主要(%)』欄為 mohw_elderly_income_source_2022 的來源，表60/61 日常生活費用是否足夠為 mohw_elderly_living_cost_2022，表65/66 提供家人經濟支援為 mohw_elderly_family_support_2022（皆為 2026-11-08 新增的鎖定測試組）。
+
+  - id: indicator_motc_commute_tables
+    kind: indicator
+    type: http
+    url: https://www.motc.gov.tw/ch/app/data/doc?id=56&module=survey&detailNo=1387600371127422976&serno=202506260000&type=s
+    license: 未能直接驗證交通部網站的資料開放宣告；交通部於 data.gov.tw 的資料集標示政府資料開放授權條款第1版，使用時註明出處
+    use: reference
+    approx_size_mb: 2
+    notes: 交通部統計處 113年民眾日常使用運具狀況調查（平常日市話及手機）統計表 PDF，69頁；附表18 通勤學民眾主運具市占率（性別、年齡、教育、縣市）為 data/indicators/transport_commute_mode_2024 的來源。
+
+  - id: indicator_motc_commute_summary
+    kind: indicator
+    type: http
+    url: https://www.motc.gov.tw/ch/app/data/doc?id=56&module=survey&detailNo=1389089679046873088&serno=202506190000&type=s
+    license: 同 indicator_motc_commute_tables
+    use: reference
+    approx_size_mb: 1
+    notes: 交通部統計處 113年民眾日常使用運具狀況調查摘要分析 PDF（附錄含調查方法、短行程與主運具定義）。
+
+  - id: indicator_sa_sports113
+    kind: indicator
+    type: http
+    url: https://ws.sports.gov.tw/FS01/FilePath/2/relfile/46/13333/ac911192-d0d9-4282-a23d-4fc7195384af.pdf
+    license: 未能直接驗證體育署（2025-09 升格為運動部）網站的資料開放宣告；委託研究結案報告，使用時註明出處（教育部體育署、世新大學）
+    use: reference
+    approx_size_mb: 8
+    notes: 教育部體育署 113年運動現況調查結案報告書（世新大學執行，663頁；附錄二交叉分析表附表10 每週運動次數、附表29 生活快樂程度）為 data/indicators/sports_exercise_freq_2024 與 sports_life_happiness_2024 的來源。
+
+  - id: indicator_gec_gender115
+    kind: indicator
+    type: http
+    url: https://gec.ey.gov.tw/File/F060BC051DD56E07/9ad6e703-9dc2-4eea-aa78-ddf9de993c44?A=C
+    license: 未載明授權；行政院性別平等會公開出版品，使用時註明出處
+    use: reference
+    approx_size_mb: 5
+    notes: 行政院性別平等會 115年性別平等觀念電話民意調查調查報告（2026-05-29 發布，n=1,078；交叉附表未附於公開PDF），為 data/indicators/gender_attitudes_2026 的來源。

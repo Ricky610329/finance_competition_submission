@@ -1,0 +1,264 @@
+topic:
+  id: far-agent
+  title: AI 在同一件事上：自己猜，或修改模型的機率
+  order: 70
+  docs: []
+claims:
+- id: far-agent-haiku-alone
+  status: 現行
+  verdict: 較差
+  statement: 讓小型 AI（Haiku）只看客戶資料、自己猜客戶下週的行動，比簡單規則差約 4.1%
+  values:
+  - label: AI 自己猜對簡單規則的相對改善（校準後的條件對數似然），2022 年 1,000 個客戶週
+    show: '-4.1'
+    unit: '%'
+    ci:
+    - '-5.7'
+    - '-2.5'
+    key: true
+    source:
+      file: docs/experiments/far_agent.json
+      path: comparisons.calibrated.H1_A_vs_R.cond.rel
+      ci_path:
+      - comparisons.calibrated.H1_A_vs_R.cond.rel_ci.0
+      - comparisons.calibrated.H1_A_vs_R.cond.rel_ci.1
+      scale: 100
+  source_doc: docs/far-trans-agent.md
+  date: '2026-11-18'
+  note: 未校準的版本是 -5.4%，方向相同。這是 2022 年測試期的第七次使用，不是乾淨的盲測。
+- id: far-agent-haiku-alone-400
+  status: 現行
+  verdict: 無法判定
+  statement: 在 Sonnet 測試用的那 400 個客戶週上，小型 AI 自己猜對簡單規則的差距，區間離 0 不遠，無法判定
+  values:
+  - label: 小型 AI 自己猜對簡單規則的相對改善（未校準），同一批 400 列
+    show: '-3.0'
+    unit: '%'
+    ci:
+    - '-5.9'
+    - '-0.3'
+    key: true
+    source:
+      file: docs/experiments/far_agent2_sonnet.json
+      path: haiku_replication_same_rows.HaikuA_vs_R.cond.rel
+      ci_path:
+      - haiku_replication_same_rows.HaikuA_vs_R.cond.rel_ci.0
+      - haiku_replication_same_rows.HaikuA_vs_R.cond.rel_ci.1
+      scale: 100
+  source_doc: docs/far-trans-agent2.md
+  date: '2026-11-20'
+  note: 判定規則沿用階段 7：較差要區間上界低於 -2%，這裡上界是 -0.3%，所以無法判定。這 400 列是 1,000 列的子樣本，略容易。
+- id: far-agent-sonnet-alone
+  status: 現行
+  verdict: 成功
+  statement: 換成較強的 AI（Sonnet）自己猜，比簡單規則好約 4.7%，和小型 AI 的結果相反
+  values:
+  - label: 較強的 AI 自己猜對簡單規則的相對改善（未校準的條件對數似然），2022 年 400 個客戶週
+    show: '+4.7'
+    unit: '%'
+    ci:
+    - '+2.2'
+    - '+7.1'
+    key: true
+    source:
+      file: docs/experiments/far_agent2_sonnet.json
+      path: comparisons.P1_SonnetA_vs_R.cond.rel
+      ci_path:
+      - comparisons.P1_SonnetA_vs_R.cond.rel_ci.0
+      - comparisons.P1_SonnetA_vs_R.cond.rel_ci.1
+      scale: 100
+  source_doc: docs/far-trans-agent2.md
+  date: '2026-11-20'
+  note: 樣本是 1,000 列裡釘死的 400 列子樣本；這是 2022 年測試期的第八次使用，不是盲測。所以「AI 自己猜比規則差」只對 Haiku 成立，不是通則。Sonnet 沒有自己的校準，標題是未校準對未校準；套用 Haiku
+    的校準參數後是 +3.7% [+1.3, +6.0]，方向相同。
+- id: far-agent-sonnet-vs-model
+  status: 描述
+  statement: 較強的 AI 自己猜，仍明顯不如統計模型：模型的分數比它好約 13%
+  values:
+  - label: 較強的 AI 自己猜的平均條件負對數似然（越小越好），400 個客戶週
+    show: '4.334'
+    unit: nats
+    key: true
+    source:
+      file: docs/experiments/far_agent2_sonnet.json
+      path: cond_nll.Sonnet_A
+      scale: 1
+  - label: 同一批列上統計模型的平均條件負對數似然
+    show: '3.771'
+    unit: nats
+    source:
+      file: docs/experiments/far_agent2_sonnet.json
+      path: cond_nll.M_full
+      scale: 1
+  - label: 模型比 AI 自己猜好的比例（以 AI 的分數為基準）
+    show: '13'
+    unit: '%'
+    source:
+      doc: docs/far-trans-agent2.md
+  source_doc: docs/far-trans-agent2.md
+  date: '2026-11-20'
+  note: 13% 沒有結果檔欄位，是由兩個分數算出的：(4.334 − 3.771) ÷ 4.334 = 12.98%，文件第 13 節寫「模型好約 13%」。若改以模型的分數為基準，AI 差約 15%。這個比較文件沒有給區間，也沒有事先登錄，所以只描述。
+- id: far-agent-haiku-edit
+  status: 現行
+  verdict: 成功
+  statement: 讓小型 AI 在統計模型的機率上做少量修改（每項最多乘 4 或除以 4），有小幅但可辨認的增益，約 1.0%
+  values:
+  - label: 修改後對完整模型的相對改善（未校準的條件對數似然），2022 年 1,000 個客戶週
+    show: '+1.0'
+    unit: '%'
+    ci:
+    - '+0.6'
+    - '+1.4'
+    key: true
+    source:
+      file: docs/experiments/far_agent2_haiku.json
+      path: comparisons.HE1_AE_vs_Mfull.cond.rel
+      ci_path:
+      - comparisons.HE1_AE_vs_Mfull.cond.rel_ci.0
+      - comparisons.HE1_AE_vs_Mfull.cond.rel_ci.1
+      scale: 100
+  source_doc: docs/far-trans-agent2.md
+  date: '2026-11-20'
+  note: 判定是成功（小）：區間下界 > 0，但點估計未達事先寫的 2% 實質門檻。這批列的階段 7 結果已經看過、修改的設計是看了那些結果才做的，不是盲測（2022 年第八次使用）。
+- id: far-agent-sonnet-edit
+  status: 現行
+  verdict: 成功
+  statement: 讓較強的 AI 在統計模型的機率上做少量修改，增益約 1.7%，也是小幅但可辨認
+  values:
+  - label: 修改後對完整模型的相對改善（未校準的條件對數似然），2022 年 400 個客戶週
+    show: '+1.7'
+    unit: '%'
+    ci:
+    - '+1.1'
+    - '+2.3'
+    key: true
+    source:
+      file: docs/experiments/far_agent2_sonnet.json
+      path: comparisons.P2_SonnetAE_vs_Mfull.cond.rel
+      ci_path:
+      - comparisons.P2_SonnetAE_vs_Mfull.cond.rel_ci.0
+      - comparisons.P2_SonnetAE_vs_Mfull.cond.rel_ci.1
+      scale: 100
+  source_doc: docs/far-trans-agent2.md
+  date: '2026-11-20'
+  note: 判定是成功（小），點估計低於 2% 的實質門檻。
+- id: far-agent-edit-gain-source
+  status: 描述
+  statement: AI 修改統計模型機率的增益，全部來自「買哪一檔」；買或賣、買多少、賣哪一檔、賣幾成都在 0 附近
+  values:
+  - label: 小型 AI 修改，「買哪一檔」一步的相對改善，2022 年 1,000 個客戶週
+    show: '+3.1'
+    unit: '%'
+    ci:
+    - '+2.8'
+    - '+3.5'
+    key: true
+    source:
+      file: docs/experiments/far_agent2_haiku.json
+      path: comparisons.HE1_AE_vs_Mfull.S3.rel
+      ci_path:
+      - comparisons.HE1_AE_vs_Mfull.S3.rel_ci.0
+      - comparisons.HE1_AE_vs_Mfull.S3.rel_ci.1
+      scale: 100
+  - label: 小型 AI 修改，「買或賣」一步
+    show: '-0.1'
+    unit: '%'
+    ci:
+    - '-1.1'
+    - '+0.8'
+    source:
+      file: docs/experiments/far_agent2_haiku.json
+      path: comparisons.HE1_AE_vs_Mfull.S2.rel
+      ci_path:
+      - comparisons.HE1_AE_vs_Mfull.S2.rel_ci.0
+      - comparisons.HE1_AE_vs_Mfull.S2.rel_ci.1
+      scale: 100
+  - label: 小型 AI 修改，「買多少」一步
+    show: '-0.3'
+    unit: '%'
+    ci:
+    - '-1.4'
+    - '+0.8'
+    source:
+      file: docs/experiments/far_agent2_haiku.json
+      path: comparisons.HE1_AE_vs_Mfull.S4.rel
+      ci_path:
+      - comparisons.HE1_AE_vs_Mfull.S4.rel_ci.0
+      - comparisons.HE1_AE_vs_Mfull.S4.rel_ci.1
+      scale: 100
+  - label: 小型 AI 修改，「賣哪一檔」一步
+    show: '-0.4'
+    unit: '%'
+    ci:
+    - '-1.3'
+    - '+0.3'
+    source:
+      file: docs/experiments/far_agent2_haiku.json
+      path: comparisons.HE1_AE_vs_Mfull.S5.rel
+      ci_path:
+      - comparisons.HE1_AE_vs_Mfull.S5.rel_ci.0
+      - comparisons.HE1_AE_vs_Mfull.S5.rel_ci.1
+      scale: 100
+  - label: 小型 AI 修改，「賣幾成」一步
+    show: '-0.7'
+    unit: '%'
+    ci:
+    - '-2.5'
+    - '+0.8'
+    source:
+      file: docs/experiments/far_agent2_haiku.json
+      path: comparisons.HE1_AE_vs_Mfull.S6.rel
+      ci_path:
+      - comparisons.HE1_AE_vs_Mfull.S6.rel_ci.0
+      - comparisons.HE1_AE_vs_Mfull.S6.rel_ci.1
+      scale: 100
+  - label: 較強的 AI 修改，「買哪一檔」一步，400 個客戶週
+    show: '+3.9'
+    unit: '%'
+    ci:
+    - '+3.1'
+    - '+4.7'
+    source:
+      file: docs/experiments/far_agent2_sonnet.json
+      path: comparisons.P2_SonnetAE_vs_Mfull.S3.rel
+      ci_path:
+      - comparisons.P2_SonnetAE_vs_Mfull.S3.rel_ci.0
+      - comparisons.P2_SonnetAE_vs_Mfull.S3.rel_ci.1
+      scale: 100
+  source_doc: docs/far-trans-agent2.md
+  date: '2026-11-20'
+  note: 各步沒有事先登錄判定，只描述。其餘四步的區間都含 0（較強的 AI 也一樣，文件只標出「買哪一檔」顯著）。
+- id: far-agent-sonnet-vs-haiku
+  status: 描述
+  statement: 較強的 AI 比小型 AI 在「自己猜」上好很多，但在「修改模型機率」上只多一點，兩者結論一致
+  values:
+  - label: 自己猜：較強的 AI 對小型 AI 的相對改善，同一批 400 列
+    show: '+7.5'
+    unit: '%'
+    ci:
+    - '+5.4'
+    - '+9.4'
+    key: true
+    source:
+      file: docs/experiments/far_agent2_sonnet.json
+      path: comparisons.P3_SonnetA_vs_HaikuA.cond.rel
+      ci_path:
+      - comparisons.P3_SonnetA_vs_HaikuA.cond.rel_ci.0
+      - comparisons.P3_SonnetA_vs_HaikuA.cond.rel_ci.1
+      scale: 100
+  - label: 修改模型機率：較強的 AI 對小型 AI 的相對改善，同一批 400 列
+    show: '+0.8'
+    unit: '%'
+    ci:
+    - '+0.3'
+    - '+1.4'
+    source:
+      file: docs/experiments/far_agent2_sonnet.json
+      path: comparisons.P4_SonnetAE_vs_HaikuAE.cond.rel
+      ci_path:
+      - comparisons.P4_SonnetAE_vs_HaikuAE.cond.rel_ci.0
+      - comparisons.P4_SonnetAE_vs_HaikuAE.cond.rel_ci.1
+      scale: 100
+  source_doc: docs/far-trans-agent2.md
+  date: '2026-11-20'
+  note: 事先寫的一致性標準是差距在 ±5% 內；修改模型機率一致，自己猜不一致（較強的 AI 較好，主要在買或賣、賣哪一檔、賣幾成）。這兩筆是比較，不是對外部基準的判定，所以不下判定。

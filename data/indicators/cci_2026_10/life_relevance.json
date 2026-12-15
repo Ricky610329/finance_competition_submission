@@ -1,0 +1,15 @@
+{
+ "relevant": [
+  "income",
+  "home_owner",
+  "investing"
+ ],
+ "rationale": "這份調查多半是針對整體經濟與物價的看法，但有幾題直接牽涉個人財務：家庭經濟狀況的展望、投資股票的時機，以及購買房地產的時機。因此收入、是否持有自有住宅與是否投資股票，會直接影響這幾題的回答。其他如健康狀況、就業感受等題目，則與這些財務事實沒有直接關係。",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "prompt_versions": {
+  "shared/simulator_background.system": 2,
+  "memory/life_relevance.system": 1,
+  "memory/life_relevance.user": 1
+ }
+}

@@ -1,0 +1,610 @@
+# 銀行 MiFID 風險問卷（FAR-Trans 的 questionnaires.csv）加 3 個 KYC 直接欄位。實驗設計見 docs/behavior-profile.md 第 14 節。
+#
+# 由 scripts/experiments/behavior_profile_far.py 的 parse_questionnaire / build_mifid_yaml 產生（`--write-schema`），測試會和原始檔比對。
+# - q01 到 q25：題目與選項原文（英文）；選項沒有翻譯，zh 欄放英文原文。資料集沒有提供答案。
+# - customer_type、risk_level、investment_capacity：銀行自己的分類，有真實答案（來自 customer_information.csv）。
+# - 結構與 collectible_profile.yaml 相同（bp.load_schema 可直接讀）。
+version: 1
+groups:
+  demographics:
+    zh: 人口
+    en: Demographics
+  knowledge:
+    zh: 知識與經驗
+    en: Investment Knowledge and Experience
+  finance:
+    zh: 財務獨立與流動性
+    en: Financial Independence and Liquidity
+  risk:
+    zh: 風險承受
+    en: Risk Tolerance
+  objectives:
+    zh: 目標與期間
+    en: Objectives, Time Horizon & Portfolio Structure
+  kyc:
+    zh: 銀行分類
+    en: bank classification
+confidence_levels:
+- id: low
+  zh: 低
+  en: low
+- id: medium
+  zh: 中
+  en: medium
+- id: high
+  zh: 高
+  en: high
+fields:
+- id: q01
+  group: demographics
+  type: single
+  ordinal: true
+  zh: 第 1 題：年齡層
+  en: What age group do you belong to?
+  options:
+  - id: a
+    zh: Younger than 35 years old
+    en: Younger than 35 years old
+  - id: b
+    zh: Between 36 and 50
+    en: Between 36 and 50
+  - id: c
+    zh: Between 51 and 65
+    en: Between 51 and 65
+  - id: d
+    zh: Between 66 and 80
+    en: Between 66 and 80
+  - id: e
+    zh: Older than 80 years old
+    en: Older than 80 years old
+- id: q02
+  group: demographics
+  type: single
+  ordinal: false
+  zh: 第 2 題：性別
+  en: 'Gender:'
+  options:
+  - id: a
+    zh: Woman
+    en: Woman
+  - id: b
+    zh: Man
+    en: Man
+- id: q03
+  group: demographics
+  type: single
+  ordinal: false
+  zh: 第 3 題：婚姻狀況
+  en: 'You are:'
+  options:
+  - id: a
+    zh: Single
+    en: Single
+  - id: b
+    zh: Married
+    en: Married
+  - id: c
+    zh: Divorced
+    en: Divorced
+  - id: d
+    zh: Widower
+    en: Widower
+- id: q04
+  group: demographics
+  type: single
+  ordinal: true
+  zh: 第 4 題：教育程度
+  en: 'Regarding your studies, you have completed:'
+  options:
+  - id: a
+    zh: Elementary Education
+    en: Elementary Education
+  - id: b
+    zh: Secondary Education
+    en: Secondary Education
+  - id: c
+    zh: Studies in a Higher Educational Institution / Higher Technological Educational Institution/ Other educational institution
+    en: Studies in a Higher Educational Institution / Higher Technological Educational Institution/ Other educational institution
+  - id: d
+    zh: Postgraduate studies
+    en: Postgraduate studies
+  - id: e
+    zh: Doctoral studies
+    en: Doctoral studies
+- id: q05
+  group: demographics
+  type: single
+  ordinal: false
+  zh: 第 5 題：目前的職業狀態
+  en: What is your current professional status?
+  options:
+  - id: a
+    zh: I do not work/ I am unemployed
+    en: I do not work/ I am unemployed
+  - id: b
+    zh: I am a freelancer/entrepreneur
+    en: I am a freelancer/entrepreneur
+  - id: c
+    zh: I work in the private sector
+    en: I work in the private sector
+  - id: d
+    zh: I work in the public sector
+    en: I work in the public sector
+  - id: e
+    zh: I am retired
+    en: I am retired
+- id: q06
+  group: knowledge
+  type: single
+  ordinal: true
+  zh: 第 6 題：投資知識的程度
+  en: How would you describe your level of investment knowledge?
+  options:
+  - id: a
+    zh: Low. It is not in my interests to be informed about financial news and my professional/academic profile is not related to the investment field.
+    en: Low. It is not in my interests to be informed about financial news and my professional/academic profile is not related to the investment field.
+  - id: b
+    zh: Average. I occasionally update on the main financial news although my professional/academic profile is not related to the investment field.
+    en: Average. I occasionally update on the main financial news although my professional/academic profile is not related to the investment field.
+  - id: c
+    zh: Important. I regularly follow the news in the industry or the my professional/academic profile is related to the field of investments
+    en: Important. I regularly follow the news in the industry or the my professional/academic profile is related to the field of investments
+  - id: d
+    zh: High. I am constantly informed about the developments from books, the internet or I attend seminars on investing in financial instruments and my professional/academic profile is related to the investment
+      field.
+    en: High. I am constantly informed about the developments from books, the internet or I attend seminars on investing in financial instruments and my professional/academic profile is related to the investment
+      field.
+- id: q07
+  group: knowledge
+  type: single
+  ordinal: true
+  zh: 第 7 題：投資經驗
+  en: What is your investment experience?
+  options:
+  - id: a
+    zh: No or minimal experience (Fixed deposits, EGED, Greek Bonds, Cash Accounts)
+    en: No or minimal experience (Fixed deposits, EGED, Greek Bonds, Cash Accounts)
+  - id: b
+    zh: Moderate experience (the above and Bond Accounts or Short-term Guaranteed Capital at Maturity Products)
+    en: Moderate experience (the above and Bond Accounts or Short-term Guaranteed Capital at Maturity Products)
+  - id: c
+    zh: Significant experience (the above and Shares or Equity/Other Accounts or Long Term Guaranteed Capital at Maturity Products)
+    en: Significant experience (the above and Shares or Equity/Other Accounts or Long Term Guaranteed Capital at Maturity Products)
+  - id: d
+    zh: Extensive experience (The above as well as Derivatives or Structured Products)
+    en: Extensive experience (The above as well as Derivatives or Structured Products)
+- id: q08
+  group: knowledge
+  type: single
+  ordinal: true
+  zh: 第 8 題：近三年的平均交易頻率
+  en: How often on average did you make trades in various financial instruments in the last three years?
+  options:
+  - id: a
+    zh: Rarely (1-2 times a year)
+    en: Rarely (1-2 times a year)
+  - id: b
+    zh: Occasional (1 time every 2-3 months)
+    en: Occasional (1 time every 2-3 months)
+  - id: c
+    zh: Often (1 time every fortnight or month)
+    en: Often (1 time every fortnight or month)
+  - id: d
+    zh: Very often (at least 2 times a week)
+    en: Very often (at least 2 times a week)
+- id: q09
+  group: finance
+  type: single
+  ordinal: true
+  zh: 第 9 題：年收入
+  en: What is your annual income?
+  options:
+  - id: a
+    zh: Under 30,000 euros
+    en: Under 30,000 euros
+  - id: b
+    zh: 30,001 - 60,000 euros
+    en: 30,001 - 60,000 euros
+  - id: c
+    zh: 60,001 - 90,000 euros
+    en: 60,001 - 90,000 euros
+  - id: d
+    zh: 90,001 - 120,000 euros
+    en: 90,001 - 120,000 euros
+  - id: e
+    zh: Above 120,000 euros
+    en: Above 120,000 euros
+- id: q10
+  group: finance
+  type: single
+  ordinal: false
+  zh: 第 10 題：固定收入的主要來源
+  en: 'Your regular income comes mainly from:'
+  options:
+  - id: a
+    zh: Agricultural work
+    en: Agricultural work
+  - id: b
+    zh: Salaried services - pensions
+    en: Salaried services - pensions
+  - id: c
+    zh: Liberal professions
+    en: Liberal professions
+  - id: d
+    zh: Commercial enterprises
+    en: Commercial enterprises
+  - id: e
+    zh: Real estate, dividends, interest
+    en: Real estate, dividends, interest
+- id: q11
+  group: finance
+  type: single
+  ordinal: true
+  zh: 第 11 題：緊急預備金可以撐多久
+  en: The funds you save for emergencies so you don't have to liquidate your investments, cover your obligations….
+  options:
+  - id: a
+    zh: For over a year
+    en: For over a year
+  - id: b
+    zh: For 6 months to a year
+    en: For 6 months to a year
+  - id: c
+    zh: For 3 to 6 months
+    en: For 3 to 6 months
+  - id: d
+    zh: For less than 3 months
+    en: For less than 3 months
+  - id: e
+    zh: Not at all
+    en: Not at all
+- id: q12
+  group: finance
+  type: single
+  ordinal: true
+  zh: 第 12 題：必要支出占月收入的比例
+  en: What percentage of your monthly income is spent on your essential liabilities (e.g. loans, rent, tuition fees, other fixed expenses) etc.?
+  options:
+  - id: a
+    zh: Above 80%
+    en: Above 80%
+  - id: b
+    zh: 61%- 80%
+    en: 61%- 80%
+  - id: c
+    zh: 31%- 60%
+    en: 31%- 60%
+  - id: d
+    zh: Up to 30%
+    en: Up to 30%
+- id: q13
+  group: finance
+  type: single
+  ordinal: true
+  zh: 第 13 題：已投資或可投資的金額
+  en: What is the amount of funds you have invested or have available to invest?
+  options:
+  - id: a
+    zh: Above 1 million euros
+    en: Above 1 million euros
+  - id: b
+    zh: 300,001 to 1 million euros
+    en: 300,001 to 1 million euros
+  - id: c
+    zh: 80,001 to 300,000 euros
+    en: 80,001 to 300,000 euros
+  - id: d
+    zh: 30,001 to 80,000 euros
+    en: 30,001 to 80,000 euros
+  - id: e
+    zh: Up to 30,000 euros
+    en: Up to 30,000 euros
+- id: q14
+  group: finance
+  type: single
+  ordinal: false
+  zh: 第 14 題：是否打算動用大部分資金做大額支出
+  en: Do you intend to make a purchase for which you will allocate a significant amount part of your funds (e.g. more than 50%)?
+  options:
+  - id: a
+    zh: Yes, within the next month
+    en: Yes, within the next month
+  - id: b
+    zh: Yes, within the next 6 months
+    en: Yes, within the next 6 months
+  - id: c
+    zh: Yes, within the next 12 months
+    en: Yes, within the next 12 months
+  - id: d
+    zh: Yes, after 1 year
+    en: Yes, after 1 year
+  - id: e
+    zh: No, I don't intend to
+    en: No, I don't intend to
+- id: q15
+  group: finance
+  type: single
+  ordinal: false
+  zh: 第 15 題：是否擁有房產
+  en: Are you a property owner?
+  options:
+  - id: a
+    zh: No, but I plan to get one in the future
+    en: No, but I plan to get one in the future
+  - id: b
+    zh: Yes, and I plan to get more
+    en: Yes, and I plan to get more
+  - id: c
+    zh: No, and I don't intend to in the future
+    en: No, and I don't intend to in the future
+  - id: d
+    zh: Yes, and I'm not going to make another purchase
+    en: Yes, and I'm not going to make another purchase
+  - id: e
+    zh: Yes, and I am going to make a sale in the future
+    en: Yes, and I am going to make a sale in the future
+- id: q16
+  group: risk
+  type: single
+  ordinal: true
+  zh: 第 16 題：風險胃納
+  en: How would you rate your appetite for "risk"?
+  options:
+  - id: a
+    zh: Particularly high. I really like to take risk.
+    en: Particularly high. I really like to take risk.
+  - id: b
+    zh: Probably high. I usually like to take risks.
+    en: Probably high. I usually like to take risks.
+  - id: c
+    zh: Moderate. I like to take the occasional risk.
+    en: Moderate. I like to take the occasional risk.
+  - id: d
+    zh: Low. I usually don't like to take risks.
+    en: Low. I usually don't like to take risks.
+  - id: e
+    zh: Too low. I don't like to take risks
+    en: Too low. I don't like to take risks
+- id: q17
+  group: risk
+  type: single
+  ordinal: true
+  zh: 第 17 題：最符合的投資期望
+  en: Which of the following sentences do you think best fits your investment expectations?
+  options:
+  - id: a
+    zh: I am willing to take more risk, expecting to achieve much higher than average returns.
+    en: I am willing to take more risk, expecting to achieve much higher than average returns.
+  - id: b
+    zh: I can accept reductions of my initial capital so my investments to bring me significant profits over time.
+    en: I can accept reductions of my initial capital so my investments to bring me significant profits over time.
+  - id: c
+    zh: I desire steady income and some capital gains from my portfolio, which may fluctuate in losses/profits.
+    en: I desire steady income and some capital gains from my portfolio, which may fluctuate in losses/profits.
+  - id: d
+    zh: I wish to achieve a stable income during the years of the investment and I accept small ups and downs.
+    en: I wish to achieve a stable income during the years of the investment and I accept small ups and downs.
+  - id: e
+    zh: I wish to maintain the value of my original capital.
+    en: I wish to maintain the value of my original capital.
+- id: q18
+  group: risk
+  type: single
+  ordinal: true
+  zh: 第 18 題：做財務決策時較在意損失還是獲利
+  en: In the event that you have to make a financial decision, are you more concerned with potential losses or potential gains?
+  options:
+  - id: a
+    zh: Always the potential profits
+    en: Always the potential profits
+  - id: b
+    zh: Usually the potential profits
+    en: Usually the potential profits
+  - id: c
+    zh: Both potential gains and potential losses
+    en: Both potential gains and potential losses
+  - id: d
+    zh: Usually the potential losses
+    en: Usually the potential losses
+  - id: e
+    zh: Always potential losses
+    en: Always potential losses
+- id: q19
+  group: risk
+  type: single
+  ordinal: true
+  zh: 第 19 題：投資價值短期跌 20% 時的反應
+  en: 'Assuming that the value of your investment declines by 20% in short period of time, then your risk tolerance would be:'
+  options:
+  - id: a
+    zh: I would see this as an opportunity for significant new placements
+    en: I would see this as an opportunity for significant new placements
+  - id: b
+    zh: I would see this as an opportunity for a little repositioning
+    en: I would see this as an opportunity for a little repositioning
+  - id: c
+    zh: I wouldn't do anything
+    en: I wouldn't do anything
+  - id: d
+    zh: I would liquidate a part of the investment
+    en: I would liquidate a part of the investment
+  - id: e
+    zh: I would liquidate the entire investment
+    en: I would liquidate the entire investment
+- id: q20
+  group: risk
+  type: single
+  ordinal: true
+  zh: 第 20 題：股票投資短期漲 20% 且預期續漲時的反應
+  en: 'The value of your investment in stocks has increased by 20% in a short time period of time. Assuming that based on published analyzes it is expected further rise, then:'
+  options:
+  - id: a
+    zh: I would liquidate the entire investment
+    en: I would liquidate the entire investment
+  - id: b
+    zh: I would liquidate a part of the investment
+    en: I would liquidate a part of the investment
+  - id: c
+    zh: I wouldn't do anything
+    en: I wouldn't do anything
+  - id: d
+    zh: I would also invest other funds, increasing its total value investment, expecting to reap even more profits in absolute magnitude
+    en: I would also invest other funds, increasing its total value investment, expecting to reap even more profits in absolute magnitude
+- id: q21
+  group: risk
+  type: single
+  ordinal: false
+  zh: 第 21 題：一般而言偏好
+  en: 'In general, you like to:'
+  options:
+  - id: a
+    zh: consume
+    en: consume
+  - id: b
+    zh: save as much as you can
+    en: save as much as you can
+  - id: c
+    zh: you save at a steady rate
+    en: you save at a steady rate
+  - id: d
+    zh: invest
+    en: invest
+- id: q22
+  group: risk
+  type: single
+  ordinal: true
+  zh: 第 22 題：穩定低薪與不穩定高薪工作的選擇
+  en: In case you were offered a more "secure" job with lower salary and a job with more uncertainty but with higher salary, what would be your choice?
+  options:
+  - id: a
+    zh: Definitely a job with more uncertainty and a higher salary
+    en: Definitely a job with more uncertainty and a higher salary
+  - id: b
+    zh: Probably a job with more uncertainty and a higher salary
+    en: Probably a job with more uncertainty and a higher salary
+  - id: c
+    zh: I'm not sure
+    en: I'm not sure
+  - id: d
+    zh: Rather a "safer" job with a lower salary
+    en: Rather a "safer" job with a lower salary
+  - id: e
+    zh: Definitely a "safer" job with a lower salary
+    en: Definitely a "safer" job with a lower salary
+- id: q23
+  group: objectives
+  type: single
+  ordinal: false
+  zh: 第 23 題：主要投資目標
+  en: 'Your primary investment objective is:'
+  options:
+  - id: a
+    zh: My children's future (e.g. studies)
+    en: My children's future (e.g. studies)
+  - id: b
+    zh: Estate purchase
+    en: Estate purchase
+  - id: c
+    zh: Saving for retirement
+    en: Saving for retirement
+  - id: d
+    zh: Creating capital to start/purchase/expand a business
+    en: Creating capital to start/purchase/expand a business
+  - id: e
+    zh: Financial independence (e.g. ability to meet emergency needs/ purchase car/boat/consumer goods/travel)
+    en: Financial independence (e.g. ability to meet emergency needs/ purchase car/boat/consumer goods/travel)
+- id: q24
+  group: objectives
+  type: single
+  ordinal: true
+  zh: 第 24 題：願意投入資金的期間
+  en: 'The length of time you would be willing to commit funds to an investment is:'
+  options:
+  - id: a
+    zh: From 1 to 3 years
+    en: From 1 to 3 years
+  - id: b
+    zh: From 3 to 5 years
+    en: From 3 to 5 years
+  - id: c
+    zh: From 5 to 7 years
+    en: From 5 to 7 years
+  - id: d
+    zh: From 7 to 10 years
+    en: From 7 to 10 years
+  - id: e
+    zh: From 10 years and above
+    en: From 10 years and above
+- id: q25
+  group: objectives
+  type: single
+  ordinal: true
+  zh: 第 25 題：目前資金配置最接近的組合
+  en: Which of the following portfolio compositions does describe in a larger grade your current fund placement?
+  options:
+  - id: a
+    zh: 70% Defensive - 30% Balanced
+    en: 70% Defensive - 30% Balanced
+  - id: b
+    zh: 50% Defensive - 40% Balanced - 10% Offensive
+    en: 50% Defensive - 40% Balanced - 10% Offensive
+  - id: c
+    zh: 30% Defensive - 40% Balanced - 30% Offensive
+    en: 30% Defensive - 40% Balanced - 30% Offensive
+  - id: d
+    zh: 10% Defensive - 40% Balanced - 50% Offensive
+    en: 10% Defensive - 40% Balanced - 50% Offensive
+  - id: e
+    zh: 30% Balanced – 70% Aggressive
+    en: 30% Balanced – 70% Aggressive
+- id: customer_type
+  group: kyc
+  type: single
+  ordinal: false
+  zh: 客戶類型（銀行分類）
+  en: Customer type in the bank's own classification
+  options:
+  - id: mass
+    zh: 'Mass: less than 60,000 euros invested'
+    en: 'Mass: less than 60,000 euros invested'
+  - id: premium
+    zh: 'Premium: more than 60,000 euros invested'
+    en: 'Premium: more than 60,000 euros invested'
+- id: risk_level
+  group: kyc
+  type: single
+  ordinal: true
+  zh: 風險等級（銀行依問卷給的分類）
+  en: Risk profile the bank assigned to the customer from the questionnaire, from lower to higher risk
+  options:
+  - id: conservative
+    zh: Conservative
+    en: Conservative
+  - id: income
+    zh: Income
+    en: Income
+  - id: balanced
+    zh: Balanced
+    en: Balanced
+  - id: aggressive
+    zh: Aggressive
+    en: Aggressive
+- id: investment_capacity
+  group: kyc
+  type: single
+  ordinal: true
+  zh: 投資能力（銀行分類）
+  en: Amount of money the customer might invest, in the bank's own classification
+  options:
+  - id: lt_30k
+    zh: less than 30,000 euros
+    en: less than 30,000 euros
+  - id: 30k_80k
+    zh: between 30,000 and 80,000 euros
+    en: between 30,000 and 80,000 euros
+  - id: 80k_300k
+    zh: between 80,000 and 300,000 euros
+    en: between 80,000 and 300,000 euros
+  - id: gt_300k
+    zh: more than 300,000 euros
+    en: more than 300,000 euros

@@ -1,0 +1,16 @@
+---
+version: 1
+description: 推論問卷欄位：一個人的前半段紀錄（遮蔽，沒有日期、真實名稱、決策理由或信心）
+variables: [record, ranking]
+---
+{% if ranking %}
+# Ranking screens
+
+{{ ranking }}
+
+{% endif %}
+# Account record
+
+{{ record }}
+
+Fill in the questionnaire for this person.

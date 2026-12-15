@@ -1,0 +1,236 @@
+topic:
+  id: individual
+  title: 預測某一個人：問卷與個人資料能不能萃取出金融行為
+  order: 50
+  docs: []
+claims:
+- id: individual-us-300-summary
+  status: 現行
+  verdict: 未達門檻
+  statement: 美國 300 位真人的行為經濟題，AI 讀約 500 題的個人資料摘要，沒有比只給人口資料更準
+  values:
+  - label: AI 讀個人資料摘要時的每題準確度（美國 300 人）
+    show: '0.692'
+    source:
+      file: docs/experiments/twin_individual.json
+      path: primary_wave4.series.B.accuracy.value
+  - label: AI 只給人口資料時的準確度
+    show: '0.690'
+    source:
+      file: docs/experiments/twin_individual.json
+      path: primary_wave4.series.A.accuracy.value
+  - label: 讀摘要減只給人口資料的準確度差
+    show: '+0.002'
+    ci:
+    - '-0.003'
+    - '+0.007'
+    key: true
+    source:
+      file: docs/experiments/twin_individual.json
+      path: primary_wave4.paired.B - A.accuracy.value
+      ci_path:
+      - primary_wave4.paired.B - A.accuracy.lo
+      - primary_wave4.paired.B - A.accuracy.hi
+  - label: 直接猜其他人的中位數答案的準確度
+    show: '0.758'
+    source:
+      file: docs/experiments/twin_individual.json
+      path: primary_wave4.series.baseline_median.accuracy.value
+  - label: 同一個人重答一次的準確度（上限）
+    show: '0.812'
+    source:
+      file: docs/experiments/twin_individual.json
+      path: primary_wave4.series.retest.accuracy.value
+  source_doc: docs/interview-behavior.md
+  date: '2026-11-08'
+  note: 來源文件有施測前寫好的標準「讀摘要高於只給人口資料，區間不含 0」；結果區間含 0 而且很窄，所以是未達門檻。實驗登錄表 5.8 照報告把整節歸為彙整（描述），這裡依文件的標準下判定。
+- id: individual-us-300-vs-median
+  status: 現行
+  verdict: 較差
+  statement: 美國 300 人的測試裡，AI 讀個人資料摘要的準確度低於直接猜其他人的中位數答案
+  values:
+  - label: 讀摘要減猜中位數的準確度差
+    show: '-0.066'
+    ci:
+    - '-0.076'
+    - '-0.055'
+    key: true
+    source:
+      file: docs/experiments/twin_individual.json
+      path: primary_wave4.paired.B - baseline_median.accuracy.value
+      ci_path:
+      - primary_wave4.paired.B - baseline_median.accuracy.lo
+      - primary_wave4.paired.B - baseline_median.accuracy.hi
+  source_doc: docs/interview-behavior.md
+  date: '2026-11-08'
+  note: 來源文件有施測前寫好的主要標準「讀摘要高於其他人的中位數，區間不含 0」；結果是負的、區間不含 0，所以是較差。實驗登錄表 5.8 照報告把整節歸為彙整（描述）。這批題目裡同一個人重答只比猜中位數高 0.054，個人之間可預測的差異本來就不大。
+- id: individual-kyc-labels-in-model
+  status: 現行
+  verdict: 無法判定
+  statement: 預測下週有沒有交易時，把銀行開戶時給客戶貼的三個標籤（客戶類型、風險等級、投資能力）加進統計模型，預測沒有變準（改善量落在 0 附近的很窄區間）
+  values:
+  - label: 加進三個標籤後，下週有沒有交易的對數損失改善量（全部客戶）
+    show: '+0.00001'
+    ci:
+    - '-0.00005'
+    - '0.00007'
+    key: true
+    source:
+      file: docs/experiments/far_models.json
+      path: T1_main_all_customers.comparisons.b_M4k_vs_M4.logloss_gain.value
+      ci_path:
+      - T1_main_all_customers.comparisons.b_M4k_vs_M4.logloss_gain.lo
+      - T1_main_all_customers.comparisons.b_M4k_vs_M4.logloss_gain.hi
+  source_doc: docs/far-trans-model.md
+  date: '2026-11-17'
+  note: 判定依 registry.yaml 5.17（KYC 邊際價值 無法判定）。文件的讀法是「沒有邊際價值」；用乾淨標籤列重做，標籤反而讓預測略差。
+- id: individual-kyc-risk-vs-disposition
+  status: 描述
+  statement: 銀行客戶的風險等級幾乎預測不了誰的處分效果強（賣出賺錢部位比賣出賠錢部位更積極的程度）
+  values:
+  - label: 前一段期間個人處分強度與風險等級序位的相關
+    show: '0.048'
+    ci:
+    - '-0.035'
+    - '0.132'
+    key: true
+    source:
+      file: docs/experiments/far_events.json
+      path: E.primary.stats.spearman_theta_risk_P1.value
+      ci_path:
+      - E.primary.stats.spearman_theta_risk_P1.lo
+      - E.primary.stats.spearman_theta_risk_P1.hi
+  - label: 後一段期間的同一相關
+    show: '0.026'
+    ci:
+    - '-0.012'
+    - '0.066'
+    source:
+      file: docs/experiments/far_events.json
+      path: E.primary.stats.spearman_theta_risk_P2.value
+      ci_path:
+      - E.primary.stats.spearman_theta_risk_P2.lo
+      - E.primary.stats.spearman_theta_risk_P2.hi
+  source_doc: docs/far-trans-events.md
+  date: '2026-11-17'
+  note: registry.yaml 5.19 的判定欄沒有列個人處分強度這一項，所以寫描述。文件的摘要寫成「0.03 到 0.05」。
+- id: individual-lab-questionnaire-ml
+  status: 現行
+  verdict: 較差
+  statement: 在 81 位實驗室受試者的資料上，把實驗後問卷加進機器學習模型，預測逐期買賣反而變差；自己過去的買賣才有用
+  values:
+  - label: 加問卷減只用狀態的對數損失改善量（跨買、賣平均，負值代表加問卷較差）
+    show: '-0.013'
+    ci:
+    - '-0.022'
+    - '-0.005'
+    key: true
+    source:
+      file: docs/experiments/lp_disposition_offline.json
+      path: ml_pairs.b vs a.macro.log_loss_gain.value
+      ci_path:
+      - ml_pairs.b vs a.macro.log_loss_gain.lo
+      - ml_pairs.b vs a.macro.log_loss_gain.hi
+  - label: 加自己過去的買賣減只用狀態的對數損失改善量
+    show: '+0.026'
+    ci:
+    - '+0.018'
+    - '+0.034'
+    source:
+      file: docs/experiments/lp_disposition_offline.json
+      path: ml_pairs.d vs a.macro.log_loss_gain.value
+      ci_path:
+      - ml_pairs.d vs a.macro.log_loss_gain.lo
+      - ml_pairs.d vs a.macro.log_loss_gain.hi
+  source_doc: docs/lp-disposition.md
+  date: '2026-11-15'
+  note: 判定依 registry.yaml 5.12（H1 較差，區間在 0 以下）。第二個數字（自己過去的買賣）是文件列出的對照，不是單獨的事先假設。
+- id: individual-llm-kyc-only
+  status: 現行
+  verdict: 較差
+  statement: 只把銀行三個標籤給 AI 去預測 500 位客戶的交易行為，預測比什麼資料都不給還差
+  values:
+  - label: 只給三個標籤減什麼都不給的區間分數差（正值代表前者較好；500 位銀行客戶）
+    show: '-0.284'
+    ci:
+    - '-0.355'
+    - '-0.215'
+    key: true
+    source:
+      file: docs/experiments/behavior_profile_step2.json
+      path: comparisons.Q vs N.interval_score.value
+      ci_path:
+      - comparisons.Q vs N.interval_score.lo
+      - comparisons.Q vs N.interval_score.hi
+  source_doc: docs/behavior-profile.md
+  date: '2026-11-17'
+  note: 事先假設是標籤有幫助，結果區間在 0 以下，記為較差。registry.yaml 5.16 的判定欄寫「反推輪廓 較差或無法判定」，沒有單獨列這一項。AI 看到標籤會照字面放大推論。
+- id: individual-llm-questionnaire-on-records-lab
+  status: 現行
+  verdict: 成功
+  statement: 在 81 位實驗室受試者上，AI 已經看過前半段交易紀錄時，再給實驗後問卷，預測小幅變準
+  values:
+  - label: 紀錄加問卷減只有紀錄的區間分數差（正值代表加問卷較好）
+    show: '+0.038'
+    ci:
+    - '+0.010'
+    - '+0.065'
+    key: true
+    source:
+      file: docs/experiments/behavior_profile_step1.json
+      path: comparisons.HQ vs H.interval_score.value
+      ci_path:
+      - comparisons.HQ vs H.interval_score.lo
+      - comparisons.HQ vs H.interval_score.hi
+  source_doc: docs/behavior-profile.md
+  date: '2026-11-17'
+  note: 文件的假說 A1 條件是區間下界大於 0，成立，換成成功。registry.yaml 5.16 的判定欄沒有單獨列這一項。幅度很小；同一批 81 人看的是同一條價格。
+- id: individual-llm-questionnaire-on-records-bank
+  status: 現行
+  verdict: 無法判定
+  statement: 在 500 位銀行客戶上，AI 已經看過前半段交易紀錄時，再給銀行的三個標籤，預測沒有變準（區間含 0）
+  values:
+  - label: 紀錄加三個標籤減只有紀錄的區間分數差（正值代表加標籤較好）
+    show: '-0.038'
+    ci:
+    - '-0.087'
+    - '+0.009'
+    key: true
+    source:
+      file: docs/experiments/behavior_profile_step2.json
+      path: comparisons.HQ vs H.interval_score.value
+      ci_path:
+      - comparisons.HQ vs H.interval_score.lo
+      - comparisons.HQ vs H.interval_score.hi
+  source_doc: docs/behavior-profile.md
+  date: '2026-11-17'
+  note: 區間含 0，依規則記為無法判定。離線的機器學習顯示標籤在行為之外有一點價值，但 AI 用不上。
+- id: individual-caveat-kyc-estimated
+  status: 描述
+  statement: 希臘銀行資料裡，風險等級有約三成是演算法推估的，不是客戶自己填的
+  values:
+  - label: 風險等級標示為預測值的客戶比例
+    show: '28.4'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: kyc.risk_predicted_rate
+      scale: 100
+  source_doc: docs/far-trans-model.md
+  date: '2026-11-17'
+  note: 這是資料品質的描述；希臘資料沒有公開問卷作答，只有三個標籤。
+- id: individual-caveat-lab-sample
+  status: 描述
+  statement: 同時有問卷與真實交易紀錄的只有 81 位實驗室受試者，所有人看同一條價格，分不出「對行情的反應」和「剛好是那檔股票」
+  values:
+  - label: 同時有問卷與交易紀錄的實驗室受試者人數
+    show: '81'
+    unit: 位
+    key: true
+    source:
+      file: docs/experiments/lp_disposition_offline.json
+      path: human_de.primary.all.n
+  source_doc: docs/lp-disposition.md
+  date: '2026-11-15'
+  note: 人數取自結果檔的真人處分效果樣本數（80 人有定義）。

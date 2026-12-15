@@ -1,0 +1,33 @@
+id: sc_cardreb_c0200_cash_first
+title: 信用卡回饋方案的三選一（cash_bp=200、layout=cash_first）
+domain: economy
+source:
+  organization: 情境模擬（沒有真實目標值）
+survey:
+  mode: web
+  population: 20 到 65 歲台灣民眾（可申辦信用卡的成年人）
+  age_min: 20
+  age_max: 65
+  period: 2026-11
+questions:
+- key: existing
+  text: 請問您目前最常使用的信用卡，主要的回饋方式是哪一種？
+  options:
+  - 現金回饋
+  - 紅利點數
+  - 哩程
+  - 指定通路高回饋
+  - 其他或不確定
+  - 沒有信用卡
+- key: choice
+  text: 假設您正在考慮申辦一張新的信用卡。有三家銀行各推出一張卡，三張卡都是首年免年費、次年起刷卡達一定次數即可免年費，申辦條件與其他服務也大致相同，只有回饋方式不同。（1）「現金回饋卡」：國內外一般消費一律回饋 2% 現金，沒有通路限制，次月自動折抵帳單；（2）「指定通路高回饋卡」：在超商、電商平台、外送平台等指定通路消費回饋 5%，其他消費回饋 0.5%，每月回饋上限 300 元；（3）「哩程卡」：一般消費每 30 元累積 1 哩，沒有通路限制，哩程可兌換航空公司機票。如果只能選一張申辦，您會怎麼做？
+  options:
+  - 現金回饋卡
+  - 指定通路高回饋卡
+  - 哩程卡
+  - 三張都不會申辦
+scenario:
+  id: card_rebate_choice
+  factors:
+    cash_bp: 200
+    layout: cash_first

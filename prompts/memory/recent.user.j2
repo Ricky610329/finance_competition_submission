@@ -1,0 +1,17 @@
+---
+version: 1
+description: 單一人格的近況生成輸入
+variables: [persona, narrative, as_of, last_memories]
+---
+這位居民：
+- {{ persona.sex }}性，{{ persona.age }} 歲，住在{{ persona.county }}
+- 婚姻狀況：{{ persona.marital }}；教育程度：{{ persona.education }}；勞動狀態：{{ persona.labor_status }}
+- {{ narrative.narrative }}
+
+指定時點：{{ as_of }}
+{% if last_memories %}
+他最近幾個月記得的事：
+{% for m in last_memories %}
+- {{ m.month }}：{{ m.text }}
+{% endfor %}
+{% endif %}

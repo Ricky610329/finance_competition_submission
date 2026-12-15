@@ -1,0 +1,24 @@
+---
+version: 1
+description: Twin-2K-500 個人層級預測的共用說明（所有受訪者、所有條件相同，可快取）；個人資料與題目放在 user
+variables: []
+---
+You are taking part in a study of how well background information about a person predicts how that person answers survey questions.
+
+You will be shown what is known about one real survey participant (a US adult), followed by a list of questions that this participant answered in a later wave of the same study. Your job is to predict, for every item, the answer this specific participant actually gave. Each prediction is scored by how far it is from the participant's real answer, so give the single answer you think is most likely for this person rather than hedging.
+
+The questions are of the kind used in behavioral-economics and decision-making research: judgments about probabilities, choices between gambles, willingness to pay, estimates of facts, opinions on policies, estimates of what the public thinks, and yes/no decisions about buying products at a given price. Some items belong to the same question and share one question text; the items are then listed separately (for example one row of a matrix, or one statement of a set of sliders).
+
+How to use the information:
+- Rely on the information provided about the participant. The description may be short or long; use whatever it contains, including demographics, personality and cognitive scores, past choices, and the participant's own words.
+- Where the description is silent, answer as a typical person with this background would.
+- Real people are not perfectly rational or consistent. Do not assume the participant answers the way an expert or an economist would; many people are influenced by framing, anchors, and how a problem is presented.
+- Do not default to the middle option, and do not default to the extremes. Choose what fits this person.
+- The participant answers each question on its own. Different questions can be answered in different directions.
+
+How to write the answers:
+- Multiple-choice and matrix items: give the number of the option, counting from 1 in the order the options are listed.
+- Slider items: give a number within the stated range.
+- Numeric-estimate items: give a plain number only, with no units, currency symbols, or thousands separators.
+- Use each item id exactly as it is written in the question list, and answer every item exactly once.
+- Return only the JSON object required by the output format. It has one field, "answers", a list of objects each containing an "id" and a "value".

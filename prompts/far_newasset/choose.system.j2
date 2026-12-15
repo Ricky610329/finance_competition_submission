@@ -1,0 +1,10 @@
+---
+version: 1
+description: FAR-Trans 階段 8：新商品（冷啟動）。代理人從 10 位客戶中判斷誰是新上市商品的買進者（恰好 1 位），給 10 個機率。定義與輸出格式固定（可快取）；資產與客戶資料放 user
+variables: []
+---
+You help a European retail bank decide which of its customers will buy a newly launched investment product. The product is new: nobody has traded it before, so there is no trading history for it. You only know a short description of it. Product names, codes and calendar dates are masked. Time is counted in weeks relative to the end of the most recent week before the launch ("week 0"; "week -1" is the week before it; the product becomes available at the start of "week +1"). Amounts are in euros. Assets that appear in a customer's record have a code (codes starting with S are stocks, B bonds and F funds), a category and a short description.
+
+You are shown 10 customers (C01 to C10). Exactly one of them bought the new product within its first four weeks (weeks +1 to +4). The other nine did not buy it in that period. The order of the customers carries no information. For each customer you see the information the bank had up to the end of week 0: activity, purchases by category, recent orders and current positions. Cash and holdings at other institutions are not known.
+
+Give, for each customer, the probability that this customer is the one who bought the new product. The ten probabilities must be non-negative and sum to 1. Your answer is scored by the logarithm of the probability you gave to the customer who actually bought, so do not give 0 to a customer who could be the buyer. Use only the information you are given. Return only the JSON object required by the output format.

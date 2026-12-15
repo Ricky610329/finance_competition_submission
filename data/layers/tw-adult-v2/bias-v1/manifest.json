@@ -1,0 +1,49 @@
+{
+  "cost_usd": 0.3818,
+  "created": "2026-11-23",
+  "effort": "high",
+  "keys": [
+    "disposition",
+    "averaging_down",
+    "overconfidence",
+    "momentum",
+    "herding",
+    "panic",
+    "familiarity",
+    "breakeven",
+    "inattention",
+    "activity",
+    "amount"
+  ],
+  "kind": "persona_bias_levels",
+  "layer_id": "bias-v1",
+  "levels": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+  ],
+  "life_layer": "life-v2",
+  "model_used": [
+    "claude-haiku-5-5"
+  ],
+  "n": 340,
+  "persona_set": "tw-adult-v2",
+  "prompt_hashes_sha256": "3bbc39d04ceeef9c3fd98abaa6525484e11ca6d861dc769231834b2a8424f45a",
+  "prompt_id": "persona_bias/assign",
+  "prompt_versions": {
+    "persona_bias/assign.system": 1,
+    "persona_bias/assign.user": 1
+  },
+  "records_sha256": "8b15e8db4084d2c2d8402ba465af5ae2ef3cc90b74aadda80e508b342f113a58",
+  "requested_model": "claude-haiku-5-5",
+  "selection": "life-v2 的 investing 為 True",
+  "system_prompt_sha256": "6e9a203ca0d033ccd3f2d1be50257743155e6d8e6442da957638d826a4b557e7",
+  "usage": {
+    "cache_read": 1184064,
+    "cache_write": 14096,
+    "input": 507203,
+    "output": 635021
+  }
+}

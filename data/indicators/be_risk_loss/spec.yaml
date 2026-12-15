@@ -1,0 +1,32 @@
+id: be_risk_loss
+title: 風險態度（反射效應）：損失域，50%損失180元的賭局換確定損失
+domain: behavioral_econ
+source:
+  organization: Twin-2K-500（Toubia, Gui, Peng, Merlau, Li & Chen, 2025；Columbia Business School）
+  url: https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500
+  document: 'arXiv:2505.17479 Twin-2K-500: A dataset for building digital twins of over 2,000 people based on their answers to over 500 questions'
+  license: cc-by-4.0（CC BY 4.0，引用須註明 Toubia et al. 2025, Twin-2K-500）
+  retrieved: '2026-11-07'
+survey:
+  mode: web
+  population: 美國成年人（Twin-2K-500 樣本）
+  age_min: 18
+  period: '2025'
+  fieldwork: Qualtrics 線上問卷，共 4 波（2025-01-29 至 2025-03-06）；本指標使用波 1-3 作答（wave1_3_response.csv）；此題全體 2,058 人都作答（受試者內設計，非隨機分派條件）。
+  n: 2058
+  weighted: false
+  population_filter: {}
+questions:
+- key: ce
+  text: 有一個賭局：50%的機會損失180元，50%的機會不損失（0元）。假設您可以改為接受一筆『確定的損失』來換掉這個賭局。請問您最多願意接受多少元的確定損失（損失金額不高於這個數字時您才會選確定損失、否則寧可賭）？（人類答案是在選擇表中選出的轉換點，已依下列範圍分組）
+  wording: translated
+  options:
+  - 120元以上
+  - 98–113元
+  - 90元
+  - 75–83元
+  - 60元以下
+  dont_know: []
+  ordinal: true
+groups: {}
+notes: Twin-2K-500 題目 QID276_*（Economic preferences 區塊，14 列選擇表）。原文（英文，逐字）：『In this question, the LOTTERY is a 50% chance of LOSING $6 (as indicated by the minus sign before $6) and a 50% chance of winning $0. Suppose you are given the option to exchange this lottery for certain amounts of money. The alternative also involves losing money, as indicated by the minus sign. Please choose between the following options. For each line in the list, you must choose between the option on the left and the option on the right. Note that on each line, the option on the left stays the same while the option on the right gets better as one goes down the list. You can select the option you would prefer receiving by clicking on the button next to that option.』列：Lottery vs 確定損失 -$5.50, -5.00, -4.75, -4.50, -4.25, -4.00, -3.75, -3.50, -3.25, -3.00, -2.75, -2.50, -2.00, -1.00。金額換算：匯率 1 美元 = 新台幣 30 元（名目換算、未做購買力調整），金額比例與結構不變。（$6→180 元；確定損失 $5.5…$1→165…30 元）。期望損失＝90 元。計算：以『選了確定損失（右側）的列數』推第一個轉換列＝最大願意接受的確定損失（假設單調，約 6.1% 非單調），從不接受者（連 -$1 也不換）歸入最低組。離散化（與獲利域鏡像）：選項依『風險態度由強趨避到強尋求』排列，使有序序號在兩個域同向（序號越大越風險尋求）：≥120（強趨避，願接受≥120元的確定損失來避開賭局）／98–113（輕度趨避）／90（中立）／75–83（輕度尋求）／≤60（強風險尋求，含從不接受）。約 27% 的人連 -$1 的確定損失也不換（可能含一律點左邊的作答傾向）。反射效應＝損失域的平均風險尋求序號高於獲利域。

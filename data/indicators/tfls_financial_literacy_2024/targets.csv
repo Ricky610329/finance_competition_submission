@@ -1,0 +1,11 @@
+question,group_type,group,option,pct
+fin_understanding,total,總計,完全不了解,34.40
+fin_understanding,total,總計,稍微了解,40.20
+fin_understanding,total,總計,還算了解,21.30
+fin_understanding,total,總計,非常了解,2.00
+fin_understanding,total,總計,未回答／其他,2.10
+fin_confidence,total,總計,完全沒有自信,22.50
+fin_confidence,total,總計,不太有自信,33.30
+fin_confidence,total,總計,還算有自信,36.80
+fin_confidence,total,總計,非常有自信,2.10
+fin_confidence,total,總計,未回答／其他,5.30

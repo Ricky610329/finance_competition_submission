@@ -1,0 +1,296 @@
+{
+ "windows": [
+  "2025 關稅",
+  "2024 台股崩跌",
+  "2020 疫情",
+  "2021 三級警戒"
+ ],
+ "windows_without_events": [
+  "2020 疫情"
+ ],
+ "summary": {
+  "sim_change_month_only": {
+   "corr": -0.08429224044398304,
+   "same_direction": 15,
+   "moved": 32,
+   "sd": 2.8603645409366933
+  },
+  "sim_change_with_event": {
+   "corr": 0.2672425506106348,
+   "same_direction": 21,
+   "moved": 32,
+   "sd": 5.1880880852384745
+  },
+  "real_sd": 4.386461744808373
+ },
+ "rows": [
+  {
+   "window": "2025 關稅",
+   "question": "price",
+   "real_change": -0.17020017020016098,
+   "sim_change_month_only": -0.4516666666666538,
+   "sim_change_with_event": 7.351666666666674
+  },
+  {
+   "window": "2025 關稅",
+   "question": "family",
+   "real_change": -2.450000000000003,
+   "sim_change_month_only": -0.32500000000000284,
+   "sim_change_with_event": -2.1083333333333485
+  },
+  {
+   "window": "2025 關稅",
+   "question": "economy",
+   "real_change": -2.8056112224448952,
+   "sim_change_month_only": -0.9000000000000057,
+   "sim_change_with_event": -11.713333333333338
+  },
+  {
+   "window": "2025 關稅",
+   "question": "employment",
+   "real_change": -2.25,
+   "sim_change_month_only": 0.17499999999999716,
+   "sim_change_with_event": -3.0150000000000006
+  },
+  {
+   "window": "2025 關稅",
+   "question": "stock",
+   "real_change": -11.300000000000004,
+   "sim_change_month_only": -0.9299999999999926,
+   "sim_change_with_event": -11.826666666666647
+  },
+  {
+   "window": "2025 關稅",
+   "question": "durable",
+   "real_change": -2.8999999999999915,
+   "sim_change_month_only": -0.5416666666666572,
+   "sim_change_with_event": -5.296666666666653
+  },
+  {
+   "window": "2025 關稅",
+   "question": "housing",
+   "real_change": -2.7527527527527553,
+   "sim_change_month_only": -0.606428571428566,
+   "sim_change_with_event": -2.854761904761901
+  },
+  {
+   "window": "2025 關稅",
+   "question": "health",
+   "real_change": -1.660339660339659,
+   "sim_change_month_only": -0.39000000000000057,
+   "sim_change_with_event": 0.1349999999999909
+  },
+  {
+   "window": "2025 關稅",
+   "question": "health_change",
+   "real_change": -1.4679679679679651,
+   "sim_change_month_only": 0.49833333333333485,
+   "sim_change_with_event": 1.3100000000000023
+  },
+  {
+   "window": "2024 台股崩跌",
+   "question": "price",
+   "real_change": 4.450000000000003,
+   "sim_change_month_only": -0.8149999999999906,
+   "sim_change_with_event": 4.7733333333333405
+  },
+  {
+   "window": "2024 台股崩跌",
+   "question": "family",
+   "real_change": 2.918652918652924,
+   "sim_change_month_only": 0.1316666666666606,
+   "sim_change_with_event": 0.5816666666666634
+  },
+  {
+   "window": "2024 台股崩跌",
+   "question": "economy",
+   "real_change": 2.8528528528528483,
+   "sim_change_month_only": -0.548333333333332,
+   "sim_change_with_event": -1.0550000000000068
+  },
+  {
+   "window": "2024 台股崩跌",
+   "question": "employment",
+   "real_change": 3.799999999999997,
+   "sim_change_month_only": -0.0049999999999954525,
+   "sim_change_with_event": 1.789999999999992
+  },
+  {
+   "window": "2024 台股崩跌",
+   "question": "stock",
+   "real_change": 2.500000000000007,
+   "sim_change_month_only": -1.3300000000000125,
+   "sim_change_with_event": -3.6200000000000045
+  },
+  {
+   "window": "2024 台股崩跌",
+   "question": "durable",
+   "real_change": -2.450000000000003,
+   "sim_change_month_only": -0.45000000000000284,
+   "sim_change_with_event": -0.6099999999999994
+  },
+  {
+   "window": "2024 台股崩跌",
+   "question": "housing",
+   "real_change": -0.5569569569569524,
+   "sim_change_month_only": -0.63333333333334,
+   "sim_change_with_event": -0.50833333333334
+  },
+  {
+   "window": "2024 台股崩跌",
+   "question": "health",
+   "real_change": -1.154695304695295,
+   "sim_change_month_only": 0.0833333333333286,
+   "sim_change_with_event": -0.05333333333334167
+  },
+  {
+   "window": "2024 台股崩跌",
+   "question": "health_change",
+   "real_change": -0.7118381618381591,
+   "sim_change_month_only": 0.1633333333333269,
+   "sim_change_with_event": 0.61666666666666
+  },
+  {
+   "window": "2020 疫情",
+   "question": "price",
+   "real_change": -4.5,
+   "sim_change_month_only": 7.584999999999994,
+   "sim_change_with_event": 7.534999999999997
+  },
+  {
+   "window": "2020 疫情",
+   "question": "family",
+   "real_change": -4.299999999999997,
+   "sim_change_month_only": -2.7633333333333354,
+   "sim_change_with_event": -2.7133333333333383
+  },
+  {
+   "window": "2020 疫情",
+   "question": "economy",
+   "real_change": -3.8967324037464266,
+   "sim_change_month_only": -10.459999999999994,
+   "sim_change_with_event": -10.346666666666664
+  },
+  {
+   "window": "2020 疫情",
+   "question": "employment",
+   "real_change": -1.3827366743795864,
+   "sim_change_month_only": -9.584999999999994,
+   "sim_change_with_event": -9.668333333333322
+  },
+  {
+   "window": "2020 疫情",
+   "question": "stock",
+   "real_change": -11.79999999999999,
+   "sim_change_month_only": 0.10333333333332462,
+   "sim_change_with_event": 0.39666666666666117
+  },
+  {
+   "window": "2020 疫情",
+   "question": "durable",
+   "real_change": -6.593406593406584,
+   "sim_change_month_only": -4.478333333333339,
+   "sim_change_with_event": -4.726666666666674
+  },
+  {
+   "window": "2020 疫情",
+   "question": "health",
+   "real_change": -8.497397397397393,
+   "sim_change_month_only": 1.5766666666666822,
+   "sim_change_with_event": 0.7233333333333434
+  },
+  {
+   "window": "2020 疫情",
+   "question": "health_change",
+   "real_change": -5.693406593406593,
+   "sim_change_month_only": 0.10333333333332462,
+   "sim_change_with_event": 0.2499999999999858
+  },
+  {
+   "window": "2021 三級警戒",
+   "question": "price",
+   "real_change": -1.5,
+   "sim_change_month_only": -1.9650000000000034,
+   "sim_change_with_event": 7.75833333333334
+  },
+  {
+   "window": "2021 三級警戒",
+   "question": "family",
+   "real_change": -4.558241758241749,
+   "sim_change_month_only": -0.08166666666667766,
+   "sim_change_with_event": -3.864999999999995
+  },
+  {
+   "window": "2021 三級警戒",
+   "question": "economy",
+   "real_change": -2.452452452452448,
+   "sim_change_month_only": 0.16166666666666174,
+   "sim_change_with_event": -12.409999999999997
+  },
+  {
+   "window": "2021 三級警戒",
+   "question": "employment",
+   "real_change": -4.050120078303166,
+   "sim_change_month_only": 0.9733333333333292,
+   "sim_change_with_event": -11.084999999999994
+  },
+  {
+   "window": "2021 三級警戒",
+   "question": "stock",
+   "real_change": 2.500000000000014,
+   "sim_change_month_only": -0.8233333333333377,
+   "sim_change_with_event": -0.5333333333333314
+  },
+  {
+   "window": "2021 三級警戒",
+   "question": "durable",
+   "real_change": -16.461523046092182,
+   "sim_change_month_only": 1.0250000000000057,
+   "sim_change_with_event": -3.3816666666666606
+  },
+  {
+   "window": "2021 三級警戒",
+   "question": "housing",
+   "real_change": -2.513036963036967,
+   "sim_change_month_only": 0.269999999999996,
+   "sim_change_with_event": -1.336666666666673
+  },
+  {
+   "window": "2021 三級警戒",
+   "question": "health",
+   "real_change": -2.0,
+   "sim_change_month_only": 1.0049999999999955,
+   "sim_change_with_event": 1.2066666666666634
+  },
+  {
+   "window": "2021 三級警戒",
+   "question": "health_change",
+   "real_change": -7.650000000000006,
+   "sim_change_month_only": -0.0016666666666651508,
+   "sim_change_with_event": -1.3766666666666652
+  }
+ ],
+ "groups": {
+  "age": {
+   "cells": 175,
+   "real_size": 1.2527534568643393,
+   "sim_size": 1.2745571692159319,
+   "corr": 0.07504949513404643,
+   "skill": -0.4284436605212898
+  },
+  "education": {
+   "cells": 175,
+   "real_size": 0.9698991423975347,
+   "sim_size": 1.3605768007441033,
+   "corr": 0.07766127302649775,
+   "skill": -0.7046153067043248
+  },
+  "sex": {
+   "cells": 70,
+   "real_size": 0.570893857230662,
+   "sim_size": 0.6393100097181748,
+   "corr": -0.21037766749780829,
+   "skill": -0.6362850571863503
+  }
+ }
+}

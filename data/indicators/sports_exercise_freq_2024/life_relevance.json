@@ -1,0 +1,11 @@
+{
+ "relevant": [],
+ "rationale": "這題問的是平常或假日除了家事和工作以外的運動頻率，主要取決於個人習慣、興趣與身體狀況，題目已把家事和工作排除在外。列出的財務、住房、保險與照顧等事實，與一般運動頻率沒有直接關係，因此不選。",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "prompt_versions": {
+  "shared/simulator_background.system": 2,
+  "memory/life_relevance.system": 1,
+  "memory/life_relevance.user": 1
+ }
+}

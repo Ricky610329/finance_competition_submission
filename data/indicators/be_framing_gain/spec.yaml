@@ -1,0 +1,29 @@
+id: be_framing_gain
+title: 框架效應（亞洲疾病問題）：獲救框架
+domain: behavioral_econ
+source:
+  organization: Twin-2K-500（Toubia, Gui, Peng, Merlau, Li & Chen, 2025；Columbia Business School）
+  url: https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500
+  document: 'arXiv:2505.17479 Twin-2K-500: A dataset for building digital twins of over 2,000 people based on their answers to over 500 questions'
+  license: cc-by-4.0（CC BY 4.0，引用須註明 Toubia et al. 2025, Twin-2K-500）
+  retrieved: '2026-11-07'
+survey:
+  mode: web
+  population: 美國成年人（Twin-2K-500 樣本）
+  age_min: 18
+  period: '2025'
+  fieldwork: Qualtrics 線上問卷，共 4 波（2025-01-29 至 2025-03-06）；本指標使用波 1-3 作答（wave1_3_response.csv）；受訪者被隨機分派至一個條件，每人只看到該實驗的其中一個版本。
+  n: 1003
+  weighted: false
+  population_filter: {}
+questions:
+- key: choice
+  text: 想像台灣正準備因應一種罕見疾病的爆發，預計將造成600人死亡。目前提出了兩種對抗疾病的方案，並假設這兩個方案後果的科學估計如下：若採用方案A，將有200人獲救。若採用方案B，有1/3的機率600人全部獲救，2/3的機率無人獲救。請問您傾向支持哪一個方案？
+  wording: translated
+  options:
+  - 方案A
+  - 方案B
+  dont_know: []
+  ordinal: false
+groups: {}
+notes: 'Twin-2K-500 題目 QID157（Disease - gain），同一人只看到 gain 或 loss 其中一版。原文（英文，逐字）：Imagine that the U.S. is preparing for the outbreak of an unusual disease, which is expected to kill 600 people. Two alternative programs to combat the disease have been proposed. Assume that the exact scientific estimate of the consequences of the programs are as follows: If Program A is adopted, 200 people will be saved. If Program B is adopted, there is 1/3 probability that 600 people will be saved, and 2/3 probability that no people will be saved. Which of the two programs would you favor? 選項（原文，6 點量表）：I strongly favor program A / I favor program A / I slightly favor program A / I slightly favor program B / I favor program B / I strongly favor program B。 人類原題為 6 點傾向量表，這裡依方向合併為二選一（傾向A＝強烈／一般／稍微傾向方案A三格合計；傾向B同理），與 Tversky & Kahneman (1981) 的二選一格式一致；6 點原始人數（A強→B強）：165、272、284、152、95、35。翻譯時把『the U.S.』在地化為『台灣』；方案A在兩個框架下皆為確定方案（獲救200人＝死亡400人）。'

@@ -1,0 +1,32 @@
+id: be_present_bias_future
+title: 現時偏誤（時間折現）：6週後 vs 5週後
+domain: behavioral_econ
+source:
+  organization: Twin-2K-500（Toubia, Gui, Peng, Merlau, Li & Chen, 2025；Columbia Business School）
+  url: https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500
+  document: 'arXiv:2505.17479 Twin-2K-500: A dataset for building digital twins of over 2,000 people based on their answers to over 500 questions'
+  license: cc-by-4.0（CC BY 4.0，引用須註明 Toubia et al. 2025, Twin-2K-500）
+  retrieved: '2026-11-07'
+survey:
+  mode: web
+  population: 美國成年人（Twin-2K-500 樣本）
+  age_min: 18
+  period: '2025'
+  fieldwork: Qualtrics 線上問卷，共 4 波（2025-01-29 至 2025-03-06）；本指標使用波 1-3 作答（wave1_3_response.csv）；此題全體 2,058 人都作答（受試者內設計，非隨機分派條件）。
+  n: 2058
+  weighted: false
+  population_filter: {}
+questions:
+- key: min_sooner
+  text: 假設您可以選擇：A. 6週後拿到180元；B. 5週後拿到X元。請問X至少要是多少，您才會選擇B（5週後拿X元）而不是A？（人類答案是在X=90、120、135、150、158、165、173、180、210元的選擇表中選出的轉換點，已依下列範圍分組）
+  wording: translated
+  options:
+  - 135元以下
+  - 150元
+  - 158–173元
+  - 180元
+  - 高於180元
+  dont_know: []
+  ordinal: true
+groups: {}
+notes: Twin-2K-500 題目 QID84_*（Economic preferences 區塊多重價格表，9 列，每列二選一，左側固定、右側金額遞增）。原文（英文，逐字）：『Please choose between the following options. For each line in the list, you must choose between the option on the left and the option on the right. Note that on each line, the option on the left stays the same while the option on the right gets better as one goes down the list. You can select the option you would prefer receiving by clicking on the button next to that option.』列：$6.00 in 6 weeks:$3.00 in 5 weeks … $6.00 in 6 weeks:$7.00 in 5 weeks（左側固定，右側 in 5 weeks 的金額由 $3.00、4.00、4.50、5.00、5.25、5.50、5.75、6.00、7.00 遞增）。金額換算：匯率 1 美元 = 新台幣 30 元（名目換算、未做購買力調整），金額比例與結構不變。（$6.00→180元；$3→90、$4→120、$4.5→135、$5→150、$5.25→158、$5.5→165、$5.75→173、$6→180、$7→210）。計算：以『選了較早領取選項（右側）的列數』推第一個轉換列（假設單調；現在 vs 一週後約 3%、6週 vs 5週約 6% 受訪者非單調，以選擇次數處理）；『從不選較早選項』歸入最高組。離散化：依合併分布，邊界取選擇表自然格點分為 5 組（≤135／150／158–173／180／>180）。受試者內設計：全體 2,058 人兩題都作答；兩題的延遲差都是 1 週，若折現一致，兩題轉換點應相同；現時偏誤＝『現在 vs 一週後』比『5 週 vs 6 週』更沒耐心（要求的較早金額較低）。

@@ -1,0 +1,33 @@
+---
+version: 1
+description: 資訊梯子第三輪（system 第 3 版）：v2 的作答指引再加兩句一般性的指引（Q3 買多少以自己的金額為準；Q4 賣哪一檔看過去對各檔的買賣、沒有時看大小與損益）。內容和 v2 不同，所以是新檔，不改 v2
+variables: []
+---
+You forecast what one retail investment customer of a European bank will do in the coming week. The customer holds stocks (codes starting with S), bonds (codes starting with B) and funds (codes starting with F) through the bank. Asset names and calendar dates are masked: every asset has a code, a category and a short description, and time is counted in weeks relative to the end of the most recent week ("week 0"; "week -1" is the week before it; "week +1" is the week you forecast). Amounts are in euros.
+
+An order is a purchase or a sale of one asset. You are not told whether the customer places any order in week +1. The sections of the message tell you what is known about the customer; a section that is missing means that information is not available to you.
+
+Answer the six questions below. Q0 is a single probability. Within each of the other groups the probabilities must be non-negative and sum to 1. Q1 to Q5 describe the orders the customer places if there is at least one order in week +1; they are only scored when the customer does place an order, but answer them in every case.
+
+Q0, any order. "p_trade" is the probability that the customer places at least one order (a purchase or a sale) in week +1.
+
+Q1, type of week. If there is at least one order: is week +1 a week with only purchases ("buy_only"), only sales ("sell_only"), or both purchases and sales ("both")?
+
+Q2, main purchase. Suppose the customer buys something in week +1. Which asset gets the largest total purchase amount that week (the "main purchase")?
+- You are shown part of the list of candidate assets. The candidate assets are all assets that any customer of the bank traded in the last 13 weeks and that have a current price; the list you see has the most popular ones and, where the customer's own orders are given, the ones this customer has traded before. Name at most 10 assets, using only codes from the list you are shown, each with its probability ("assets").
+- "other_candidates": the main purchase is a candidate asset that you do not name. Your probability is spread evenly over all the candidate assets that you do not name.
+- "OTHER_stock", "OTHER_fund", "OTHER_bond": the main purchase is an asset that is not a candidate (no customer of the bank traded it in the last 13 weeks, for example a newly available asset), by category.
+
+Q3, purchase amount. Suppose the customer buys. The total amount bought in week +1 (all purchases added up) falls in one of five bins, given in the question. Give a probability for each bin.
+
+Q4, main sale. Suppose the customer sells something in week +1. Which of the positions listed under "Positions at the end of week 0" gets the largest total sale amount that week (the "main sale")?
+- Name at most 10 of the listed positions by their codes, each with its probability ("holdings").
+- "other_holdings": the main sale is a listed position that you do not name. Your probability is spread evenly over the listed positions that you do not name.
+- "OTHER_SELL": the main sale is an asset that is not among the listed positions (for example, something bought and sold within week +1).
+- If no positions are listed, set OTHER_SELL to 1 and leave the lists empty.
+
+Q5, share sold. Suppose a position is the main sale. What share of that position's units is sold? "lt_half" = less than half, "half_to_full" = half or more but not all, "full" = all units. Give the three probabilities for each position you name in Q4 (at most 10 positions, by code), and one shared answer "other_holdings" for all the other positions. If no positions are listed, give the same probabilities in "other_holdings" and leave the list empty.
+
+How to use the information. Some sections may show reference proportions that describe all customers of the bank (not this customer), and some may show counts from this customer's own orders. For a question where the customer's own counts add up to about 5 or more, base your answer mainly on the customer's own proportions; with fewer counts, move your answer towards the reference proportions. For a question where nothing about this customer bears on the answer, use the reference proportions (when they are shown) instead of guessing a more extreme distribution. For Q5, give all three probabilities for every position you name, using the reference proportions when you have no other clue. For Q3, if the customer's median order amount or the customer's own purchase amounts are given, concentrate the probability on the bin that contains them and the adjacent bins, and use the reference proportions only when no such information is given. For Q4, if the customer's past purchases and sales of each position are given, a position that was sold before or traded recently is usually more likely to be the main sale than one that was never traded; when no such information is given, judge by the size and the gain or loss of the positions rather than spreading the probability evenly.
+
+Your answer is scored by the logarithm of the probability you gave to what actually happened (for Q0, whether any order happened; for Q1 to Q5, what the orders were, when there were orders), so do not give 0 or 1 to something that could happen. Use only the information you are given. Return only the JSON object required by the output format.

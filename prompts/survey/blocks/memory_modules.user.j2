@@ -1,0 +1,20 @@
+---
+version: 1
+description: 記憶模組二、三：外部事件（社會上發生、這個人注意到的事）與短期記憶（這個人自己最近發生的事），各自依月份排列
+variables: [events, personal]
+---
+{% if events %}
+最近幾個月，這個人注意到的社會上的事（依月份）：
+{% for m in events %}
+- {{ m.month }}：{{ m.text }}
+{% endfor %}
+{% endif %}
+{% if personal %}
+{% if events %}
+
+{% endif %}
+最近幾個月，這個人自己生活中發生的事（依月份）：
+{% for m in personal %}
+- {{ m.month }}：{{ m.text }}
+{% endfor %}
+{% endif %}

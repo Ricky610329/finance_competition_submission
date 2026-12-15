@@ -1,0 +1,243 @@
+# 可蒐集的客戶輪廓欄位（銀行問卷問得到的東西）。實驗設計見 docs/behavior-profile.md 第 3 節。
+#
+# 規則：
+# - 只放銀行能用問卷或開戶表單問的欄位，每個欄位有固定選項。不放「個性描述」之類的自由文字。
+# - id 一律 ASCII（API 的 custom_id、JSON enum 都用它）；zh 給文件，en 給 prompt。
+# - type: single = 單選；multi = 多選（至少選 1 個）。ordinal: true 表示選項由低到高排列（算 Spearman 與「差一級」用）。
+# - 改動任何欄位或選項就加 version，並在 docs/behavior-profile.md 第 12 節記錄。
+version: 1
+
+groups:
+  background: {zh: 背景, en: background}
+  finance: {zh: 財務, en: finances}
+  knowledge: {zh: 知識經驗, en: knowledge and experience}
+  preference: {zh: 偏好, en: preferences}
+  habit: {zh: 習慣, en: habits}
+
+confidence_levels:
+  - {id: low, zh: 低, en: low}
+  - {id: medium, zh: 中, en: medium}
+  - {id: high, zh: 高, en: high}
+
+fields:
+  # ---- 背景 ----
+  - id: age_band
+    group: background
+    type: single
+    ordinal: true
+    zh: 年齡層
+    en: Age group
+    options:
+      - {id: "18_24", zh: 18 到 24 歲, en: "18-24"}
+      - {id: "25_34", zh: 25 到 34 歲, en: "25-34"}
+      - {id: "35_44", zh: 35 到 44 歲, en: "35-44"}
+      - {id: "45_54", zh: 45 到 54 歲, en: "45-54"}
+      - {id: "55_64", zh: 55 到 64 歲, en: "55-64"}
+      - {id: "65_plus", zh: 65 歲以上, en: "65 or older"}
+  - id: sex
+    group: background
+    type: single
+    ordinal: false
+    zh: 性別
+    en: Sex
+    options:
+      - {id: male, zh: 男, en: male}
+      - {id: female, zh: 女, en: female}
+  - id: education
+    group: background
+    type: single
+    ordinal: true
+    zh: 教育程度
+    en: Highest education completed or in progress
+    options:
+      - {id: junior_or_below, zh: 國中以下, en: junior high school or below}
+      - {id: high_school, zh: 高中職, en: senior high or vocational school}
+      - {id: college_2yr, zh: 專科, en: junior college (2-3 years)}
+      - {id: university, zh: 大學, en: university (bachelor)}
+      - {id: graduate, zh: 研究所, en: graduate school (master or doctorate)}
+  - id: major_field
+    group: background
+    type: single
+    ordinal: false
+    zh: 主修或職業領域
+    en: Field of study or work
+    options:
+      - {id: finance, zh: 金融相關, en: "finance-related (banking, investment, accounting, insurance)"}
+      - {id: business, zh: 商管, en: "business, management or economics (not finance-specific)"}
+      - {id: other, zh: 其他, en: other}
+
+  # ---- 財務 ----
+  - id: financial_assets
+    group: finance
+    type: single
+    ordinal: true
+    zh: 金融資產級距（存款、股票、基金等，新台幣）
+    en: Financial assets (deposits, stocks, funds; in NT$)
+    options:
+      - {id: lt_100k, zh: 10 萬以下, en: "under 100,000"}
+      - {id: "100k_300k", zh: 10 到 30 萬, en: "100,000 to under 300,000"}
+      - {id: "300k_1m", zh: 30 到 100 萬, en: "300,000 to under 1 million"}
+      - {id: "1m_3m", zh: 100 到 300 萬, en: "1 million to under 3 million"}
+      - {id: "3m_10m", zh: "300 到 1,000 萬", en: "3 million to under 10 million"}
+      - {id: gte_10m, zh: "1,000 萬以上", en: "10 million or more"}
+  - id: income_monthly
+    group: finance
+    type: single
+    ordinal: true
+    zh: 個人每月收入級距（新台幣）
+    en: Personal monthly income (in NT$)
+    options:
+      - {id: none, zh: 沒有收入, en: no income}
+      - {id: lt_30k, zh: 3 萬以下, en: "under 30,000"}
+      - {id: "30k_50k", zh: 3 到 5 萬, en: "30,000 to under 50,000"}
+      - {id: "50k_80k", zh: 5 到 8 萬, en: "50,000 to under 80,000"}
+      - {id: gte_80k, zh: 8 萬以上, en: "80,000 or more"}
+  - id: income_stability
+    group: finance
+    type: single
+    ordinal: true
+    zh: 收入穩定性
+    en: Income stability
+    options:
+      - {id: unstable, zh: 不穩定, en: unstable (varies a lot or irregular)}
+      - {id: somewhat_stable, zh: 大致穩定, en: somewhat stable}
+      - {id: stable, zh: 很穩定, en: very stable (fixed salary or pension)}
+  - id: recent_finance_change
+    group: finance
+    type: single
+    ordinal: true
+    zh: 近一年財務狀況變化
+    en: Change in own financial situation over the past year
+    options:
+      - {id: worse, zh: 變差, en: got worse}
+      - {id: same, zh: 不變, en: about the same}
+      - {id: better, zh: 變好, en: got better}
+  - id: emergency_months
+    group: finance
+    type: single
+    ordinal: true
+    zh: 緊急預備金（可支應幾個月的生活費）
+    en: Emergency reserve (months of living expenses it would cover)
+    options:
+      - {id: lt_1, zh: 不到 1 個月, en: "less than 1 month"}
+      - {id: "1_3", zh: 1 到 3 個月, en: "1 to 3 months"}
+      - {id: "3_6", zh: 3 到 6 個月, en: "3 to 6 months"}
+      - {id: "6_12", zh: 6 到 12 個月, en: "6 to 12 months"}
+      - {id: gte_12, zh: 12 個月以上, en: "12 months or more"}
+  - id: debt
+    group: finance
+    type: single
+    ordinal: false
+    zh: 負債狀況
+    en: Debt
+    options:
+      - {id: none, zh: 沒有負債, en: no debt}
+      - {id: consumer_only, zh: 只有房貸以外的貸款, en: "loans other than a mortgage only (credit, car, student loans)"}
+      - {id: mortgage_only, zh: 只有房貸, en: mortgage only}
+      - {id: both, zh: 房貸與其他貸款都有, en: both a mortgage and other loans}
+
+  # ---- 知識經驗 ----
+  - id: fin_knowledge
+    group: knowledge
+    type: single
+    ordinal: true
+    zh: 金融知識（自評）
+    en: Financial knowledge (self-assessed)
+    options:
+      - {id: low, zh: 低, en: low (knows few terms)}
+      - {id: medium, zh: 中, en: medium (knows the basics)}
+      - {id: high, zh: 高, en: high (can evaluate products and valuations)}
+  - id: invest_years
+    group: knowledge
+    type: single
+    ordinal: true
+    zh: 投資年資
+    en: Years of investing experience
+    options:
+      - {id: lt_1y, zh: 不到 1 年, en: "less than 1 year"}
+      - {id: "1_3y", zh: 1 到 3 年, en: "1 to under 3 years"}
+      - {id: "3_5y", zh: 3 到 5 年, en: "3 to under 5 years"}
+      - {id: "5_10y", zh: 5 到 10 年, en: "5 to under 10 years"}
+      - {id: gte_10y, zh: 10 年以上, en: "10 years or more"}
+  - id: trade_exp
+    group: knowledge
+    type: single
+    ordinal: true
+    zh: 股票交易經驗自評（1 分沒經驗到 10 分很有經驗）
+    en: Self-rated experience trading stocks (1 = none, 10 = very experienced)
+    options:
+      - {id: exp_1, zh: 1 分, en: "1"}
+      - {id: exp_2_3, zh: 2 到 3 分, en: "2-3"}
+      - {id: exp_4_6, zh: 4 到 6 分, en: "4-6"}
+      - {id: exp_7_10, zh: 7 到 10 分, en: "7-10"}
+
+  # ---- 偏好 ----
+  - id: risk_tolerance
+    group: preference
+    type: single
+    ordinal: true
+    zh: 風險承受（0 分完全不能承受到 10 分很能承受）
+    en: Risk tolerance (0 = cannot accept any risk, 10 = very willing to accept risk)
+    options:
+      - {id: r_0_3, zh: 0 到 3 分, en: "0-3"}
+      - {id: r_4_6, zh: 4 到 6 分, en: "4-6"}
+      - {id: r_7_10, zh: 7 到 10 分, en: "7-10"}
+  - id: loss_distress
+    group: preference
+    type: single
+    ordinal: true
+    zh: 虧損時的困擾程度（0 分不困擾到 10 分非常困擾）
+    en: How much a loss on an investment bothers the person (0 = not at all, 10 = very much)
+    options:
+      - {id: d_0_3, zh: 0 到 3 分, en: "0-3"}
+      - {id: d_4_6, zh: 4 到 6 分, en: "4-6"}
+      - {id: d_7_10, zh: 7 到 10 分, en: "7-10"}
+  - id: patience
+    group: preference
+    type: single
+    ordinal: true
+    zh: 耐心與時間偏好（持有一檔投資通常多久）
+    en: Time horizon (how long the person usually holds an investment)
+    options:
+      - {id: short, zh: 短線（幾天到幾週）, en: short (days to weeks)}
+      - {id: medium, zh: 中期（幾個月到一兩年）, en: medium (months to a year or two)}
+      - {id: long, zh: 長期（三年以上）, en: long (three years or more)}
+
+  # ---- 習慣 ----
+  - id: trade_freq_self
+    group: habit
+    type: single
+    ordinal: true
+    zh: 自述的交易頻率
+    en: How often the person says they place trades
+    options:
+      - {id: rarely, zh: 很少或幾乎不交易, en: rarely or almost never}
+      - {id: quarterly, zh: 數個月一次, en: once every few months}
+      - {id: monthly, zh: 每月數次, en: a few times a month}
+      - {id: weekly, zh: 每週數次, en: a few times a week}
+      - {id: daily, zh: 幾乎每天, en: almost every day}
+  - id: stop_rules
+    group: habit
+    type: single
+    ordinal: false
+    zh: 有沒有固定的停損或停利規則
+    en: Whether the person follows fixed stop-loss or take-profit rules
+    options:
+      - {id: both, zh: 停損與停利都有, en: has both a stop-loss and a take-profit rule}
+      - {id: stop_loss_only, zh: 只有停損, en: has a stop-loss rule only}
+      - {id: take_profit_only, zh: 只有停利, en: has a take-profit rule only}
+      - {id: neither, zh: 都沒有, en: has neither}
+  - id: info_sources
+    group: habit
+    type: multi
+    ordinal: false
+    zh: 投資資訊來源（可複選）
+    en: Where the person gets investment information (select all that apply)
+    options:
+      - {id: tv_newspaper, zh: 電視或報紙, en: TV or newspapers}
+      - {id: news_app_site, zh: 新聞 App 或財經網站, en: news apps or finance websites}
+      - {id: social_forum, zh: 社群或討論區, en: social media or discussion forums}
+      - {id: video, zh: 影音平台, en: video platforms}
+      - {id: friends_family, zh: 親友, en: friends and family}
+      - {id: broker_advisor, zh: 券商或理專, en: broker or bank advisor}
+      - {id: own_research, zh: 自己看財報或研究報告, en: own reading of reports and filings}

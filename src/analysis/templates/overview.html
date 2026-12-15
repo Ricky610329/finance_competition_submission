@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--__OVERVIEW_TITLE__--></title>
+<!-- 由 scripts/build_report.py 產生：內文是 docs/overview.md 轉出來的 HTML，互動圖表的資料內嵌在最下方的 DATA，離線可開。 -->
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --muted: #75736d;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,.12); --tint: #f0efec;
+  --sim: #2a78d6; --real: #898781; --good: #0ca30c; --good-text: #006300; --warn: #fab219; --warn-text: #8a5d00; --crit: #d03b3b; --crit-text: #b02a2a;
+  --w1: #2a78d6; --w2: #d9731a; --w3: #1a9e8f; --w4: #9b59b6; --pos: 42,120,214; --neg: 217,115,26;
+  --c0: #2a78d6; --c1: #d9731a; --c2: #1a9e8f; --c3: #9b59b6; --c4: #d03b3b; --c5: #8a7a00;
+  --k1: #6b7280; --k2: #2a78d6; --k3: #d9731a; --k4: #1a9e8f; --k5: #9b59b6; --k6: #d03b3b; --k7: #a08400; --k8: #c2417d; --k9: #6b7280;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #9a988f;
+    --grid: #2c2c2a; --axis: #4a4a46; --border: rgba(255,255,255,.14); --tint: #262624;
+    --sim: #3987e5; --good-text: #3dd13d; --warn-text: #fab219; --crit-text: #ff7b7b; --crit: #e85d5d;
+    --w1: #3987e5; --w2: #f08a3a; --w3: #2fbfae; --w4: #b57fd0; --pos: 57,135,229; --neg: 240,138,58;
+    --c0: #3987e5; --c1: #f08a3a; --c2: #2fbfae; --c3: #b57fd0; --c4: #ff7b7b; --c5: #d4bf2a;
+    --k1: #9aa1ad; --k2: #3987e5; --k3: #f08a3a; --k4: #2fbfae; --k5: #b57fd0; --k6: #ff7b7b; --k7: #d4bf2a; --k8: #e872ac; --k9: #9aa1ad;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --muted: #9a988f;
+  --grid: #2c2c2a; --axis: #4a4a46; --border: rgba(255,255,255,.14); --tint: #262624;
+  --sim: #3987e5; --good-text: #3dd13d; --warn-text: #fab219; --crit-text: #ff7b7b; --crit: #e85d5d;
+  --w1: #3987e5; --w2: #f08a3a; --w3: #2fbfae; --w4: #b57fd0; --pos: 57,135,229; --neg: 240,138,58;
+  --c0: #3987e5; --c1: #f08a3a; --c2: #2fbfae; --c3: #b57fd0; --c4: #ff7b7b; --c5: #d4bf2a;
+  --k1: #9aa1ad; --k2: #3987e5; --k3: #f08a3a; --k4: #2fbfae; --k5: #b57fd0; --k6: #ff7b7b; --k7: #d4bf2a; --k8: #e872ac; --k9: #9aa1ad;
+}
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 16px/1.8 system-ui, -apple-system, "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif; }
+.in { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--sim); }
+button { font: inherit; color: inherit; }
+/* 頂欄與目錄 */
+.topbar { padding: 10px 0 0; font-size: 14px; }
+.topbar .in { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.topbar .tabs { display: flex; gap: 6px; }
+.topbar .tab { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); text-decoration: none; color: var(--ink2); background: var(--surface); }
+.topbar .tab.cur { color: var(--ink); border-color: var(--sim); font-weight: 650; }
+.theme { font-size: 13px; color: var(--ink2); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+nav.toc { position: sticky; top: 0; z-index: 20; margin-top: 10px; background: var(--page); border-bottom: 1px solid var(--border); }
+nav.toc .in { display: flex; gap: 4px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+nav.toc .in::-webkit-scrollbar { display: none; }
+nav.toc a { padding: 11px 9px 9px; font-size: 14px; color: var(--ink2); text-decoration: none; border-bottom: 2px solid transparent; flex: none; }
+nav.toc a .n { display: inline-block; min-width: 1.4em; margin-right: 3px; color: var(--muted); font-variant-numeric: tabular-nums; }
+nav.toc a:hover { color: var(--ink); }
+nav.toc a.on { color: var(--ink); border-bottom-color: var(--sim); font-weight: 650; }
+/* 內文（markdown）：文字欄寬 720px，表格、圖、widget 用滿 880px */
+article { padding-bottom: 60px; line-height: 1.75; }
+article > p, article > ul, article > ol, article > h3, article > h4, article > blockquote { max-width: 720px; }
+article h1 { font-size: 31px; line-height: 1.35; margin: 26px 0 14px; font-weight: 700; }
+article > h1 + p { color: var(--ink2); }
+article h2 { font-size: 25px; line-height: 1.4; margin: 104px 0 22px; padding-top: 44px; border-top: 1px solid var(--border); font-weight: 700; scroll-margin-top: 58px; }
+article > h2:first-of-type { margin-top: 64px; }
+article h2 .num { display: inline-block; min-width: 1.7em; padding: 0 .2em; margin-right: 12px; text-align: center; font-size: .66em; font-weight: 700; line-height: 1.75;
+  vertical-align: .16em; border-radius: 999px; color: color-mix(in srgb, var(--sim) 78%, var(--ink)); background: color-mix(in srgb, var(--sim) 13%, var(--surface)); font-variant-numeric: tabular-nums; }
+article > h3 { font-size: 19px; line-height: 1.5; margin: 52px 0 8px; font-weight: 700; scroll-margin-top: 58px; }
+article > h4 { font-size: 16.5px; margin: 32px 0 6px; font-weight: 700; }
+article p { margin: 0 0 16px; }
+article ul, article ol { padding-left: 1.5em; margin: 0 0 18px; }
+article li { margin: 8px 0; }
+article li > ul, article li > ol { margin: 6px 0 4px; }
+article li > p { margin: 0 0 6px; }
+article strong { font-weight: 700; }
+article code { background: var(--tint); padding: 1px 6px; border-radius: 6px; font-size: .88em; overflow-wrap: anywhere; }
+/* 引言與重點框 */
+article blockquote { margin: 28px 0; padding: 14px 20px; border-left: 3px solid var(--axis); background: var(--tint); border-radius: 0 12px 12px 0; color: var(--ink2); }
+article blockquote > :first-child { margin-top: 0; }
+article blockquote > :last-child { margin-bottom: 0; }
+article blockquote.key { margin: 32px 0; padding: 18px 24px 14px; color: var(--ink); font-size: 16.5px;
+  border: 1px solid color-mix(in srgb, var(--sim) 26%, var(--border)); border-left: 6px solid var(--sim); border-radius: 6px 14px 14px 6px;
+  background: color-mix(in srgb, var(--sim) 7%, var(--surface)); }
+article blockquote.key .key-label { margin: 0 0 4px; font-size: 13px; letter-spacing: .14em; font-weight: 700; color: color-mix(in srgb, var(--sim) 78%, var(--ink)); }
+article blockquote.key ul, article blockquote.key ol { margin: 4px 0 6px; padding-left: 1.3em; }
+article blockquote.key li { margin: 10px 0; }
+/* 表格 */
+.tbl { overflow-x: auto; margin: 28px 0 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); -webkit-overflow-scrolling: touch; }
+.tbl table { border-collapse: collapse; width: 100%; min-width: calc(var(--cols, 3) * 92px); font-size: 14.5px; line-height: 1.7; }
+.tbl th, .tbl td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+.tbl tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--tint) 55%, transparent); }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl th { color: var(--ink); font-weight: 650; font-size: 13.5px; background: var(--tint); white-space: nowrap; border-bottom: 1px solid var(--axis); }
+.tbl th.num, .tbl td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hint { display: none; font-size: 12px; color: var(--muted); margin: -4px 4px 18px; }
+.hint.on { display: block; }
+/* 收合細節 */
+article details { margin: 28px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+article details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 13px 18px; border-radius: 12px;
+  font-weight: 650; font-size: 15.5px; line-height: 1.5; user-select: none; -webkit-tap-highlight-color: transparent; }
+article details > summary::-webkit-details-marker { display: none; }
+article details > summary::before { content: "▸"; flex: none; width: 1em; color: var(--muted); font-size: 14px; }
+article details > summary::after { content: "展開"; flex: none; margin-left: auto; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+article details[open] > summary::before { content: "▾"; }
+article details[open] > summary::after { content: "收合"; }
+article details > summary:hover { background: var(--tint); }
+article details[open] > summary { border-bottom: 1px solid var(--border); border-radius: 12px 12px 0 0; }
+article details > :not(summary) { margin-left: 22px; margin-right: 22px; }
+article details > p, article details > ul, article details > ol { max-width: 680px; }
+article details > summary + * { margin-top: 18px; }
+article details > :last-child { margin-bottom: 20px; }
+article details > .tbl { margin: 20px 22px 10px; }
+article details > .hint { margin: -4px 22px 16px; }
+footer { color: var(--muted); font-size: 12.5px; padding: 8px 0 60px; border-top: 1px solid var(--border); margin-top: 20px; }
+/* 互動圖表共用 */
+.widget { margin: 32px 0; }
+.wcard { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px 14px; }
+.wcard h3 { font-size: 17px; line-height: 1.5; margin: 0 0 2px; font-weight: 650; }
+.wcard .sub { color: var(--ink2); font-size: 14px; line-height: 1.65; margin: 0 0 12px; }
+.src { color: var(--muted); font-size: 12.5px; line-height: 1.6; margin: 10px 0 0; }
+.chart { width: 100%; position: relative; }
+.chart svg { display: block; max-width: 100%; }
+svg text { font-family: inherit; }
+.chart svg text { paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--ink2); margin: 2px 0 8px; align-items: center; }
+.legend svg { vertical-align: -3px; margin-right: 5px; }
+.legend button { background: none; border: 1px solid transparent; border-radius: 8px; padding: 3px 7px; margin: -3px -4px; cursor: pointer; text-align: left; font-size: 13px; }
+.legend button:hover { background: var(--tint); }
+.legend button[aria-pressed="true"] { border-color: var(--ink2); background: var(--tint); }
+.legend .sw.f-real { background: var(--real); } .legend .sw.f-sim { background: var(--sim); } .legend .sw.f-w2 { background: var(--w2); }
+.legend .sw { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.opt { min-height: 38px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--page); cursor: pointer; font-size: 14px; line-height: 1.3; }
+.opt:hover { border-color: var(--ink2); }
+.opt[aria-pressed="true"] { border-color: var(--sim); background: color-mix(in srgb, var(--sim) 14%, var(--surface)); font-weight: 650; }
+.opt:focus-visible, .node:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--sim); outline-offset: 2px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; line-height: 1.6; padding: 0 9px; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; color: var(--ink); font-weight: 600; background: var(--surface); }
+article .chip { font-size: 13px; vertical-align: .08em; margin: 0 1px; }
+.chip.ok { background: color-mix(in srgb, var(--good) 13%, var(--surface)); border-color: color-mix(in srgb, var(--good) 45%, transparent); }
+.chip.part, .chip.miss { background: color-mix(in srgb, var(--warn) 17%, var(--surface)); border-color: color-mix(in srgb, var(--warn) 55%, transparent); }
+.chip.fail, .chip.bad, .chip.swap { background: color-mix(in srgb, var(--crit) 12%, var(--surface)); border-color: color-mix(in srgb, var(--crit) 45%, transparent); }
+.chip.test, .chip.none { background: var(--tint); }
+.chip.ok::before { content: "✓"; color: var(--good-text); font-weight: 700; }
+.chip.part::before { content: "◐"; color: var(--warn-text); }
+.chip.test::before { content: "○"; color: var(--muted); }
+.chip.fail::before { content: "✗"; color: var(--crit-text); font-weight: 700; }
+.chip.bad::before { content: "✗"; color: var(--crit-text); font-weight: 700; }
+.chip.swap::before { content: "⇄"; color: var(--crit-text); font-weight: 700; }
+.chip.miss::before { content: "◐"; color: var(--warn-text); }
+.chip.none::before { content: "–"; color: var(--muted); }
+.tip { position: fixed; z-index: 50; pointer-events: none; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; font-size: 13px; line-height: 1.6;
+  box-shadow: 0 6px 22px rgba(0,0,0,.18); max-width: min(330px, 88vw); }
+.tip .m { color: var(--ink2); }
+.g-grid { stroke: var(--grid); stroke-width: 1; }
+.g-axis { stroke: var(--axis); stroke-width: 1.25; }
+.g-ref { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 5 4; fill: none; }
+.t-ink { fill: var(--ink); } .t-ink2 { fill: var(--ink2); } .t-muted { fill: var(--muted); }
+.t-good { fill: var(--good-text); } .t-crit { fill: var(--crit-text); }
+.f-sim { fill: var(--sim); } .f-real { fill: var(--real); } .f-w2 { fill: var(--w2); }
+.band { fill: var(--tint); }
+.hit { fill: transparent; cursor: pointer; }
+.hit:hover { fill: var(--ink); fill-opacity: .05; }
+.ring { stroke: var(--surface); stroke-width: 1.25; }
+.dim .pt { opacity: .12; } .dim .pt.on { opacity: 1; }
+.pt { transition: opacity .15s; }
+/* 關鍵數字磚 */
+.kn { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kn .tile { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 15px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.kn .lab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 6px; min-height: 26px; font-size: 12.5px; line-height: 1.5; font-weight: 650; color: var(--ink2); }
+.kn .val { font-size: 32px; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kn .val small { font-size: 15px; font-weight: 600; color: var(--ink2); }
+.kn .dsc { font-size: 13.5px; line-height: 1.65; color: var(--ink2); }
+.kn .dsc b { color: var(--ink); font-weight: 650; }
+/* 準確度承諾 */
+.pm-res { margin: 16px 0 4px; font-size: 17px; line-height: 1.8; }
+.pm-res .x { font-size: 30px; font-weight: 700; color: var(--sim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pm-cov { margin: 4px 0 12px; font-size: 14.5px; line-height: 1.75; color: var(--ink2); }
+.pm-cov b { color: var(--ink); font-weight: 650; }
+.pm-cov .sm { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+/* 架構圖 */
+.arch { overflow-x: auto; border: 1px solid var(--grid); border-radius: 10px; background: var(--page); -webkit-overflow-scrolling: touch; }
+.arch svg { min-width: 780px; width: 100%; height: auto; display: block; }
+.arch .scrollhint { display: none; }
+.node { cursor: pointer; }
+.node .box { fill: var(--surface); stroke: var(--axis); stroke-width: 1.4; transition: stroke .12s, fill .12s; }
+.node.main .box { fill: color-mix(in srgb, var(--sim) 11%, var(--surface)); stroke: var(--sim); }
+.node:hover .box { stroke: var(--ink2); }
+.node.sel .box { stroke: var(--sim); stroke-width: 3.2; fill: color-mix(in srgb, var(--sim) 16%, var(--surface)); }
+.a-name { fill: var(--ink); font-size: 14.5px; font-weight: 650; }
+.a-line { fill: var(--ink2); font-size: 12.5px; }
+.a-edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.a-edge.loop { stroke-dasharray: 6 5; stroke: var(--w2); stroke-width: 2; }
+.a-head { fill: var(--muted); }
+.a-loopt { fill: var(--ink); font-size: 13px; font-weight: 650; cursor: pointer; }
+.a-st { font-size: 14px; font-weight: 700; }
+.s-ok { fill: var(--good-text); } .s-part { fill: var(--warn-text); } .s-fail { fill: var(--crit-text); } .s-test { fill: var(--muted); }
+.apanel { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--page); }
+.apanel h4 { margin: 0 0 6px; font-size: 16.5px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.apanel p { margin: 6px 0; font-size: 15px; line-height: 1.75; }
+.apanel .lab { font-size: 13px; color: var(--ink2); font-weight: 650; margin-top: 10px; }
+.apanel ul { margin: 4px 0 0; padding-left: 0; list-style: none; }
+.apanel li { margin: 8px 0; padding: 8px 10px; border: 1px solid var(--grid); border-radius: 10px; font-size: 14.5px; line-height: 1.7; background: var(--surface); }
+.apanel li b { font-weight: 650; }
+.apanel li .chip { margin-left: 4px; vertical-align: 1px; }
+.alegend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 13px; color: var(--ink2); }
+/* prompt 組裝器 */
+.ctl { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px 10px; align-items: center; margin: 4px 0 8px; }
+.ctl .nm { font-size: 14px; font-weight: 650; color: var(--ink2); }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 10px; font-size: 13px; color: var(--ink2); }
+.presets .opt { min-height: 34px; padding: 3px 11px; font-size: 13px; }
+.pmeta { font-size: 13.5px; color: var(--ink2); margin: 10px 0; line-height: 1.7; }
+.pdiff { font-size: 14px; padding: 8px 12px; border-radius: 10px; background: var(--tint); margin: 8px 0 12px; line-height: 1.7; min-height: 2.6em; }
+.pcols { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 900px) { .pcols { grid-template-columns: 1fr 1fr; } }
+.pcol h4 { margin: 0 0 2px; font-size: 15.5px; line-height: 1.5; }
+.pcol .len { color: var(--ink2); font-weight: 500; font-size: 13px; }
+.pcol .why { font-size: 13px; color: var(--ink2); margin: 0 0 4px; }
+.blk { --kc: var(--k1); border-left: 4px solid var(--kc); background: color-mix(in srgb, var(--kc) 9%, var(--surface)); border-radius: 0 10px 10px 0; padding: 8px 12px 9px; margin: 8px 0; }
+.blk.k1 { --kc: var(--k1); } .blk.k2 { --kc: var(--k2); } .blk.k3 { --kc: var(--k3); } .blk.k4 { --kc: var(--k4); } .blk.k5 { --kc: var(--k5); }
+.blk.k6 { --kc: var(--k6); } .blk.k7 { --kc: var(--k7); } .blk.k8 { --kc: var(--k8); } .blk.k9 { --kc: var(--k9); }
+.blk .bh { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; }
+.blk .tag { font-weight: 700; color: var(--ink); background: color-mix(in srgb, var(--kc) 24%, var(--surface)); padding: 0 9px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--kc) 55%, transparent); }
+.blk .bl { color: var(--ink2); }
+.blk .chg { font-size: 12px; font-weight: 650; padding: 0 8px; border-radius: 999px; border: 1px solid var(--good-text); color: var(--good-text); }
+.blk pre { margin: 6px 0 0; white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size: 13.5px; line-height: 1.7; color: var(--ink); }
+.blk.clamp pre { max-height: 7.4em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.blk .more { margin-top: 4px; font-size: 13px; background: none; border: 1px solid var(--border); border-radius: 999px; padding: 2px 11px; cursor: pointer; color: var(--ink2); }
+/* 價格滑桿 */
+.big { font-size: 34px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.pr-top { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: baseline; margin: 4px 0 6px; }
+.pr-top .small { font-size: 14px; color: var(--ink2); }
+.slider { display: flex; align-items: center; gap: 8px; margin: 6px 0 2px; }
+.slider input[type=range] { flex: 1; min-width: 0; height: 36px; accent-color: var(--sim); }
+.step { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--page); font-size: 20px; cursor: pointer; line-height: 1; }
+.ticks { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin: 0 52px 8px; }
+.cols2 { display: grid; grid-template-columns: 1fr; gap: 6px 22px; }
+@media (min-width: 900px) { .cols2 { grid-template-columns: 1fr 1fr; } }
+.cols2 h4 { margin: 8px 0 2px; font-size: 14.5px; }
+/* 事件 */
+.casegrp { margin: 6px 0; }
+.casegrp .nm { font-size: 13px; color: var(--ink2); font-weight: 650; margin: 0 0 4px; }
+.note { font-size: 14px; line-height: 1.7; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--warn-text); background: color-mix(in srgb, var(--warn) 12%, var(--surface)); margin: 10px 0; }
+.cap { font-size: 15px; line-height: 1.7; margin: 10px 0 6px; font-weight: 600; }
+.sumline { font-size: 13.5px; color: var(--ink2); margin: 6px 0 0; line-height: 1.7; }
+/* 狀態 */
+.sdesc { font-size: 14px; color: var(--ink2); padding: 8px 12px; background: var(--tint); border-radius: 10px; margin: 10px 0; line-height: 1.7; }
+.srow { display: grid; grid-template-columns: 1.15fr 1.1fr 1.1fr; gap: 6px 14px; padding: 12px 0; border-top: 1px solid var(--grid); }
+@media (max-width: 720px) { .srow { grid-template-columns: 1fr; } }
+.srow .lab { font-size: 12px; color: var(--muted); margin-bottom: 1px; }
+.srow .what { font-weight: 650; font-size: 14.5px; line-height: 1.6; }
+.srow .ai { font-size: 15px; line-height: 1.6; }
+.srow .ai b { font-variant-numeric: tabular-nums; }
+.srow .sm { font-size: 12.5px; color: var(--ink2); line-height: 1.6; }
+.srow.grey { opacity: .62; }
+.tally { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+@media (max-width: 720px) {
+  .kn { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .in { padding: 0 16px; }
+  article h1 { font-size: 26px; }
+  article h2 { font-size: 22px; margin-top: 76px; padding-top: 32px; }
+  article > h2:first-of-type { margin-top: 48px; }
+  article > h3 { font-size: 18px; margin-top: 40px; }
+  article blockquote { padding: 12px 16px; }
+  article blockquote.key { padding: 16px 16px 10px; font-size: 16px; }
+  article details > :not(summary) { margin-left: 14px; margin-right: 14px; }
+  article details > .tbl { margin-left: 14px; margin-right: 14px; }
+  article details > .hint { margin-left: 14px; margin-right: 14px; }
+  article details > summary { padding: 12px 14px; }
+  .tbl table { font-size: 14px; }
+  .tbl th, .tbl td { padding: 9px 10px; }
+  .tbl th { white-space: normal; }
+  .wcard { padding: 14px 13px 12px; border-radius: 12px; }
+  .ctl { grid-template-columns: 1fr; gap: 4px; margin-bottom: 12px; }
+  .big { font-size: 30px; }
+  .kn .tile { padding: 12px 12px 13px; }
+  .kn .val { font-size: 28px; }
+  .pm-res .x { font-size: 26px; }
+  .arch .scrollhint { display: block; position: sticky; left: 0; font-size: 12px; color: var(--muted); padding: 5px 8px 0; }
+}
+@media print { nav.toc { position: static; } .theme { display: none; } }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <div class="tabs"><span class="tab cur">白話版</span><a class="tab" href="technical.html">技術版 →</a></div>
+  <button class="theme" id="theme" type="button">切換深色／淺色</button>
+</div></div>
+<nav class="toc" aria-label="章節目錄"><div class="in" id="toc"><!--__OVERVIEW_NAV__--></div></nav>
+<main class="in">
+<article id="doc"><!--__OVERVIEW_BODY__--></article>
+<footer>由 scripts/build_report.py 產生：文字來自 docs/overview.md，圖表資料取自已完成的實驗結果檔與 outputs/ 裡的 run，不呼叫 API。想看完整數字與統計方法，請開<a href="technical.html">技術版</a>。</footer>
+</main>
+<div class="tip" id="tip" hidden></div>
+<script>
+const DATA = /*__OVERVIEW_DATA__*/null;
+(function () {
+  'use strict';
+  const D = DATA;
+  const qTheme = new URLSearchParams(location.search).get('theme');
+  if (qTheme === 'light' || qTheme === 'dark') document.documentElement.dataset.theme = qTheme;
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  function S(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    if (attrs) for (const k in attrs) { const v = attrs[k]; if (v !== null && v !== undefined) e.setAttribute(k, v); }
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function T(parent, x, y, str, cls, anchor, extra) {
+    const e = S('text', Object.assign({ x, y, class: cls || 't-ink2', 'text-anchor': anchor || 'start' }, extra || {}), parent);
+    e.textContent = str;
+    return e;
+  }
+  function svgIn(el, w, h, label) { el.innerHTML = ''; return S('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': label }, el); }
+  function H(tag, attrs, html) {
+    const e = document.createElement(tag);
+    if (attrs) for (const k in attrs) { if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); }
+    if (html !== undefined) e.innerHTML = html;
+    return e;
+  }
+  const f0 = (v) => Math.round(v).toLocaleString('en-US');
+  const f1 = (v) => v.toFixed(1);
+  const sg = (v, d) => (v > 0.0000001 ? '+' : v < -0.0000001 ? '−' : '') + Math.abs(v).toFixed(d === undefined ? 1 : d);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ctx = document.createElement('canvas').getContext('2d');
+  const FONT = getComputedStyle(document.body).fontFamily;
+  const tw = (str, size, weight) => { ctx.font = `${weight || 400} ${size}px ${FONT}`; return ctx.measureText(str).width; };
+  const chip = (cls, text) => `<span class="chip ${cls}">${text}</span>`;
+
+  // ---------- 提示框（滑鼠：滑過；觸控：點一下，點別處關掉） ----------
+  const tip = $('#tip');
+  function placeTip(x, y) {
+    const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+    let left = x + pad, top = y + pad;
+    if (left + w > innerWidth - 8) left = Math.max(8, x - w - pad);
+    if (top + h > innerHeight - 8) top = Math.max(8, y - h - pad);
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  }
+  function bindTip(node, html) {
+    const show = (e) => { tip.innerHTML = html(); tip.hidden = false; placeTip(e.clientX, e.clientY); };
+    node.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') show(e); });
+    node.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch' && !tip.hidden) placeTip(e.clientX, e.clientY); });
+    node.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') tip.hidden = true; });
+    node.addEventListener('click', (e) => { if (e.pointerType === 'touch' || e.detail === 0 || tip.hidden) show(e); });
+  }
+  document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') tip.hidden = true; });
+  addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
+
+  // 依容器寬度重畫（容器寬度改變才畫）
+  function watch(el, fn) {
+    let last = -1;
+    const run = () => { const w = el.clientWidth; if (w > 0 && w !== last) { last = w; fn(el); } };
+    new ResizeObserver(run).observe(el);
+    return () => { last = -1; run(); };
+  }
+
+  function card(root, title, sub) {
+    const c = H('div', { class: 'wcard' });
+    c.appendChild(H('h3', null, esc(title)));
+    if (sub) c.appendChild(H('p', { class: 'sub' }, sub));
+    root.appendChild(c);
+    return c;
+  }
+  function segButtons(container, items, current, onPick) {  // items: [[label, value]]
+    container.innerHTML = '';
+    items.forEach(([label, value]) => {
+      const b = H('button', { type: 'button', class: 'opt', 'aria-pressed': String(value === current) }, esc(label));
+      b.onclick = () => onPick(value);
+      container.appendChild(b);
+    });
+  }
+
+  // ================= 1. 架構圖 =================
+  const ST = { ok: ['ok', '驗證有效'], part: ['part', '依題目類型開關'], fail: ['fail', '試過沒用'], test: ['test', '只在測試用'] };
+  const GLYPH = { ok: '✓', part: '◐', fail: '✗', test: '○' };
+  function archWidget(root) {
+    const nInd = D.n_ind;
+    const NODES = [
+      { id: 'demo', x: 4, y: 22, w: 110, h: 96, title: '人口統計', lines: ['內政部與', '主計總處的', '官方統計'], st: 'ok',
+        what: '依內政部和主計總處的人口統計，抽出年齡、性別、縣市、教育、工作、婚姻的組合，比例和真實的台灣一致。這一批人抽好之後就凍結，所有實驗都用同一批。',
+        vars: [], none: '這裡沒有要調整的地方：人口比例照官方統計抽樣，固定不動。' },
+      { id: 'persona', x: 150, y: 22, w: 160, h: 100, title: '1,000 位虛擬人', lines: ['基本資料', '＋AI 事先寫好的', '生活描述'], st: 'ok',
+        what: '每個人有基本資料（年齡、性別、縣市、教育、工作、婚姻），再由 AI 寫一段生活描述，例如工作、家庭、平常看什麼新聞、怎麼理財。',
+        vars: [{ name: '給多少資料', now: '基本資料＋生活描述', result: '加生活描述在 10 題中有 7 題比什麼都不給準；有 3 題反而差一些，原因各不相同（例如健康題的描述寫了太多慢性病）。什麼都不給時整體比例有時更準（可能是記得全國數字），但分不出族群。', st: 'ok' }] },
+      { id: 'memory', x: 150, y: 138, w: 160, h: 130, title: '記憶', lines: ['生活事實', '社會上的事', '自己最近的事'], st: 'part',
+        what: '分成三種。生活事實：收入、住房、貸款、保險等，先由 AI 估「每一種人有幾成有房子」，再依比例抽籤決定每個人有沒有。社會上的事：依月份記得的公共事件。自己最近的事：例如換工作、家人生病。',
+        vars: [
+          { name: '補充資料（生活事實、保險與儲蓄、個性特質）', now: '經濟類題目放生活事實；保險、儲蓄類題目放保險與儲蓄；其他題目不放。個性特質都不放', result: '生活事實讓經濟類題目變準，但讓無關的題目過度推論，所以依題目類型開關；直接放個性特質稍微變差。', st: 'part' },
+          { name: '記憶（記幾個月、每月記幾件）', now: '6 個月、平均每月 1.5 件', result: '逐人寫 24 個月的厚重記憶變差；輕量的 6 個月記憶略有改善；每月 1 到 3 件差不多。', st: 'ok' },
+          { name: '新聞（放哪些、放多久、誰會注意到、要不要改成口語版）', now: '預設不放真實新聞（只有 AI 依月份產生的記憶）', result: '放了之後，變化對不上真實；見下面「做不到的」。', st: 'fail' }] },
+      { id: 'state', x: 150, y: 282, w: 160, h: 80, title: '當下狀態', lines: ['疲勞、喝醉、難過…', '（測試用）'], st: 'test',
+        what: '讓虛擬人處在某種狀態，例如「這個人此刻的狀態：這個人剛和朋友聚餐，喝了四五杯啤酒，現在有點醉，反應比平常慢。」，看決定會不會跟著改變。',
+        vars: [{ name: '疲勞、喝醉、生氣、難過等 9 種狀態（另有「正常」當對照）', now: '只在測試時用', result: 'AI 演的是「大家以為」的樣子，不是實驗量到的樣子。', st: 'test' }] },
+      { id: 'question', x: 150, y: 376, w: 160, h: 84, title: '問卷題目', lines: ['真實問卷的原文', '與選項'], st: 'ok',
+        what: '題目和選項照原問卷的寫法，一個字不改。',
+        vars: [{ name: '題目問法', now: '照原問卷的寫法', result: '換個問法，答案就跟著變。退休規劃改成「有沒有規劃」時，AI 只有 35% 說有；照原問卷列出選項後是 51%（真實 71%）。', st: 'ok' }] },
+      { id: 'prompt', x: 346, y: 128, w: 140, h: 204, title: '組裝 prompt', lines: ['依題目類型', '選一組做法', '', '前半段每人相同', '後半段每人不同'], st: 'part', main: true,
+        what: '把上面幾塊組成一段文字，送給 AI。每一類題目（經濟、保險、政治、健康……）各自選一組做法：主要用練習題挑，再用複習題檢查有沒有讓別的題目變差，採用規則事先寫好。',
+        vars: [
+          { name: '作答角度（第一人稱扮演、旁觀者猜測、民調專家預測、直接猜整個族群）', now: '第一人稱扮演', result: '族群之間的差異幾乎不受作答角度影響；直接猜整個族群時，族群差異被誇大最多，所以改成扮演每一個人。', st: 'ok' },
+          { name: '作答提醒（「依自己的處境」「用一般人的知識」「一般人怎麼看新聞」等）', now: '預設不加（受訪情境本身已要求依自己的處境回答）', result: '叫 AI 像一般人幾乎沒用。', st: 'fail' },
+          { name: '每一類題目各選一組做法', now: '依題目類型決定', result: '例如經濟題放生活事實、保險題放保險與儲蓄。', st: 'part' }] },
+      { id: 'ai', x: 516, y: 158, w: 110, h: 144, title: 'AI', lines: ['Claude Haiku', '扮演每一位', '虛擬人作答'], st: 'part', main: true,
+        what: '用 Anthropic 的 Claude Haiku，一個便宜、速度快的 AI 模型（300 位虛擬人回答一份問卷約 0.1 美元）。以下都簡稱 AI。',
+        vars: [
+          { name: '思考程度（回答前想多久：低、中、高）', now: '多數題目高，政治與保險題中', result: '想多一點能減少刻板印象：「長輩都不上網」的誤會從差 21 個百分點降到 5；但政治題想越多越偏。', st: 'part' },
+          { name: '示範（先給幾個較強模型 Sonnet 的作答當範例）', now: '只在政治題用', result: '政治題變準。', st: 'part' }] },
+      { id: 'dist', x: 652, y: 22, w: 150, h: 96, title: '每題各選項幾成', lines: ['例：好很多 5%、', '稍好 20%、', '不變 50%…'], st: 'ok',
+        what: 'AI 每題不是只選一個答案，而是說出每個選項各有幾成可能，例如「好很多 5%、稍好 20%、不變 50%、稍壞 20%、壞很多 5%」。這樣比較能表現一個人的猶豫。',
+        vars: [{ name: '作答方式（只選一個答案，或給每個選項幾成）', now: '每個選項幾成', result: '只選一個時，同一類人會全部答一樣。', st: 'ok' }] },
+      { id: 'avg', x: 652, y: 150, w: 150, h: 96, title: '平均成模擬結果', lines: ['所有虛擬人的答案', '取平均'], st: 'ok',
+        what: '把所有虛擬人的答案平均起來，就是模擬的民調結果；也可以只平均某個族群（例如年輕人、長輩）。',
+        vars: [{ name: '彙總方式（直接平均，或先把每個人的答案往最高的選項集中再平均）', now: '直接平均', result: '先集中再平均：練習題略好、複習題變差，所以不採用。', st: 'fail' }] },
+      { id: 'compare', x: 652, y: 280, w: 150, h: 110, title: '和真實民調比對', lines: ['差幾個百分點', '相關程度', ''], st: 'ok',
+        what: `拿 ${nInd} 個題組（來自約 11 份公開的台灣調查）跟真實民調對答案，看兩個數字：差幾個百分點，以及真實比例高的選項、模擬是不是也高（相關程度）。`,
+        vars: [], none: '這裡是評分的地方，不調整。題目分成練習題、複習題、考題三組，見右下角的虛線箭頭。' },
+      { id: 'loop', virtual: true, title: '調整做法（只用練習題）', st: 'ok',
+        what: '看比對結果，決定要不要改做法。主要拿「練習題」的結果來調整；複習題用來檢查調整有沒有讓別的題目變差，少數題目看過結果後調過做法，就改列複習題；考題要等做法定案之後才第一次測，用來證明不是針對題目調出來的。每個新做法也都事先寫好「怎樣才算成功」，先用 300 位虛擬人小規模測。',
+        vars: [], none: '' },
+    ];
+    const byId = Object.fromEntries(NODES.map((n) => [n.id, n]));
+    const c = card(root, '互動架構圖', '點（或用鍵盤選）任何一個方塊，下面會說明它是什麼、可以調整什麼、試過的結果。');
+    const wrapEl = H('div', { class: 'arch' });
+    wrapEl.appendChild(H('div', { class: 'scrollhint' }, '← 圖比螢幕寬，可左右滑動 →'));
+    c.appendChild(wrapEl);
+    const svg = S('svg', { viewBox: '0 0 810 484', role: 'group', 'aria-label': '系統架構圖：人口統計到虛擬人，加上記憶、當下狀態、問卷題目，組成 prompt 給 AI，得到每題各選項幾成，平均後和真實民調比對' }, wrapEl);
+    const defs = S('defs', null, svg);
+    const mk = S('marker', { id: 'ah', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto' }, defs);
+    S('path', { d: 'M0 0L10 5L0 10z', class: 'a-head' }, mk);
+    const mk2 = S('marker', { id: 'ah2', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto' }, defs);
+    S('path', { d: 'M0 0L10 5L0 10z', fill: 'var(--w2)' }, mk2);
+    const edge = (d, loop) => S('path', { d, class: 'a-edge' + (loop ? ' loop' : ''), 'marker-end': loop ? 'url(#ah2)' : 'url(#ah)' }, svg);
+    edge('M114 70H148');
+    edge('M310 72H328'); edge('M310 203H328'); edge('M310 322H328'); edge('M310 418H328');
+    S('path', { d: 'M328 72V418', class: 'a-edge' }, svg);
+    edge('M328 230H344');
+    edge('M486 230H514');
+    edge('M626 230H640V70H650');
+    edge('M727 118V148'); edge('M727 246V278');
+    edge('M727 390V442H416V334', true);
+    const nodeEls = {};
+    NODES.filter((n) => !n.virtual).forEach((n) => {
+      const g = S('g', { class: 'node' + (n.main ? ' main' : ''), tabindex: 0, role: 'button', 'aria-label': `${n.title}（${ST[n.st][1]}）：點選看說明` }, svg);
+      S('rect', { class: 'box', x: n.x, y: n.y, width: n.w, height: n.h, rx: 10 }, g);
+      T(g, n.x + 12, n.y + 25, n.title, 'a-name', 'start');
+      n.lines.forEach((ln, i) => T(g, n.x + 12, n.y + 46 + i * 18, ln, 'a-line', 'start'));
+      T(g, n.x + n.w - 12, n.y + 25, GLYPH[n.st], 'a-st s-' + n.st, 'end');
+      g.addEventListener('click', () => pick(n.id));
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(n.id); } });
+      nodeEls[n.id] = g;
+    });
+    const loopG = S('g', { class: 'node', tabindex: 0, role: 'button', 'aria-label': '調整做法（只用練習題）：點選看說明' }, svg);
+    S('rect', { x: 473, y: 452, width: 196, height: 26, rx: 13, class: 'box', fill: 'var(--surface)' }, loopG);
+    T(loopG, 571, 470, '調整做法（只用練習題）', 'a-loopt', 'middle');
+    loopG.addEventListener('click', () => pick('loop'));
+    loopG.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick('loop'); } });
+    nodeEls.loop = loopG;
+
+    const legend = H('div', { class: 'alegend' }, Object.keys(ST).map((k) => `<span><b class="${'s-' + k}" style="font-weight:700">${GLYPH[k]}</b> ${ST[k][1]}</span>`).join('')
+      .replace(/<b class="s-(\w+)"/g, (m, k) => `<b style="color:var(--${k === 'ok' ? 'good-text' : k === 'part' ? 'warn-text' : k === 'fail' ? 'crit-text' : 'muted'})"`));
+    c.appendChild(legend);
+    const panel = H('div', { class: 'apanel', 'aria-live': 'polite' });
+    c.appendChild(panel);
+    function pick(id) {
+      const n = byId[id];
+      Object.keys(nodeEls).forEach((k) => nodeEls[k].classList.toggle('sel', k === id));
+      let h = `<h4>${esc(n.title)} ${chip(ST[n.st][0], ST[n.st][1])}</h4><p>${esc(n.what)}</p>`;
+      if (n.vars.length) {
+        h += '<div class="lab">可以調整的地方（變因）</div><ul>' + n.vars.map((v) =>
+          `<li><b>${esc(v.name)}</b> ${chip(ST[v.st][0], ST[v.st][1])}<br>現在的做法：${esc(v.now)}<br>試過的結果：${esc(v.result)}</li>`).join('') + '</ul>';
+      } else if (n.none) h += `<p class="sub" style="margin-top:8px">${esc(n.none)}</p>`;
+      panel.innerHTML = h;
+    }
+    pick('memory');
+  }
+
+  // ================= 2. prompt 組裝器 =================
+  function promptWidget(root) {
+    const P = D.prompt;
+    if (!P) return;
+    const OPTS = [
+      { key: 'desc', name: '生活描述', vals: [['開', 1], ['關', 0]] },
+      { key: 'life', name: '生活事實', vals: [['開', 1], ['關', 0]] },
+      { key: 'mem', name: '記憶', vals: [['開', 1], ['關', 0]] },
+      { key: 'news', name: '新聞', vals: [['不放', 0], ['原始新聞', 1], ['口語版', 2]] },
+      { key: 'state', name: '當下狀態', vals: [['無', 0], ['喝醉', 1], ['疲勞', 2]] },
+      { key: 'hint', name: '作答提醒', vals: [['無', 0], ['一般人怎麼看新聞', 1]] },
+    ];
+    const NOW = { desc: 1, life: 1, mem: 1, news: 0, state: 0, hint: 0 };
+    const PRESETS = [['現在的做法（經濟類題目）', NOW], ['最精簡（只有基本資料）', { desc: 0, life: 0, mem: 0, news: 0, state: 0, hint: 0 }],
+      ['全部打開（原始新聞＋喝醉＋提醒）', { desc: 1, life: 1, mem: 1, news: 1, state: 1, hint: 1 }]];
+    const st = Object.assign({}, NOW);
+    const p = P.persona;
+    const c = card(root, 'prompt 組裝器', '切換下面的開關，看送給 AI 的 prompt 怎麼變。這些是系統真的會送出的文字，不是示意。');
+    const ctl = H('div'); c.appendChild(ctl);
+    const rows = {};
+    OPTS.forEach((o) => {
+      const r = H('div', { class: 'ctl' }); r.appendChild(H('div', { class: 'nm' }, o.name));
+      const seg = H('div', { class: 'seg' }); r.appendChild(seg); ctl.appendChild(r); rows[o.key] = seg;
+    });
+    const pre = H('div', { class: 'presets' }, '快速設定：');
+    PRESETS.forEach(([label, v]) => { const b = H('button', { type: 'button', class: 'opt' }, esc(label)); b.onclick = () => { Object.assign(st, v); render(); }; pre.appendChild(b); });
+    c.appendChild(pre);
+    c.appendChild(H('div', { class: 'pmeta' },
+      `示範的受訪者是 ${p.sex}性、${p.age} 歲、住${esc(p.county)}、${esc(p.education)}、${esc(p.labor)}（編號 ${esc(p.id)}），回答的是「${esc(P.indicator.title)}」。` +
+      `「現在的做法」就是系統替這類題目選的設定：${P.route.effort === 'high' ? 'AI 思考程度高，' : ''}放生活事實與記憶，不放新聞。` +
+      `這個人的資料是真的從系統產生的；換一個人，後半段會不一樣，前半段不變。`));
+    const diff = H('div', { class: 'pdiff', 'aria-live': 'polite' });
+    c.appendChild(diff);
+    const cols = H('div', { class: 'pcols' });
+    const colA = H('div', { class: 'pcol' }), colB = H('div', { class: 'pcol' });
+    cols.appendChild(colA); cols.appendChild(colB); c.appendChild(cols);
+    c.appendChild(H('p', { class: 'src' }, '字數是中文字與標點的個數，只是大概的長度（AI 實際計價是用 token）。一個區塊太長時先收起來，按「展開全文」可以看完整內容。'));
+    let prev = null;
+    const nChars = (ids) => ids.reduce((s, id) => s + P.blocks[id][1].length, 0) + 2 * Math.max(0, ids.length - 1);
+    function blockEl(id, status) {
+      const [label, text] = P.blocks[id];
+      const b = H('div', { class: 'blk ' + (P.classes[label] || 'k1') });
+      b.appendChild(H('div', { class: 'bh' }, `<span class="tag">${esc(label)}</span><span class="bl">${f0(text.length)} 字</span>` + (status ? `<span class="chg">${status}</span>` : '')));
+      const pre = H('pre'); pre.textContent = text; b.appendChild(pre);
+      if (text.length > 280) {
+        b.classList.add('clamp');
+        const more = H('button', { type: 'button', class: 'more', 'aria-expanded': 'false' }, '展開全文');
+        more.onclick = () => { const open = b.classList.toggle('clamp') === false; more.textContent = open ? '收起來' : '展開全文'; more.setAttribute('aria-expanded', String(open)); };
+        b.appendChild(more);
+      }
+      return b;
+    }
+    function render() {
+      OPTS.forEach((o) => segButtons(rows[o.key], o.vals, st[o.key], (v) => { st[o.key] = v; render(); }));
+      const key = OPTS.map((o) => st[o.key]).join('');
+      const combo = P.combos[key];
+      if (!combo) return;
+      const labelOf = (id) => P.blocks[id][0];
+      const prevByLabel = prev ? Object.fromEntries([...prev.system, ...prev.user].map((id) => [labelOf(id), id])) : null;
+      const curLabels = new Set([...combo.system, ...combo.user].map(labelOf));
+      const status = (id) => (!prevByLabel ? '' : !(labelOf(id) in prevByLabel) ? '新增' : prevByLabel[labelOf(id)] !== id ? '內容改變' : '');
+      const fill = (el, title, why, ids) => {
+        el.innerHTML = '';
+        el.appendChild(H('h4', null, `${title} <span class="len">約 ${f0(nChars(ids))} 字</span>`));
+        el.appendChild(H('p', { class: 'why' }, why));
+        ids.forEach((id) => el.appendChild(blockEl(id, status(id))));
+      };
+      fill(colA, '前半段：每個人都一樣', '題目和說明，所有虛擬人共用（可重複使用，比較省錢）。', combo.system);
+      fill(colB, '後半段：每個人不一樣', '這位受訪者的資料、記憶與當下狀態。', combo.user);
+      if (prev) {
+        const added = [...curLabels].filter((l) => !(l in prevByLabel));
+        const removed = Object.keys(prevByLabel).filter((l) => !curLabels.has(l));
+        const changed = [...curLabels].filter((l) => l in prevByLabel && prevByLabel[l] !== [...combo.system, ...combo.user].find((id) => labelOf(id) === l));
+        const parts = [];
+        if (added.length) parts.push(`新增：${added.join('、')}`);
+        if (removed.length) parts.push(`拿掉：${removed.join('、')}`);
+        if (changed.length) parts.push(`內容改變：${changed.join('、')}`);
+        diff.textContent = parts.length ? `和上一個狀態相比 — ${parts.join('；')}` : '和上一個狀態相比，prompt 沒有變化。';
+      } else diff.textContent = '這是「現在的做法」。切換任何一個開關，這裡會說明和上一個狀態比多了、少了什麼。';
+      prev = { system: combo.system, user: combo.user };
+    }
+    render();
+  }
+
+  // ================= 3. 真實 vs 模擬 =================
+  const GROUPS = ['景氣與家計', '儲蓄與退休', '保險與投資', '上網與數位', '政治立場', '健康與生活'];
+  function glyph(k, parent, cx, cy, r, cls) {
+    const fill = { fill: `var(--c${k})` }, c = 'ring ' + (cls || '');
+    switch (k) {
+      case 0: return S('circle', Object.assign({ cx, cy, r }, fill, { class: c }), parent);
+      case 1: return S('rect', Object.assign({ x: cx - r * 0.9, y: cy - r * 0.9, width: r * 1.8, height: r * 1.8 }, fill, { class: c }), parent);
+      case 2: return S('path', Object.assign({ d: `M${cx} ${cy - r * 1.2}L${cx + r * 1.15} ${cy + r * 0.9}L${cx - r * 1.15} ${cy + r * 0.9}Z` }, fill, { class: c }), parent);
+      case 3: return S('path', Object.assign({ d: `M${cx} ${cy - r * 1.25}L${cx + r * 1.25} ${cy}L${cx} ${cy + r * 1.25}L${cx - r * 1.25} ${cy}Z` }, fill, { class: c }), parent);
+      case 4: return S('path', Object.assign({ d: `M${cx - r * 0.45} ${cy - r * 1.2}h${r * 0.9}v${r * 0.75}h${r * 0.75}v${r * 0.9}h${-r * 0.75}v${r * 0.75}h${-r * 0.9}v${-r * 0.75}h${-r * 0.75}v${-r * 0.9}h${r * 0.75}z` }, fill, { class: c }), parent);
+      default: return S('path', Object.assign({ d: `M${cx - r * 1.15} ${cy - r * 0.9}L${cx + r * 1.15} ${cy - r * 0.9}L${cx} ${cy + r * 1.2}Z` }, fill, { class: c }), parent);
+    }
+  }
+  function realsimWidget(root) {
+    const pts = D.realsim;
+    if (!pts || !pts.length) return;
+    const c = card(root, '每個點是一個選項：真實 vs 模擬', '橫軸是真實民調的比例，縱軸是 AI 模擬的比例。點越靠近斜線越準。滑過（手機：點一下）任何一個點，看是哪份調查、哪一題、哪個選項。');
+    let focus = null;
+    const legend = H('div', { class: 'legend' }); c.appendChild(legend);
+    const key = H('div', { class: 'legend' }, '<span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" class="g-ref"/></svg>虛線：模擬和真實完全一樣</span>' +
+      '<span><svg width="16" height="12"><rect width="16" height="12" rx="2" class="band"/></svg>灰帶：差在 5 個百分點以內</span>');
+    c.appendChild(key);
+    const chart = H('div', { class: 'chart' }); c.appendChild(chart);
+    const within = pts.filter((q) => Math.abs(q.s - q.r) <= 5).length;
+    const mae = pts.reduce((s, q) => s + Math.abs(q.s - q.r), 0) / pts.length;
+    c.appendChild(H('p', { class: 'src' }, `共 ${pts.length} 個點，來自 ${new Set(pts.map((q) => q.t)).size} 個題組。平均每個選項差 ${f1(mae)} 個百分點；${within} 個點（${f0(100 * within / pts.length)}%）落在灰帶內。只列每份調查的主要題目、全體受訪者。`));
+    function buildLegend() {
+      legend.innerHTML = '';
+      GROUPS.forEach((g, k) => {
+        const n = pts.filter((q) => q.g === k).length; if (!n) return;
+        const b = H('button', { type: 'button', 'aria-pressed': String(focus === k) });
+        const sv = S('svg', { width: 16, height: 16, viewBox: '0 0 16 16' }); glyph(k, sv, 8, 8, 5); b.appendChild(sv);
+        b.appendChild(document.createTextNode(`${g}（${n}）`));
+        b.onclick = () => { focus = focus === k ? null : k; buildLegend(); draw(chart); };
+        legend.appendChild(b);
+      });
+    }
+    function draw(el) {
+      const W = el.clientWidth, narrow = W < 520, Ht = Math.round(Math.min(560, Math.max(300, W * (narrow ? 1 : 0.8))));
+      const m = { l: 56, r: 24, t: 10, b: 44 }, iw = W - m.l - m.r, ih = Ht - m.t - m.b;
+      const svg = svgIn(el, W, Ht, '每個選項的真實比例與模擬比例的散佈圖');
+      const X = (v) => m.l + v / 100 * iw, Y = (v) => m.t + ih - v / 100 * ih;
+      S('polygon', { points: [[0, 0], [5, 0], [100, 95], [100, 100], [95, 100], [0, 5]].map(([a, b]) => `${X(a)},${Y(b)}`).join(' '), class: 'band' }, svg);
+      for (let v = 0; v <= 100; v += 20) {
+        S('line', { x1: X(v), x2: X(v), y1: Y(0), y2: Y(100), class: 'g-grid' }, svg);
+        S('line', { x1: X(0), x2: X(100), y1: Y(v), y2: Y(v), class: 'g-grid' }, svg);
+        T(svg, X(v), Y(0) + 17, v + '%', 't-muted', 'middle', { 'font-size': 12 });
+        T(svg, X(0) - 6, Y(v) + 4, v + '%', 't-muted', 'end', { 'font-size': 12 });
+      }
+      S('line', { x1: X(0), y1: Y(0), x2: X(100), y2: Y(100), class: 'g-ref' }, svg);
+      T(svg, X(50), Ht - 6, '真實民調的比例', 't-ink2', 'middle', { 'font-size': 13 });
+      T(svg, 11, Y(50), 'AI 模擬的比例', 't-ink2', 'middle', { 'font-size': 13, transform: `rotate(-90 11 ${Y(50)})` });
+      T(svg, X(3), Y(94), '↖ 模擬比真實高', 't-muted', 'start', { 'font-size': 12.5 });
+      T(svg, X(97), Y(5), '模擬比真實低 ↘', 't-muted', 'end', { 'font-size': 12.5 });
+      const pg = S('g', { class: focus === null ? '' : 'dim' }, svg);
+      const order = pts.map((q, i) => i).sort((a, b) => (focus === pts[a].g ? 1 : 0) - (focus === pts[b].g ? 1 : 0));
+      order.forEach((i) => {
+        const q = pts[i], g = S('g', { class: 'pt' + (focus === q.g ? ' on' : '') }, pg);
+        const cx = X(q.r), cy = Y(q.s);
+        glyph(q.g, g, cx, cy, 4.2, '');
+        const hit = S('circle', { cx, cy, r: 11, class: 'hit' }, g);
+        bindTip(hit, () => `<b>${esc(q.t)}</b><br>${esc(q.q)}<br>選項：<b>${esc(q.o)}</b><br>真實 ${f1(q.r)}%，AI 模擬 ${f1(q.s)}%<br><span class="m">${q.s >= q.r ? '模擬偏高' : '模擬偏低'} ${f1(Math.abs(q.s - q.r))} 個百分點・${GROUPS[q.g]}</span>`);
+      });
+    }
+    buildLegend();
+    watch(chart, draw);
+  }
+
+  // ================= 4. 定價 =================
+  function pricingWidget(root) {
+    const PR = D.pricing;
+    if (!PR) return;
+    const prices = PR.prices, pts = PR.line.points, inc = PR.income || [];
+    const c = card(root, '實支實付醫療險：價格拉高，願意買的人變少', `拖曳滑桿（或按 ＋／－），看每月保費變成多少時，${f0(PR.n)} 位虛擬人裡有幾成願意考慮買。這裡的保費以「${esc(PR.line.label.replace('呈現', ''))}」的說法呈現。`);
+    let idx = 0;
+    const top = H('div', { class: 'pr-top', 'aria-live': 'polite' }); c.appendChild(top);
+    const sl = H('div', { class: 'slider' });
+    const minus = H('button', { type: 'button', class: 'step', 'aria-label': '保費降一級' }, '−'), plus = H('button', { type: 'button', class: 'step', 'aria-label': '保費升一級' }, '＋');
+    const rng = H('input', { type: 'range', min: 0, max: prices.length - 1, step: 1, value: 0, 'aria-label': '每月保費' });
+    sl.append(minus, rng, plus); c.appendChild(sl);
+    c.appendChild(H('div', { class: 'ticks' }, prices.map((p) => `<span>${f0(p)}</span>`).join('')));
+    const cols = H('div', { class: 'cols2' });
+    const cA = H('div'), cB = H('div');
+    cA.appendChild(H('h4', null, '全體：每月保費 vs 願意買的比例（淺藍帶＝估計範圍）'));
+    const curve = H('div', { class: 'chart' }); cA.appendChild(curve);
+    cB.appendChild(H('h4', null, '依月收入分組：這個價位下願意買的比例'));
+    const bars = H('div', { class: 'chart' }); cB.appendChild(bars);
+    cols.append(cA, cB); c.appendChild(cols);
+    const ns = inc.map((g) => g.n);
+    c.appendChild(H('p', { class: 'src' }, `各收入組只有 ${Math.min(...ns)} 到 ${Math.max(...ns)} 人，差異只當線索。這是「願意的程度」，不是真的會掏錢的比例；沒有公開的各價位購買率可以對照。`));
+    const setIdx = (i) => { idx = Math.max(0, Math.min(prices.length - 1, i)); rng.value = idx; update(); };
+    rng.oninput = () => setIdx(+rng.value); minus.onclick = () => setIdx(idx - 1); plus.onclick = () => setIdx(idx + 1);
+    function update() {
+      const pt = pts[idx];
+      top.innerHTML = `<div class="small">每月保費</div><div class="big">${f0(prices[idx])} 元</div><div class="small">願意買的人：</div><div class="big">${f0(100 * pt.mean)}%</div><div class="small">（估計範圍 ${f0(100 * pt.lo)}% 到 ${f0(100 * pt.hi)}%）</div>`;
+      drawCurve(curve); drawBars(bars);
+    }
+    function drawCurve(el) {
+      const W = el.clientWidth || 300, Ht = 210, m = { l: 42, r: 16, t: 14, b: 38 };
+      const svg = svgIn(el, W, Ht, '每月保費與願意買的比例');
+      const ymax = Math.max(0.5, Math.ceil(Math.max(...pts.map((p) => p.hi)) * 10) / 10);
+      const X = (p) => m.l + (p - prices[0]) / (prices.at(-1) - prices[0]) * (W - m.l - m.r), Y = (v) => m.t + (Ht - m.t - m.b) * (1 - v / ymax);
+      for (let v = 0; v <= ymax + 1e-9; v += 0.1) {
+        S('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: 'g-grid' }, svg);
+        T(svg, m.l - 6, Y(v) + 4, f0(v * 100) + '%', 't-muted', 'end', { 'font-size': 12 });
+      }
+      prices.forEach((p) => T(svg, X(p), Ht - 20, f0(p), 't-muted', 'middle', { 'font-size': W < 330 ? 10.5 : 12 }));
+      T(svg, (m.l + W - m.r) / 2, Ht - 4, '每月保費（元）', 't-ink2', 'middle', { 'font-size': 12.5 });
+      const area = pts.map((p, i) => `${X(prices[i])},${Y(p.hi)}`).concat(pts.map((p, i) => `${X(prices[i])},${Y(p.lo)}`).reverse()).join(' ');
+      S('polygon', { points: area, fill: 'var(--sim)', 'fill-opacity': .14 }, svg);
+      S('polyline', { points: pts.map((p, i) => `${X(prices[i])},${Y(p.mean)}`).join(' '), fill: 'none', stroke: 'var(--sim)', 'stroke-width': 2.4 }, svg);
+      pts.forEach((p, i) => {
+        const on = i === idx, g = S('g', null, svg);
+        S('circle', { cx: X(prices[i]), cy: Y(p.mean), r: on ? 7 : 3.6, fill: on ? 'var(--sim)' : 'var(--surface)', stroke: 'var(--sim)', 'stroke-width': on ? 3 : 2 }, g);
+        const hit = S('circle', { cx: X(prices[i]), cy: Y(p.mean), r: 16, class: 'hit' }, g);
+        bindTip(hit, () => `<b>每月 ${f0(prices[i])} 元</b><br>願意買 ${f0(100 * p.mean)}%（範圍 ${f0(100 * p.lo)}% 到 ${f0(100 * p.hi)}%）<br><span class="m">點一下切換到這個價位</span>`);
+        hit.addEventListener('click', () => setIdx(i));
+      });
+      const sel = pts[idx];
+      T(svg, Math.min(Math.max(X(prices[idx]), m.l + 40), W - m.r - 40), Y(sel.mean) - 13, `${f0(100 * sel.mean)}%`, 't-ink', 'middle', { 'font-size': 14, 'font-weight': 700 });
+    }
+    function drawBars(el) {
+      if (!inc.length) { el.textContent = '沒有收入分組的資料'; return; }
+      const W = el.clientWidth || 300, rh = 38, m = { l: 8, r: 46, t: 24, b: 22 }, Ht = m.t + inc.length * rh + m.b;
+      const svg = svgIn(el, W, Ht, '各收入組願意買的比例');
+      const vals = inc.map((g) => g.by_price[idx]), max = Math.max(0.6, Math.ceil(Math.max(...vals) * 10) / 10);
+      const X = (v) => m.l + v / max * (W - m.l - m.r), all = pts[idx].mean;
+      for (let v = 0; v <= max + 1e-9; v += 0.2) { S('line', { x1: X(v), x2: X(v), y1: m.t - 4, y2: Ht - m.b, class: 'g-grid' }, svg); T(svg, X(v), m.t - 9, f0(v * 100) + '%', 't-muted', 'middle', { 'font-size': 11.5 }); }
+      inc.forEach((g, i) => {
+        const y = m.t + i * rh;
+        T(svg, m.l + 2, y + 13, `月收入：${g.label}（${g.n} 人）`, 't-ink2', 'start', { 'font-size': 13 });
+        S('rect', { x: X(0), y: y + 18, width: Math.max(1, X(vals[i]) - X(0)), height: 13, rx: 3, class: 'f-sim' }, svg);
+        T(svg, X(vals[i]) + 6, y + 29.5, f0(100 * vals[i]) + '%', 't-ink', 'start', { 'font-size': 13, 'font-weight': 650 });
+        const hit = S('rect', { x: 0, y, width: W, height: rh, class: 'hit' }, svg);
+        bindTip(hit, () => `<b>月收入：${esc(g.label)}</b>（${g.n} 人）<br>每月 ${f0(prices[idx])} 元時，${f0(100 * vals[i])}% 願意買<br><span class="m">全體是 ${f0(100 * all)}%・人數少，只當線索</span>`);
+      });
+      S('line', { x1: X(all), x2: X(all), y1: m.t - 4, y2: Ht - m.b + 4, class: 'g-ref' }, svg);
+      T(svg, Math.min(Math.max(X(all), 50), W - 50), Ht - 5, `虛線：全體 ${f0(100 * all)}%`, 't-ink2', 'middle', { 'font-size': 12 });
+    }
+    watch(curve, drawCurve); watch(bars, drawBars);
+    update();
+  }
+
+  // ================= 5. 事件 =================
+  const EV = D.events;
+  const SERIES = [{ k: 'real', name: '真實民眾', cls: 'f-real' }, { k: 'raw', name: 'AI（原始新聞）', cls: 'f-sim' }, { k: 'lay', name: 'AI（口語版）', cls: 'f-w2' }];
+  const matches = (real, v) => v !== null && v !== undefined && Math.abs(real) >= 1 && Math.sign(v) === Math.sign(real);
+  function eventsWidget(root) {
+    if (!EV || !EV.cases.length) return;
+    const c = card(root, '選一件事，看真人和 AI 的看法各往哪邊動', '每一列是消費者信心的一個分項。條往右＝看法變好，往左＝變差；數字是指數的漲跌點數。所有案例用同一把尺。');
+    const subName = Object.fromEntries(EV.sub.map((s) => [s.key, s.name]));
+    const maxAbs = Math.max(...EV.cases.flatMap((cs) => cs.rows.flatMap((r) => [r.real, r.raw, r.lay].filter((v) => v !== null && v !== undefined).map(Math.abs))));
+    const L = Math.ceil(maxAbs / 10) * 10;
+    const groups = {};
+    EV.cases.forEach((cs) => (groups[cs.group] = groups[cs.group] || []).push(cs));
+    let cur = EV.cases.find((cs) => cs.id.startsWith('2025')) || EV.cases[0];
+    const pick = H('div'); c.appendChild(pick);
+    const btnBoxes = {};
+    Object.keys(groups).forEach((g) => { const w = H('div', { class: 'casegrp' }); w.appendChild(H('div', { class: 'nm' }, esc(g))); const seg = H('div', { class: 'seg' }); w.appendChild(seg); pick.appendChild(w); btnBoxes[g] = seg; });
+    const caption = H('div', { class: 'cap', 'aria-live': 'polite' }); c.appendChild(caption);
+    const noteBox = H('div', { class: 'note' }); c.appendChild(noteBox);
+    const legend = H('div', { class: 'legend' }, SERIES.map((s) => `<span><i class="sw ${s.cls}"></i>${s.name}</span>`).join('') + '<span><b style="color:var(--good-text)">✓</b> 方向和真實相同（幅度另當別論）</span>');
+    c.appendChild(legend);
+    const chart = H('div', { class: 'chart' }); c.appendChild(chart);
+    const sum = H('p', { class: 'sumline' }); c.appendChild(sum);
+    c.appendChild(H('p', { class: 'src' }, '指數介於 0 到 200，100 代表看好和看壞的人一樣多。✓ 只在真實民眾的變動達 1 點以上時才判斷。「物價」的指數越高，代表越不覺得物價會漲。口語版＝把新聞改寫成沒有數字、像 LINE 群組轉傳的版本，而且多數人不會注意到官方統計。'));
+    const CAP = {
+      '2025 關稅': 'AI 把「國內景氣」看得比真人悲觀好幾倍，但「現在適不適合買股票」猜對了。',
+      '2024 台股崩跌': '調查時股市已經反彈，真人對買股票的看法反而小升；AI 只看到「崩跌」，猜成大跌（口語版更嚴重）。',
+      '2021 三級警戒': '真人對「耐久財購買時機」大跌，AI 只小跌；對「國內景氣」AI 又反應過頭。',
+      '2026-07>2026-08': '政府公布經濟成長很高：真人對國內景氣幾乎沒動，AI 卻大幅樂觀。',
+    };
+    function caption1(cs) {
+      if (CAP[cs.id]) return CAP[cs.id];
+      if (cs.no_event) return '這一件事實際上沒有放進任何新聞，見下面的說明。';
+      const r = cs.rows.filter((x) => x.raw !== null && x.raw !== undefined).sort((a, b) => Math.abs(b.raw - b.real) - Math.abs(a.raw - a.real))[0];
+      return r ? `差最多的是「${subName[r.q]}」：真實 ${sg(r.real)} 點，AI（原始新聞）${sg(r.raw)} 點。` : '';
+    }
+    function setCase(cs) {
+      cur = cs;
+      Object.keys(groups).forEach((g) => segButtons(btnBoxes[g], groups[g].map((x) => [x.label, x]), cur, setCase));
+      caption.textContent = `${cs.label}（${cs.span}）：${caption1(cs)}`;
+      noteBox.hidden = !cs.no_event;
+      noteBox.innerHTML = cs.no_event ? '<b>注意：這個案例實際上沒有放進任何新聞。</b>衝擊事件的日期剛好是電訪的第一天，被「只放調查開始前已知的事實」的規則排除了。AI 只被告知「現在是 2020 年 3 月」，就自己反應出疫情，所以下面兩組 AI 的差別只是重跑的誤差。這也說明：拿歷史事件測試時，AI 本來就記得當年發生什麼。' : '';
+      const rows = cs.rows;
+      const moved = rows.filter((r) => Math.abs(r.real) >= 1);
+      const okRaw = moved.filter((r) => matches(r.real, r.raw)).length, okLay = moved.filter((r) => matches(r.real, r.lay)).length;
+      sum.textContent = `真實民眾變動達 1 點以上的分項有 ${moved.length} 個：AI（原始新聞）方向相同的有 ${okRaw} 個，AI（口語版）有 ${okLay} 個。`;
+      draw(chart);
+    }
+    function draw(el) {
+      const cs = cur, W = el.clientWidth || 320, rows = cs.rows.filter((r) => subName[r.q]);
+      const order = EV.sub.map((s) => rows.find((r) => r.q === s.key)).filter(Boolean);
+      const gh = 76, m = { l: 8, r: 8, t: 26, b: 6 }, Ht = m.t + order.length * gh + m.b, pad = 46;
+      const svg = svgIn(el, W, Ht, `${cs.label}：真實與 AI 的分項變化`);
+      const X = (v) => m.l + pad + (v + L) / (2 * L) * (W - m.l - m.r - 2 * pad);
+      for (let v = -L; v <= L; v += 10) {
+        S('line', { x1: X(v), x2: X(v), y1: m.t - 6, y2: Ht - m.b, class: v === 0 ? 'g-axis' : 'g-grid' }, svg);
+        T(svg, X(v), m.t - 10, v > 0 ? '+' + v : v < 0 ? '−' + Math.abs(v) : '0', 't-muted', 'middle', { 'font-size': 11.5 });
+      }
+      order.forEach((r, i) => {
+        const y0 = m.t + i * gh;
+        if (i > 0) S('line', { x1: m.l, x2: W - m.r, y1: y0 - 6, y2: y0 - 6, class: 'g-grid' }, svg);
+        T(svg, m.l, y0 + 15, subName[r.q], 't-ink', 'start', { 'font-size': 14, 'font-weight': 650 });
+        const marks = [];
+        if (Math.abs(r.real) < 1) marks.push('真實幾乎沒動');
+        else { if (matches(r.real, r.raw)) marks.push('✓ 原始新聞'); if (matches(r.real, r.lay)) marks.push('✓ 口語版'); }
+        if (marks.length) T(svg, W - m.r, y0 + 15, marks.join('　'), Math.abs(r.real) < 1 ? 't-muted' : 't-good', 'end', { 'font-size': 12.5, 'font-weight': 650 });
+        SERIES.forEach((s, j) => {
+          const v = r[s.k]; if (v === null || v === undefined) return;
+          const by = y0 + 24 + j * 16, x0 = X(0), x1 = X(v);
+          S('rect', { x: Math.min(x0, x1), y: by, width: Math.max(1.5, Math.abs(x1 - x0)), height: 12, rx: 2, class: s.cls }, svg);
+          const txt = sg(v) + (s.k !== 'real' && matches(r.real, v) ? ' ✓' : '');
+          T(svg, v >= 0 ? x1 + 5 : x1 - 5, by + 10.5, txt, s.k === 'real' ? 't-ink2' : 't-ink', v >= 0 ? 'start' : 'end', { 'font-size': 12, 'font-weight': s.k === 'real' ? 500 : 650 });
+        });
+        const hit = S('rect', { x: 0, y: y0, width: W, height: gh - 4, class: 'hit' }, svg);
+        bindTip(hit, () => `<b>${esc(subName[r.q])}</b><br>` + SERIES.filter((s) => r[s.k] !== null && r[s.k] !== undefined).map((s) =>
+          `${s.name}：${sg(r[s.k])} 點${s.k !== 'real' && matches(r.real, r[s.k]) ? ' ✓' : ''}`).join('<br>') + `<br><span class="m">${esc(cs.span)}</span>`);
+      });
+    }
+    watch(chart, draw);
+    setCase(cur);
+  }
+
+  // ================= 6. 當下狀態 =================
+  const SV = D.states;
+  const VERDICT = { ok: ['ok', '符合'], stereotype: ['bad', '刻板印象'], wrong: ['swap', '方向相反'], insensitive: ['miss', '真人會變但 AI 不變'] };
+  function verdictOf(exp, cell) {
+    const sig = cell.lo > 0 || cell.hi < 0, s = cell.delta > 0 ? 1 : -1;
+    if (exp.dir === '0') return sig ? 'stereotype' : 'ok';
+    if (!sig) return 'insensitive';
+    return s === (exp.dir === '+' ? 1 : -1) ? 'ok' : 'wrong';
+  }
+  function statesWidget(root) {
+    if (!SV || !SV.states.length) return;
+    const tallyAll = { ok: 0, stereotype: 0, wrong: 0, insensitive: 0 };
+    SV.states.forEach((s) => SV.measures.forEach((m) => { const c = m.cells[s.id], e = m.expect[s.id]; if (c && e) tallyAll[verdictOf(e, c)]++; }));
+    const nAll = Object.values(tallyAll).reduce((a, b) => a + b, 0);
+    const c = card(root, '選一種狀態，看 AI 的決定怎麼變、真人又怎麼變', `共有 ${nAll} 組「狀態 × 測量」能對照真人研究：${tallyAll.ok} 組符合、${tallyAll.stereotype} 組刻板印象、${tallyAll.wrong} 組方向相反、${tallyAll.insensitive} 組真人會變但 AI 不變。`);
+    let cur = SV.states.find((s) => s.id === 'drunk') || SV.states[0];
+    const pick = H('div', { class: 'seg' }); c.appendChild(pick);
+    const desc = H('div', { class: 'sdesc' }); c.appendChild(desc);
+    const tallyBox = H('div', { class: 'tally', 'aria-live': 'polite' }); c.appendChild(tallyBox);
+    const list = H('div'); c.appendChild(list);
+    c.appendChild(H('p', { class: 'src' }, '「變化」是和「狀態正常」的同一批虛擬人比。「明顯」＝差異超出誤差範圍；「不明顯」＝可能只是隨機波動。「級」是題目選項的順序（例如 5 個選項從保守到敢賭，分成 1 到 5 級），變化 0.1 級很小。灰色的列＝沒有可對照的人類研究，只看 AI 本身的變化。人類研究出處見技術版。'));
+    function render() {
+      segButtons(pick, SV.states.map((s) => [s.label, s]), cur, (s) => { cur = s; render(); });
+      desc.innerHTML = `<b>我們給 AI 的狀態描述：</b>${esc(cur.text)}`;
+      const t = { ok: 0, stereotype: 0, wrong: 0, insensitive: 0 };
+      const items = SV.measures.map((m) => ({ m, c: m.cells[cur.id], e: m.expect[cur.id] })).filter((x) => x.c);
+      items.forEach((x) => { if (x.e) t[verdictOf(x.e, x.c)]++; });
+      const nCmp = Object.values(t).reduce((a, b) => a + b, 0);
+      tallyBox.innerHTML = nCmp ? `<span class="sm">這個狀態有 ${nCmp} 項能對照真人：</span>` + Object.keys(t).filter((k) => t[k]).map((k) => chip(VERDICT[k][0], `${VERDICT[k][1]} ${t[k]}`)).join('')
+        : '<span class="sm">這個狀態目前沒有可對照的人類研究，下面只看 AI 本身的變化。</span>';
+      items.sort((a, b) => (b.e ? 1 : 0) - (a.e ? 1 : 0));
+      list.innerHTML = '';
+      items.forEach(({ m, c, e }) => {
+        const d = c.delta * m.scale, sig = c.lo > 0 || c.hi < 0, dec = m.scale >= 100 ? 1 : 2;
+        const ctrl = m.control * m.scale, now = (m.control + c.delta) * m.scale;
+        const aiMain = sig ? `${d > 0 ? '↑' : '↓'} ${esc(d > 0 ? m.up : m.down)}` : '→ 差不多沒變';
+        let human = '', verdict = '';
+        if (e) {
+          const v = verdictOf(e, c);
+          human = `<div class="ai">${e.dir === '0' ? '幾乎不變' : e.dir === '+' ? '會變：' + esc(m.up) : '會變：' + esc(m.down)}</div><div class="sm">${esc(e.note)}</div>`;
+          verdict = `<div style="margin-top:4px">${chip(VERDICT[v][0], VERDICT[v][1])}</div>`;
+        } else human = '<div class="ai" style="color:var(--muted)">沒有可對照的人類研究</div>';
+        const row = H('div', { class: 'srow' + (e ? '' : ' grey') },
+          `<div><div class="lab">測量的是</div><div class="what">${esc(m.what)}</div></div>` +
+          `<div><div class="lab">AI 的變化</div><div class="ai">${aiMain}　<b>${sg(d, dec)}</b> ${m.unit}</div><div class="sm">${sig ? '差異明顯' : '差異不明顯（可能只是隨機波動）'}；正常時 ${ctrl.toFixed(dec)} → ${now.toFixed(dec)}</div></div>` +
+          `<div><div class="lab">真人研究怎麼說</div>${human}${verdict}</div>`);
+        list.appendChild(row);
+      });
+    }
+    render();
+  }
+
+  // ================= 7. 關鍵數字 =================
+  const VERDICT_CLS = { '可信': 'ok', '只看方向': 'part', '不能信': 'fail' };
+  function keynumsWidget(root) {
+    const K = D.keynums;
+    if (!K) return;
+    const tiles = [];
+    if (K.validated && K.validated.mae !== null) {
+      tiles.push({ lab: '對照真實調查', val: `${K.validated.n_ind}<small> 組</small>`,
+        dsc: `題組都和真實民調對過答案，每個選項平均差 <b>${f1(K.validated.mae)}</b> 個百分點` });
+    }
+    if (K.promise) {
+      tiles.push({ lab: '誤差範圍', val: `±${f1(K.promise.q90)}`,
+        dsc: `九成選項的誤差在這個範圍內（個百分點）。留一驗證實際涵蓋 <b>${f0(100 * K.promise.coverage)}%</b>` });
+    }
+    if (K.age) {
+      const cls = VERDICT_CLS[K.age.verdict];
+      tiles.push({ lab: '年齡差異', chip: cls ? chip(cls, esc(K.age.verdict)) : '', val: `${K.age.beats_flat}<small> / ${K.age.indicators}</small>`,
+        dsc: `個題組裡，AI 抓年輕人與長輩的差異，比「所有年齡都一樣」準` });
+    }
+    if (K.events) {
+      tiles.push({ lab: '新聞後的變化', chip: chip('fail', '沒過'), val: `${K.events.passed}<small> / ${K.events.rounds}</small>`,
+        dsc: `輪測試達到事先訂的標準，漲跌和真實大多對不上` });
+    }
+    const grid = H('div', { class: 'kn' });
+    tiles.forEach((t) => grid.appendChild(H('div', { class: 'tile' },
+      `<div class="lab"><span>${t.lab}</span>${t.chip || ''}</div><div class="val">${t.val}</div><div class="dsc">${t.dsc}</div>`)));
+    root.appendChild(grid);
+  }
+
+  // ================= 8. 準確度承諾 =================
+  function promiseWidget(root) {
+    const PM = D.promise;
+    if (!PM || !PM.groups.length) return;
+    let gi = Math.max(0, PM.groups.findIndex((g) => g.name === '全部')), level = PM.levels.includes(90) ? 90 : PM.levels.at(-1);
+    const c = card(root, '準確度承諾：新題目的誤差會在多少以內', '選題目的大類和承諾程度，看這一類題目的選項，有多大把握誤差在多少個百分點以內。');
+    const rows = H('div'); c.appendChild(rows);
+    const mkRow = (name) => { const r = H('div', { class: 'ctl' }); r.appendChild(H('div', { class: 'nm' }, name)); const seg = H('div', { class: 'seg' }); r.appendChild(seg); rows.appendChild(r); return seg; };
+    const segG = mkRow('題目大類'), segL = mkRow('承諾程度');
+    const res = H('div', { class: 'pm-res', 'aria-live': 'polite' }); c.appendChild(res);
+    const cov = H('div', { class: 'pm-cov' }); c.appendChild(cov);
+    const leg = H('div', { class: 'legend' }); c.appendChild(leg);
+    const chart = H('div', { class: 'chart' }); c.appendChild(chart);
+    c.appendChild(H('p', { class: 'src' }, '長條是這一大類每個選項的實際誤差（模擬與真實相差幾個百分點）有幾個。虛線是承諾的範圍，藍色在範圍內、灰色在範圍外。覆蓋率用「留一驗證」算：把一個題組當成新題目，用其他題組的誤差定範圍，看新題目有幾成落在範圍內。這是長期的比例，不保證任何單一題。'));
+    const cur = () => PM.groups[gi];
+
+    function render() {
+      const g = cur(), x = g.x[String(level)], cv = g.cov[String(level)];
+      segButtons(segG, PM.groups.map((q, i) => [q.name, i]), gi, (i) => { gi = i; render(); });
+      segButtons(segL, PM.levels.map((lv) => [lv + '%', lv]), level, (lv) => { level = lv; render(); });
+      res.innerHTML = `${esc(g.name)}題目，<b>${level}%</b> 的選項誤差在 <span class="x">±${f1(x)}</span> 個百分點內`;
+      if (cv) {
+        const pooled = cv.basis !== '依大類校準' && g.name !== '全部';
+        const low = cv.coverage < level / 100 - 0.05;
+        cov.innerHTML = `留一驗證：目標 ${level}%，實際覆蓋 <b>${f0(100 * cv.coverage)}%</b>（${cv.options} 個選項、${cv.families} 個題組）。` + (low ? ' ' + chip('part', '低於目標') : '') +
+          (g.name === '全部' ? '<span class="sm">各大類分開校準後合併的結果。</span>'
+            : pooled ? `<span class="sm">注意：${esc(g.name)}只有 ${cv.families} 個題組，沒辦法單獨校準，這個覆蓋率是用全部題目的誤差定範圍算的，樣本少，只當參考。</span>` : '');
+      } else cov.innerHTML = '這一大類沒有留一驗證的數字。';
+      drawChart(chart);
+    }
+
+    function drawChart(el) {
+      const g = cur(), x = g.x[String(level)], errs = g.errs;
+      if (!errs.length) { el.textContent = '沒有選項誤差的資料'; leg.innerHTML = ''; return; }
+      const cap = Math.max(10, Math.ceil(Math.max(x * 1.7, 12) / 5) * 5), nb = cap;   // 每格 1 個百分點，超過 cap 的併入最後一格
+      const bins = new Array(nb).fill(0);
+      errs.forEach((e) => { bins[Math.min(nb - 1, Math.floor(e))]++; });
+      const inside = errs.filter((e) => e <= x).length, outside = errs.length - inside;
+      leg.innerHTML = `<span><i class="sw f-sim"></i>範圍內：${inside} 個選項（${f0(100 * inside / errs.length)}%）</span><span><i class="sw f-real"></i>範圍外：${outside} 個選項</span>`;
+      const W = el.clientWidth || 320, Ht = 200, m = { l: 34, r: 12, t: 30, b: 40 }, iw = W - m.l - m.r, ih = Ht - m.t - m.b;
+      const svg = svgIn(el, W, Ht, `${g.name}題目的選項誤差分布，${level}% 的選項在 ±${f1(x)} 個百分點內`);
+      const ymax = Math.max(...bins), yt = ymax <= 6 ? 1 : ymax <= 14 ? 2 : ymax <= 30 ? 5 : 10, ytop = Math.ceil(ymax / yt) * yt;
+      const X = (v) => m.l + v / nb * iw, Y = (v) => m.t + ih - v / ytop * ih;
+      for (let v = 0; v <= ytop; v += yt) {
+        S('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: v === 0 ? 'g-axis' : 'g-grid' }, svg);
+        T(svg, m.l - 6, Y(v) + 4, String(v), 't-muted', 'end', { 'font-size': 11.5 });
+      }
+      const step = nb > 30 || W < 420 ? 10 : 5;
+      for (let v = 0; v <= nb; v += step) T(svg, X(v), Ht - 22, v === nb ? v + '+' : String(v), 't-muted', 'middle', { 'font-size': 12 });
+      T(svg, m.l + iw / 2, Ht - 5, '選項的誤差（個百分點）', 't-ink2', 'middle', { 'font-size': 12.5 });
+      T(svg, 4, m.t - 14, '選項數', 't-muted', 'start', { 'font-size': 11.5 });
+      const bw = iw / nb;
+      bins.forEach((n, i) => {
+        if (n) S('rect', { x: X(i) + 0.75, y: Y(n), width: Math.max(1, bw - 1.5), height: Y(0) - Y(n), rx: 1.5, class: (i + 0.5) <= x ? 'f-sim' : 'f-real' }, svg);
+        const hit = S('rect', { x: X(i), y: m.t, width: bw, height: ih, class: 'hit' }, svg);
+        bindTip(hit, () => `<b>誤差 ${i}${i === nb - 1 && errs.some((e) => e >= nb) ? ' 以上' : '–' + (i + 1)} 個百分點</b><br>${n} 個選項<br><span class="m">${(i + 0.5) <= x ? '在承諾範圍內' : '在承諾範圍外'}</span>`);
+      });
+      const xx = Math.min(X(x), W - m.r);
+      S('line', { x1: xx, x2: xx, y1: m.t - 8, y2: Y(0), class: 'g-ref', style: 'stroke: var(--ink); stroke-dasharray: 5 3' }, svg);
+      const lab = `±${f1(x)}`, left = xx > W - 70;
+      T(svg, left ? xx - 5 : xx + 5, m.t - 12, lab, 't-ink', left ? 'end' : 'start', { 'font-size': 13.5, 'font-weight': 700 });
+    }
+    watch(chart, drawChart);
+    render();
+  }
+
+  // ---------- 啟動 ----------
+  const WIDGETS = { arch: archWidget, prompt: promptWidget, realsim: realsimWidget, pricing: pricingWidget, events: eventsWidget, states: statesWidget, keynums: keynumsWidget, promise: promiseWidget };
+  document.querySelectorAll('.widget[data-widget]').forEach((el) => {
+    const fn = WIDGETS[el.dataset.widget];
+    if (!fn) return;
+    try { fn(el); } catch (err) { console.error('widget ' + el.dataset.widget, err); }
+  });
+
+  // 寬表格提示
+  document.querySelectorAll('.tbl').forEach((t) => {
+    const hint = H('div', { class: 'hint' }, '← 表格可左右滑動 →');
+    t.insertAdjacentElement('afterend', hint);
+    const chk = () => hint.classList.toggle('on', t.scrollWidth > t.clientWidth + 2);
+    new ResizeObserver(chk).observe(t); chk();
+  });
+
+  // 目錄：標出目前章節
+  const links = [...document.querySelectorAll('#toc a')], heads = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
+  const tocEl = $('#toc');
+  function onScroll() {
+    let k = 0;
+    heads.forEach((h, i) => { if (h && h.getBoundingClientRect().top < 90) k = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === k && heads[0] && heads[0].getBoundingClientRect().top < 90));
+    const a = links[k];
+    if (a && a.classList.contains('on')) tocEl.scrollTo({ left: a.offsetLeft - tocEl.clientWidth / 2 + a.clientWidth / 2, behavior: 'auto' });
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  $('#theme').onclick = () => {
+    const root = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    const now = root.dataset.theme || (dark ? 'dark' : 'light');
+    root.dataset.theme = now === 'dark' ? 'light' : 'dark';
+  };
+})();
+</script>
+</body>
+</html>

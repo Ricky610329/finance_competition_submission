@@ -1,0 +1,80 @@
+{
+  "bank_id": "bank-v2",
+  "months": [
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10"
+  ],
+  "sha256": "da44af76f23917c2798ad6b865d3de44d89a8870edee41a517a66302426d243d",
+  "batches": [
+    {
+      "model": "claude-sonnet-5-5",
+      "cutoff": "2026-06",
+      "roles_match": "all",
+      "prompt_versions": {
+        "shared/simulator_background.system": 2,
+        "memory/bank.system": 2,
+        "memory/bank.user": 1
+      },
+      "usage": {
+        "input": 3692,
+        "output": 124657,
+        "cache_read": 89921,
+        "calls": 41
+      },
+      "months": [
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cutoff": "2026-06",
+      "roles_match": "all",
+      "prompt_versions": {
+        "shared/simulator_background.system": 2,
+        "memory/bank.system": 2,
+        "memory/bank.user": 1
+      },
+      "usage": {
+        "input": 611,
+        "output": 20523,
+        "cache_read": 15519,
+        "calls": 7
+      },
+      "months": [
+        "2026-10"
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cutoff": "2026-06",
+      "roles_match": "all",
+      "prompt_versions": {
+        "shared/simulator_background.system": 2,
+        "memory/bank.system": 2,
+        "memory/bank.user": 1
+      },
+      "usage": {
+        "input": 1562,
+        "output": 45936,
+        "cache_read": 33255,
+        "calls": 16
+      },
+      "months": [
+        "2026-02",
+        "2026-03"
+      ]
+    }
+  ]
+}

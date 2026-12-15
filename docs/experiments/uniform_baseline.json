@@ -1,0 +1,6 @@
+{
+ "indicators": 26,
+ "options": 239,
+ "uniform_mae_pp": 15.51,
+ "note": "每個選項都猜 1/k 的平均絕對誤差（百分點）；範圍同 docs/real-vs-sim/README.md 的總表"
+}

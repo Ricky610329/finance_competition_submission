@@ -1,0 +1,266 @@
+{
+ "recipe": [
+  "E",
+  "R",
+  "O3",
+  "C1",
+  "F"
+ ],
+ "gate_tier": "model",
+ "real_test": true,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "comparison": "兩臂各 5 個種子的平均 NLL（有 E：集成 vs 5 個單一種子基準的平均）",
+ "anchor_own_seed0_vs_LOCKED": {
+  "max_abs_diff_nats": 0.0,
+  "n_gt_tol": 0,
+  "nan_pattern_equal": true
+ },
+ "main": {
+  "rows": 30043,
+  "mean_nll": {
+   "baseline_seedmean": {
+    "value": 4.021239,
+    "lo": 3.931613,
+    "hi": 4.114055
+   },
+   "recipe": {
+    "value": 3.890767,
+    "lo": 3.800815,
+    "hi": 3.984367
+   },
+   "baseline_gate": {
+    "value": 3.925457,
+    "lo": 3.83693,
+    "hi": 4.018088
+   },
+   "recipe_gate": {
+    "value": 3.794985,
+    "lo": 3.707045,
+    "hi": 3.888034
+   },
+   "locked_original_seed": {
+    "value": 4.016187,
+    "lo": 3.927566,
+    "hi": 4.108415
+   }
+  },
+  "recipe_vs_baseline_seedmean": {
+   "gain": {
+    "value": 0.130472,
+    "lo": 0.122393,
+    "hi": 0.138167
+   },
+   "rel": {
+    "value": 0.032446,
+    "lo": 0.030368,
+    "hi": 0.034518
+   }
+  },
+  "per_seed": [
+   {
+    "value": 0.031228,
+    "lo": 0.029199,
+    "hi": 0.033228
+   },
+   {
+    "value": 0.032566,
+    "lo": 0.030422,
+    "hi": 0.034671
+   },
+   {
+    "value": 0.032174,
+    "lo": 0.030086,
+    "hi": 0.034263
+   },
+   {
+    "value": 0.032239,
+    "lo": 0.030097,
+    "hi": 0.03432
+   },
+   {
+    "value": 0.034016,
+    "lo": 0.03178,
+    "hi": 0.036141
+   }
+  ],
+  "seeds_positive": 5,
+  "recipe_gate_vs_baseline_gate": {
+   "gain": {
+    "value": 0.130472,
+    "lo": 0.122393,
+    "hi": 0.138167
+   },
+   "rel": {
+    "value": 0.033237,
+    "lo": 0.031124,
+    "hi": 0.035353
+   }
+  },
+  "reference_recipe_vs_LOCKED_original_seed": {
+   "gain": {
+    "value": 0.125419,
+    "lo": 0.117467,
+    "hi": 0.133138
+   },
+   "rel": {
+    "value": 0.031228,
+    "lo": 0.029199,
+    "hi": 0.033228
+   }
+  },
+  "locked_vs_rule_phase6_headline": {
+   "gain": {
+    "value": 0.591043,
+    "lo": 0.574754,
+    "hi": 0.608036
+   },
+   "rel": {
+    "value": 0.128286,
+    "lo": 0.124063,
+    "hi": 0.132931
+   }
+  },
+  "descriptive_recipe_without_E_vs_baseline_seedmean": {
+   "gain": {
+    "value": 0.121187,
+    "lo": 0.113106,
+    "hi": 0.128836
+   },
+   "rel": {
+    "value": 0.030137,
+    "lo": 0.028054,
+    "hi": 0.032204
+   }
+  },
+  "verdict_recipe_vs_baseline": "成功",
+  "verdict_recipe_gate_vs_baseline_gate": "成功"
+ },
+ "dh": {
+  "rows": 7945,
+  "mean_nll": {
+   "baseline_seedmean": {
+    "value": 4.256711,
+    "lo": 4.059049,
+    "hi": 4.432979
+   },
+   "recipe": {
+    "value": 4.126608,
+    "lo": 3.928595,
+    "hi": 4.298422
+   },
+   "baseline_gate": {
+    "value": 4.166498,
+    "lo": 3.971039,
+    "hi": 4.342554
+   },
+   "recipe_gate": {
+    "value": 4.036395,
+    "lo": 3.839046,
+    "hi": 4.208896
+   },
+   "locked_original_seed": {
+    "value": 4.254786,
+    "lo": 4.057714,
+    "hi": 4.430825
+   }
+  },
+  "recipe_vs_baseline_seedmean": {
+   "gain": {
+    "value": 0.130103,
+    "lo": 0.115184,
+    "hi": 0.145696
+   },
+   "rel": {
+    "value": 0.030564,
+    "lo": 0.027055,
+    "hi": 0.034386
+   }
+  },
+  "per_seed": [
+   {
+    "value": 0.030126,
+    "lo": 0.02659,
+    "hi": 0.033957
+   },
+   {
+    "value": 0.03053,
+    "lo": 0.026966,
+    "hi": 0.034482
+   },
+   {
+    "value": 0.029913,
+    "lo": 0.026472,
+    "hi": 0.033663
+   },
+   {
+    "value": 0.030786,
+    "lo": 0.027203,
+    "hi": 0.034694
+   },
+   {
+    "value": 0.031465,
+    "lo": 0.027845,
+    "hi": 0.035429
+   }
+  ],
+  "seeds_positive": 5,
+  "recipe_gate_vs_baseline_gate": {
+   "gain": {
+    "value": 0.130103,
+    "lo": 0.115184,
+    "hi": 0.145696
+   },
+   "rel": {
+    "value": 0.031226,
+    "lo": 0.027642,
+    "hi": 0.035141
+   }
+  },
+  "reference_recipe_vs_LOCKED_original_seed": {
+   "gain": {
+    "value": 0.128178,
+    "lo": 0.112921,
+    "hi": 0.143877
+   },
+   "rel": {
+    "value": 0.030126,
+    "lo": 0.02659,
+    "hi": 0.033957
+   }
+  },
+  "locked_vs_rule_phase6_headline": {
+   "gain": {
+    "value": 0.604378,
+    "lo": 0.567116,
+    "hi": 0.640293
+   },
+   "rel": {
+    "value": 0.124379,
+    "lo": 0.116328,
+    "hi": 0.132549
+   }
+  },
+  "descriptive_recipe_without_E_vs_baseline_seedmean": {
+   "gain": {
+    "value": 0.120212,
+    "lo": 0.105408,
+    "hi": 0.135676
+   },
+   "rel": {
+    "value": 0.02824,
+    "lo": 0.024729,
+    "hi": 0.03204
+   }
+  },
+  "verdict_recipe_vs_baseline": "成功",
+  "verdict_recipe_gate_vs_baseline_gate": "成功"
+ },
+ "runtime_seconds": 1652,
+ "peak_memory_gb": 11.0
+}

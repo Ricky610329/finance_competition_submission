@@ -1,0 +1,594 @@
+topic:
+  id: far-pressure
+  title: 客戶手上的部位看得出他的壓力嗎
+  order: 68
+  docs: []
+claims:
+- id: far-pressure-population
+  status: 描述
+  statement: 部位壓力研究只看持有至少一檔有報價部位的客戶：約 285 萬個客戶週、2.2 萬位客戶，下週有賣出的比率 1.85%；樣本外評估是 2020 到 2021 年八個滾動季，不碰 2022 年
+  values:
+  - label: 原始反應分析的客戶週數
+    show: '2845711'
+    unit: 列
+    key: true
+    source:
+      file: docs/experiments/far_pressure.json
+      path: A.scope.pop_rows
+  - label: 客戶數
+    show: '22114'
+    unit: 位
+    source:
+      file: docs/experiments/far_pressure.json
+      path: A.scope.pop_clients
+  - label: 下週有賣出的基準比率
+    show: '1.85'
+    unit: '%'
+    source:
+      file: docs/experiments/far_pressure.json
+      path: A.scope.base_rate.Y1
+      scale: 100
+  - label: 八季樣本外評估列數
+    show: '1281345'
+    unit: 列
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.ladder.n_ev_rows
+  - label: 八季評估列的「有賣出」比率
+    show: '3.03'
+    unit: '%'
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.ladder.ev_pos_rate
+      scale: 100
+  source_doc: docs/far-pressure.md
+  date: '2026-11-26'
+  note: 資料沒有現金、他行資產、收入、融資，這裡的壓力只相對於客戶在這家銀行的部位。
+- id: far-pressure-h1-shared-index
+  status: 現行
+  verdict: 無法判定
+  statement: 全體共用的「壓力指數」（參考價加價值函數，參數可解讀）疊在活躍度控制之上，對預測下週有沒有賣出只多一點點，而且八季中有兩季反而變差，不到事先要求的 0.5% 幅度
+  values:
+  - label: 對數似然相對改善（有壓力指數對沒有），「有賣出」，八季合併
+    show: '+0.163'
+    unit: '%'
+    ci:
+    - '0.117'
+    - '0.208'
+    key: true
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.ladder.comparisons.H1p_vs_H0p.rel.value
+      ci_path:
+      - B.Y1.ladder.comparisons.H1p_vs_H0p.rel.lo
+      - B.Y1.ladder.comparisons.H1p_vs_H0p.rel.hi
+      scale: 100
+  - label: 單季區間完全在 0 以下的折數
+    show: '2'
+    unit: 折
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.ladder.comparisons.H1p_vs_H0p.n_bad_folds
+  - label: 同上，「有交易」
+    show: '+0.077'
+    unit: '%'
+    ci:
+    - '0.054'
+    - '0.101'
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y2.ladder.comparisons.H1p_vs_H0p.rel.value
+      ci_path:
+      - B.Y2.ladder.comparisons.H1p_vs_H0p.rel.lo
+      - B.Y2.ladder.comparisons.H1p_vs_H0p.rel.hi
+      scale: 100
+  source_doc: docs/far-pressure.md
+  date: '2026-11-26'
+  note: 事先寫的規則（far-pressure.md 第 6.6 節）：某層「值得」= 對前一層八折合併相對改善的 95% 下界 > 0，且單折區間完全在 0 以下的折數 ≤ 1；八折合併區間完全在 0 以下 = 較差；下界 > 0 但變差的折
+    > 1 = 無法判定（折間不一致）。H1′ 對 H0′ 另需相對改善 ≥ 0.5% 才寫成功。下界 0.117% > 0 但 2 折變差（2021Q1、2021Q2），且 0.163% < 0.5%，所以是無法判定；文件寫「無法判定（折間不一致）」。
+- id: far-pressure-h1b-speed-stall
+  status: 現行
+  verdict: 無法判定
+  statement: 在壓力指數上再加「下跌速度」與「套牢時間」兩個成分，沒有可靠的增益
+  values:
+  - label: 對數似然相對改善（加兩個成分對只有指數），「有賣出」
+    show: '+0.018'
+    unit: '%'
+    ci:
+    - '0.004'
+    - '0.032'
+    key: true
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.ladder.comparisons.H1bp_vs_H1p.rel.value
+      ci_path:
+      - B.Y1.ladder.comparisons.H1bp_vs_H1p.rel.lo
+      - B.Y1.ladder.comparisons.H1bp_vs_H1p.rel.hi
+      scale: 100
+  - label: 單季區間完全在 0 以下的折數
+    show: '2'
+    unit: 折
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.ladder.comparisons.H1bp_vs_H1p.n_bad_folds
+  source_doc: docs/far-pressure.md
+  date: '2026-11-26'
+  note: 事先寫的規則（far-pressure.md 第 6.6 節）：某層「值得」= 對前一層八折合併相對改善的 95% 下界 > 0，且單折區間完全在 0 以下的折數 ≤ 1；八折合併區間完全在 0 以下 = 較差；下界 > 0 但變差的折
+    > 1 = 無法判定（折間不一致）。下界 > 0 但 2 折變差，所以無法判定。
+- id: far-pressure-h1x-two-slopes
+  status: 現行
+  verdict: 成功
+  statement: 依「近 13 週有沒有交易」把壓力指數的斜率分成兩個，有統計上可辨認但極小的增益（約 0.04%），八季沒有一季變差
+  values:
+  - label: 對數似然相對改善（兩個斜率對一個斜率），「有賣出」
+    show: '+0.043'
+    unit: '%'
+    ci:
+    - '0.035'
+    - '0.050'
+    key: true
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.ladder.comparisons.H1xp_vs_H1p.rel.value
+      ci_path:
+      - B.Y1.ladder.comparisons.H1xp_vs_H1p.rel.lo
+      - B.Y1.ladder.comparisons.H1xp_vs_H1p.rel.hi
+      scale: 100
+  - label: 單季區間完全在 0 以下的折數
+    show: '0'
+    unit: 折
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.ladder.comparisons.H1xp_vs_H1p.n_bad_folds
+  source_doc: docs/far-pressure.md
+  date: '2026-11-26'
+  note: 側邊層，規則同「值得」但沒有幅度門檻（far-pressure.md 第 6.6 節）；下界 0.035% > 0、0 折變差，成立；量很小。登錄表 5.31 一節的判定字串沒有列這一層。
+- id: far-pressure-h2-personal-slope-written
+  status: 現行
+  verdict: 較差
+  statement: 替每位客戶估一條自己的壓力斜率（照事先寫定的設定，估計法最多跑 12 輪），預測比不加更差
+  values:
+  - label: 對數似然相對改善（個人斜率對共用指數加成分），「有賣出」
+    show: '-0.525'
+    unit: '%'
+    ci:
+    - '-0.629'
+    - '-0.425'
+    key: true
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.ladder.comparisons.H2p_vs_H1bp.rel.value
+      ci_path:
+      - B.Y1.ladder.comparisons.H2p_vs_H1bp.rel.lo
+      - B.Y1.ladder.comparisons.H2p_vs_H1bp.rel.hi
+      scale: 100
+  - label: 單季區間完全在 0 以下的折數
+    show: '5'
+    unit: 折
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.ladder.comparisons.H2p_vs_H1bp.n_bad_folds
+  - label: 同上，「有交易」
+    show: '-1.106'
+    unit: '%'
+    ci:
+    - '-1.184'
+    - '-1.029'
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y2.ladder.comparisons.H2p_vs_H1bp.rel.value
+      ci_path:
+      - B.Y2.ladder.comparisons.H2p_vs_H1bp.rel.lo
+      - B.Y2.ladder.comparisons.H2p_vs_H1bp.rel.hi
+      scale: 100
+  source_doc: docs/far-pressure.md
+  date: '2026-11-26'
+  note: 事先寫的規則（far-pressure.md 第 6.6 節）：某層「值得」= 對前一層八折合併相對改善的 95% 下界 > 0，且單折區間完全在 0 以下的折數 ≤ 1；八折合併區間完全在 0 以下 = 較差；下界 > 0 但變差的折
+    > 1 = 無法判定（折間不一致）。八折合併區間 −0.629% 到 −0.425% 完全在 0 以下，較差。這是寫定版本的判定，不會因為事後改設定而改；但原因是估計法在 12 輪上限時還沒收斂（最後一輪個人差異的變異數還在降 3.7%
+    到 5.9%），見 far-pressure-h2-personal-slope-converged。
+- id: far-pressure-h2-personal-slope-converged
+  status: 描述
+  statement: 事後把個人斜率的估計法跑到收斂，個人斜率只比共用指數加成分多 0.07%：個人差異存在但很小，太小而不值得做成客戶參數
+  values:
+  - label: 對數似然相對改善（收斂版個人斜率對共用指數加成分），「有賣出」
+    show: '+0.069'
+    unit: '%'
+    ci:
+    - '0.030'
+    - '0.111'
+    key: true
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B2_h2conv.Y1.comparisons.H2pconv_vs_H1bp.rel.value
+      ci_path:
+      - B2_h2conv.Y1.comparisons.H2pconv_vs_H1bp.rel.lo
+      - B2_h2conv.Y1.comparisons.H2pconv_vs_H1bp.rel.hi
+      scale: 100
+  - label: 同上，「有交易」
+    show: '-0.022'
+    unit: '%'
+    ci:
+    - '-0.033'
+    - '-0.012'
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B2_h2conv.Y2.comparisons.H2pconv_vs_H1bp.rel.value
+      ci_path:
+      - B2_h2conv.Y2.comparisons.H2pconv_vs_H1bp.rel.lo
+      - B2_h2conv.Y2.comparisons.H2pconv_vs_H1bp.rel.hi
+      scale: 100
+  - label: 收斂版對 12 輪版，「有賣出」
+    show: '+0.591'
+    unit: '%'
+    ci:
+    - '0.527'
+    - '0.661'
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B2_h2conv.Y1.comparisons.H2pconv_vs_H2p12.rel.value
+      ci_path:
+      - B2_h2conv.Y1.comparisons.H2pconv_vs_H2p12.rel.lo
+      - B2_h2conv.Y1.comparisons.H2pconv_vs_H2p12.rel.hi
+      scale: 100
+  - label: 收斂版對只有活躍度控制的基準，「有賣出」
+    show: '+0.250'
+    unit: '%'
+    ci:
+    - '0.183'
+    - '0.314'
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B2_h2conv.Y1.comparisons.H2pconv_vs_H0p.rel.value
+      ci_path:
+      - B2_h2conv.Y1.comparisons.H2pconv_vs_H0p.rel.lo
+      - B2_h2conv.Y1.comparisons.H2pconv_vs_H0p.rel.hi
+      scale: 100
+  source_doc: docs/far-pressure.md
+  date: '2026-11-26'
+  note: 看過 B 的結果之後才加的事後診斷（far-pressure.md 第 10.8 節，第 11 節第 21 項），文件明說不改寫定的判定、也不給判定詞，所以登錄為描述。結果檔的 comparisons 裡有一個 verdict
+    欄位寫「成功」，那是程式照規則機械算出來的，不是登錄的判定，不採用。收斂版在 2020Q1 一折區間在 0 以下，增益集中在前幾折，並依賴估計法停在哪裡。
+- id: far-pressure-h3-small-network
+  status: 現行
+  verdict: 較差
+  statement: 用小型神經網路取代手工設計的壓力形式，預測更差；網路在訓練早期就停下，幾乎等於只有活躍度控制
+  values:
+  - label: 對數似然相對改善（網路對共用指數加成分），「有賣出」
+    show: '-0.198'
+    unit: '%'
+    ci:
+    - '-0.245'
+    - '-0.152'
+    key: true
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.ladder.comparisons.H3p_vs_H1bp.rel.value
+      ci_path:
+      - B.Y1.ladder.comparisons.H3p_vs_H1bp.rel.lo
+      - B.Y1.ladder.comparisons.H3p_vs_H1bp.rel.hi
+      scale: 100
+  - label: 單季區間完全在 0 以下的折數
+    show: '5'
+    unit: 折
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.ladder.comparisons.H3p_vs_H1bp.n_bad_folds
+  source_doc: docs/far-pressure.md
+  date: '2026-11-26'
+  note: 事先寫的規則（far-pressure.md 第 6.6 節）：某層「值得」= 對前一層八折合併相對改善的 95% 下界 > 0，且單折區間完全在 0 以下的折數 ≤ 1；八折合併區間完全在 0 以下 = 較差；下界 > 0 但變差的折
+    > 1 = 無法判定（折間不一致）。區間 −0.245% 到 −0.152% 完全在 0 以下，較差。文件讀法：這代表「這套訓練設定學不到東西」，不是「彈性的形式沒有用」，因為同樣的成分在樹模型裡多解釋了 1.4%。
+- id: far-pressure-h4-client-vectors
+  status: 現行
+  verdict: 無法判定
+  statement: 再替每位客戶學一個 8 維向量，對網路版沒有可辨認的增益
+  values:
+  - label: 對數似然相對改善（加客戶向量對網路版），「有賣出」
+    show: '+0.011'
+    unit: '%'
+    ci:
+    - '0.010'
+    - '0.013'
+    key: true
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.ladder.comparisons.H4p_vs_H3p.rel.value
+      ci_path:
+      - B.Y1.ladder.comparisons.H4p_vs_H3p.rel.lo
+      - B.Y1.ladder.comparisons.H4p_vs_H3p.rel.hi
+      scale: 100
+  - label: 單季區間完全在 0 以下的折數
+    show: '2'
+    unit: 折
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.ladder.comparisons.H4p_vs_H3p.n_bad_folds
+  source_doc: docs/far-pressure.md
+  date: '2026-11-26'
+  note: 事先寫的規則（far-pressure.md 第 6.6 節）：某層「值得」= 對前一層八折合併相對改善的 95% 下界 > 0，且單折區間完全在 0 以下的折數 ≤ 1；八折合併區間完全在 0 以下 = 較差；下界 > 0 但變差的折
+    > 1 = 無法判定（折間不一致）。下界 > 0 但 2 折變差，且增益只有 0.011%，所以無法判定。H4′ 幾乎等於 H0′（早停停在起點）。
+- id: far-pressure-tree-marginal
+  status: 描述
+  statement: 把部位衍生的特徵交給樹模型，多解釋約 1.4% 的「下週有沒有賣出」；但哪些成分貢獻的分不出來，共用的壓力指數只抓到其中約 0.16%
+  values:
+  - label: 對數似然相對改善（樹加全部成分對樹只有控制），「有賣出」
+    show: '+1.419'
+    unit: '%'
+    ci:
+    - '1.229'
+    - '1.624'
+    key: true
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.ladder.comparisons.HG_vs_HG0.rel.value
+      ci_path:
+      - B.Y1.ladder.comparisons.HG_vs_HG0.rel.lo
+      - B.Y1.ladder.comparisons.HG_vs_HG0.rel.hi
+      scale: 100
+  - label: 同上，「有交易」
+    show: '+0.561'
+    unit: '%'
+    ci:
+    - '0.458'
+    - '0.670'
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y2.ladder.comparisons.HG_vs_HG0.rel.value
+      ci_path:
+      - B.Y2.ladder.comparisons.HG_vs_HG0.rel.lo
+      - B.Y2.ladder.comparisons.HG_vs_HG0.rel.hi
+      scale: 100
+  - label: 樹加全部成分對活躍度控制的基準，「有賣出」
+    show: '+1.538'
+    unit: '%'
+    ci:
+    - '1.335'
+    - '1.740'
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.ladder.comparisons.HG_vs_H0p.rel.value
+      ci_path:
+      - B.Y1.ladder.comparisons.HG_vs_H0p.rel.lo
+      - B.Y1.ladder.comparisons.HG_vs_H0p.rel.hi
+      scale: 100
+  source_doc: docs/far-pressure.md
+  date: '2026-11-26'
+  note: far-pressure.md 第 6.6 節把 HG 的比較列在「另報（不判定『值得』）」，所以登錄為描述。HG 與 HG0 沒有做截距與斜率重校，和帶重校的各層不是同一個基準，「有交易」那一題的 HG 對 H0′ 因此偏低。
+- id: far-pressure-activity-split
+  status: 描述
+  statement: 壓力指數的好處全部來自「近 13 週沒在交易」的客戶；有在交易的客戶（四分之三的賣出在這裡）沒有幫助，樹模型則兩層都有改善
+  values:
+  - label: 壓力指數的相對改善，近 13 週沒交易的客戶
+    show: '+0.445'
+    unit: '%'
+    ci:
+    - '0.387'
+    - '0.503'
+    key: true
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.by_activity.inactive13.rel_vs_base.H1p.value
+      ci_path:
+      - B.Y1.by_activity.inactive13.rel_vs_base.H1p.lo
+      - B.Y1.by_activity.inactive13.rel_vs_base.H1p.hi
+      scale: 100
+  - label: 壓力指數的相對改善，近 13 週有交易的客戶
+    show: '-0.041'
+    unit: '%'
+    ci:
+    - '-0.107'
+    - '0.023'
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.by_activity.active13.rel_vs_base.H1p.value
+      ci_path:
+      - B.Y1.by_activity.active13.rel_vs_base.H1p.lo
+      - B.Y1.by_activity.active13.rel_vs_base.H1p.hi
+      scale: 100
+  - label: 樹模型的相對改善，近 13 週有交易的客戶
+    show: '+1.982'
+    unit: '%'
+    ci:
+    - '1.673'
+    - '2.321'
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.by_activity.active13.rel_vs_base.HG.value
+      ci_path:
+      - B.Y1.by_activity.active13.rel_vs_base.HG.lo
+      - B.Y1.by_activity.active13.rel_vs_base.HG.hi
+      scale: 100
+  - label: 有交易的客戶的賣出件數
+    show: '29063'
+    unit: 件
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.by_activity.active13.positives
+  - label: 沒交易的客戶的賣出件數
+    show: '9755'
+    unit: 件
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.by_activity.inactive13.positives
+  source_doc: docs/far-pressure.md
+  date: '2026-11-26'
+  note: 第 6.7 節：依活躍度分層是描述，不判定。相對改善都是對活躍度控制的基準（H0′）。
+- id: far-pressure-linear-vs-elastic
+  status: 描述
+  statement: 只用線性活躍度控制時，壓力指數看起來有 0.9% 的增益；換成彈性（樹）控制後只剩 0.16%，約八成是活躍度等控制變數的非線性
+  values:
+  - label: 對數似然相對改善（壓力指數對沒有），線性控制，「有賣出」
+    show: '+0.917'
+    unit: '%'
+    ci:
+    - '0.839'
+    - '0.992'
+    key: true
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.ladder.comparisons.H1_vs_H0.rel.value
+      ci_path:
+      - B.Y1.ladder.comparisons.H1_vs_H0.rel.lo
+      - B.Y1.ladder.comparisons.H1_vs_H0.rel.hi
+      scale: 100
+  - label: 同上，彈性控制
+    show: '+0.163'
+    unit: '%'
+    ci:
+    - '0.117'
+    - '0.208'
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.ladder.comparisons.H1p_vs_H0p.rel.value
+      ci_path:
+      - B.Y1.ladder.comparisons.H1p_vs_H0p.rel.lo
+      - B.Y1.ladder.comparisons.H1p_vs_H0p.rel.hi
+      scale: 100
+  - label: 彈性控制本身對線性控制的改善，「有賣出」
+    show: '+2.71'
+    unit: '%'
+    ci:
+    - '2.52'
+    - '2.91'
+    source:
+      file: docs/experiments/far_pressure.json
+      path: B.Y1.ladder.comparisons.H0p_vs_H0.rel.value
+      ci_path:
+      - B.Y1.ladder.comparisons.H0p_vs_H0.rel.lo
+      - B.Y1.ladder.comparisons.H0p_vs_H0.rel.hi
+      scale: 100
+  source_doc: docs/far-pressure.md
+  date: '2026-11-26'
+  note: 第 10.2 節：次要的線性控制階梯，同規則照算（H1 對 H0 在「有賣出」是無法判定，在「有交易」是成功）；這裡只記兩種控制的差別，所以登錄為描述。
+- id: far-pressure-a-gain-sells-more
+  status: 描述
+  statement: 原始資料裡，帳面賺得越多的客戶下週越會賣，但只在近 13 週沒有交易的客戶身上看得到；有在交易的客戶幾乎沒有差別
+  values:
+  - label: 最賺一成對最虧一成的賣出率相對差（市值加權的現價÷成本），全部客戶
+    show: '+57'
+    unit: '%'
+    ci:
+    - '39'
+    - '77'
+    key: true
+    source:
+      file: docs/experiments/far_pressure.json
+      path: A.main.r_cost_wmean.contrast.top_vs_bottom.rel.Y1
+      ci_path:
+      - A.main.r_cost_wmean.contrast.top_vs_bottom.ci_cluster.Y1.0
+      - A.main.r_cost_wmean.contrast.top_vs_bottom.ci_cluster.Y1.1
+      scale: 100
+  - label: 同上，近 13 週沒交易的客戶
+    show: '+38'
+    unit: '%'
+    ci:
+    - '28'
+    - '49'
+    source:
+      file: docs/experiments/far_pressure.json
+      path: A.strata.inactive13.r_cost_wmean.contrast.top_vs_bottom.rel.Y1
+      ci_path:
+      - A.strata.inactive13.r_cost_wmean.contrast.top_vs_bottom.ci_cluster.Y1.0
+      - A.strata.inactive13.r_cost_wmean.contrast.top_vs_bottom.ci_cluster.Y1.1
+      scale: 100
+  - label: 同上，近 13 週有交易的客戶
+    show: '-2'
+    unit: '%'
+    ci:
+    - '-15'
+    - '13'
+    sign: any
+    source:
+      file: docs/experiments/far_pressure.json
+      path: A.strata.active13.r_cost_wmean.contrast.top_vs_bottom.rel.Y1
+      ci_path:
+      - A.strata.active13.r_cost_wmean.contrast.top_vs_bottom.ci_cluster.Y1.0
+      - A.strata.active13.r_cost_wmean.contrast.top_vs_bottom.ci_cluster.Y1.1
+      scale: 100
+  - label: 同上，排除期初載入的部位
+    show: '+27'
+    unit: '%'
+    source:
+      file: docs/experiments/far_pressure.json
+      path: A.excl_open_cost.main.r_cost_wmean.contrast.top_vs_bottom.rel.Y1
+      scale: 100
+  source_doc: docs/far-pressure.md
+  date: '2026-11-26'
+  note: 第 5.4 節：原始反應分析是探索，只看方向，沒有事先成功標準。區間用客戶群重抽；週區塊重抽更寬（全部客戶 +15% 到 +120%，排除期初載入後含 0），以較寬的為準，排除期初載入的部位後方向不能確定。以中間組為參照時是倒
+    U 形，主要來自最虧的賣得最少。「有交易」那一格 −2% 的區間含 0。
+- id: far-pressure-a-worst-holding-and-count
+  status: 描述
+  statement: 最差一檔虧得越深的客戶賣得越多，方向和處分效果相反，但這和持股檔數混在一起：只有一檔的客戶賣出率 0.86%，五檔以上 8.15%
+  values:
+  - label: 最差一檔最賺對最虧的賣出率相對差，全部客戶
+    show: '-68'
+    unit: '%'
+    ci:
+    - '-71'
+    - '-65'
+    key: true
+    source:
+      file: docs/experiments/far_pressure.json
+      path: A.main.r_cost_worst.contrast.top_vs_bottom.rel.Y1
+      ci_path:
+      - A.main.r_cost_worst.contrast.top_vs_bottom.ci_cluster.Y1.0
+      - A.main.r_cost_worst.contrast.top_vs_bottom.ci_cluster.Y1.1
+      scale: 100
+  - label: 持股一檔的客戶，下週有賣出的比率
+    show: '0.86'
+    unit: '%'
+    source:
+      file: docs/experiments/far_pressure.json
+      path: A.extra.n_holdings.groups.0.rate.Y1
+      scale: 100
+  - label: 持股五檔以上的客戶，下週有賣出的比率
+    show: '8.15'
+    unit: '%'
+    source:
+      file: docs/experiments/far_pressure.json
+      path: A.extra.n_holdings.groups.4.rate.Y1
+      scale: 100
+  source_doc: docs/far-pressure.md
+  date: '2026-11-26'
+  note: 探索。A 沒有控制持股檔數；B 的控制變數含檔數，所以這一項要等 B 才能分辨。
+- id: far-pressure-a-stall-sign-flips
+  status: 描述
+  statement: 「套牢時間」和下週賣出的關係在兩類客戶上方向相反：有在交易的客戶套牢越久越會賣，沒在交易的客戶越不會賣；全部客戶混在一起看是負的
+  values:
+  - label: 套牢最久對最短的賣出率相對差，近 13 週有交易的客戶
+    show: '+19'
+    unit: '%'
+    ci:
+    - '8'
+    - '31'
+    key: true
+    source:
+      file: docs/experiments/far_pressure.json
+      path: A.strata.active13.stuck_weeks.contrast.top_vs_bottom.rel.Y1
+      ci_path:
+      - A.strata.active13.stuck_weeks.contrast.top_vs_bottom.ci_cluster.Y1.0
+      - A.strata.active13.stuck_weeks.contrast.top_vs_bottom.ci_cluster.Y1.1
+      scale: 100
+  - label: 同上，近 13 週沒交易的客戶
+    show: '-40'
+    unit: '%'
+    ci:
+    - '-42'
+    - '-37'
+    sign: any
+    source:
+      file: docs/experiments/far_pressure.json
+      path: A.strata.inactive13.stuck_weeks.contrast.top_vs_bottom.rel.Y1
+      ci_path:
+      - A.strata.inactive13.stuck_weeks.contrast.top_vs_bottom.ci_cluster.Y1.0
+      - A.strata.inactive13.stuck_weeks.contrast.top_vs_bottom.ci_cluster.Y1.1
+      scale: 100
+  - label: 同上，全部客戶
+    show: '-41'
+    unit: '%'
+    sign: any
+    source:
+      file: docs/experiments/far_pressure.json
+      path: A.main.stuck_weeks.contrast.top_vs_bottom.rel.Y1
+      scale: 100
+  source_doc: docs/far-pressure.md
+  date: '2026-11-26'
+  note: 探索，只看方向。壓力、活躍度、持股結構混在一起，A 不能分辨，所以才需要 B 的分層。

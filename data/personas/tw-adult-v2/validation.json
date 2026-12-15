@@ -1,0 +1,44 @@
+{
+  "marginals": {
+    "age5": 0.00421,
+    "county": 0.00298,
+    "education": 0.00754,
+    "labor_status": 0.00225,
+    "marital": 0.00819,
+    "sex": 3e-05
+  },
+  "n": 1000,
+  "narrative_diversity": {
+    "distinct_2": 0.0769,
+    "distinct_occupations": 505,
+    "n": 1000,
+    "none_share": {
+      "debt": 0.955,
+      "insurance": 0.361,
+      "investing": 0.839
+    },
+    "top_occupation": "退休（原為工廠女工）",
+    "top_occupation_share": 0.06,
+    "topic_share": {
+      "保險": 0.992,
+      "健康": 0.853,
+      "儲蓄": 0.928,
+      "投資": 0.999,
+      "股票": 0.542,
+      "負債": 0.977,
+      "資訊": 0.676
+    }
+  },
+  "pairs": {
+    "age5×education": 0.0256,
+    "age5×marital": 0.02289,
+    "age5×sex": 0.00593,
+    "sex×education": 0.01123
+  },
+  "passed": true,
+  "thresholds": {
+    "marginal_tvd_max": 0.02,
+    "pair_tvd_max": 0.05
+  },
+  "violations": []
+}

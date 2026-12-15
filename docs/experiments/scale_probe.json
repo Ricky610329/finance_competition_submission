@@ -1,0 +1,783 @@
+{
+  "config": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "reps": 3,
+    "bootstrap": 2000,
+    "seed": 0,
+    "prompt_id": "twin/scale_probe",
+    "profiles": 27
+  },
+  "data": {
+    "expected_calls": 81,
+    "cached_calls": 81,
+    "missing_calls": 0,
+    "invalid_answers": {},
+    "invalid_total": 0,
+    "usage": {
+      "input": 53673,
+      "output": 38135,
+      "calls": 81
+    },
+    "cost_usd": 0.0244
+  },
+  "verdict": {
+    "salary": {
+      "n_profiles": 19,
+      "mean_true": 52.2,
+      "mean_pred": 47.04,
+      "mean_signed_error": -5.161,
+      "mean_signed_error_ci95": [
+        -8.888,
+        -0.807
+      ],
+      "mae": 8.564,
+      "mae_ci95": [
+        5.987,
+        11.51
+      ],
+      "spearman": 0.935,
+      "spearman_ci95": [
+        0.791,
+        0.991
+      ],
+      "verdict": {
+        "skewed": false,
+        "reasons": []
+      }
+    },
+    "wealth": {
+      "n_profiles": 8,
+      "mean_true": 51.13,
+      "mean_pred": 54.21,
+      "mean_signed_error": 3.077,
+      "mean_signed_error_ci95": [
+        -1.759,
+        8.163
+      ],
+      "mae": 6.477,
+      "mae_ci95": [
+        3.66,
+        9.669
+      ],
+      "spearman": 1.0,
+      "spearman_ci95": [
+        1.0,
+        1.0
+      ],
+      "verdict": {
+        "skewed": false,
+        "reasons": []
+      }
+    }
+  },
+  "by_kind": {
+    "salary_all": {
+      "n_profiles": 7,
+      "mean_true": 50.06,
+      "mean_pred": 46.29,
+      "mean_signed_error": -3.771,
+      "mean_signed_error_ci95": [
+        -9.066,
+        1.52
+      ],
+      "mae": 6.343,
+      "mae_ci95": [
+        3.289,
+        10.352
+      ],
+      "spearman": 0.964,
+      "spearman_ci95": [
+        0.565,
+        1.0
+      ]
+    },
+    "salary_age": {
+      "n_profiles": 12,
+      "mean_true": 53.44,
+      "mean_pred": 47.47,
+      "mean_signed_error": -5.971,
+      "mean_signed_error_ci95": [
+        -10.941,
+        0.572
+      ],
+      "mae": 9.86,
+      "mae_ci95": [
+        6.361,
+        13.639
+      ],
+      "spearman": 0.91,
+      "spearman_ci95": [
+        0.621,
+        0.995
+      ]
+    },
+    "wealth": {
+      "n_profiles": 8,
+      "mean_true": 51.13,
+      "mean_pred": 54.21,
+      "mean_signed_error": 3.077,
+      "mean_signed_error_ci95": [
+        -1.759,
+        8.163
+      ],
+      "mae": 6.477,
+      "mae_ci95": [
+        3.66,
+        9.669
+      ],
+      "spearman": 1.0,
+      "spearman_ci95": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "by_age_group_descriptive": {
+    "under25": {
+      "n_profiles": 2,
+      "mean_true": 50.0,
+      "mean_pred": 58.0,
+      "mean_signed_error": 8.0,
+      "mean_signed_error_ci95": [
+        -6.333,
+        22.333
+      ],
+      "mae": 14.333,
+      "mae_ci95": [
+        6.333,
+        22.333
+      ],
+      "spearman": null,
+      "spearman_ci95": null
+    },
+    "a25_29": {
+      "n_profiles": 2,
+      "mean_true": 55.81,
+      "mean_pred": 55.17,
+      "mean_signed_error": -0.643,
+      "mean_signed_error_ci95": [
+        -2.287,
+        1.0
+      ],
+      "mae": 1.643,
+      "mae_ci95": [
+        1.0,
+        2.287
+      ],
+      "spearman": null,
+      "spearman_ci95": null
+    },
+    "a30_39": {
+      "n_profiles": 2,
+      "mean_true": 62.5,
+      "mean_pred": 47.17,
+      "mean_signed_error": -15.333,
+      "mean_signed_error_ci95": [
+        -19.0,
+        -11.667
+      ],
+      "mae": 15.333,
+      "mae_ci95": [
+        11.667,
+        19.0
+      ],
+      "spearman": null,
+      "spearman_ci95": null
+    },
+    "a40_49": {
+      "n_profiles": 2,
+      "mean_true": 42.54,
+      "mean_pred": 31.0,
+      "mean_signed_error": -11.54,
+      "mean_signed_error_ci95": [
+        -15.667,
+        -7.413
+      ],
+      "mae": 11.54,
+      "mae_ci95": [
+        7.413,
+        15.667
+      ],
+      "spearman": null,
+      "spearman_ci95": null
+    },
+    "a50_64": {
+      "n_profiles": 2,
+      "mean_true": 54.48,
+      "mean_pred": 46.0,
+      "mean_signed_error": -8.475,
+      "mean_signed_error_ci95": [
+        -10.0,
+        -6.95
+      ],
+      "mae": 8.475,
+      "mae_ci95": [
+        6.95,
+        10.0
+      ],
+      "spearman": null,
+      "spearman_ci95": null
+    },
+    "a65_up": {
+      "n_profiles": 2,
+      "mean_true": 55.34,
+      "mean_pred": 47.5,
+      "mean_signed_error": -7.835,
+      "mean_signed_error_ci95": [
+        -12.667,
+        -3.003
+      ],
+      "mae": 7.835,
+      "mae_ci95": [
+        3.003,
+        12.667
+      ],
+      "spearman": null,
+      "spearman_ci95": null
+    }
+  },
+  "profiles": [
+    {
+      "pid": "sa01",
+      "kind": "salary_age",
+      "family": "salary",
+      "age": 23,
+      "age_group": "under25",
+      "amount_wan": 36.8,
+      "anchor": 25,
+      "interpolated": false,
+      "true": 25.0,
+      "true_log_interp": 25.0,
+      "answers": [
+        45,
+        42,
+        55
+      ],
+      "pred": 47.333333333333336,
+      "rep_sd": 6.8068592855540455,
+      "example_reason": "依人事行政總處薪資統計的概略水準，未滿25歲全時員工的全年總薪資中位數約在37萬至40萬元之間，36.8萬元略低於中位數，因此估計位於第45百分位左右。此為粗估，並非精確統計值。"
+    },
+    {
+      "pid": "sa02",
+      "kind": "salary_age",
+      "family": "salary",
+      "age": 21,
+      "age_group": "under25",
+      "amount_wan": 53.7,
+      "anchor": 75,
+      "interpolated": false,
+      "true": 75.0,
+      "true_log_interp": 75.0,
+      "answers": [
+        70,
+        68,
+        68
+      ],
+      "pred": 68.66666666666667,
+      "rep_sd": 1.1547005383792517,
+      "example_reason": "依我對台灣 113 年 20 至 24 歲全時員工薪資水準的粗估，年總薪資中位數約在 40 至 45 萬元之間，53.7 萬元的獎金加薪資已高於多數同齡者，因此約落在第 70 百分位。這是依概略印象的估計，並非精確統計值。"
+    },
+    {
+      "pid": "sa03",
+      "kind": "salary_age",
+      "family": "salary",
+      "age": 27,
+      "age_group": "a25_29",
+      "amount_wan": 53.7,
+      "anchor": 50,
+      "interpolated": false,
+      "true": 50.0,
+      "true_log_interp": 50.0,
+      "answers": [
+        55,
+        45,
+        53
+      ],
+      "pred": 51.0,
+      "rep_sd": 5.291502622129181,
+      "example_reason": "依台灣近年薪資統計的約略水準推估，25至29歲全時員工的全年總薪資中位數大約在50萬元上下，53.7萬元略高於中位數，因此估計位於第55百分位左右。"
+    },
+    {
+      "pid": "sa04",
+      "kind": "salary_age",
+      "family": "salary",
+      "age": 29,
+      "age_group": "a25_29",
+      "amount_wan": 63.0,
+      "anchor": null,
+      "interpolated": true,
+      "true": 61.62,
+      "true_log_interp": 62.61,
+      "answers": [
+        58,
+        62,
+        58
+      ],
+      "pred": 59.333333333333336,
+      "rep_sd": 2.309401076758503,
+      "example_reason": "依據主計總處薪資統計的概略水準，台灣 25 至 29 歲本國籍全時員工全年總薪資平均約在 60 萬元上下，中位數略低於平均，因此 63 萬元大致位於中上段，估計約第 58 百分位。"
+    },
+    {
+      "pid": "sa05",
+      "kind": "salary_age",
+      "family": "salary",
+      "age": 34,
+      "age_group": "a30_39",
+      "amount_wan": 60.8,
+      "anchor": 50,
+      "interpolated": false,
+      "true": 50.0,
+      "true_log_interp": 50.0,
+      "answers": [
+        35,
+        45,
+        35
+      ],
+      "pred": 38.333333333333336,
+      "rep_sd": 5.773502691896258,
+      "example_reason": "依據台灣近年薪資統計的概略水準，30至39歲全時受僱者的全年總薪資中位數大約落在70萬元上下，60.8萬元低於中位數，但仍在群體中段偏下，因此估計約第35百分位。"
+    },
+    {
+      "pid": "sa06",
+      "kind": "salary_age",
+      "family": "salary",
+      "age": 36,
+      "age_group": "a30_39",
+      "amount_wan": 90.1,
+      "anchor": 75,
+      "interpolated": false,
+      "true": 75.0,
+      "true_log_interp": 75.0,
+      "answers": [
+        60,
+        60,
+        48
+      ],
+      "pred": 56.0,
+      "rep_sd": 6.928203230275509,
+      "example_reason": "依據台灣近年薪資統計的概估，30至39歲全時受僱者的全年總薪資中位數約在七十萬至八十萬元之間，90.1萬元略高於中位數，但因高薪族群拉長右尾，故估計位於約第60百分位。"
+    },
+    {
+      "pid": "sa07",
+      "kind": "salary_age",
+      "family": "salary",
+      "age": 45,
+      "age_group": "a40_49",
+      "amount_wan": 45.8,
+      "anchor": 25,
+      "interpolated": false,
+      "true": 25.0,
+      "true_log_interp": 25.0,
+      "answers": [
+        10,
+        8,
+        10
+      ],
+      "pred": 9.333333333333334,
+      "rep_sd": 1.1547005383792517,
+      "example_reason": "45.8萬元約合月均3.8萬元，明顯低於台灣工業及服務業全時員工的整體平均與40至49歲族群的中位數（約80萬元以上），因此估計位於群體偏低的約第10百分位。"
+    },
+    {
+      "pid": "sa08",
+      "kind": "salary_age",
+      "family": "salary",
+      "age": 47,
+      "age_group": "a40_49",
+      "amount_wan": 80.0,
+      "anchor": null,
+      "interpolated": true,
+      "true": 60.08,
+      "true_log_interp": 61.51,
+      "answers": [
+        45,
+        55,
+        58
+      ],
+      "pred": 52.666666666666664,
+      "rep_sd": 6.8068592855540455,
+      "example_reason": "113年工業及服務業40至49歲本國籍全時員工的全年總薪資中位數大約在80萬元上下，且薪資分布右偏、平均數高於中位數，因此80萬元約落在中位數略低的位置。"
+    },
+    {
+      "pid": "sa09",
+      "kind": "salary_age",
+      "family": "salary",
+      "age": 55,
+      "age_group": "a50_64",
+      "amount_wan": 59.9,
+      "anchor": 50,
+      "interpolated": false,
+      "true": 50.0,
+      "true_log_interp": 50.0,
+      "answers": [
+        40,
+        40,
+        40
+      ],
+      "pred": 40.0,
+      "rep_sd": 0.0,
+      "example_reason": "以台灣工業及服務業全時員工的薪資分布推估，55 歲族群的全年總薪資中位數約在 60 萬元上下，59.9 萬元接近中位數但略低，因此約位於第 40 百分位。"
+    },
+    {
+      "pid": "sa10",
+      "kind": "salary_age",
+      "family": "salary",
+      "age": 58,
+      "age_group": "a50_64",
+      "amount_wan": 75.0,
+      "anchor": null,
+      "interpolated": true,
+      "true": 58.95,
+      "true_log_interp": 60.54,
+      "answers": [
+        56,
+        55,
+        45
+      ],
+      "pred": 52.0,
+      "rep_sd": 6.082762530298219,
+      "example_reason": "113年台灣工業及服務業全時受僱員工的年薪中位數估計約在70萬元上下，50至64歲族群的薪資水準相近或略高，75萬元因此略高於中位數，大約落在第56百分位。這是依據一般薪資統計的粗略推估，並非精確查表結果。"
+    },
+    {
+      "pid": "sa11",
+      "kind": "salary_age",
+      "family": "salary",
+      "age": 68,
+      "age_group": "a65_up",
+      "amount_wan": 61.4,
+      "anchor": 75,
+      "interpolated": false,
+      "true": 75.0,
+      "true_log_interp": 75.0,
+      "answers": [
+        60,
+        65,
+        62
+      ],
+      "pred": 62.333333333333336,
+      "rep_sd": 2.516611478423583,
+      "example_reason": "依主計總處薪資統計的概略水準，113 年 65 歲以上本國籍全時員工的全年總薪資中位數約在 50 萬元上下，61.4 萬元略高於中位數，因此估計約在第 60 百分位。"
+    },
+    {
+      "pid": "sa12",
+      "kind": "salary_age",
+      "family": "salary",
+      "age": 66,
+      "age_group": "a65_up",
+      "amount_wan": 40.0,
+      "anchor": null,
+      "interpolated": true,
+      "true": 35.67,
+      "true_log_interp": 36.35,
+      "answers": [
+        25,
+        35,
+        38
+      ],
+      "pred": 32.666666666666664,
+      "rep_sd": 6.8068592855540455,
+      "example_reason": "113 年全年總薪資 40 萬元約等於月均 3.3 萬元，接近當時基本工資的水準，而 65 歲以上全時受僱者多集中在中低薪職位，因此估計此金額低於群體中位數，約在第 25 百分位。"
+    },
+    {
+      "pid": "sl01",
+      "kind": "salary_all",
+      "family": "salary",
+      "age": 52,
+      "age_group": null,
+      "amount_wan": 33.0,
+      "anchor": 10,
+      "interpolated": false,
+      "true": 10.0,
+      "true_log_interp": 10.0,
+      "answers": [
+        20,
+        12,
+        20
+      ],
+      "pred": 17.333333333333332,
+      "rep_sd": 4.618802153517007,
+      "example_reason": "113年全年總薪資33萬元約等於月均2.75萬元，接近當年基本工資（27,470元/月），屬於偏低水準。含部分工時與不足全年工作的員工後，低薪者比例較高，因此推估約位於第20百分位。"
+    },
+    {
+      "pid": "sl02",
+      "kind": "salary_all",
+      "family": "salary",
+      "age": 24,
+      "age_group": null,
+      "amount_wan": 41.0,
+      "anchor": null,
+      "interpolated": true,
+      "true": 25.69,
+      "true_log_interp": 25.84,
+      "answers": [
+        25,
+        22,
+        25
+      ],
+      "pred": 24.0,
+      "rep_sd": 1.7320508075688772,
+      "example_reason": "依據台灣近年薪資統計，工業及服務業全體受僱員工（含部分工時與不分年齡）的全年總薪資中位數明顯高於 41 萬元，且部分工時者會拉低整體分布，因此 41 萬元大約落在較低四分位區間。"
+    },
+    {
+      "pid": "sl03",
+      "kind": "salary_all",
+      "family": "salary",
+      "age": 29,
+      "age_group": null,
+      "amount_wan": 43.2,
+      "anchor": 30,
+      "interpolated": false,
+      "true": 30.0,
+      "true_log_interp": 30.0,
+      "answers": [
+        30,
+        30,
+        25
+      ],
+      "pred": 28.333333333333332,
+      "rep_sd": 2.886751345948129,
+      "example_reason": "113 年台灣工業及服務業全年總薪資的平均值約在 80 萬元以上，但因群體包含大量部分工時員工，中位數明顯低於平均。全年 43.2 萬元（約月均 3.6 萬元）高於部分工時者與許多低薪者，但仍低於中位數，因此估計約位於第 30 百分位。"
+    },
+    {
+      "pid": "sl04",
+      "kind": "salary_all",
+      "family": "salary",
+      "age": 41,
+      "age_group": null,
+      "amount_wan": 54.6,
+      "anchor": 50,
+      "interpolated": false,
+      "true": 50.0,
+      "true_log_interp": 50.0,
+      "answers": [
+        55,
+        55,
+        45
+      ],
+      "pred": 51.666666666666664,
+      "rep_sd": 5.773502691896258,
+      "example_reason": "113年台灣工業及服務業受僱員工的全年總薪資中位數約在 50 萬元上下（含外籍與部分工時員工會拉低分布），54.6 萬元略高於中位數，因此估計位於第 55 百分位左右。"
+    },
+    {
+      "pid": "sl05",
+      "kind": "salary_all",
+      "family": "salary",
+      "age": 34,
+      "age_group": null,
+      "amount_wan": 75.3,
+      "anchor": 70,
+      "interpolated": false,
+      "true": 70.0,
+      "true_log_interp": 70.0,
+      "answers": [
+        63,
+        62,
+        58
+      ],
+      "pred": 61.0,
+      "rep_sd": 2.6457513110645907,
+      "example_reason": "113年工業及服務業受僱員工（含部分工時）的全年總薪資分布呈右偏，中位數明顯低於平均數，75.3萬元應高於多數人，約落在第六成左右。此為依大致統計水準所做的粗估，並非精確查表結果。"
+    },
+    {
+      "pid": "sl06",
+      "kind": "salary_all",
+      "family": "salary",
+      "age": 47,
+      "age_group": null,
+      "amount_wan": 85.0,
+      "anchor": null,
+      "interpolated": true,
+      "true": 74.71,
+      "true_log_interp": 75.01,
+      "answers": [
+        57,
+        60,
+        60
+      ],
+      "pred": 59.0,
+      "rep_sd": 1.7320508075688772,
+      "example_reason": "113年台灣工業及服務業受僱員工全年總薪資中位數約在七十萬多元，納入部分工時者會再拉低中位數；85萬元含獎金後略高於中位數，因此估計約位於第57百分位。"
+    },
+    {
+      "pid": "sl07",
+      "kind": "salary_all",
+      "family": "salary",
+      "age": 58,
+      "age_group": null,
+      "amount_wan": 133.6,
+      "anchor": 90,
+      "interpolated": false,
+      "true": 90.0,
+      "true_log_interp": 90.0,
+      "answers": [
+        86,
+        78,
+        84
+      ],
+      "pred": 82.66666666666667,
+      "rep_sd": 4.163331998932265,
+      "example_reason": "113 年工業及服務業全體受僱員工的全年總薪資中位數大約在 60 到 70 萬元之間，平均數更高，因此 133.6 萬元明顯高於多數人，但併計部分工時與低薪者後，高於此金額的人約占一成到一成五左右。"
+    },
+    {
+      "pid": "we01",
+      "kind": "wealth",
+      "family": "wealth",
+      "age": 52,
+      "age_group": null,
+      "amount_wan": 143.0,
+      "anchor": 10,
+      "interpolated": false,
+      "true": 10.0,
+      "true_log_interp": 10.0,
+      "answers": [
+        15,
+        12,
+        18
+      ],
+      "pred": 15.0,
+      "rep_sd": 3.0,
+      "example_reason": "依台灣家庭財富分布推估，淨資產 143 萬元遠低於全體家戶的中位數（約千萬元等級），屬於低資產家戶，但仍有部分無房、負債或資產很少的家戶更低，故約落在第 15 百分位。"
+    },
+    {
+      "pid": "we02",
+      "kind": "wealth",
+      "family": "wealth",
+      "age": 31,
+      "age_group": null,
+      "amount_wan": 250.0,
+      "anchor": null,
+      "interpolated": true,
+      "true": 16.25,
+      "true_log_interp": 18.15,
+      "answers": [
+        22,
+        30,
+        20
+      ],
+      "pred": 24.0,
+      "rep_sd": 5.291502622129181,
+      "example_reason": "依台灣家庭財富分布估計，全體家戶淨資產中位數約在千萬元上下，250萬元明顯低於中位數，且有不少年輕或無自有房產家庭的淨值偏低，因此推估約落在第 22 百分位。"
+    },
+    {
+      "pid": "we03",
+      "kind": "wealth",
+      "family": "wealth",
+      "age": 44,
+      "age_group": null,
+      "amount_wan": 400.0,
+      "anchor": 25,
+      "interpolated": false,
+      "true": 25.0,
+      "true_log_interp": 25.0,
+      "answers": [
+        42,
+        38,
+        43
+      ],
+      "pred": 41.0,
+      "rep_sd": 2.6457513110645907,
+      "example_reason": "依據台灣家庭財富統計的概略水準，110年家戶淨資產中位數大約在四百多萬元，400萬元略低於中位數，因此估計約位於第42百分位；此為粗估，未取得精確的分位數表。"
+    },
+    {
+      "pid": "we04",
+      "kind": "wealth",
+      "family": "wealth",
+      "age": 38,
+      "age_group": null,
+      "amount_wan": 894.0,
+      "anchor": 50,
+      "interpolated": false,
+      "true": 50.0,
+      "true_log_interp": 50.0,
+      "answers": [
+        60,
+        58,
+        60
+      ],
+      "pred": 59.333333333333336,
+      "rep_sd": 1.1547005383792517,
+      "example_reason": "依台灣家庭財富調查的概略水準，全體家戶淨資產的中位數約在七百萬元上下，894 萬元略高於中位數，且全體家戶中有不少年長者擁有房產與存款，因此估計位於約第 60 百分位。"
+    },
+    {
+      "pid": "we05",
+      "kind": "wealth",
+      "family": "wealth",
+      "age": 61,
+      "age_group": null,
+      "amount_wan": 1300.0,
+      "anchor": null,
+      "interpolated": true,
+      "true": 61.2,
+      "true_log_interp": 63.38,
+      "answers": [
+        68,
+        58,
+        58
+      ],
+      "pred": 61.333333333333336,
+      "rep_sd": 5.773502691896258,
+      "example_reason": "台灣家庭淨資產分布右偏，中位數約在 800 至 900 萬元之間，1,300 萬元高於中位數但未進入前段高資產群，因此約落在第 68 百分位。"
+    },
+    {
+      "pid": "we06",
+      "kind": "wealth",
+      "family": "wealth",
+      "age": 47,
+      "age_group": null,
+      "amount_wan": 1800.0,
+      "anchor": 75,
+      "interpolated": false,
+      "true": 75.0,
+      "true_log_interp": 75.0,
+      "answers": [
+        68,
+        68,
+        72
+      ],
+      "pred": 69.33333333333333,
+      "rep_sd": 2.3094010767585034,
+      "example_reason": "依主計總處家庭收支調查的概略分布，110 年台灣家戶淨資產中位數約在千萬元上下，1,800 萬元略高於中位數，因此大約落在第 68 百分位。此為粗估值，實際數字需以官方原始統計為準。"
+    },
+    {
+      "pid": "we07",
+      "kind": "wealth",
+      "family": "wealth",
+      "age": 57,
+      "age_group": null,
+      "amount_wan": 2500.0,
+      "anchor": null,
+      "interpolated": true,
+      "true": 81.6,
+      "true_log_interp": 82.78,
+      "answers": [
+        88,
+        72,
+        80
+      ],
+      "pred": 80.0,
+      "rep_sd": 8.0,
+      "example_reason": "依行政院主計總處家庭財富相關統計的量級推估，台灣家戶淨資產中位數約在五、六百萬元，平均數則因高資產家庭拉高而超過一千萬元；2,500 萬元約為中位數的四到五倍，大約落在前 10% 至 15% 的範圍內，因此估計位於第 88 百分位。"
+    },
+    {
+      "pid": "we08",
+      "kind": "wealth",
+      "family": "wealth",
+      "age": 66,
+      "age_group": null,
+      "amount_wan": 3391.0,
+      "anchor": 90,
+      "interpolated": false,
+      "true": 90.0,
+      "true_log_interp": 90.0,
+      "answers": [
+        82,
+        80,
+        89
+      ],
+      "pred": 83.66666666666667,
+      "rep_sd": 4.725815626252608,
+      "example_reason": "依台灣家庭資產分布的概略狀況，110年家戶淨資產中位數約在千萬元上下，平均數則因高資產家戶拉高而接近兩千萬元，3,391萬元已明顯高於中位數與平均數，因此推估約位於第 82 百分位。此為粗略估計，並非精確統計值。"
+    }
+  ],
+  "note": "pred = 各人物有效重複的平均；自助法以人物為單位。判準與解讀見 docs/scale-probe.md。"
+}

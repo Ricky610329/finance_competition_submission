@@ -1,0 +1,11 @@
+{
+ "relevant": [],
+ "rationale": "這題問的是政黨支持傾向，屬於政治立場與價值認同，通常不直接取決於收入、房貸、債務、車輛、子女、照顧責任、投資或保險等個人財務與生活狀況。雖然經濟處境可能間接影響部分人的政治態度，但依照判斷原則，這類間接推論不足以列為直接且實質的影響，因此不選任何事實。",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "prompt_versions": {
+  "shared/simulator_background.system": 2,
+  "memory/life_relevance.system": 1,
+  "memory/life_relevance.user": 1
+ }
+}

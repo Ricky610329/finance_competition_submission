@@ -1,0 +1,64 @@
+---
+version: 1
+description: 資訊梯子第三輪（user 第 3 版）：v2 的區塊，加 position_history（對目前持有的每一檔，這位客戶過去買它、賣它的週數與距上次買、賣幾週；只有第 4、5 階）。傳 None 就整段不出現
+variables: [market, candidates, bins, tags, positions, habits, orders, model_block, priors, own_stats, position_history]
+---
+# Market
+
+{{ market }}
+
+{% if priors %}
+# Reference proportions for all customers of the bank
+
+{{ priors }}
+
+{% endif %}
+# Candidate assets that you may name in Q2
+
+{{ candidates }}
+
+{% if tags %}
+# Labels the bank keeps for this customer
+
+{{ tags }}
+
+{% endif %}
+# Positions at the end of week 0
+
+{{ positions }}
+
+{% if position_history %}
+# This customer's past orders in each position held
+
+{{ position_history }}
+
+{% endif %}
+{% if habits %}
+# Trading habits (statistics computed from the customer's order record)
+
+{{ habits }}
+
+{% endif %}
+{% if own_stats %}
+# Counts from this customer's own order record
+
+{{ own_stats }}
+
+{% endif %}
+{% if orders %}
+# Orders in recent weeks
+
+{{ orders }}
+
+{% endif %}
+{% if model_block %}
+# A statistical model's estimate
+
+{{ model_block }}
+
+{% endif %}
+# Questions about week +1
+
+{{ bins }}
+
+Give p_trade for Q0 and the probabilities for Q1 to Q5.

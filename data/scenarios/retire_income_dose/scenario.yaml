@@ -1,0 +1,48 @@
+# 情境：劑量反應研究（docs/dose-response.md，事先登錄）。題目與 retire_income_product 相同，只改兩件事：
+#   1. 年金每月給付拉成 7 個水準（1,500 到 12,000 元，對數等距、每級約 ×1.41），ETF 配息率固定 5%；
+#   2. 加第二因子 assignment：plain＝沒有說明；random＝題目最前面加一句「年金每月領的金額是研究人員隨機指派的」（prompts/survey/scenario/random_assignment_note.user.j2）。
+# 另開新 id，retire_income_product 的條件與結果不動、可重現。plain 組在 3,000 與 6,000 元的題目文字和舊情境的 e0005 條件逐字相同（tests/test_dose_response.py 檢查）。
+# 沒有台灣真實目標值：結果只描述模型對數字條件的敏感度，不是準確度。
+id: retire_income_dose
+prefix: sc_dose
+twin_form: false  # 研究用情境，不放進自我分身作答表（tests/test_twin_form.py 依這個欄位篩選）
+title: 退休每月固定收入商品的三選一（劑量反應）
+domain: savings
+survey:
+  mode: web
+  population: 25 到 70 歲台灣民眾
+  age_min: 25
+  age_max: 70
+  period: 2026-11
+prompts:
+  random_note:  # 有版本號的 prompt；版本、變數與 hash 寫進每個條件的 spec.yaml
+    id: survey/scenario/random_assignment_note
+    variables: {item: 年金保險每月領的金額}  # 只有這個數字是被操弄的；定存利率 1.7% 是真實牌告、ETF 配息率固定
+factors:
+  # 水準的理由見 docs/dose-response.md 的 2.2：1,500 約等於定存月息（1,417，年金被定存壓過）、4,200＝ETF 5% 的預期月配息、12,000 是上限（不到 7 年領回本金）
+  annuity_monthly: [1500, 2100, 3000, 4200, 6000, 8500, 12000]  # 年金保險每月領的金額（元）
+  etf_yield: [5]  # 月配息 ETF 的預估年配息率（%），固定；5% 讓年金給付在第 4 級（4,200 元）剛好追平 ETF 的預期月配息
+  assignment: [plain, random]  # plain＝沒有說明；random＝加一句隨機指派說明
+questions:
+  - key: existing
+    text: 請問您目前有沒有投資 ETF（包含定期定額買進）？
+    options: [有, 沒有, 不確定]
+  - key: choice
+    text: >-
+      {% if assignment == "random" %}{{ prompts.random_note }}{% endif %}假設您有一筆 100 萬元的閒置資金，打算用來讓自己退休後每個月多一筆固定收入。您考慮下面三種做法。
+      （1）「定期存款」：存一年期定存，年利率 1.7%（固定），本金不會虧損，每月可領利息約 1,400 元。
+      （2）「月配息 ETF」：買進追蹤高股息股票的 ETF，預估年配息率約 {{ etf_yield }}%，平均每月約配息 {{ "{:,}".format((1000000 * etf_yield / 100 / 12) | round(-2) | int) }} 元；配息金額每月不同、沒有保證，ETF 價格也會漲跌，本金可能虧損。
+      （3）「年金保險」：一次繳 100 萬元，從 65 歲起每月領 {{ "{:,}".format(annuity_monthly) }} 元，領到過世為止（已滿 65 歲者從現在開始領）；中途解約可能拿回比 100 萬元少的錢。
+      請問您會選哪一種？
+    options: [定期存款, 月配息 ETF, 年金保險, 三種都不選]
+analysis:
+  question: choice
+  accept: [年金保險]  # 結果變數＝選年金保險的機率
+  curve: annuity_monthly
+  contrast: assignment  # 第二個水準（random）− 第一個水準（plain）
+  labels: {plain: 沒有說明, random: 說明隨機指派}
+  holding_question: existing
+  holding_option: 有
+  curve_label: 年金保險每月給付金額（元）
+  holding_label: 目前有投資 ETF
+  show_options: [定期存款, 月配息 ETF, 年金保險, 三種都不選]

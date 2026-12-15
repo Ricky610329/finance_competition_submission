@@ -1,0 +1,46 @@
+---
+version: 1
+description: 資訊梯子：user 訊息的區塊。tags、habits、orders、model_block 傳 None 就整段不出現（梯子的階由程式決定哪些區塊有內容）；market、candidates、positions、bins 每一階都有
+variables: [market, candidates, bins, tags, positions, habits, orders, model_block]
+---
+# Market
+
+{{ market }}
+
+# Candidate assets that you may name in Q2
+
+{{ candidates }}
+
+{% if tags %}
+# Labels the bank keeps for this customer
+
+{{ tags }}
+
+{% endif %}
+# Positions at the end of week 0
+
+{{ positions }}
+
+{% if habits %}
+# Trading habits (statistics computed from the customer's order record)
+
+{{ habits }}
+
+{% endif %}
+{% if orders %}
+# Orders in recent weeks
+
+{{ orders }}
+
+{% endif %}
+{% if model_block %}
+# A statistical model's estimate
+
+{{ model_block }}
+
+{% endif %}
+# Questions about week +1
+
+{{ bins }}
+
+Give p_trade for Q0 and the probabilities for Q1 to Q5.

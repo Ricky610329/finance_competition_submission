@@ -1,0 +1,88 @@
+{
+ "base": {
+  "holdings_layer": "",
+  "life_layer": ""
+ },
+ "variant": {
+  "holdings_layer": "holdings-v1"
+ },
+ "n": 300,
+ "summary": {
+  "dev": {
+   "n": 2,
+   "base": 0.15655,
+   "variant": 0.08159999999999999,
+   "better": 1,
+   "worse": 0
+  },
+  "heldout": {
+   "n": 3,
+   "base": 0.2162666666666667,
+   "variant": 0.1782,
+   "better": 2,
+   "worse": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "mohw_elderly_insurance_2022",
+   "role": "dev",
+   "domain": "insurance",
+   "base": 0.1963,
+   "variant": 0.0486,
+   "delta": -0.1477798561151078,
+   "lo": -0.21977086330935255,
+   "hi": -0.06243093525179858,
+   "base_run": "mohw_elderly_insurance_2022_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-medium",
+   "variant_run": "mohw_elderly_insurance_2022_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_H-holdings-v1_e-medium"
+  },
+  {
+   "id": "mohw_elderly_savings_2022",
+   "role": "heldout",
+   "domain": "savings",
+   "base": 0.1947,
+   "variant": 0.1394,
+   "delta": -0.055323741007194116,
+   "lo": -0.09142985611510797,
+   "hi": -0.02203417266187058,
+   "base_run": "mohw_elderly_savings_2022_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "variant_run": "mohw_elderly_savings_2022_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_H-holdings-v1_e-high"
+  },
+  {
+   "id": "tfls_savings_2024",
+   "role": "heldout",
+   "domain": "savings",
+   "base": 0.2023,
+   "variant": 0.1606,
+   "delta": -0.04165000000000002,
+   "lo": -0.052712916666666734,
+   "hi": -0.030684356995884652,
+   "base_run": "tfls_savings_2024_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "variant_run": "tfls_savings_2024_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_H-holdings-v1_e-high"
+  },
+  {
+   "id": "tfls_insurance_2024",
+   "role": "heldout",
+   "domain": "insurance",
+   "base": 0.2518,
+   "variant": 0.2346,
+   "delta": -0.01727622473449808,
+   "lo": -0.051311224734498104,
+   "hi": 0.014393775265501842,
+   "base_run": "tfls_insurance_2024_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-medium",
+   "variant_run": "tfls_insurance_2024_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_H-holdings-v1_e-medium"
+  },
+  {
+   "id": "cci_2026_10",
+   "role": "dev",
+   "domain": "economy",
+   "base": 0.1168,
+   "variant": 0.1146,
+   "delta": -0.0022744547119547265,
+   "lo": -0.005177058878621309,
+   "hi": 0.0003628716206841565,
+   "base_run": "cci_2026_10_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_M-bank-v2-6m-r1.5_e-high",
+   "variant_run": "cci_2026_10_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_H-holdings-v1_M-bank-v2-6m-r1.5_e-high"
+  }
+ ]
+}

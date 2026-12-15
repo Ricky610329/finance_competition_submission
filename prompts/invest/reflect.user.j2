@@ -1,0 +1,26 @@
+---
+version: 1
+description: 多日投資的反思：這位代理人的人格與投資設定、目前的帳戶、這段期間的交易紀錄與結果、舊的心得（沒有時傳 None）
+variables: [profile, label, account, events, lessons]
+---
+{{ profile }}
+
+# 現在是{{ label }}收盤後
+
+{{ account }}
+
+# 這段期間的交易
+{% if events %}
+{{ events }}
+{% else %}
+這段期間沒有買賣。
+{% endif %}
+{% if lessons %}
+
+# 你之前整理的心得
+{% for l in lessons %}
+- {{ l.text }}
+{% endfor %}
+{% endif %}
+
+請整理更新後的投資心得。

@@ -1,0 +1,9 @@
+---
+version: 1
+description: 持有狀態層區塊：依人口格子的持有率抽樣得到的保險與財產狀況；和上面的描述不一致時以這裡為準
+variables: [holdings]
+---
+這個人目前的保險與財產狀況（如果和上面的描述不一致，以這裡為準）：
+- 商業保險（壽險、醫療險、意外險、癌症險、儲蓄險等，不含健保、勞保等社會保險）：{{ "有" if holdings.commercial_insurance else "沒有，只有健保、勞保等社會保險" }}
+- 實支實付醫療險：{{ "有" if holdings.reimbursement_medical else "沒有" }}
+- 本人或配偶的儲蓄或財產（存款、房子或土地、股票、基金等）：{{ "有" if holdings.savings_or_property else "都沒有" }}

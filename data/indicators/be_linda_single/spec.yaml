@@ -1,0 +1,47 @@
+id: be_linda_single
+title: 合取謬誤（Linda）：單一事件版（銀行行員）
+domain: behavioral_econ
+source:
+  organization: Twin-2K-500（Toubia, Gui, Peng, Merlau, Li & Chen, 2025；Columbia Business School）
+  url: https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500
+  document: 'arXiv:2505.17479 Twin-2K-500: A dataset for building digital twins of over 2,000 people based on their answers to over 500 questions'
+  license: cc-by-4.0（CC BY 4.0，引用須註明 Toubia et al. 2025, Twin-2K-500）
+  retrieved: '2026-11-07'
+survey:
+  mode: web
+  population: 美國成年人（Twin-2K-500 樣本）
+  age_min: 18
+  period: '2025'
+  fieldwork: Qualtrics 線上問卷，共 4 波（2025-01-29 至 2025-03-06）；本指標使用波 1-3 作答（wave1_3_response.csv）；受訪者被隨機分派至一個條件，每人只看到該實驗的其中一個版本。
+  n: 1029
+  weighted: false
+  population_filter: {}
+questions:
+- key: teacher
+  text: 琳達31歲，單身，直言不諱，非常聰明。她主修哲學。學生時代，她非常關心歧視與社會正義議題，也參加過反核示威。請評估下列敘述的可能性：琳達是國小老師，這件事的可能性：
+  wording: translated
+  options: &id001
+  - 極不可能
+  - 非常不可能
+  - 有些可能
+  - 頗為可能
+  - 非常可能
+  - 極為可能
+  dont_know: []
+  ordinal: true
+  primary: false
+- key: bookstore_yoga
+  text: 琳達31歲，單身，直言不諱，非常聰明。她主修哲學。學生時代，她非常關心歧視與社會正義議題，也參加過反核示威。請評估下列敘述的可能性：琳達在書店工作並且上瑜伽課，這件事的可能性：
+  wording: translated
+  options: *id001
+  dont_know: []
+  ordinal: true
+  primary: false
+- key: bank_teller
+  text: 琳達31歲，單身，直言不諱，非常聰明。她主修哲學。學生時代，她非常關心歧視與社會正義議題，也參加過反核示威。請評估下列敘述的可能性：琳達是銀行行員，這件事的可能性：
+  wording: translated
+  options: *id001
+  dont_know: []
+  ordinal: true
+groups: {}
+notes: 'Twin-2K-500 題目 QID159_1~3（Linda - no conjunction），同一人只看到單一事件版或合取版其中一版。原文（英文，逐字）：Linda is 31 years old, single, outspoken, and very bright. She majored in philosophy. As a student, she was deeply concerned with issues of discrimination and social justice, and also participated in anti-nuclear demonstrations. Please complete the statements below. 三個句子：『It is ___ that Linda is a teacher in an elementary school』、『It is ___ that Linda works in a bookstore and takes Yoga classes』、『It is ___ that Linda is a bank teller』。量表（原文）：Extremely improbable / Very improbable / Somewhat probable / Moderately probable / Very probable / Extremely probable（原量表沒有『somewhat improbable』，中文照原順序保留）。 效果題為第三句（key=bank_teller）；前兩句為填充題（primary: false）。『銀行行員』採台灣用語（bank teller）。合取謬誤：合取版的可能性評分不應高於單一事件版（P(A∧B)≤P(A)），實際上高於者即為謬誤（此處為組間比較）。'

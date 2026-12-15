@@ -1,0 +1,511 @@
+# 臺灣一般民眾 2026-06-15 至 2026-10-31 經歷的財經與社會事件（補充 life_events.yaml 截止日之後的資訊）。
+# 欄位與 life_events.yaml 相同，另有選填欄位 salience（1 次要、2 值得注意、3 全國重大新聞，為編者判斷）。
+# 驗證：uv run python scripts/validate_events.py data/events/recent_events_2026.yaml --max-date 2026-10-31
+
+- id: cbc_hold_9th_2026_06
+  date: 2026-06-18
+  category: financial
+  domain: banking
+  scope: national
+  regions: []
+  groups: []
+  salience: 2
+  title: 央行第2季理監事會維持利率不變（連9凍），2位理事主張升息
+  facts: >
+    中央銀行2026年6月18日理監事會維持政策利率不變，重貼現率2%、擔保放款融通利率2.375%、短期融通利率4.25%，為連續第九次維持不動。
+    決議並非全數同意，有2位理事主張升息；房市管制未放寬。
+  sources:
+    - https://www.cna.com.tw/news/afe/202606180356.aspx
+
+- id: taiex_drop_1683_2026_06_26
+  date: 2026-06-26
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  salience: 3
+  title: 加權指數單日重挫1,683.5點，外資賣超1,431.89億元
+  facts: >
+    2026年6月26日加權指數收44,571.76點，下跌1,683.5點（3.64%），該報導稱為史上第3大跌點。
+    外資當日賣超1,431.89億元，為單日第二大賣超，前一紀錄為6月24日的1,774億元。
+  sources:
+    - https://www.taiwannews.com.tw/zh/news/6390264
+
+- id: typhoon_bavi_2026_07
+  date: 2026-07-11
+  end: 2026-07-12
+  category: general
+  domain: disaster
+  scope: national
+  regions: []
+  groups: []
+  salience: 2
+  title: 巴威颱風來襲，20縣市7月11日停止上班上課
+  facts: >
+    巴威颱風2026年7月11日（週六）影響臺灣，除金門縣照常、臺東縣僅蘭嶼與綠島停班停課外，其餘20個縣市停止上班上課。
+    7月12日僅連江縣全縣停班停課，另有部分縣市的山區鄉鎮區局部停班停課。
+  sources:
+    - https://city.gvm.com.tw/article/131341
+
+- id: reduced_hours_2026_07_16
+  date: 2026-07-16
+  category: financial
+  domain: jobs
+  scope: national
+  regions: []
+  groups: []
+  salience: 1
+  title: 勞動部公布減班休息231家、2,768人，較上期減少
+  facts: >
+    勞動部2026年7月16日公布，實施減班休息的事業單位共231家、2,768人，較7月1日的245家、2,897人減少14家、129人。
+    製造業177家、2,494人，其中金屬製造業131家、1,991人。
+  sources:
+    - https://www.storm.mg/article/11149651
+
+- id: taiex_record_drop_2026_07_17
+  date: 2026-07-17
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  salience: 3
+  title: 加權指數單日暴跌2,953.71點，創史上最大收盤跌點
+  facts: >
+    2026年7月17日加權指數收42,671.27點，下跌2,953.71點（6.47%），為台股史上最大收盤跌點，成交金額1兆2,129.57億元。
+    報導指出，台積電財報後市場擔憂其資本支出大增壓縮毛利，前一個美股交易日費城半導體指數跌逾4%，SK海力士ADR跌逾13%。
+  sources:
+    - https://www.sinotrade.com.tw/richclub/hotstock/-6a59dfba38ecbde55aa314fe
+
+- id: taiex_drop_2030_2026_07_28
+  date: 2026-07-28
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  salience: 2
+  title: 加權指數再跌2,030.83點，史上第3大跌點
+  facts: >
+    2026年7月28日加權指數收41,603.36點，下跌2,030.83點（4.65%），為歷史第3大跌點，聯發科、台達電、聯電等多檔跌停。
+    報導引述基金經理人的看法，原因包括美國科技與半導體股下跌、聯準會會議前觀望，以及7月消費者信心指數中「未來6個月投資股票時機」分項下滑。
+  sources:
+    - https://news.tvbs.com.tw/money/3269441
+
+- id: gdp_q2_2026_07_31
+  date: 2026-07-31
+  category: financial
+  domain: other
+  scope: national
+  regions: []
+  groups: []
+  salience: 2
+  title: 主計總處公布第2季GDP年增12.92%，連3季雙位數成長
+  facts: >
+    主計總處2026年7月31日公布第2季經濟成長率概估為12.92%，報導稱為39年來同期最高，且為連續第三季雙位數成長。
+    第1季成長率為14.55%。
+  sources:
+    - https://www.ctee.com.tw/news/20260802700026-430102
+    - https://www.worldjournal.com/wj/story/121221/9666175
+
+- id: taiex_rebound_1250_2026_08_05
+  date: 2026-08-05
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  salience: 2
+  title: 加權指數單日大漲1,250.94點，收復4.4萬點
+  facts: >
+    2026年8月5日加權指數收44,611.6點，上漲1,250.94點（2.88%），成交金額1.14兆元，台積電收2,405元、上漲85元。
+    8月4日指數收43,360.66點。
+  sources:
+    - https://uanalyze.com.tw/articles/5202952819
+    - https://www.moneyweekly.com.tw/_Article?AID=241118
+
+- id: us_polysilicon_232_2026_08_06
+  date: 2026-08-06
+  category: financial
+  domain: policy
+  scope: national
+  regions: []
+  groups: []
+  salience: 1
+  title: 美國公告對多晶矽及衍生品課15%的232關稅，臺灣適用15%不疊加最惠國稅率
+  facts: >
+    美國總統川普於2026年8月6日（美東時間）簽署公告，自2026年12月4日起對多晶矽及其衍生產品課徵15%關稅；臺灣、日本、南韓與歐盟適用15%且不疊加最惠國稅率。
+    行政院臺美經貿工作小組初步評估影響有限，臺灣輸美多晶矽相關產品約3.2億美元。
+  sources:
+    - https://www.storm.mg/article/11154914
+
+- id: dgbas_forecast_2026_08_14
+  date: 2026-08-14
+  category: financial
+  domain: other
+  scope: national
+  regions: []
+  groups: []
+  salience: 2
+  title: 主計總處上修2026年經濟成長率預測至11.05%
+  facts: >
+    主計總處2026年8月14日將全年經濟成長率預測上修至11.05%，較5月底預測增加1.41個百分點，該報導稱為39年最高。
+    全年CPI年增率預測由1.93%上修至2.07%。
+  sources:
+    - https://finance.technews.tw/2026/08/14/full-year-economic-growth-forecast-raised-to-11-05/
+
+- id: cash_payout_10000_announced_2026_08_17
+  date: 2026-08-17
+  end: 2026-08-20
+  category: financial
+  domain: policy
+  scope: national
+  regions: []
+  groups: []
+  salience: 3
+  title: 總統宣布2027年普發現金每人1萬元，行政院通過116年度總預算案
+  facts: >
+    賴清德總統2026年8月17日宣布2027年度中央政府總預算將增列2,357億元，每人普發現金1萬元，訴求「AI紅利，全民共享」，並稱在歲入歲出平衡、實質零舉債下辦理。
+    行政院會8月20日通過總預算案，發放日期須視立法院審議進度而定。
+  sources:
+    - https://uanalyze.com.tw/articles/5085653531
+    - https://cna.com.tw/news/afe/202608200181.aspx
+
+- id: taiex_rally_820_2026_09_01
+  date: 2026-09-01
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  salience: 1
+  title: 加權指數上漲820點收46,948點，為8月5日以來最大漲點
+  facts: >
+    2026年9月1日加權指數收46,948點，上漲820點，台指期收47,209點。
+    報導指出三大法人轉為買超約566.3億元，成交量連3日超過1兆元，新臺幣升至31.633元兌1美元。
+  sources:
+    - https://money.udn.com/money/amp/story/5607/9728398
+
+- id: supplementary_budget_2026_09_03
+  date: 2026-09-03
+  category: financial
+  domain: policy
+  scope: national
+  regions: []
+  groups: []
+  salience: 2
+  title: 行政院通過歷來最高的6,076億元追加預算，含穩定民生4,213億元
+  facts: >
+    行政院2026年9月3日通過追加預算，歲出約6,076億元，報導稱為歷來最高；其中穩定民生4,213億元，含中油增資2,338億元，以及油氣補貼1,875億元（含台電能源價差補貼711億元）。
+    經濟部表示民生天然氣與桶裝瓦斯價格將凍漲到年底。
+  sources:
+    - https://ec.ltn.com.tw/article/paper/1769280
+
+- id: local_election_registration_2026_09_04
+  date: 2026-09-04
+  category: general
+  domain: politics
+  scope: national
+  regions: []
+  groups: []
+  salience: 1
+  title: 九合一選舉候選人登記截止，投票日為11月28日
+  facts: >
+    2026年地方公職人員選舉於11月28日投開票，候選人登記期間為8月31日至9月4日。
+    六都主要候選人為臺北市蔣萬安對沈伯洋、新北市蘇巧慧對李四川、桃園市張善政對黃世杰、臺中市何欣純對江啟臣、臺南市陳亭妃對謝龍介、高雄市賴瑞隆對柯志恩。
+  sources:
+    - https://cna.com.tw/news/aipl/202609045002.aspx
+
+- id: cpi_aug_2026_09_08
+  date: 2026-09-08
+  category: financial
+  domain: prices
+  scope: national
+  regions: []
+  groups: []
+  salience: 2
+  title: 8月CPI年增2.04%，連4個月高於2%
+  facts: >
+    主計總處2026年9月8日公布8月CPI年增2.04%，已連續四個月高於2%警戒線；核心CPI年增2.30%。
+    報導指出機票因燃油附加費上漲10.75%、蔬菜價格下跌21.64%，國內汽柴油價格當月維持不調整。
+  sources:
+    - https://uanalyze.com.tw/articles/4471354883
+
+- id: exports_aug_2026_09_09
+  date: 2026-09-09
+  category: financial
+  domain: other
+  scope: national
+  regions: []
+  groups: []
+  salience: 2
+  title: 8月出口824億美元創單月新高，連34個月正成長
+  facts: >
+    財政部2026年9月9日公布8月出口824.0億美元，年增41.0%，為歷年單月新高，連續第34個月正成長。
+    進口601.0億美元、年增44.3%；對美國出口236.7億美元、年增20.7%。
+  sources:
+    - https://uanalyze.com.tw/articles/5400254964
+
+- id: trump_chip_tariff_remarks_2026_09_09
+  date: 2026-09-09
+  category: financial
+  domain: policy
+  scope: national
+  regions: []
+  groups: []
+  salience: 1
+  title: 川普競選造勢稱臺灣晶片輸美可能課高額關稅
+  facts: >
+    美國總統川普2026年9月9日在達拉斯共和黨期中選舉造勢活動中批評晶片生產移往臺灣，稱臺灣晶片若要銷美可能面臨「100%、200%、50%，隨便多少」的關稅。
+    該報導指出這是造勢談話而非政策公告，美國並未對臺灣晶片全面課徵此類關稅，已生效的是2026年1月起對部分高效能運算晶片加徵25%的232關稅。
+  sources:
+    - https://www.moneyweekly.com.tw/ArticleData/Info/Article/247967
+
+- id: cpc_gasoline_up_2026_09_14
+  date: 2026-09-14
+  end: 2026-09-20
+  category: financial
+  domain: prices
+  scope: national
+  regions: []
+  groups: []
+  salience: 2
+  title: 中油汽油每公升調漲0.7元，政府與中油續吸收成本
+  facts: >
+    中油宣布2026年9月14日至20日汽油每公升漲0.7元、柴油漲0.6元，92無鉛汽油31.2元、95無鉛汽油32.7元、98無鉛汽油34.7元、超級柴油29.9元。
+    政府擴大貨物稅減徵，該週汽油另由中油吸收6.8元；報導稱自2月28日起中油累計吸收約198.5億元，並提到「美伊戰爭」專案穩定機制。
+  sources:
+    - https://www.kingautos.net/370433
+
+- id: cbc_hold_10th_2026_09_17
+  date: 2026-09-17
+  category: financial
+  domain: banking
+  scope: national
+  regions: []
+  groups: []
+  salience: 3
+  title: 央行第3季理監事會維持利率不變（連10凍），上修經濟成長率與CPI預測
+  facts: >
+    中央銀行2026年9月17日理監事會維持政策利率不變，為連10凍，有2位理事主張升息；重貼現率2%、擔保放款融通利率2.375%、短期融通利率4.25%。
+    央行將2026年經濟成長率上修至11.48%、2027年估5.82%，並將2026年CPI預測上調至2.03%；CPI已連續4個月高於2%。
+    總裁楊金龍表示，利率未調升不代表未緊縮，政策自2024年起稍微偏緊。
+  sources:
+    - https://www.cna.com.tw/news/afe/202609170348.aspx
+    - https://newtalk.tw/news/view/2026-09-17/1060462
+
+- id: cbc_mortgage_70_2026_09_17
+  date: 2026-09-17
+  category: financial
+  domain: housing
+  scope: national
+  regions: []
+  groups: []
+  salience: 3
+  title: 央行放寬選擇性信用管制，自然人第2戶購屋貸款成數由6成升為7成
+  facts: >
+    中央銀行2026年9月17日宣布，自然人第2戶購屋貸款成數上限由6成調升至7成，並刪除購地貸款須於一定期間內動工興建的切結規定。
+    有1位理事不同意此次放寬。
+  sources:
+    - https://www.cna.com.tw/news/afe/202609170348.aspx
+
+- id: fed_hike_2026_09_17
+  date: 2026-09-17
+  category: financial
+  domain: banking
+  scope: national
+  regions: []
+  groups: []
+  salience: 2
+  title: 美國聯準會升息1碼，為2023年以來首度升息
+  facts: >
+    美國聯準會於2026年9月17日（臺灣時間）宣布升息0.25個百分點，為2023年以來首度升息，投票結果為12比0。
+    中央銀行當日理監事會未跟進升息。
+  sources:
+    - https://www.cna.com.tw/news/afe/202609170348.aspx
+    - https://newtalk.tw/news/view/2026-09-17/1060462
+
+- id: electricity_freeze_2026_09_18
+  date: 2026-09-18
+  category: financial
+  domain: prices
+  scope: national
+  regions: []
+  groups: []
+  salience: 2
+  title: 電價費率審議會決議10月電價凍漲
+  facts: >
+    經濟部2026年9月18日電價費率審議會決議10月電價不調整，全國平均維持每度3.7823元，連續第二次凍漲。
+    台電評估試算應調漲12.83%；政府將先爭取撥補台電711億元，售電電價討論延到12月。
+  sources:
+    - https://www.businesstoday.com.tw/article/category/183027/post/202609180046/
+
+- id: taiex_record_intraday_2026_09_22
+  date: 2026-09-22
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  salience: 2
+  title: 加權指數盤中攻上48,601點創高，終場收47,800.17點
+  facts: >
+    2026年9月22日加權指數盤中最高48,601點，改寫歷史盤中新高，終場收47,800.17點、上漲81.33點，成交金額約1.02兆元。
+    台積電收2,460元、下跌20元。
+  sources:
+    - https://www.mirrormedia.mg/external/amp/setn_1910892
+
+- id: min_wage_2027_decision_2026_09_24
+  date: 2026-09-24
+  category: financial
+  domain: jobs
+  scope: group
+  regions: []
+  groups: [勞工]
+  salience: 3
+  title: 基本工資審議會決議2027年月薪調至30,900元，首度突破3萬元
+  facts: >
+    基本工資審議會2026年9月24日決議，自2027年1月1日起月薪由29,500元調為30,900元（調幅4.745%）、時薪由196元調為205元，為連續第11年調漲。
+    決議須送行政院核定；工商團體表示接受，但呼籲政府關注中小企業與配套措施。
+  sources:
+    - https://www.businesstoday.com.tw/article/category/183027/post/202609240044/
+
+- id: taiex_close_record_2026_10_06
+  date: 2026-10-06
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  salience: 2
+  title: 加權指數收49,822.55點創收盤新高，盤中逼近5萬點
+  facts: >
+    2026年10月6日加權指數盤中最高49,968.92點，收49,822.55點、上漲110.51點，皆創歷史新高；台積電收2,585元，市值67.03兆元。
+    股價逾千元的個股增至56檔，追平歷史紀錄。
+  sources:
+    - https://money.udn.com/money/story/5607/9798006
+
+- id: cpi_sep_2026_10_07
+  date: 2026-10-07
+  category: financial
+  domain: prices
+  scope: national
+  regions: []
+  groups: []
+  salience: 3
+  title: 9月CPI年增2.73%，為逾2年半最大漲幅
+  facts: >
+    主計總處2026年10月7日公布9月CPI年增2.73%、月增0.44%，連續5個月高於2%警戒線。
+    報導指出中南部豪雨使蔬菜價格由年減21.64%轉為年增4.93%，新車與機車貨物稅減徵效應淡化，油料費年增12.72%、機票年增13.83%。
+    主計總處預期10月漲幅收斂但仍高於2%。
+  sources:
+    - https://ec.ltn.com.tw/article/paper/1773649
+
+- id: exports_sep_2026_10_08
+  date: 2026-10-08
+  category: financial
+  domain: other
+  scope: national
+  regions: []
+  groups: []
+  salience: 2
+  title: 9月出口872.2億美元創單月新高，連35個月正成長，前9月對美出口首破2,000億美元
+  facts: >
+    財政部2026年10月8日公布9月出口872.2億美元，年增60.9%，為歷年單月新高，連續第35個月正成長，為史上最長連紅紀錄。
+    1至9月對美國出口2,077.8億美元、年增59.3%，首度突破2,000億美元。
+  sources:
+    - https://cna.com.tw/news/afe/202610080307.aspx
+
+- id: cash_payout_timeline_2026_10_08
+  date: 2026-10-08
+  category: financial
+  domain: policy
+  scope: national
+  regions: []
+  groups: []
+  salience: 2
+  title: 財政部說明普發現金最快2027年1月26日入帳，須待總預算三讀
+  facts: >
+    財政部2026年10月8日說明，每人1萬元普發現金編列2,357億元；若立法院於2027年1月5日前三讀總預算、總統1月20日前公布，首批款項最快1月26日入帳。
+    審議延遲將使發放時程順延。
+  sources:
+    - https://www.businesstoday.com.tw/article/category/183027/post/202610080010/
+
+- id: cpc_price_hold_2026_10_12
+  date: 2026-10-12
+  end: 2026-10-18
+  category: financial
+  domain: prices
+  scope: national
+  regions: []
+  groups: []
+  salience: 1
+  title: 中油宣布10月12日起汽柴油價格不調整，累計吸收約267.9億元
+  facts: >
+    中油宣布2026年10月12日至18日汽柴油價格不調整，92無鉛汽油31.2元、95無鉛汽油32.7元、98無鉛汽油34.7元、超級柴油29.9元。
+    報導稱自2月28日至10月11日專案穩定措施合計吸收約267.9億元，原因包括中東局勢與美國墨西哥灣原油設施因颶風停產。
+  sources:
+    - https://cna.com.tw/news/ahel/202610100149.aspx
+
+- id: typhoon_chanchu_2026_10_23
+  date: 2026-10-23
+  end: 2026-10-24
+  category: general
+  domain: disaster
+  scope: national
+  regions: []
+  groups: []
+  salience: 3
+  title: 薔琵颱風來襲，21縣市10月23日停止上班上課
+  facts: >
+    中央氣象署對薔琵颱風發布海上陸上警報，2026年10月23日全臺僅金門縣照常上班上課，其餘21縣市停班停課。
+    農業部統計10月25日上午11時全臺農損約1億5,142萬元，宜蘭縣達全品項救助標準。
+  sources:
+    - https://www.cna.com.tw/news/ahel/202610225004.aspx
+    - https://cna.com.tw/news/ahel/202610250079.aspx
+
+- id: taiex_drop_667_2026_10_29
+  date: 2026-10-29
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  salience: 2
+  title: 加權指數下跌667.25點，收46,368.33點，跌破47,000點
+  facts: >
+    2026年10月29日加權指數收46,368.33點，下跌667.25點（1.42%），盤中最低46,055.07點，成交金額7,891.52億元。
+    報導指出台積電收2,415元、下跌10元，聯發科跌約4%，聯電跌停，資金轉向金融與生技股。
+  sources:
+    - https://uanalyze.com.tw/articles/3714557941
+
+- id: gdp_q3_2026_10_30
+  date: 2026-10-30
+  category: financial
+  domain: other
+  scope: national
+  regions: []
+  groups: []
+  salience: 3
+  title: 主計總處公布第3季GDP概估年增14.36%，創48年同期最高
+  facts: >
+    主計總處2026年10月30日公布第3季經濟成長率概估為14.36%，較8月預測高2.94個百分點，為48年同期最高；前三季成長率14.22%。
+    第3季商品出口年增44.63%，資本形成實質成長26.36%。
+  sources:
+    - https://cna.com.tw/news/afe/202610300259.aspx
+
+- id: housing_brokers_oct_2026_10_30
+  date: 2026-10-30
+  category: financial
+  domain: housing
+  scope: national
+  regions: []
+  groups: []
+  salience: 1
+  title: 四大房仲公布10月店頭成交，多數月增，颱風使部分交易延後
+  facts: >
+    永慶、住商、中信、台灣房屋四大房仲於2026年10月30日公布10月店頭成交數據，報導稱多數呈年月雙增，其中永慶月增14%、年增18%，中信月減0.6%。
+    業者指出央行9月放寬第2戶房貸成數帶動換屋族購屋意願，但10月下旬颱風打亂看屋與簽約，部分交易延後。
+  sources:
+    - https://money.udn.com/money/story/5621/9847976

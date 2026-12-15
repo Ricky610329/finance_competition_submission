@@ -1,0 +1,9 @@
+---
+version: 1
+description: 短期近況區塊（從記憶池的受訪月份個人事件以 f(x) 抽出）
+variables: [events]
+---
+這個人最近這幾天：
+{% for e in events %}
+- {{ e }}
+{% endfor %}

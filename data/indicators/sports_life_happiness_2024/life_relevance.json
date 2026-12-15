@@ -1,0 +1,11 @@
+{
+ "relevant": [],
+ "rationale": "這題問的是整體生活快樂程度，主要取決於個人的心理感受、人際關係與生活態度，不是某項特定財務或家庭事實能直接決定的。收入、房貸或保險等情況可能間接影響心情，但並非直接、實質的影響，依原則不選。",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "prompt_versions": {
+  "shared/simulator_background.system": 2,
+  "memory/life_relevance.system": 1,
+  "memory/life_relevance.user": 1
+ }
+}

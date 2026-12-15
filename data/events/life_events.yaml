@@ -1,0 +1,1056 @@
+# 臺灣一般民眾經歷的重大事件時間線（1990–2026-06）。欄位說明與來源原則見 README.md。
+# 驗證：uv run python scripts/validate_events.py
+
+- id: taiex_crash_1990
+  date: 1990-02-12
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  title: 1990年股市由萬點以上崩跌
+  facts: >
+    加權指數於1990年2月（該文記為2月12日）創下12,682點高點，約八個月內跌至2,485點，該文稱跌幅高達80%。
+    該文另指出台北市平均房價在1989年5月達每坪25.5萬元高峰後回落。
+    加權指數1990年底收盤為4,530.16點。
+  sources:
+    - https://www.moneyweekly.com.tw/_Article?AID=235147
+    - https://en.wikipedia.org/wiki/Taiwan_Capitalization_Weighted_Stock_Index
+
+- id: temporary_provisions_ended_1991
+  date: 1991-05-01
+  category: general
+  domain: politics
+  scope: national
+  regions: []
+  groups: []
+  title: 終止動員戡亂時期，臨時條款廢止
+  facts: >
+    1990年野百合學生運動訴求廢除臨時條款後，國民大會於1991年4月22日表決廢止，動員戡亂時期於1991年5月1日終止。
+    第一屆資深中央民意代表於1991年底退職，由臺灣選民選出的第二屆國民大會於1992年續行修憲。
+  sources:
+    - https://zh.wikipedia.org/wiki/動員戡亂時期臨時條款
+
+- id: nhi_launch_1995
+  date: 1995-03-01
+  category: financial
+  domain: insurance
+  scope: national
+  regions: []
+  groups: []
+  title: 全民健康保險開辦
+  facts: >
+    全民健康保險於1995年3月1日正式全面實施。
+    一般保險費率自開辦起為4.25%，維持至2002年8月31日。
+  sources:
+    - https://zh.wikipedia.org/wiki/全民健康保險
+
+- id: strait_crisis_1995_1996
+  date: 1995-07-21
+  end: 1996-03-23
+  category: general
+  domain: politics
+  scope: national
+  regions: []
+  groups: []
+  title: 臺海飛彈危機（中共飛彈試射與軍事演習）
+  facts: >
+    中國人民解放軍於1995年7月21日至28日在彭佳嶼以北海域試射飛彈，並於1996年3月8日至15日在臺灣南北兩端海域進行飛彈發射訓練。
+    1995年7月演習消息公布後，加權指數跌至19個月來最低點、逾百檔股票跌停；1996年3月民眾搶兌美元與黃金，中央銀行持續增購美元以穩定匯率。
+    危機與首次總統直選時程重疊，選舉於1996年3月23日如期舉行。
+  sources:
+    - https://zh.wikipedia.org/wiki/第三次臺灣海峽危機
+
+- id: election_1996
+  date: 1996-03-23
+  category: general
+  domain: politics
+  scope: national
+  regions: []
+  groups: []
+  title: 首次總統直接民選
+  facts: >
+    中華民國舉行首次由人民直接選舉總統、副總統，投票率76.04%。
+    中國國民黨提名的李登輝、連戰當選，得票率54.00%。
+  sources:
+    - https://zh.wikipedia.org/wiki/中華民國總統選舉
+    - https://zh.wikipedia.org/wiki/第三次臺灣海峽危機
+
+- id: asian_financial_crisis_1997
+  date: 1997-07-02
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  title: 亞洲金融風暴
+  facts: >
+    泰國於1997年7月2日放棄固定匯率改採浮動匯率，金融風暴隨後擴散至東亞多數經濟體。
+    維基百科條目記載臺灣曾突然棄守新臺幣匯率，一天貶值3.46%；臺灣經濟史條目記載風暴使經濟成長趨緩，財政由盈餘轉為赤字。
+  sources:
+    - https://zh.wikipedia.org/wiki/亞洲金融危機
+    - https://zh.wikipedia.org/wiki/臺灣經濟史
+
+- id: quake_921_1999
+  date: 1999-09-21
+  category: general
+  domain: disaster
+  scope: regional
+  regions: [南投縣, 臺中市]
+  groups: []
+  title: 921集集大地震
+  facts: >
+    1999年9月21日凌晨1時47分發生芮氏規模7.3（中央氣象局）地震，造成2,415人罹難、29人失蹤、11,305人受傷，房屋全倒51,711棟、半倒53,768棟。
+    南投縣與當時的臺中縣市受災最嚴重，彰化、雲林、苗栗、嘉義等地亦有嚴重災情。
+  sources:
+    - https://zh.wikipedia.org/wiki/九二一大地震
+
+- id: election_2000
+  date: 2000-03-18
+  category: general
+  domain: politics
+  scope: national
+  regions: []
+  groups: []
+  title: 總統大選，首次政黨輪替
+  facts: >
+    民主進步黨提名的陳水扁、呂秀蓮當選總統、副總統，得票率39.30%，投票率82.69%。
+    這是中華民國首次政黨輪替。
+  sources:
+    - https://zh.wikipedia.org/wiki/中華民國總統選舉
+    - https://newtalk.tw/news/view/2017-06-07/88647
+
+- id: dotcom_bust_2000
+  date: 2000-01-01
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  title: 2000年股市攻上萬點後急跌（僅知年份，日期為年初）
+  facts: >
+    加權指數於2000年攻上10,393點，之後大幅下跌，報導稱至3,411點才止跌。
+    加權指數2000年底收盤為4,743.94點，2001年底收盤為5,551.24點。
+  sources:
+    - https://newtalk.tw/news/view/2017-06-07/88647
+    - https://en.wikipedia.org/wiki/Taiwan_Capitalization_Weighted_Stock_Index
+
+- id: recession_2001
+  date: 2001-01-01
+  category: financial
+  domain: jobs
+  scope: national
+  regions: []
+  groups: []
+  title: 2001年經濟負成長與失業率創新高
+  facts: >
+    2001年臺灣出現1947年以來首次經濟負成長，失業率創當時歷史新高。
+    中央銀行採取極低利率政策，並設立金融重建基金；經濟於2003年下半年起復甦。
+  sources:
+    - https://zh.wikipedia.org/wiki/臺灣經濟史
+
+- id: typhoon_nari_2001
+  date: 2001-09-17
+  end: 2001-12-15
+  category: general
+  domain: disaster
+  scope: regional
+  regions: [臺北市]
+  groups: []
+  title: 納莉颱風重創臺北捷運與臺北車站
+  facts: >
+    納莉颱風期間臺北捷運16個車站及南港機廠、高運量行控中心淹水，捷運分階段通車，於2001年12月15日全線恢復營運。
+    全臺共94人罹難、10人失蹤。
+  sources:
+    - https://news.tvbs.com.tw/life/3161340
+    - https://zh.wikipedia.org/wiki/納莉颱風
+
+- id: sars_2003
+  date: 2003-02-25
+  end: 2003-06-15
+  category: general
+  domain: health
+  scope: national
+  regions: []
+  groups: []
+  title: SARS疫情
+  facts: >
+    世界衛生組織統計臺灣SARS病例346例、死亡81人（截至2003年12月31日），首例與末例日期為2003年2月25日至6月15日。
+    臺北市和平醫院於2003年4月24日封院，院內員工57人感染、醫護7人死亡，院內民眾97人感染、24人死亡。
+  sources:
+    - https://zh.wikipedia.org/wiki/嚴重急性呼吸道症候群
+    - https://news.pts.org.tw/article/476077
+
+- id: card_debt_crisis_2005
+  date: 2005-07-01
+  end: 2006-12-31
+  category: financial
+  domain: banking
+  scope: national
+  regions: []
+  groups: []
+  title: 雙卡（信用卡、現金卡）風暴
+  facts: >
+    2005年下半年起，因銀行信用卡與現金卡發行過度、持卡人無法如期還款，形成卡債與銀行呆帳問題。
+    2006年推出債務協商機制；2006年底中國信託與台新銀行合計提高全年呆帳提列約新臺幣300億元以上。
+  sources:
+    - https://zh.wikipedia.org/wiki/雙卡風暴
+    - https://zh.wikipedia.org/wiki/臺灣經濟史
+
+- id: labor_pension_new_system_2005
+  date: 2005-07-01
+  category: financial
+  domain: pension
+  scope: group
+  regions: []
+  groups: [勞工]
+  title: 勞工退休金新制施行
+  facts: >
+    《勞工退休金條例》自2005年7月1日施行，雇主每月提繳率不得低於勞工月工資的6%，法令無提繳率上限規定。
+    新制年資採計不再以同一事業單位為限，舊制則須在同一事業單位工作。
+  sources:
+    - https://www.mol.gov.tw/1607/1632/1640/19476/post
+
+- id: election_2008
+  date: 2008-03-22
+  category: general
+  domain: politics
+  scope: national
+  regions: []
+  groups: []
+  title: 總統大選，第二次政黨輪替
+  facts: >
+    中國國民黨提名的馬英九、蕭萬長當選總統、副總統，得票率58.45%，投票率76.33%。
+  sources:
+    - https://zh.wikipedia.org/wiki/中華民國總統選舉
+
+- id: financial_tsunami_2008
+  date: 2008-09-15
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  title: 全球金融海嘯
+  facts: >
+    美國雷曼兄弟於2008年9月中旬申請破產。臺灣政府於2008年10月宣布存款全額保障，措施於2010年12月31日屆期，
+    2011年1月1日起存款保險最高保額由新臺幣150萬元提高至300萬元。
+    中央銀行於2008年11月10日至2009年2月19日四度調降重貼現率，由2.75%降至1.25%。
+    臺灣經濟成長率2008年為0.70%、2009年為-1.57%；加權指數2008年底收盤為4,591.22點。
+  sources:
+    - https://zh.wikipedia.org/wiki/2008年金融危機
+    - https://www.cbc.gov.tw/tw/lp-640-1-1-20.html
+    - https://www.ey.gov.tw/Page/9277F759E41CCD91/858b74e2-b20c-4c8b-b08c-c4320a06687f
+    - https://zh.wikipedia.org/wiki/臺灣經濟史
+    - https://en.wikipedia.org/wiki/Taiwan_Capitalization_Weighted_Stock_Index
+
+- id: consumption_voucher_2009
+  date: 2009-01-18
+  category: financial
+  domain: policy
+  scope: national
+  regions: []
+  groups: []
+  title: 發放消費券
+  facts: >
+    政府發放每人新臺幣3,600元的消費券，行政院長於2009年1月18日在臺北市與民眾排隊領取。
+  sources:
+    - https://www.ey.gov.tw/Page/9277F759E41CCD91/5c9df7e2-9bc2-4f6f-8db4-33244f082c0a
+
+- id: labor_insurance_annuity_2009
+  date: 2009-01-01
+  category: financial
+  domain: pension
+  scope: group
+  regions: []
+  groups: [勞工]
+  title: 勞保年金開辦
+  facts: >
+    勞保年金自2009年1月1日起正式開辦。
+    老年給付可選擇老年年金或一次給付，另有遺屬年金與喪葬津貼。
+  sources:
+    - https://www.mol.gov.tw/1607/1632/1640/15614/post
+
+- id: unpaid_leave_2009
+  date: 2009-02-01
+  end: 2010-05-15
+  category: financial
+  domain: jobs
+  scope: group
+  regions: []
+  groups: [勞工]
+  title: 無薪假人數攀升至高峰
+  facts: >
+    勞動主管機關統計，實施無薪假人數在2009年2月達到高峰的238,975人。
+    至2010年5月15日仍實施無薪假的人數為1,371人，約為高峰的0.57%。
+  sources:
+    - https://www.mol.gov.tw/1607/1632/1640/16908/post
+
+- id: typhoon_morakot_2009
+  date: 2009-08-07
+  end: 2009-08-08
+  category: general
+  domain: disaster
+  scope: regional
+  regions: [高雄市, 嘉義縣]
+  groups: []
+  title: 莫拉克颱風（八八水災）
+  facts: >
+    莫拉克颱風於2009年8月7日23時50分在花蓮登陸，阿里山累積雨量達3,060毫米；高雄小林村遭土石流掩埋，直接造成474人死亡。
+    維基百科條目記載全臺死亡人數為六百餘人，農業損失逾新臺幣200億元。
+  sources:
+    - https://zh.wikipedia.org/wiki/莫拉克颱風
+
+- id: nhi_second_generation_2013
+  date: 2013-01-01
+  category: financial
+  domain: insurance
+  scope: national
+  regions: []
+  groups: []
+  title: 二代健保上路，開徵補充保險費
+  facts: >
+    二代健保於2013年1月1日施行，開始收取補充保險費（費率2%）。
+    同期一般保險費率為4.91%（2013年至2015年）。
+  sources:
+    - https://zh.wikipedia.org/wiki/全民健康保險
+
+- id: sunflower_movement_2014
+  date: 2014-03-18
+  end: 2014-04-10
+  category: general
+  domain: politics
+  scope: national
+  regions: []
+  groups: []
+  title: 太陽花學運（佔領立法院）
+  facts: >
+    因《海峽兩岸服務貿易協議》在立法院委員會被宣布視為審查完畢，學生與民眾於2014年3月18日進入立法院議場，至4月10日退出，歷時約585小時。
+    3月30日的遊行，主辦單位估計約35萬人參加，警方估計約11.6萬人。
+    服貿協議其後遭無限期推遲。
+  sources:
+    - https://zh.wikipedia.org/wiki/太陽花學運
+
+- id: kaohsiung_gas_explosion_2014
+  date: 2014-07-31
+  end: 2014-08-01
+  category: general
+  domain: disaster
+  scope: regional
+  regions: [高雄市]
+  groups: []
+  title: 高雄氣爆
+  facts: >
+    2014年7月31日深夜（23時55分起）高雄市前鎮區與苓雅區發生地下管線氣爆，造成32人死亡、321人受傷。
+    該條目記載受影響範圍約3平方公里，毀損4.4公里都市道路。
+  sources:
+    - https://zh.wikipedia.org/wiki/2014年高雄氣爆事故
+
+- id: tainted_oil_scandal_2014
+  date: 2014-09-04
+  category: general
+  domain: health
+  scope: national
+  regions: []
+  groups: []
+  title: 劣質油品（餿水油）事件
+  facts: >
+    2014年9月4日衛福部食藥署公布強冠公司收購廢油的情形，其「全統香豬油」以約33%劣質油混合約67%豬油製成。
+    截至9月6日食藥署公布共有235家廠商使用該豬油，味全公司12款加工產品亦使用該豬油。
+  sources:
+    - https://zh.wikipedia.org/wiki/2014年台灣劣質油品事件
+
+- id: formosa_fun_coast_explosion_2015
+  date: 2015-06-27
+  category: general
+  domain: disaster
+  scope: national
+  regions: []
+  groups: []
+  title: 八仙樂園塵爆
+  facts: >
+    2015年6月27日晚間八仙樂園彩色派對發生粉塵爆炸，造成15人死亡、499人輕重傷。
+  sources:
+    - https://www.nownews.com/news/6696194
+
+- id: taiex_selloff_2015_08
+  date: 2015-08-24
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  title: 2015年8月24日台股重挫
+  facts: >
+    2015年8月24日加權指數盤中一度大跌583點至7,203點，收盤下跌376點。
+    該文指出人民幣自8月11日起大幅貶值，且美股當晚開低。
+  sources:
+    - https://www.wantgoo.com/blog/54977/post/422
+
+- id: housing_income_tax_2016
+  date: 2016-01-01
+  category: financial
+  domain: housing
+  scope: national
+  regions: []
+  groups: []
+  title: 房地合一稅實施
+  facts: >
+    房地合一稅自2016年1月1日起實施，目的是解決房屋與土地交易原先分別課徵所得稅及土地增值稅的缺失。
+    2021年7月1日起修法，個人持有房地2年以內課稅率45%，逾2年未逾5年為35%。
+  sources:
+    - https://www.leeandli.com/TW/NewslettersDetail/6728.htm
+
+- id: election_2016
+  date: 2016-01-16
+  category: general
+  domain: politics
+  scope: national
+  regions: []
+  groups: []
+  title: 總統大選，第三次政黨輪替
+  facts: >
+    民主進步黨提名的蔡英文、陳建仁當選總統、副總統，得票率56.12%，投票率66.27%。
+  sources:
+    - https://zh.wikipedia.org/wiki/中華民國總統選舉
+
+- id: meinong_quake_2016
+  date: 2016-02-06
+  category: general
+  domain: disaster
+  scope: regional
+  regions: [臺南市, 高雄市]
+  groups: []
+  title: 美濃地震（0206地震）
+  facts: >
+    2016年2月6日凌晨3時57分發生芮氏規模6.6（中央氣象局）地震，震央在高雄市美濃區，造成117人死亡，其中115人住在臺南市永康區的維冠金龍大樓。
+    臺南市新化區震度達7級。
+  sources:
+    - https://zh.wikipedia.org/wiki/2016年高雄美濃地震
+
+- id: labor_standards_act_amendment_2016
+  date: 2016-12-06
+  category: financial
+  domain: jobs
+  scope: group
+  regions: []
+  groups: [勞工]
+  title: 勞基法修正三讀（一例一休）
+  facts: >
+    立法院於2016年12月6日三讀通過勞動基準法修正，2017年1月1日施行，勞工每週有1天例假與1天休息日，並刪除7天國定假日。
+    休息日加班費前2小時為1.34倍、之後為1.67倍；罰鍰上限提高至最高150萬元。
+  sources:
+    - https://news.pts.org.tw/article/343075
+
+- id: nationwide_blackout_2017
+  date: 2017-08-15
+  category: general
+  domain: other
+  scope: national
+  regions: []
+  groups: []
+  title: 815全臺大停電
+  facts: >
+    2017年8月15日下午接近5時，全臺各地陸續停電，約668萬用戶受影響。
+  sources:
+    - https://zh.wikipedia.org/zh-hant/停電
+
+- id: hualien_quake_2018
+  date: 2018-02-06
+  category: general
+  domain: disaster
+  scope: regional
+  regions: [花蓮縣]
+  groups: []
+  title: 花蓮地震（0206）
+  facts: >
+    2018年2月6日23時50分發生芮氏規模6.2（中央氣象署）地震，造成17人死亡、291人受傷。
+    統帥大飯店一、二樓倒塌，雲門翠堤大樓嚴重傾斜後拆除。
+  sources:
+    - https://zh.wikipedia.org/wiki/2018年花蓮地震
+
+- id: aged_society_2018
+  date: 2018-03-31
+  category: general
+  domain: other
+  scope: national
+  regions: []
+  groups: []
+  title: 臺灣進入高齡社會（65歲以上人口占14%）
+  facts: >
+    截至2018年3月底，65歲以上人口約331萬人，占總人口14.05%，依世界衛生組織標準進入高齡社會。
+  sources:
+    - https://mohw.gov.tw/cp-3796-42571-1.html
+
+- id: pension_reform_military_civil_teachers_2018
+  date: 2018-07-01
+  category: financial
+  domain: pension
+  scope: group
+  regions: []
+  groups: [軍公教]
+  title: 軍公教年金改革施行
+  facts: >
+    軍公教年金改革相關法案經立法院三讀（報導記為2017年6月起），自2018年7月1日施行。
+    所得替代率方面，年資滿15年者為45%、分10年降至30%，年資滿35年者為75%、分10年降至60%；18%優存月退休者2018年7月至2020年底年息降為9%，2021年起為零。
+  sources:
+    - https://www.cna.com.tw/news/firstnews/201806300025.aspx
+
+- id: puyuma_derailment_2018
+  date: 2018-10-21
+  category: general
+  domain: other
+  scope: national
+  regions: []
+  groups: []
+  title: 普悠瑪列車脫軌事故
+  facts: >
+    2018年10月21日16時50分，臺鐵普悠瑪列車在宜蘭縣蘇澳新馬車站附近出軌，造成18人死亡、187人受傷。
+  sources:
+    - https://en.wikipedia.org/wiki/2018_Yilan_train_derailment
+
+- id: same_sex_marriage_law_2019
+  date: 2019-05-24
+  category: general
+  domain: politics
+  scope: national
+  regions: []
+  groups: []
+  title: 同性婚姻專法施行
+  facts: >
+    司法院釋字第748號解釋於2017年5月24日公布後，立法院於2019年5月17日三讀通過《司法院釋字第七四八號解釋施行法》（66人贊成、27人反對），5月24日施行。
+    施行首日共526對同性伴侶完成結婚登記；中華民國成為亞洲第一個承認同性婚姻的國家。
+  sources:
+    - https://zh.wikipedia.org/wiki/臺灣同性婚姻
+
+- id: covid_first_case_2020
+  date: 2020-01-21
+  category: general
+  domain: health
+  scope: national
+  regions: []
+  groups: []
+  title: 臺灣出現首例COVID-19確診
+  facts: >
+    臺灣於2020年1月21日出現首例COVID-19確診病例（境外移入）。
+  sources:
+    - https://zh.wikipedia.org/wiki/2019冠狀病毒病臺灣疫情
+
+- id: covid_stock_crash_2020
+  date: 2020-03-19
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  title: COVID-19疫情下台股重挫與年內低點
+  facts: >
+    2020年3月19日加權指數盤中最低8,523.63點，收盤8,681.34點，下跌537.33點（5.83%）。
+    加權指數其後回升，2020年底收盤為14,732.53點。
+  sources:
+    - https://www.cna.com.tw/news/afe/202003190195.aspx
+    - https://en.wikipedia.org/wiki/Taiwan_Capitalization_Weighted_Stock_Index
+
+- id: triple_stimulus_voucher_2020
+  date: 2020-07-15
+  category: financial
+  domain: policy
+  scope: national
+  regions: []
+  groups: []
+  title: 振興三倍券發行
+  facts: >
+    振興三倍券自2020年7月15日起發行，紙本券為每人200元5張、500元4張，共3,000元；使用期限至2020年12月31日。
+    數位版需消費3,000元可獲2,000元回饋。
+  sources:
+    - https://zh.wikipedia.org/wiki/振興三倍券
+
+- id: labor_insurance_fund_concern_2020
+  date: 2020-09-13
+  category: financial
+  domain: pension
+  scope: group
+  regions: []
+  groups: [勞工]
+  title: 勞保基金財務議題受到關注
+  facts: >
+    2020年9月媒體報導，依據2018年的精算資料，勞保基金預估於2026年面臨破產、精算負債約11兆元。
+    勞動保險局表示該資料為2018年舊數據，2021年將有更新的精算報告；勞動部長表示將於年底提出勞保年改方案。
+  sources:
+    - https://news.pts.org.tw/article/493761
+
+- id: nhi_premium_rate_2021
+  date: 2021-01-01
+  category: financial
+  domain: insurance
+  scope: national
+  regions: []
+  groups: []
+  title: 健保費率調整至5.17%
+  facts: >
+    自2021年1月1日起，全民健保一般保險費率調升為5.17%，補充保險費率為2.11%。
+    衛福部表示健保財務自2017年度起入不敷出，若維持原費率，2021年安全準備將低於法定最低標準（1個月保險給付支出）。
+  sources:
+    - https://zh.wikipedia.org/wiki/全民健康保險
+    - https://health.tvbs.com.tw/medical/326556
+
+- id: covid_vaccination_start_2021
+  date: 2021-03-22
+  category: general
+  domain: health
+  scope: national
+  regions: []
+  groups: []
+  title: COVID-19疫苗接種開打
+  facts: >
+    AZ疫苗於2021年3月22日正式開打，莫德納疫苗於6月8日、高端疫苗於8月23日、輝瑞BNT疫苗於9月23日正式開打。
+  sources:
+    - https://zh.wikipedia.org/wiki/2019冠狀病毒病臺灣疫情
+
+- id: taroko_express_derailment_2021
+  date: 2021-04-02
+  category: general
+  domain: other
+  scope: national
+  regions: []
+  groups: []
+  title: 太魯閣號列車出軌事故
+  facts: >
+    2021年4月2日上午9時28分，臺鐵太魯閣號列車在花蓮縣秀林鄉清水隧道出軌，造成49人死亡、202人受傷。
+  sources:
+    - https://en.wikipedia.org/wiki/2021_Hualien_train_derailment
+
+- id: covid_level3_2021
+  date: 2021-05-19
+  end: 2021-07-27
+  category: general
+  domain: health
+  scope: national
+  regions: []
+  groups: []
+  title: 全國疫情警戒提升至第三級
+  facts: >
+    2021年5月15日雙北進入第三級警戒，5月19日全臺提升至第三級警戒，7月27日全臺由第三級調降至第二級。
+  sources:
+    - https://zh.wikipedia.org/wiki/2019冠狀病毒病臺灣疫情
+
+- id: shipping_stocks_rally_2021
+  date: 2021-01-15
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  title: 貨櫃航運股與運價大幅上漲
+  facts: >
+    上海出口集裝箱運價指數（SCFI）於2021年1月15日達2,885點，報導稱為歷史新高，約為2020年10月1,453點的兩倍。
+    該報導指出長榮、陽明、萬海三家貨櫃航運股自2020年12月初起的漲幅明顯超過國際航商。
+  sources:
+    - https://finance.ettoday.net/news/1901756
+
+- id: quintuple_stimulus_voucher_2021
+  date: 2021-10-08
+  end: 2022-04-30
+  category: financial
+  domain: policy
+  scope: national
+  regions: []
+  groups: []
+  title: 振興五倍券領取與使用
+  facts: >
+    振興五倍券面額組成為200元5張、500元2張、1,000元3張，合計5,000元，自2021年10月8日起領取與使用，至2022年4月30日止。
+    該年民眾購券的1,000元由政府統一負擔。
+  sources:
+    - https://www.mirrormedia.mg/story/20210909edi032
+
+- id: central_bank_rate_hikes_2022
+  date: 2022-03-18
+  end: 2023-03-24
+  category: financial
+  domain: banking
+  scope: national
+  regions: []
+  groups: []
+  title: 中央銀行連續升息
+  facts: >
+    中央銀行自2022年3月18日起調升重貼現率至1.375%，其後於6月17日、9月23日、12月16日及2023年3月24日再調升，重貼現率升至1.875%。
+    央行於2024年3月22日再調升至2%。
+  sources:
+    - https://www.cbc.gov.tw/tw/lp-640-1-1-20.html
+    - https://www.cbc.gov.tw/tw/cp-302-152998-ee4af-1.html
+
+- id: inflation_2022
+  date: 2022-01-01
+  end: 2022-12-31
+  category: financial
+  domain: prices
+  scope: national
+  regions: []
+  groups: []
+  title: 2022年物價上漲，全年CPI年增2.95%
+  facts: >
+    主計總處公布2022年消費者物價指數（CPI）全年年增2.95%，報導稱為十餘年來最大漲幅。
+    中央銀行2022年6月說明，1至5月CPI平均年增3.04%、核心CPI年增2.33%，物價上漲主要受糧食與原油進口成本上升及天候影響。
+  sources:
+    - https://www.taiwannews.com.tw/zh/news/4773447
+    - https://www.cbc.gov.tw/tw/cp-302-152998-ee4af-1.html
+
+- id: taiex_decline_2022
+  date: 2022-01-03
+  end: 2022-12-30
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  title: 2022年台股全年下跌22.4%
+  facts: >
+    2022年加權指數全年下跌4,081.15點、跌幅22.4%，報導稱為近30年來跌點最大的一年。
+    報導將轉折歸因於升息、通膨、戰爭、庫存等變數；全年僅3、5、7、8、11月單月上漲。
+  sources:
+    - https://www.nownews.com/news/6015803
+    - https://www.businesstoday.com.tw/article/category/183008/post/202301030004/
+
+- id: pelosi_visit_2022
+  date: 2022-08-02
+  end: 2022-08-03
+  category: general
+  domain: politics
+  scope: national
+  regions: []
+  groups: []
+  title: 美國聯邦眾議院議長訪臺與其後中國大陸反制
+  facts: >
+    美國聯邦眾議院議長裴洛西於2022年8月2日晚抵達臺北，8月3日離境；中國大陸隨後對臺舉行一系列軍事演習。
+    期間總統府網站等曾一度無法正常運作，中國大陸並宣布暫停臺灣部分農漁產品輸入及天然砂出口。
+  sources:
+    - https://zh.wikipedia.org/wiki/裴洛西訪問臺灣
+
+- id: electricity_price_hike_2022
+  date: 2022-07-01
+  category: financial
+  domain: prices
+  scope: national
+  regions: []
+  groups: []
+  title: 電價調整（大用戶與住宅每月逾1,000度部分）
+  facts: >
+    經濟部電價費率審議會於2022年6月27日決議，自7月1日起平均調幅8.4%；住宅每月用電1,000度以下不調整，超過1,000度的部分調漲9%。
+    報導估計全臺約97%、1,272萬戶不調漲。
+  sources:
+    - https://news.pts.org.tw/article/587596
+
+- id: covid_omicron_wave_2022
+  date: 2022-04-28
+  category: general
+  domain: health
+  scope: national
+  regions: []
+  groups: []
+  title: 本土疫情擴大，單日確診首破萬例
+  facts: >
+    臺灣自2022年3月1日起進入「經濟防疫新模式」，適度放寬防疫措施；4月28日首次本土單日確診破1萬例。
+  sources:
+    - https://zh.wikipedia.org/wiki/2019冠狀病毒病臺灣疫情
+
+- id: covid_restrictions_lifted_2022_2023
+  date: 2022-10-13
+  end: 2023-05-01
+  category: general
+  domain: health
+  scope: national
+  regions: []
+  groups: []
+  title: 入境檢疫與口罩規定逐步解除
+  facts: >
+    2022年10月13日入境者取消居家檢疫，12月1日取消戶外活動全程佩戴口罩規定，2023年4月17日解除大眾運輸配戴口罩措施。
+    2023年5月1日COVID-19降為第四類傳染病，中央疫情指揮中心解編。
+  sources:
+    - https://zh.wikipedia.org/wiki/2019冠狀病毒病臺灣疫情
+
+- id: young_mortgage_2023
+  date: 2023-08-01
+  category: financial
+  domain: housing
+  scope: group
+  regions: []
+  groups: [年輕人]
+  title: 新青安（青年安心成家購屋優惠貸款精進方案）上線
+  facts: >
+    新青安貸款於2023年8月1日上線，額度由800萬元提高至1,000萬元，貸款年限由30年延長至40年，寬限期由3年延長至5年。
+    利率補貼合計1.5碼，一段式利率由2.025%降至1.775%，方案期間3年。
+  sources:
+    - https://www.nownews.com/news/6196649
+
+- id: cash_handout_2023
+  date: 2023-03-22
+  end: 2024-01-31
+  category: financial
+  domain: policy
+  scope: national
+  regions: []
+  groups: []
+  title: 普發現金6,000元
+  facts: >
+    2023年普發現金每人新臺幣6,000元，自3月22日起開放登記入帳，領取期限至2024年1月31日。
+  sources:
+    - https://www.taiwannews.com.tw/zh/news/6190425
+
+- id: election_2024
+  date: 2024-01-13
+  category: general
+  domain: politics
+  scope: national
+  regions: []
+  groups: []
+  title: 總統與立法委員選舉
+  facts: >
+    民主進步黨提名的賴清德、蕭美琴當選總統、副總統，得票率40.05%，投票率71.86%。
+    同日立法委員選舉結果為國民黨52席、民進黨51席、民眾黨8席、無黨籍2席。
+  sources:
+    - https://zh.wikipedia.org/wiki/2024年中華民國總統選舉
+
+- id: min_wage_2024
+  date: 2024-01-01
+  category: financial
+  domain: jobs
+  scope: group
+  regions: []
+  groups: [勞工]
+  title: 基本工資調整至27,470元
+  facts: >
+    自2024年1月1日起，每月基本工資為27,470元，每小時基本工資為183元。
+  sources:
+    - https://www.mol.gov.tw/1607/1632/1640/63396/
+
+- id: etf_investor_surge_2024
+  date: 2024-01-01
+  end: 2024-05-22
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  title: 台股ETF受益人數快速增加
+  facts: >
+    台股ETF受益人數2023年底為6,070,728人，至2024年5月增加為8,322,379人（報導發布於2024年5月22日）。
+  sources:
+    - https://finance.technews.tw/2024/05/22/beneficiaries/
+
+- id: hualien_quake_2024
+  date: 2024-04-03
+  category: general
+  domain: disaster
+  scope: regional
+  regions: [花蓮縣]
+  groups: []
+  title: 花蓮地震（0403）
+  facts: >
+    2024年4月3日上午7時58分發生芮氏規模7.1（中央氣象署）地震，震央在花蓮縣壽豐鄉，最大震度為花蓮秀林鄉和平的6強。
+    該條目記載造成18人死亡（4月25日統計）、1,155人受傷；新北、臺北、臺中等地亦有災情。
+  sources:
+    - https://zh.wikipedia.org/wiki/2024年花蓮地震
+
+- id: taiex_record_and_crash_2024
+  date: 2024-08-05
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  title: 2024年台股創高並出現8月大幅震盪
+  facts: >
+    2024年加權指數創下24,416.67點歷史新高；8月初出現1,807點單日跌點，8月7日單日上漲794點，台積電8月股價一度觸及813元。
+    加權指數2024年底收盤為23,035.10點。
+  sources:
+    - https://tw.stock.yahoo.com/news/2024%E5%8F%B0%E8%82%A1%E5%88%B7%E6%A6%9C%E5%B9%B4-%E5%8C%85%E8%BE%A6%E5%8F%B2%E4%B8%8A%E5%89%8D%E4%BA%94%E5%A4%A7%E8%B7%8C%E9%BB%9E-%E5%85%AD%E5%A4%A7%E6%BC%B2%E9%BB%9E%E7%B4%80%E9%8C%84-%E6%AD%B7%E5%8F%B2%E6%96%B0%E9%AB%9824416-063947582.html
+    - https://en.wikipedia.org/wiki/Taiwan_Capitalization_Weighted_Stock_Index
+
+- id: selective_credit_controls_2024
+  date: 2024-09-20
+  category: financial
+  domain: housing
+  scope: national
+  regions: []
+  groups: []
+  title: 央行第七波選擇性信用管制
+  facts: >
+    中央銀行第七波選擇性信用管制自2024年9月20日起上路：名下已有房屋者購買第一戶不得有寬限期，第二戶房貸最高成數由六成降為五成並擴大至全國，餘屋貸款最高成數由四成降為三成。
+  sources:
+    - https://news.pts.org.tw/article/715570
+
+- id: us_reciprocal_tariffs_2025
+  date: 2025-04-02
+  category: financial
+  domain: policy
+  scope: national
+  regions: []
+  groups: []
+  title: 美國公布對等關稅，臺灣稅率32%
+  facts: >
+    美國於2025年4月2日公布對等關稅，臺灣稅率為32%；原訂4月9日實施，當日宣布除中國外暫緩90天，期間僅課10%基準關稅。
+    自2025年8月起，多數臺灣輸美商品面臨最高20%關稅。
+  sources:
+    - https://www.nownews.com/news/6669466
+    - https://finance.technews.tw/2026/01/13/final-stage-of-the-us-taiwan-tariff-agreement/
+
+- id: taiex_black_monday_2025
+  date: 2025-04-07
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  title: 台股單日重挫2,065點
+  facts: >
+    2025年4月7日加權指數收盤下跌2,065.87點，收19,232.35點；上市936檔、上櫃766檔，合計1,702檔個股跌停。
+    報導指出全球股市當時受美國關稅政策衝擊。
+  sources:
+    - https://finance.technews.tw/2025/04/07/taiwan-stock-exchange-black-monday-sets-many-new-records/
+
+- id: twd_surge_2025
+  date: 2025-05-05
+  category: financial
+  domain: banking
+  scope: national
+  regions: []
+  groups: []
+  title: 新臺幣急速升值
+  facts: >
+    2025年5月5日新臺幣盤中一度升至1美元兌29.59元，收盤升值9.19角，報導稱為1988年以來最大單日升幅；央行總裁召開臨時記者會說明。
+    報導指出壽險業約六成保費投資海外，美元資產避險比例約七成。
+  sources:
+    - https://www.mirrormedia.mg/story/20250513fin001
+
+- id: nuclear_phaseout_2025
+  date: 2025-05-17
+  category: general
+  domain: policy
+  scope: national
+  regions: []
+  groups: []
+  title: 核三廠2號機停機，臺灣進入零核發電
+  facts: >
+    核三廠2號機於2025年5月17日停機解聯，為全臺最後一部運轉中的核能機組，裝置容量95.1萬瓩、約占發電配比3%。
+    停機後進入除役階段。
+  sources:
+    - https://www.ctee.com.tw/news/20250515700107-430104
+    - https://news.pts.org.tw/article/727814
+
+- id: recall_votes_2025
+  date: 2025-07-26
+  end: 2025-08-23
+  category: general
+  domain: politics
+  scope: national
+  regions: []
+  groups: []
+  title: 立法委員與市長罷免投票
+  facts: >
+    2025年7月26日對24位立法委員與新竹市長共25案舉行罷免投票，全數未通過。
+    8月23日對7位立法委員的罷免案投票，全數不通過。
+  sources:
+    - https://today.line.me/tw/v3/article/GgLNm96
+    - https://www.businessweekly.com.tw/focus/blog/3018837
+
+- id: guangfu_barrier_lake_overflow_2025
+  date: 2025-09-23
+  category: general
+  domain: disaster
+  scope: regional
+  regions: [花蓮縣]
+  groups: []
+  title: 馬太鞍溪堰塞湖溢流淹沒光復鄉
+  facts: >
+    2025年9月23日馬太鞍溪堰塞湖溢流，沖毀馬太鞍溪橋，洪水湧入花蓮縣光復鄉市區。
+    花蓮縣災害應變中心至9月24日上午7時統計為14人死亡、多人失聯（後續統計數字曾更新）。
+  sources:
+    - https://www.worldjournal.com/wj/amp/story/121475/9025390
+
+- id: electricity_price_review_2025
+  date: 2025-09-19
+  category: financial
+  domain: prices
+  scope: national
+  regions: []
+  groups: []
+  title: 電價費率審議會決議民生電價調整
+  facts: >
+    經濟部電價費率審議會於2025年9月19日決議調整電價，民生電價平均調幅0.71%。
+    台電累積虧損截至2025年7月底為4,179億元；同年3月28日審議會曾決議電價不調整（民生電價每度2.77元）。
+  sources:
+    - https://www.taiwannews.com.tw/zh/news/6203876
+    - https://www.cna.com.tw/news/afe/202503280242.aspx
+
+- id: cash_handout_2025
+  date: 2025-11-05
+  end: 2026-04-30
+  category: financial
+  domain: policy
+  scope: national
+  regions: []
+  groups: []
+  title: 普發現金1萬元
+  facts: >
+    2025年普發現金每人新臺幣1萬元，11月5日起開放線上登記，最快11月12日入帳，領取期限至2026年4月30日。
+    領取方式分為登記入帳、ATM領現、郵局領現、造冊發放與特定對象直接入帳5種。
+  sources:
+    - https://news.pts.org.tw/article/769967
+    - https://www.taiwannews.com.tw/zh/news/6190425
+
+- id: super_aged_society_2025
+  date: 2025-12-31
+  category: general
+  domain: other
+  scope: national
+  regions: []
+  groups: []
+  title: 臺灣進入超高齡社會（65歲以上人口占20%）
+  facts: >
+    截至2025年12月底，65歲以上人口4,673,155人，占總人口20.06%，達世界衛生組織超高齡社會標準。
+    2025年全年出生數107,812人，較2024年減少27,044人。
+  sources:
+    - https://udn.com/news/story/7266/9254576
+
+- id: taiex_30000_2026
+  date: 2026-01-05
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  title: 加權指數首度收盤站上3萬點
+  facts: >
+    2026年1月5日加權指數收盤30,105.04點，上漲755.23點，為首度收盤站上30,000點；盤中最高30,339.32點。
+    加權指數2025年底收盤為28,963.60點。
+  sources:
+    - https://uanalyze.com.tw/articles/3348844200
+    - https://en.wikipedia.org/wiki/Taiwan_Capitalization_Weighted_Stock_Index
+
+- id: min_wage_2026
+  date: 2026-01-01
+  category: financial
+  domain: jobs
+  scope: group
+  regions: []
+  groups: [勞工]
+  title: 基本工資調整至29,500元
+  facts: >
+    最低工資審議會於2025年9月26日決議，2026年起月薪由28,590元調為29,500元（調幅3.18%）、時薪由190元調為196元。
+    報導指出約247萬名勞工受惠，並稱為連續第十年調漲。
+  sources:
+    - https://news.pts.org.tw/article/772368
+
+- id: us_taiwan_trade_agreement_2026
+  date: 2026-02-13
+  category: financial
+  domain: policy
+  scope: national
+  regions: []
+  groups: []
+  title: 臺美簽署對等貿易協定，關稅降至15%
+  facts: >
+    臺美於2026年2月13日（臺灣時間）簽署「臺美對等貿易協定」，臺灣輸美對等關稅降至15%。
+    工商團體呼籲立法院加速審議，以確保15%稅率不生變數。
+  sources:
+    - https://uanalyze.com.tw/articles/7109247808

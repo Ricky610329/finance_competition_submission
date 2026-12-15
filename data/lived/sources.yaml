@@ -1,0 +1,2093 @@
+meta:
+  擷取日期: '2026-11-08'
+  產生方式: uv run python scripts/build_lived_data.py all（解析 data/raw/lived/ 的原始檔）
+  released欄: 資料首次公布日。exact＝新聞稿或公告上的日期；inferred＝依固定規則推算（見各 series 的 release.basis）。數值為擷取日的最新版本，官方事後可能修正前幾個月的初步值。
+  行業對照: overtime_hours_<行業>、regular_wage_yoy_<行業> 見 industry_map.earnings；furlough_persons_<行業> 見 industry_map.furlough。
+  taiex_daily:
+    file: taiex_daily.csv
+    definition: 發行量加權股價指數每日收盤（點）
+    sources:
+    - url: https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=<YYYYMM>01&response=json
+      說明: 證交所「每日市場成交資訊」，欄「發行量加權股價指數」，逐月下載
+    release: 收盤後當日公布
+    fetched: '2026-11-08'
+    coverage:
+      first: '2019-12-02'
+      last: '2026-10-30'
+      n: 1679
+    verification:
+    - 月份: '201912'
+      對照端點: MI_5MINS_HIST（發行量加權股價指數歷史資料）
+      交易日數: 22
+      不一致: 0
+    - 月份: '202003'
+      對照端點: MI_5MINS_HIST（發行量加權股價指數歷史資料）
+      交易日數: 22
+      不一致: 0
+    - 月份: '202107'
+      對照端點: MI_5MINS_HIST（發行量加權股價指數歷史資料）
+      交易日數: 22
+      不一致: 0
+    - 月份: '202301'
+      對照端點: MI_5MINS_HIST（發行量加權股價指數歷史資料）
+      交易日數: 13
+      不一致: 0
+    - 月份: '202408'
+      對照端點: MI_5MINS_HIST（發行量加權股價指數歷史資料）
+      交易日數: 22
+      不一致: 0
+    - 月份: '202504'
+      對照端點: MI_5MINS_HIST（發行量加權股價指數歷史資料）
+      交易日數: 20
+      不一致: 0
+    - 月份: '202609'
+      對照端點: MI_5MINS_HIST（發行量加權股價指數歷史資料）
+      交易日數: 20
+      不一致: 0
+industry_map:
+  earnings:
+    all_industries:
+      中文: 工業及服務業
+      薪情平臺sIND_CODE: '1'
+    industry_sector:
+      中文: 工業
+      薪情平臺sIND_CODE: '2'
+    mining:
+      中文: 礦業及土石採取業
+      薪情平臺sIND_CODE: '10'
+    manufacturing:
+      中文: 製造業
+      薪情平臺sIND_CODE: '20'
+    electronic_parts:
+      中文: 電子零組件製造業
+      薪情平臺sIND_CODE: '2600'
+    computer_electronics_optical:
+      中文: 電腦、電子產品及光學製品製造業
+      薪情平臺sIND_CODE: '2700'
+    electricity_gas:
+      中文: 電力及燃氣供應業
+      薪情平臺sIND_CODE: '30'
+    water_waste:
+      中文: 用水供應及污染整治業
+      薪情平臺sIND_CODE: '40'
+    construction:
+      中文: 營建工程業
+      薪情平臺sIND_CODE: '50'
+    services_sector:
+      中文: 服務業
+      薪情平臺sIND_CODE: '3'
+    wholesale_retail:
+      中文: 批發及零售業
+      薪情平臺sIND_CODE: '60'
+    transport_storage:
+      中文: 運輸及倉儲業
+      薪情平臺sIND_CODE: '70'
+    accommodation_food:
+      中文: 住宿及餐飲業
+      薪情平臺sIND_CODE: '80'
+    information_communication:
+      中文: 出版影音及資通訊業
+      薪情平臺sIND_CODE: '90'
+    finance_insurance:
+      中文: 金融及保險業
+      薪情平臺sIND_CODE: '100'
+    real_estate:
+      中文: 不動產業
+      薪情平臺sIND_CODE: '110'
+    professional_scientific_tech:
+      中文: 專業、科學及技術服務業
+      薪情平臺sIND_CODE: '120'
+    support_services:
+      中文: 支援服務業
+      薪情平臺sIND_CODE: '130'
+    education:
+      中文: 教育業（不含小學以上各級公私立學校等）
+      薪情平臺sIND_CODE: '140'
+    health_social_work:
+      中文: 醫療保健及社會工作服務業
+      薪情平臺sIND_CODE: '150'
+    arts_recreation:
+      中文: 藝術、娛樂及休閒服務業
+      薪情平臺sIND_CODE: '160'
+    other_services:
+      中文: 其他服務業
+      薪情平臺sIND_CODE: '170'
+  furlough:
+    other_services: 其他服務業
+    arts_recreation: 藝術、娛樂及休閒服務業
+    health_social_work: 醫療保健及社會工作服務業
+    education: 教育業
+    public_admin: 公共行政及國防；強制性社會安全
+    support_services: 支援服務業
+    professional_scientific_tech: 專業、科學及技術服務業
+    real_estate: 不動產業
+    finance_insurance: 金融及保險業
+    information_communication: 出版、影音製作、傳播及資通訊服務業
+    accommodation_food: 住宿及餐飲業
+    transport_storage: 運輸及倉儲業
+    wholesale_retail: 批發及零售業
+    construction: 營建工程業（2022 年前的公告稱營造工程業）
+    water_waste: 用水供應及污染整治業
+    electricity_gas: 電力及燃氣供應業
+    manufacturing: 製造業
+    manufacturing_consumer: 民生工業
+    manufacturing_chemical: 化學工業
+    manufacturing_it_electronics: 資訊電子工業
+    manufacturing_metal_machinery: 金屬機電工業
+    mining: 礦業及土石採取業
+    agriculture: 農、林、漁、牧業
+    total: 總計
+series:
+  cpi_all_yoy:
+    name: 消費者物價總指數年增率
+    definition: 消費者物價指數「總指數」與上年同月比較的變動率。取自新聞稿表 1「消費者物價指數變動分析表」的官方值（官方用未四捨五入的指數計算；用兩位小數的指數自算，蔬菜最多差 0.54 點、房租 0.28 點，所以不用自算值）。
+    unit: '%'
+    sources:
+    - url: https://www.stat.gov.tw/News.aspx?n=2668&sms=10980
+      說明: 主計總處物價指數新聞稿列表（發布日期、標題）
+    - url: https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/<新聞稿編號>/t<民國年><月>_1.ods
+      說明: 各月新聞稿的表 1（逐月下載）。例：https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/236759/t11509_1.ods
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A030101015/1+2+13+27+37+56...M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「消費者物價基本分類指數」A030101015（只用來核對）
+    table: 表 1　消費者物價指數變動分析表，欄「本月指數與各期比較 / 與上年同月比較」
+    index_base: 民國 105 年=100（2019-12 至 2022-12 的新聞稿）、民國 110 年=100（2023-01 起）
+    release:
+      rule: 每月 5 至 9 日左右發布上月資料（實際 2019-12 至 2026-10 為次月 5 至 11 日）
+      basis: exact（新聞稿發布日期）
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-10
+      n: 83
+    verification:
+    - 對照: 新聞稿表 1 原檔重新解析（抽查月份）
+      抽查:
+      - month: 2020-06
+        csv: -0.76
+        官方表1: -0.76
+        一致: true
+      - month: 2021-12
+        csv: 2.62
+        官方表1: 2.62
+        一致: true
+      - month: 2022-09
+        csv: 2.75
+        官方表1: 2.75
+        一致: true
+      - month: 2023-06
+        csv: 1.75
+        官方表1: 1.75
+        一致: true
+      - month: 2024-03
+        csv: 2.14
+        官方表1: 2.14
+        一致: true
+      - month: 2025-09
+        csv: 1.25
+        官方表1: 1.25
+        一致: true
+      - month: 2026-09
+        csv: 2.73
+        官方表1: 2.73
+        一致: true
+      - month: 2026-10
+        csv: 2.33
+        官方表1: 2.33
+        一致: true
+    - 對照: 總體統計資料庫指數（兩位小數）自算年增率，全期逐月
+      n: 83
+      max_abs: 0.06
+      n_gt_0.05: 1
+      n_gt_0.10: 0
+    - 對照: 新聞稿 PDF 內文（news11509.pdf，2026-09）
+      month: 2026-09
+      csv: 2.73
+      內文: 2.73
+      一致: true
+    - 對照: 主計總處新聞稿標題（News.aspx?n=2668）的 CPI 年增率
+      月數: 83
+      差異: []
+  cpi_food_yoy:
+    name: 食物類年增率
+    definition: 消費者物價指數「食物類」與上年同月比較的變動率。取自新聞稿表 1「消費者物價指數變動分析表」的官方值（官方用未四捨五入的指數計算；用兩位小數的指數自算，蔬菜最多差 0.54 點、房租 0.28 點，所以不用自算值）。
+    unit: '%'
+    sources:
+    - url: https://www.stat.gov.tw/News.aspx?n=2668&sms=10980
+      說明: 主計總處物價指數新聞稿列表（發布日期、標題）
+    - url: https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/<新聞稿編號>/t<民國年><月>_1.ods
+      說明: 各月新聞稿的表 1（逐月下載）。例：https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/236759/t11509_1.ods
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A030101015/1+2+13+27+37+56...M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「消費者物價基本分類指數」A030101015（只用來核對）
+    table: 表 1　消費者物價指數變動分析表，欄「本月指數與各期比較 / 與上年同月比較」
+    index_base: 民國 105 年=100（2019-12 至 2022-12 的新聞稿）、民國 110 年=100（2023-01 起）
+    release:
+      rule: 每月 5 至 9 日左右發布上月資料（實際 2019-12 至 2026-10 為次月 5 至 11 日）
+      basis: exact（新聞稿發布日期）
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-10
+      n: 83
+    verification:
+    - 對照: 新聞稿表 1 原檔重新解析（抽查月份）
+      抽查:
+      - month: 2020-06
+        csv: -0.04
+        官方表1: -0.04
+        一致: true
+      - month: 2021-12
+        csv: 4.23
+        官方表1: 4.23
+        一致: true
+      - month: 2022-09
+        csv: 5.3
+        官方表1: 5.3
+        一致: true
+      - month: 2023-06
+        csv: 1.38
+        官方表1: 1.38
+        一致: true
+      - month: 2024-03
+        csv: 2.86
+        官方表1: 2.86
+        一致: true
+      - month: 2025-09
+        csv: 2.64
+        官方表1: 2.64
+        一致: true
+      - month: 2026-09
+        csv: 2.64
+        官方表1: 2.64
+        一致: true
+      - month: 2026-10
+        csv: 2.05
+        官方表1: 2.05
+        一致: true
+    - 對照: 總體統計資料庫指數（兩位小數）自算年增率，全期逐月
+      n: 83
+      max_abs: 0.07
+      n_gt_0.05: 1
+      n_gt_0.10: 0
+    - 對照: 新聞稿 PDF 內文（news11509.pdf，2026-09）
+      month: 2026-09
+      csv: 2.64
+      內文: 2.64
+      一致: true
+  cpi_vegetable_yoy:
+    name: 蔬菜年增率
+    definition: 消費者物價指數「基本分類 7.蔬菜」與上年同月比較的變動率。取自新聞稿表 1「消費者物價指數變動分析表」的官方值（官方用未四捨五入的指數計算；用兩位小數的指數自算，蔬菜最多差 0.54 點、房租 0.28 點，所以不用自算值）。
+    unit: '%'
+    sources:
+    - url: https://www.stat.gov.tw/News.aspx?n=2668&sms=10980
+      說明: 主計總處物價指數新聞稿列表（發布日期、標題）
+    - url: https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/<新聞稿編號>/t<民國年><月>_1.ods
+      說明: 各月新聞稿的表 1（逐月下載）。例：https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/236759/t11509_1.ods
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A030101015/1+2+13+27+37+56...M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「消費者物價基本分類指數」A030101015（只用來核對）
+    table: 表 1　消費者物價指數變動分析表，欄「本月指數與各期比較 / 與上年同月比較」
+    index_base: 民國 105 年=100（2019-12 至 2022-12 的新聞稿）、民國 110 年=100（2023-01 起）
+    release:
+      rule: 每月 5 至 9 日左右發布上月資料（實際 2019-12 至 2026-10 為次月 5 至 11 日）
+      basis: exact（新聞稿發布日期）
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-10
+      n: 83
+    verification:
+    - 對照: 新聞稿表 1 原檔重新解析（抽查月份）
+      抽查:
+      - month: 2020-06
+        csv: 0.2
+        官方表1: 0.2
+        一致: true
+      - month: 2021-12
+        csv: 3.36
+        官方表1: 3.36
+        一致: true
+      - month: 2022-09
+        csv: -3.68
+        官方表1: -3.68
+        一致: true
+      - month: 2023-06
+        csv: -7.51
+        官方表1: -7.51
+        一致: true
+      - month: 2024-03
+        csv: -1.45
+        官方表1: -1.45
+        一致: true
+      - month: 2025-09
+        csv: 5.92
+        官方表1: 5.92
+        一致: true
+      - month: 2026-09
+        csv: 4.93
+        官方表1: 4.93
+        一致: true
+      - month: 2026-10
+        csv: -3.89
+        官方表1: -3.89
+        一致: true
+    - 對照: 總體統計資料庫指數（兩位小數）自算年增率，全期逐月
+      n: 83
+      max_abs: 0.54
+      n_gt_0.05: 6
+      n_gt_0.10: 3
+    - 對照: 新聞稿 PDF 內文（news11509.pdf，2026-09）
+      month: 2026-09
+      csv: 4.93
+      內文: 4.93
+      一致: true
+  cpi_dining_out_yoy:
+    name: 外食費年增率
+    definition: 消費者物價指數「基本分類 17.外食費」與上年同月比較的變動率。取自新聞稿表 1「消費者物價指數變動分析表」的官方值（官方用未四捨五入的指數計算；用兩位小數的指數自算，蔬菜最多差 0.54 點、房租 0.28 點，所以不用自算值）。
+    unit: '%'
+    sources:
+    - url: https://www.stat.gov.tw/News.aspx?n=2668&sms=10980
+      說明: 主計總處物價指數新聞稿列表（發布日期、標題）
+    - url: https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/<新聞稿編號>/t<民國年><月>_1.ods
+      說明: 各月新聞稿的表 1（逐月下載）。例：https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/236759/t11509_1.ods
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A030101015/1+2+13+27+37+56...M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「消費者物價基本分類指數」A030101015（只用來核對）
+    table: 表 1　消費者物價指數變動分析表，欄「本月指數與各期比較 / 與上年同月比較」
+    index_base: 民國 105 年=100（2019-12 至 2022-12 的新聞稿）、民國 110 年=100（2023-01 起）
+    release:
+      rule: 每月 5 至 9 日左右發布上月資料（實際 2019-12 至 2026-10 為次月 5 至 11 日）
+      basis: exact（新聞稿發布日期）
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-10
+      n: 83
+    verification:
+    - 對照: 新聞稿表 1 原檔重新解析（抽查月份）
+      抽查:
+      - month: 2020-06
+        csv: 0.8
+        官方表1: 0.8
+        一致: true
+      - month: 2021-12
+        csv: 2.39
+        官方表1: 2.39
+        一致: true
+      - month: 2022-09
+        csv: 6.54
+        官方表1: 6.54
+        一致: true
+      - month: 2023-06
+        csv: 4.57
+        官方表1: 4.57
+        一致: true
+      - month: 2024-03
+        csv: 3.49
+        官方表1: 3.49
+        一致: true
+      - month: 2025-09
+        csv: 3.44
+        官方表1: 3.44
+        一致: true
+      - month: 2026-09
+        csv: 3.04
+        官方表1: 3.04
+        一致: true
+      - month: 2026-10
+        csv: 3.01
+        官方表1: 3.01
+        一致: true
+    - 對照: 總體統計資料庫指數（兩位小數）自算年增率，全期逐月
+      n: 83
+      max_abs: 0.07
+      n_gt_0.05: 2
+      n_gt_0.10: 0
+    - 對照: 新聞稿 PDF 內文（news11509.pdf，2026-09）
+      month: 2026-09
+      csv: 3.04
+      內文: 3.04
+      一致: true
+  cpi_fuel_yoy:
+    name: 油料費年增率
+    definition: 消費者物價指數「基本分類 2.油料費」與上年同月比較的變動率。取自新聞稿表 1「消費者物價指數變動分析表」的官方值（官方用未四捨五入的指數計算；用兩位小數的指數自算，蔬菜最多差 0.54 點、房租 0.28 點，所以不用自算值）。
+    unit: '%'
+    sources:
+    - url: https://www.stat.gov.tw/News.aspx?n=2668&sms=10980
+      說明: 主計總處物價指數新聞稿列表（發布日期、標題）
+    - url: https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/<新聞稿編號>/t<民國年><月>_1.ods
+      說明: 各月新聞稿的表 1（逐月下載）。例：https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/236759/t11509_1.ods
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A030101015/1+2+13+27+37+56...M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「消費者物價基本分類指數」A030101015（只用來核對）
+    table: 表 1　消費者物價指數變動分析表，欄「本月指數與各期比較 / 與上年同月比較」
+    index_base: 民國 105 年=100（2019-12 至 2022-12 的新聞稿）、民國 110 年=100（2023-01 起）
+    release:
+      rule: 每月 5 至 9 日左右發布上月資料（實際 2019-12 至 2026-10 為次月 5 至 11 日）
+      basis: exact（新聞稿發布日期）
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-10
+      n: 83
+    verification:
+    - 對照: 新聞稿表 1 原檔重新解析（抽查月份）
+      抽查:
+      - month: 2020-06
+        csv: -21.75
+        官方表1: -21.75
+        一致: true
+      - month: 2021-12
+        csv: 19.55
+        官方表1: 19.55
+        一致: true
+      - month: 2022-09
+        csv: 3.31
+        官方表1: 3.31
+        一致: true
+      - month: 2023-06
+        csv: -2.9
+        官方表1: -2.9
+        一致: true
+      - month: 2024-03
+        csv: 2.33
+        官方表1: 2.33
+        一致: true
+      - month: 2025-09
+        csv: -6.67
+        官方表1: -6.67
+        一致: true
+      - month: 2026-09
+        csv: 12.72
+        官方表1: 12.72
+        一致: true
+      - month: 2026-10
+        csv: 15.17
+        官方表1: 15.17
+        一致: true
+    - 對照: 總體統計資料庫指數（兩位小數）自算年增率，全期逐月
+      n: 83
+      max_abs: 0.14
+      n_gt_0.05: 3
+      n_gt_0.10: 2
+    - 對照: 新聞稿 PDF 內文（news11509.pdf，2026-09）
+      month: 2026-09
+      csv: 12.72
+      內文: 12.72
+      一致: true
+  cpi_rent_yoy:
+    name: 房租年增率
+    definition: 消費者物價指數「基本分類 1.房租」與上年同月比較的變動率。取自新聞稿表 1「消費者物價指數變動分析表」的官方值（官方用未四捨五入的指數計算；用兩位小數的指數自算，蔬菜最多差 0.54 點、房租 0.28 點，所以不用自算值）。
+    unit: '%'
+    sources:
+    - url: https://www.stat.gov.tw/News.aspx?n=2668&sms=10980
+      說明: 主計總處物價指數新聞稿列表（發布日期、標題）
+    - url: https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/<新聞稿編號>/t<民國年><月>_1.ods
+      說明: 各月新聞稿的表 1（逐月下載）。例：https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/236759/t11509_1.ods
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A030101015/1+2+13+27+37+56...M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「消費者物價基本分類指數」A030101015（只用來核對）
+    table: 表 1　消費者物價指數變動分析表，欄「本月指數與各期比較 / 與上年同月比較」
+    index_base: 民國 105 年=100（2019-12 至 2022-12 的新聞稿）、民國 110 年=100（2023-01 起）
+    release:
+      rule: 每月 5 至 9 日左右發布上月資料（實際 2019-12 至 2026-10 為次月 5 至 11 日）
+      basis: exact（新聞稿發布日期）
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-10
+      n: 83
+    verification:
+    - 對照: 新聞稿表 1 原檔重新解析（抽查月份）
+      抽查:
+      - month: 2020-06
+        csv: 0.87
+        官方表1: 0.87
+        一致: true
+      - month: 2021-12
+        csv: 1.01
+        官方表1: 1.01
+        一致: true
+      - month: 2022-09
+        csv: 2.07
+        官方表1: 2.07
+        一致: true
+      - month: 2023-06
+        csv: 1.98
+        官方表1: 1.98
+        一致: true
+      - month: 2024-03
+        csv: 2.24
+        官方表1: 2.24
+        一致: true
+      - month: 2025-09
+        csv: 2.14
+        官方表1: 2.14
+        一致: true
+      - month: 2026-09
+        csv: 1.72
+        官方表1: 1.72
+        一致: true
+      - month: 2026-10
+        csv: 1.7
+        官方表1: 1.7
+        一致: true
+    - 對照: 總體統計資料庫指數（兩位小數）自算年增率，全期逐月
+      n: 83
+      max_abs: 0.28
+      n_gt_0.05: 3
+      n_gt_0.10: 3
+    - 對照: 新聞稿 PDF 內文（news11509.pdf，2026-09）
+      month: 2026-09
+      csv: 1.72
+      內文: 1.72
+      一致: true
+  unemployment_rate:
+    name: 失業率（未經季節調整）
+    definition: 人力資源調查的失業率（失業人數／勞動力），原始值，不是季調失業率。
+    unit: '%'
+    sources:
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A040107010/12.1..M.&startTime=2019-M12&endTime=2026-M10
+      說明: 總體統計資料庫「人力資源主要指標」A040107010，指標 12 失業率(%)、性別 合計
+    - url: https://www.stat.gov.tw/News.aspx?n=2706&sms=10980
+      說明: 主計總處就業失業統計新聞稿列表（發布日期；標題含失業率，用來逐月核對）
+    table: 人力資源主要指標 → 失業率(%)
+    release:
+      rule: 每月 22 至 26 日左右發布上月資料（實際 2019-12 至 2026-09 多在次月 18 至 29 日，2021-05 的資料因三級警戒延到 2021-07-06）
+      basis: exact（新聞稿發布日期）
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-09
+      n: 82
+    note: 2026-10 的失業率預計 2026-11-23 發布，擷取當日（2026-11-08）還沒有，所以不收。
+    verification:
+    - 對照: 主計總處新聞稿標題（News.aspx?n=2706）的失業率
+      月數: 82
+      差異: []
+    - 對照: 總體統計資料庫首頁顯示（2026-11-08 瀏覽）
+      month: 2026-09
+      csv: 3.36
+      頁面: 3.36
+  overtime_hours_all_industries:
+    name: 工業及服務業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: &id004
+    - &id001
+      url: https://earnings.dgbas.gov.tw/query_payroll_C.aspx
+      說明: 主計總處薪情平臺「查詢系統」。表單送出後用頁面的「下載 ODS」取得 data/raw/lived/earnings/*.ods（查詢條件見 README）
+    - &id002
+      url: https://www.stat.gov.tw/News.aspx?n=2724&sms=10980
+      說明: 薪資及生產力統計新聞稿列表（發布日期）
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=1
+    release: &id003
+      rule: 每月 10 至 17 日左右發布，資料月份為前 2 個月（例：2026-08 的資料在 2026-10-15 發布）
+      basis: exact（新聞稿發布日期）；12 月資料與全年統計一併發布，採全年新聞稿日期，屬推定：2019-12、2020-12、2021-12、2022-12、2023-12、2024-12、2025-12
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: &id005
+      - 月份: 2019-12
+        欄數: 22
+        與查詢結果頁一致: true
+      - 月份: 2020-01
+        欄數: 22
+        與查詢結果頁一致: true
+      - 月份: 2020-02
+        欄數: 22
+        與查詢結果頁一致: true
+  regular_wage_yoy_all_industries:
+    name: 工業及服務業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=1
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-01
+      last: 2026-08
+      n: 80
+    verification:
+    - &id006
+      對照: 總體統計資料庫 A046301010（每人每月經常性薪資水準）自算年增率 vs 薪情平臺的官方年增率
+      比對筆數: 1777
+      最大差異(百分點): 0
+      最大差異位置: null
+      差異超過0.015: []
+      超標筆數: 0
+  overtime_hours_industry_sector:
+    name: 工業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=2
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+  regular_wage_yoy_industry_sector:
+    name: 工業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=2
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    verification:
+    - *id006
+  overtime_hours_mining:
+    name: 礦業及土石採取業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=10
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+  regular_wage_yoy_mining:
+    name: 礦業及土石採取業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=10
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    verification:
+    - *id006
+  overtime_hours_manufacturing:
+    name: 製造業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=20
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+    - 對照: 薪資及生產力統計新聞稿表 8（115 年 7 月新聞稿，2026-09-14 發布）製造業加班工時，2026-01 至 2026-07
+      結果:
+      - 月份: 2026-01
+        csv: 18.0
+        官方新聞稿表8: 18.0
+        一致: true
+      - 月份: 2026-02
+        csv: 15.8
+        官方新聞稿表8: 15.8
+        一致: true
+      - 月份: 2026-03
+        csv: 18.0
+        官方新聞稿表8: 18.0
+        一致: true
+      - 月份: 2026-04
+        csv: 18.5
+        官方新聞稿表8: 18.5
+        一致: true
+      - 月份: 2026-05
+        csv: 18.3
+        官方新聞稿表8: 18.3
+        一致: true
+      - 月份: 2026-06
+        csv: 18.0
+        官方新聞稿表8: 18.0
+        一致: true
+      - 月份: 2026-07
+        csv: 17.9
+        官方新聞稿表8: 18.0
+        一致: false
+      說明: 2026-07 新聞稿表標 Ⓟ（初步值）18.0，其後修正為 17.9；本檔是 2026-11-08 的最新版本
+  regular_wage_yoy_manufacturing:
+    name: 製造業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=20
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    verification:
+    - *id006
+  overtime_hours_electronic_parts:
+    name: 電子零組件製造業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=2600
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+  regular_wage_yoy_electronic_parts:
+    name: 電子零組件製造業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=2600
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    verification:
+    - *id006
+  overtime_hours_computer_electronics_optical:
+    name: 電腦、電子產品及光學製品製造業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=2700
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+  regular_wage_yoy_computer_electronics_optical:
+    name: 電腦、電子產品及光學製品製造業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=2700
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    verification:
+    - *id006
+  overtime_hours_electricity_gas:
+    name: 電力及燃氣供應業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=30
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+  regular_wage_yoy_electricity_gas:
+    name: 電力及燃氣供應業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=30
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    verification:
+    - *id006
+  overtime_hours_water_waste:
+    name: 用水供應及污染整治業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=40
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+  regular_wage_yoy_water_waste:
+    name: 用水供應及污染整治業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=40
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    verification:
+    - *id006
+  overtime_hours_construction:
+    name: 營建工程業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=50
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+  regular_wage_yoy_construction:
+    name: 營建工程業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=50
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    verification:
+    - *id006
+  overtime_hours_services_sector:
+    name: 服務業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=3
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+  regular_wage_yoy_services_sector:
+    name: 服務業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=3
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-01
+      last: 2026-08
+      n: 80
+    verification:
+    - *id006
+  overtime_hours_wholesale_retail:
+    name: 批發及零售業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=60
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+  regular_wage_yoy_wholesale_retail:
+    name: 批發及零售業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=60
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    verification:
+    - *id006
+  overtime_hours_transport_storage:
+    name: 運輸及倉儲業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=70
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+  regular_wage_yoy_transport_storage:
+    name: 運輸及倉儲業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=70
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    verification:
+    - *id006
+  overtime_hours_accommodation_food:
+    name: 住宿及餐飲業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=80
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+  regular_wage_yoy_accommodation_food:
+    name: 住宿及餐飲業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=80
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    verification:
+    - *id006
+  overtime_hours_information_communication:
+    name: 出版影音及資通訊業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=90
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+  regular_wage_yoy_information_communication:
+    name: 出版影音及資通訊業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=90
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    verification:
+    - *id006
+  overtime_hours_finance_insurance:
+    name: 金融及保險業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=100
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+  regular_wage_yoy_finance_insurance:
+    name: 金融及保險業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=100
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    verification:
+    - *id006
+  overtime_hours_real_estate:
+    name: 不動產業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=110
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+  regular_wage_yoy_real_estate:
+    name: 不動產業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=110
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    verification:
+    - *id006
+  overtime_hours_professional_scientific_tech:
+    name: 專業、科學及技術服務業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=120
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+  regular_wage_yoy_professional_scientific_tech:
+    name: 專業、科學及技術服務業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=120
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-01
+      last: 2026-08
+      n: 80
+    verification:
+    - *id006
+  overtime_hours_support_services:
+    name: 支援服務業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=130
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+  regular_wage_yoy_support_services:
+    name: 支援服務業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=130
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    verification:
+    - *id006
+  overtime_hours_education:
+    name: 教育業（不含小學以上各級公私立學校等）受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=140
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+  regular_wage_yoy_education:
+    name: 教育業（不含小學以上各級公私立學校等）每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=140
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-01
+      last: 2026-08
+      n: 80
+    verification:
+    - *id006
+  overtime_hours_health_social_work:
+    name: 醫療保健及社會工作服務業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=150
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+  regular_wage_yoy_health_social_work:
+    name: 醫療保健及社會工作服務業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=150
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-01
+      last: 2026-08
+      n: 80
+    verification:
+    - *id006
+  overtime_hours_arts_recreation:
+    name: 藝術、娛樂及休閒服務業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=160
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+  regular_wage_yoy_arts_recreation:
+    name: 藝術、娛樂及休閒服務業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=160
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    verification:
+    - *id006
+  overtime_hours_other_services:
+    name: 其他服務業受僱員工每人每月加班工時
+    definition: 薪資及生產力統計的「加班工時」：受僱員工每人每月平均加班工時（小時）。行業別為主計總處行業標準分類大類，性別總計、僱用型態總計。
+    unit: hours_per_person_month
+    sources: *id004
+    table: 薪情平臺 查詢系統：統計項「受僱員工人數、工時 → 加班工時」(sITEM=B06)，資料屬性「統計值」(sDataProp=V)，行業 sIND_CODE=170
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    note: 各月數值是擷取當日的版本（官方會修正前幾個月的初步值）。
+    verification:
+    - 對照: 薪情平臺查詢結果頁（瀏覽器 DOM，2026-11-08）逐欄比對 22 個行業
+      結果: *id005
+  regular_wage_yoy_other_services:
+    name: 其他服務業每人每月經常性薪資年增率
+    definition: 每人每月經常性薪資（不含加班費、獎金等）較上年同月的增減率，薪情平臺「較上年同期增減率」。108 年行業擴增，官方 108 年的數據不與 107 年比較，所以 2019-12 起部分行業沒有值。
+    unit: '%'
+    sources:
+    - *id001
+    - *id002
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A046301010/<行業>.1..M.&startTime=2018-M12&endTime=2026-M10
+      說明: 總體統計資料庫「每人每月經常性薪資」A046301010（只用來核對年增率）
+    table: 薪情平臺 查詢系統：統計項「薪資 → 每人每月經常性薪資」(sITEM=A02)，資料屬性「較上年同期增減率」(sDataProp=RRV)，行業 sIND_CODE=170
+    release: *id003
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-08
+      n: 81
+    verification:
+    - *id006
+  furlough_persons:
+    name: 實施減班休息（勞雇雙方協商減少工時）人數合計
+    definition: 各勞工行政主管機關通報、實際實施減少工時的勞工人數，按行業分表的總計列。
+    unit: persons
+    sources: &id007
+    - url: https://www.mol.gov.tw/1607/28162/28166/28218/28228/30525/post
+      說明: 勞動部「因應景氣影響勞雇雙方協商減少工時統計」公告頁，逐期 PDF（表：勞雇雙方協商減少工時－按行業分）
+    table: 勞雇雙方協商減少工時－按行業分，總計／實施人數
+    release: &id008
+      rule: 2024 年起每月 1~3 日與 16~18 日各公布一次；2020-04 至 2023-12 約每週至每兩週公布。每月取當月最後一次公布
+      basis: exact（PDF 的公布日）
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - &id009
+      對照: PDF 內部一致性（各行業加總=總計、製造業細項加總=製造業、座標解析=首頁文字）
+      月數: 79
+      不一致: []
+    - 對照: 總體統計資料庫轉載的勞動部統計（A041205010 實際實施人數_月中），公布日在 14~19 日的月份
+      筆數: 35
+      不一致: []
+      樣本:
+      - 月份: 2023-01
+        公布日: '2023-01-16'
+        csv(PDF): 14196
+        總體統計資料庫月中實際實施人數: 14196
+        一致: true
+      - 月份: 2023-02
+        公布日: '2023-02-16'
+        csv(PDF): 16495
+        總體統計資料庫月中實際實施人數: 16495
+        一致: true
+      - 月份: 2024-01
+        公布日: '2024-01-16'
+        csv(PDF): 7562
+        總體統計資料庫月中實際實施人數: 7562
+        一致: true
+  furlough_firms:
+    name: 實施減班休息事業單位家數合計
+    definition: 同上表總計列的家數。
+    unit: firms
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，總計／家數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - *id009
+  furlough_persons_agriculture:
+    name: 農、林、漁、牧業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 79
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果: []
+    - *id009
+  furlough_persons_mining:
+    name: 礦業及土石採取業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 79
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果: []
+    - *id009
+  furlough_persons_manufacturing_metal_machinery:
+    name: 金屬機電工業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。（製造業細項：公告另列金屬機電、資訊電子、化學、民生工業四類。）
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 79
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果: []
+    - *id009
+  furlough_persons_manufacturing_it_electronics:
+    name: 資訊電子工業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。（製造業細項：公告另列金屬機電、資訊電子、化學、民生工業四類。）
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 79
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果: []
+    - *id009
+  furlough_persons_manufacturing_chemical:
+    name: 化學工業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。（製造業細項：公告另列金屬機電、資訊電子、化學、民生工業四類。）
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 79
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果: []
+    - *id009
+  furlough_persons_manufacturing_consumer:
+    name: 民生工業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。（製造業細項：公告另列金屬機電、資訊電子、化學、民生工業四類。）
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 79
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果: []
+    - *id009
+  furlough_persons_manufacturing:
+    name: 製造業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 79
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果: []
+    - *id009
+  furlough_persons_electricity_gas:
+    name: 電力及燃氣供應業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 79
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果: []
+    - *id009
+  furlough_persons_water_waste:
+    name: 用水供應及污染整治業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 79
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果: []
+    - *id009
+  furlough_persons_construction:
+    name: 營建工程業（2022 年前的公告稱營造工程業）實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 79
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果:
+      - month: 2020-04
+        csv: 130.0
+        PDF: 130
+        一致: true
+      - month: 2023-10
+        csv: 72.0
+        PDF: 72
+        一致: true
+      - month: 2026-10
+        csv: 20.0
+        PDF: 20
+        一致: true
+    - *id009
+  furlough_persons_wholesale_retail:
+    name: 批發及零售業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 79
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果:
+      - month: 2020-04
+        csv: 3386.0
+        PDF: 3386
+        一致: true
+      - month: 2023-10
+        csv: 871.0
+        PDF: 871
+        一致: true
+      - month: 2026-10
+        csv: 216.0
+        PDF: 216
+        一致: true
+    - *id009
+  furlough_persons_transport_storage:
+    name: 運輸及倉儲業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 79
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果:
+      - month: 2020-04
+        csv: 642.0
+        PDF: 642
+        一致: true
+      - month: 2023-10
+        csv: 7.0
+        PDF: 7
+        一致: true
+      - month: 2026-10
+        csv: 5.0
+        PDF: 5
+        一致: true
+    - *id009
+  furlough_persons_accommodation_food:
+    name: 住宿及餐飲業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 79
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果:
+      - month: 2020-04
+        csv: 4559.0
+        PDF: 4559
+        一致: true
+      - month: 2023-10
+        csv: 4.0
+        PDF: 4
+        一致: true
+      - month: 2026-10
+        csv: 6.0
+        PDF: 6
+        一致: true
+    - *id009
+  furlough_persons_information_communication:
+    name: 出版、影音製作、傳播及資通訊服務業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 39
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果:
+      - month: 2020-04
+        csv: 323.0
+        PDF: 323
+        一致: true
+      - month: 2023-10
+        csv: 45.0
+        PDF: 45
+        一致: true
+      - month: 2026-10
+        csv: 0.0
+        PDF: 0
+        一致: true
+    - *id009
+  furlough_persons_finance_insurance:
+    name: 金融及保險業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 79
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果:
+      - month: 2020-04
+        csv: 0.0
+        PDF: 0
+        一致: true
+      - month: 2023-10
+        csv: 0.0
+        PDF: 0
+        一致: true
+      - month: 2026-10
+        csv: 0.0
+        PDF: 0
+        一致: true
+    - *id009
+  furlough_persons_real_estate:
+    name: 不動產業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 79
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果:
+      - month: 2020-04
+        csv: 42.0
+        PDF: 42
+        一致: true
+      - month: 2023-10
+        csv: 2.0
+        PDF: 2
+        一致: true
+      - month: 2026-10
+        csv: 0.0
+        PDF: 0
+        一致: true
+    - *id009
+  furlough_persons_professional_scientific_tech:
+    name: 專業、科學及技術服務業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 56
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果:
+      - month: 2020-04
+        csv: 713.0
+        PDF: 713
+        一致: true
+      - month: 2023-10
+        csv: 57.0
+        PDF: 57
+        一致: true
+      - month: 2026-10
+        csv: 2.0
+        PDF: 2
+        一致: true
+    - *id009
+  furlough_persons_support_services:
+    name: 支援服務業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 56
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果:
+      - month: 2020-04
+        csv: 1492.0
+        PDF: 1492
+        一致: true
+      - month: 2023-10
+        csv: 83.0
+        PDF: 83
+        一致: true
+      - month: 2026-10
+        csv: 2.0
+        PDF: 2
+        一致: true
+    - *id009
+  furlough_persons_public_admin:
+    name: 公共行政及國防；強制性社會安全實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 0
+      說明: 行業名在 PDF 折行，無法用同一行文字比對
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果:
+      - month: 2020-04
+        csv: 0.0
+        PDF: 0
+        一致: true
+      - month: 2023-10
+        csv: 0.0
+        PDF: 0
+        一致: true
+      - month: 2026-10
+        csv: 0.0
+        PDF: 0
+        一致: true
+    - *id009
+  furlough_persons_education:
+    name: 教育業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 79
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果:
+      - month: 2020-04
+        csv: 20.0
+        PDF: 20
+        一致: true
+      - month: 2023-10
+        csv: 0.0
+        PDF: 0
+        一致: true
+      - month: 2026-10
+        csv: 0.0
+        PDF: 0
+        一致: true
+    - *id009
+  furlough_persons_health_social_work:
+    name: 醫療保健及社會工作服務業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 1
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果:
+      - month: 2020-04
+        csv: 29.0
+        PDF: 29
+        一致: true
+      - month: 2023-10
+        csv: 7.0
+        PDF: 7
+        一致: true
+      - month: 2026-10
+        csv: 0.0
+        PDF: 0
+        一致: true
+    - *id009
+  furlough_persons_arts_recreation:
+    name: 藝術、娛樂及休閒服務業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 51
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果:
+      - month: 2020-04
+        csv: 704.0
+        PDF: 704
+        一致: true
+      - month: 2023-10
+        csv: 0.0
+        PDF: 0
+        一致: true
+      - month: 2026-10
+        csv: 2.0
+        PDF: 2
+        一致: true
+    - *id009
+  furlough_persons_other_services:
+    name: 其他服務業實施減班休息人數
+    definition: 按行業分表該行業的實際實施人數。
+    unit: persons
+    sources: *id007
+    table: 勞雇雙方協商減少工時－按行業分，該行業／實施人數
+    release: *id008
+    fetched: '2026-11-08'
+    coverage:
+      first: 2020-04
+      last: 2026-10
+      n: 79
+    note: 2020-04-01 是勞動部網站上最早一期，2019-12 至 2020-03 沒有公告，留空。2024 年起每月最後一次公布是 16 日左右，反映月中狀況；月底狀況在下個月初公布。PDF 的「-」記為 0。
+    verification:
+    - 對照: PDF 首頁文字同一行的「行業名 家數 人數」獨立比對（折行的行業名略過）
+      比對月數: 56
+      不一致: []
+    - 對照: 人工讀 PDF 首頁（2020-04-24、2023-10-24、2026-10-16 三期）
+      結果:
+      - month: 2020-04
+        csv: 100.0
+        PDF: 100
+        一致: true
+      - month: 2023-10
+        csv: 10.0
+        PDF: 10
+        一致: true
+      - month: 2026-10
+        csv: 1.0
+        PDF: 1
+        一致: true
+    - *id009
+  mortgage_rate_new:
+    name: 五大銀行新承做購屋貸款利率
+    definition: 中央銀行統計：五大銀行（臺銀、合庫、土銀、華銀、一銀）當月新承做購屋貸款的加權平均利率（年息百分比）。
+    unit: '%'
+    sources:
+    - url: https://www.cbc.gov.tw/tw/cp-528-1079-B4682-1.html
+      說明: 中央銀行「五大銀行新承做放款金額與利率」頁，下載 5newloan.ods / 5newloan.pdf（統計表，民國 83 年 7 月起）
+    - url: https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sdmx/A093004020/2.2..M.&startTime=2019-M12&endTime=2026-M10
+      說明: 總體統計資料庫 A093004020（轉載央行，只用來核對）
+    table: 五大銀行（台銀、合庫銀、土銀、華銀及一銀）新承做放款金額與利率統計表，購屋貸款／利率
+    release:
+      rule: 次月 18 至 23 日左右公布（查得新聞報導的央行公布日：2022-07-22、2025-09-18、2026-07-22）；本檔一律推算為次月 25 日，偏保守
+      basis: inferred（推算）
+    fetched: '2026-11-08'
+    coverage:
+      first: 2019-12
+      last: 2026-09
+      n: 82
+    note: 2026-10 的數字約在 2026-11-18 至 23 日公布，擷取當日還沒有，所以不收。
+    verification:
+    - 對照: 總體統計資料庫 A093004020（轉載央行）
+      比對月數: 82
+      不一致: []
+    - 對照: 央行 5newloan.pdf 文字（另一種檔案格式）
+      抽查:
+      - 月份: 2019-12
+        csv(ODS): 1.608
+        央行PDF: 1.608
+        一致: true
+      - 月份: 2022-07
+        csv(ODS): 1.703
+        央行PDF: 1.703
+        一致: true
+      - 月份: 2024-11
+        csv(ODS): 2.209
+        央行PDF: 2.209
+        一致: true
+      - 月份: 2026-09
+        csv(ODS): 2.315
+        央行PDF: 2.315
+        一致: true

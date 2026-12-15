@@ -1,0 +1,243 @@
+{
+ "conditions": {
+  "A": {},
+  "B": {
+   "scope": "edu-v1"
+  },
+  "C": {
+   "scope": "edu-v1",
+   "omit_education": true
+  }
+ },
+ "indicators": [
+  "cci_2026_08",
+  "cci_2026_09",
+  "cci_2026_10",
+  "labor_job_satisfaction_2025",
+  "labor_retirement_age_2025",
+  "labor_retirement_plan_2025",
+  "mohw_elderly_family_support_2022",
+  "mohw_elderly_income_source_2022",
+  "mohw_elderly_insurance_2022",
+  "mohw_elderly_living_cost_2022",
+  "mohw_elderly_savings_2022",
+  "sports_exercise_freq_2024",
+  "sports_life_happiness_2024",
+  "transport_commute_mode_2024",
+  "twnic_crypto_holding_2025",
+  "twnic_mobile_payment_2025",
+  "twnic_online_shopping_2025",
+  "twnic_scam_victim_2025"
+ ],
+ "summary": {
+  "A": [
+   {
+    "group_type": "age",
+    "indicators": 16,
+    "mean_corr": 0.6671679923330947,
+    "median_corr": 0.7813089727599598,
+    "share_corr_positive": 1.0,
+    "mean_err": 5.6989658044174965,
+    "mean_flat": 9.684732820351698,
+    "pooled_skill": 0.4115515719296281,
+    "skill_ci": [
+     0.1574987479684098,
+     0.5754080580006983
+    ],
+    "mean_amp": 1.0148933832687939,
+    "beats_flat": 12,
+    "verdict": "可信"
+   },
+   {
+    "group_type": "education",
+    "indicators": 16,
+    "mean_corr": 0.5281122753325496,
+    "median_corr": 0.7522543674448017,
+    "share_corr_positive": 0.8125,
+    "mean_err": 5.721244217049731,
+    "mean_flat": 8.454023004587631,
+    "pooled_skill": 0.3232518750013975,
+    "skill_ci": [
+     0.010089991854649342,
+     0.49805584934350666
+    ],
+    "mean_amp": 0.8302377934854757,
+    "beats_flat": 10,
+    "verdict": "可信"
+   },
+   {
+    "group_type": "sex",
+    "indicators": 16,
+    "mean_corr": 0.31052874276845055,
+    "median_corr": 0.6128416487709828,
+    "share_corr_positive": 0.6875,
+    "mean_err": 3.1518648293193077,
+    "mean_flat": 2.9056645922003166,
+    "pooled_skill": -0.0847311275292637,
+    "skill_ci": [
+     -0.6170024935921072,
+     0.1553784737998072
+    ],
+    "mean_amp": 1.7878809013459795,
+    "beats_flat": 8,
+    "verdict": "只看方向"
+   }
+  ],
+  "B": [
+   {
+    "group_type": "age",
+    "indicators": 16,
+    "mean_corr": 0.6308085685236322,
+    "median_corr": 0.7441956881684434,
+    "share_corr_positive": 0.9375,
+    "mean_err": 5.728252524807259,
+    "mean_flat": 9.684732820351698,
+    "pooled_skill": 0.40852756280794955,
+    "skill_ci": [
+     0.15438415430350488,
+     0.5807565860085231
+    ],
+    "mean_amp": 1.0024451388199687,
+    "beats_flat": 11,
+    "verdict": "可信"
+   },
+   {
+    "group_type": "education",
+    "indicators": 16,
+    "mean_corr": 0.49642334910070823,
+    "median_corr": 0.7134664899813481,
+    "share_corr_positive": 0.8125,
+    "mean_err": 5.885470955627753,
+    "mean_flat": 8.454023004587631,
+    "pooled_skill": 0.30382600657296965,
+    "skill_ci": [
+     -0.018809065290752113,
+     0.4790336627411665
+    ],
+    "mean_amp": 0.8336734541162599,
+    "beats_flat": 10,
+    "verdict": "只看方向"
+   },
+   {
+    "group_type": "sex",
+    "indicators": 16,
+    "mean_corr": 0.2982181398784852,
+    "median_corr": 0.5413030688998051,
+    "share_corr_positive": 0.75,
+    "mean_err": 3.1666161223962184,
+    "mean_flat": 2.9056645922003166,
+    "pooled_skill": -0.08980786388641504,
+    "skill_ci": [
+     -0.624600624318646,
+     0.15732615258317745
+    ],
+    "mean_amp": 2.059687554900644,
+    "beats_flat": 7,
+    "verdict": "不可信"
+   }
+  ],
+  "C": [
+   {
+    "group_type": "age",
+    "indicators": 16,
+    "mean_corr": 0.6714492499616904,
+    "median_corr": 0.7932548982965393,
+    "share_corr_positive": 1.0,
+    "mean_err": 5.613277015180979,
+    "mean_flat": 9.684732820351698,
+    "pooled_skill": 0.42039939363271617,
+    "skill_ci": [
+     0.16173386112755986,
+     0.591402855868084
+    ],
+    "mean_amp": 1.0216014266312312,
+    "beats_flat": 12,
+    "verdict": "可信"
+   },
+   {
+    "group_type": "education",
+    "indicators": 16,
+    "mean_corr": 0.46068123419634455,
+    "median_corr": 0.6331762890006533,
+    "share_corr_positive": 0.75,
+    "mean_err": 6.037440113955078,
+    "mean_flat": 8.454023004587631,
+    "pooled_skill": 0.2858500490619884,
+    "skill_ci": [
+     -0.039197581583314975,
+     0.4635889082479573
+    ],
+    "mean_amp": 0.8881463843181217,
+    "beats_flat": 10,
+    "verdict": "只看方向"
+   },
+   {
+    "group_type": "sex",
+    "indicators": 16,
+    "mean_corr": 0.2617081782396341,
+    "median_corr": 0.5991407357141629,
+    "share_corr_positive": 0.625,
+    "mean_err": 3.2147905210862686,
+    "mean_flat": 2.9056645922003166,
+    "pooled_skill": -0.10638734068472311,
+    "skill_ci": [
+     -0.6697688986295974,
+     0.16837859993243004
+    ],
+    "mean_amp": 1.9996897955735595,
+    "beats_flat": 6,
+    "verdict": "不可信"
+   }
+  ]
+ },
+ "paired": {
+  "B-A:education": {
+   "diff": -0.01942586842842786,
+   "ci": [
+    -0.058089371566606304,
+    0.0066671359701934345
+   ],
+   "families": 16
+  },
+  "C-A:education": {
+   "diff": -0.037401825939409106,
+   "ci": [
+    -0.07529100584713984,
+    -0.009766920184532667
+   ],
+   "families": 16
+  },
+  "B-A:age": {
+   "diff": -0.0030240091216786613,
+   "ci": [
+    -0.023185944549184934,
+    0.022250137235979454
+   ],
+   "families": 16
+  },
+  "C-A:age": {
+   "diff": 0.008847821703087955,
+   "ci": [
+    -0.0056612429300192555,
+    0.02504342121278706
+   ],
+   "families": 16
+  },
+  "B-A:sex": {
+   "diff": -0.005076736357151335,
+   "ci": [
+    -0.14992400536607456,
+    0.10499762691805348
+   ],
+   "families": 16
+  },
+  "C-A:sex": {
+   "diff": -0.021656213155459403,
+   "ci": [
+    -0.12039829198750528,
+    0.07316638363408218
+   ],
+   "families": 16
+  }
+ }
+}

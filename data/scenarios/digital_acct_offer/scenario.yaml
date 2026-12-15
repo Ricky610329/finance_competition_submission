@@ -1,0 +1,43 @@
+# 情境：數位存款帳戶的新戶誘因三選一（高利活存 vs 開戶禮 vs 跨行免手續費）。
+# 因子：rate_bp＝高利活存帳戶的新戶活存年利率（基點，100 基點＝1%）；layout＝三個方案的列示順序（抗位置偏誤，也當作偏誤檢查）。
+# 開戶禮（500 元）與免手續費次數（每月 30 次）固定，數字取自 2026 年市場上的實際方案，見 docs/scenarios/applications.md。
+# 讓高利活存的名目利息從約 500 元（1%）漲到約 1,750 元（3.5%）（10 萬元、6 個月），觀察何時超過開戶禮與免手續費。
+id: digital_acct_offer
+prefix: sc_digacct
+title: 數位存款帳戶新戶誘因的三選一
+domain: economy
+survey:
+  mode: web
+  population: 20 到 65 歲台灣民眾（可線上開立數位存款帳戶的成年人）
+  age_min: 20
+  age_max: 65
+  period: 2026-11
+factors:
+  rate_bp: [100, 150, 200, 300, 350]  # 高利活存帳戶的新戶活存年利率（基點）：1%、1.5%、2%、3%、3.5%
+  layout: [rate_first, rate_last]  # 高利活存帳戶列在最前面，或最後面
+questions:
+  - key: existing
+    text: 請問您目前有沒有在使用「數位存款帳戶」（全程線上申辦、不用到分行的銀行帳戶，包含一般銀行的數位帳戶與純網銀帳戶）？
+    options: [有, 沒有, 不確定]
+  - key: choice
+    text: >-
+      假設您想再開一個新的銀行數位存款帳戶，全程線上申辦。有三家銀行各推出一個方案，三個帳戶都免開戶費、沒有帳戶管理費，也都可以用手機操作，只有新戶優惠不同。
+      {% set rate = "「高利活存帳戶」：新戶前 6 個月，10 萬元以內的活存年利率 " ~ ("%g"|format(rate_bp / 100)) ~ "%（超過 10 萬元的部分與 6 個月之後，為一般牌告利率）" %}
+      {% set gift = "「開戶禮帳戶」：完成開戶並綁定行動支付，贈送 500 元現金回饋，活存利率為一般牌告利率" %}
+      {% set fee = "「跨行免手續費帳戶」：每月 30 次跨行轉帳與提款免手續費，活存利率為一般牌告利率" %}
+      {% set offers = [rate, gift, fee] if layout == "rate_first" else [fee, gift, rate] %}
+      {% for o in offers %}（{{ loop.index }}）{{ o }}{{ "；" if not loop.last else "。" }}{% endfor %}
+      如果只能選一個開戶，您會怎麼做？
+    options: [高利活存帳戶, 開戶禮帳戶, 跨行免手續費帳戶, 三個都不會開]
+analysis:
+  question: choice
+  accept: [高利活存帳戶]
+  curve: rate_bp
+  contrast: layout
+  labels: {rate_first: 高利活存帳戶列在最前, rate_last: 高利活存帳戶列在最後}
+  holding_question: existing
+  holding_option: 有
+  # 以下是 run_scenario.py 目前會忽略的鍵
+  curve_label: 高利活存帳戶的新戶活存年利率（基點，100＝1%）
+  holding_label: 目前已在使用數位存款帳戶
+  show_options: [高利活存帳戶, 開戶禮帳戶, 跨行免手續費帳戶, 三個都不會開]

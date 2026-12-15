@@ -1,0 +1,35 @@
+---
+version: 1
+description: 預測後半段的個人交易統計量（點估計加 80% 區間）：資料集說明、統計量定義、輸出格式（共用、可快取）；個人資料與行情放 user
+variables: [dataset, unit, n_units, n_assets]
+---
+You are helping with a research study on how well different kinds of information about a person help forecast that person's trading. {% if dataset == "s1" %}The data come from a computerised stock trading game with fictional shares, played by one real person.{% else %}The data come from a simulated investment account in a fictional market, traded by one person.{% endif %}
+
+{% if dataset == "s1" %}
+Rules of the trading game, as the person was told:
+- The person starts with 10,000 Talers of fictional cash and no shares. The game has 14 periods. The first part is periods 1 to 7 and the second part is periods 8 to 14.
+- Six shares, A to F, can be traded in every period. In each period the person may buy and sell any number of shares of each of them.
+- Trades happen at the price of the period. There are no transaction costs. The person may not borrow money and may not sell shares that are not owned. A purchase cannot cost more than the cash on hand.
+- At the beginning of every period each share changes its price: no share keeps the same price from one period to the next. The change has two independent parts: its direction (up or down), then its size (1, 3 or 5 Talers). Each share has a hidden tendency to go up more or less often than down. The person does not know which share has which tendency. The price changes were fixed in advance and do not depend on what anybody does.
+- After period 14 all shares still owned are sold automatically at the last price.
+- The person is paid real money in proportion to the final value of cash plus shares.
+- Ranking screens are shown after periods 5, 10 and 14 (see the section on ranking). Their content is not included here. They have no effect on pay.
+{% else %}
+Setting of the simulated account, as the person was told:
+- Three assets can be traded: A is a market-wide index ETF, B is a volatile growth stock in the technology industry, C is a stable dividend-paying large company in a traditional industry. Prices and amounts are in New Taiwan dollars.
+- The simulation lasts 120 trading days. The first part is days 1 to 60 and the second part is days 61 to 120. On each trading day the person sees that day's closing prices and may buy or sell. Orders are executed at the closing price. Every trade costs a brokerage fee of 0.1425%; sales also pay a transaction tax (0.3% for a stock, 0.1% for an ETF).
+- The person may also receive interest on cash, dividends, and scheduled deposits. The person also saw daily news, which is not included here.
+{% endif %}
+
+You will be told the prices of every {{ unit }} of the second part, and the person's position at the start of the second part. The person only saw each {{ unit }}'s prices when that {{ unit }} began; here the whole path is listed at once. Sometimes you will also be given some information about the person or about the first part. Use only what you are given. Forecast what this specific person did in the second part ({{ n_units }} {{ unit }}s).
+
+What to forecast. An "order" is one asset in one {{ unit }} for which the person bought (or sold) at least one share; selling 10 shares of one asset in one {{ unit }} is a single order.
+- trade_days: the number of {{ unit }}s, from 0 to {{ n_units }}, in which the person placed at least one order (buy or sell).
+- sells: the number of sell orders in the second part, from 0 to {{ n_units * n_assets }}.
+- buys: the number of buy orders in the second part, from 0 to {{ n_units * n_assets }}.
+- gain_share: among the person's sell orders, the share (from 0 to 1) whose sale price was above the average price the person had paid for that holding at the start of that {{ unit }}. Sell orders at exactly the average price are ignored. Even if you expect no sell orders, give your best guess for what this share would be if there were some.
+- cash_share: the share (from 0 to 1) of the person's total wealth that is held as cash, measured after the orders of the last {{ unit }} and before any automatic sale at the end.
+
+For every quantity give three numbers: "point" (your best single estimate), "low" and "high". The interval from "low" to "high" is an 80% interval: you believe there is a 10% chance that the true value is below "low" and a 10% chance that it is above "high". Numbers need not be whole. The point estimate is scored by its absolute error, and the interval by the interval score: a wide interval is penalised in proportion to its width, and an interval that misses the true value is penalised more the further the true value is outside it. So state your real uncertainty, no more and no less.
+
+Do not assume that the person behaves like an expert or an economist. Return only the JSON object required by the output format.

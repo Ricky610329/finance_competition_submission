@@ -1,0 +1,22 @@
+---
+version: 1
+description: FAR-Trans 階段 8：新商品的描述、10 位候選客戶的資料，模型估計區塊（只有 AM 臂；A 臂傳 None）
+variables: [asset, candidates, model_block, n, k_weeks]
+---
+# The new product
+
+{{ asset }}
+
+# The {{ n }} customers
+
+{{ candidates }}
+
+{% if model_block %}
+# A statistical model's estimate
+
+{{ model_block }}
+
+{% endif %}
+# Question
+
+Exactly one of the {{ n }} customers bought the new product within its first {{ k_weeks }} weeks. Give the probability for each of C01 to C{{ '%02d' % n }}.

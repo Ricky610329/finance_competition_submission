@@ -1,0 +1,627 @@
+topic:
+  id: far-tuning
+  title: 統計模型：新商品、自動調參與清單外商品的閘門
+  order: 62
+  docs: []
+claims:
+- id: far-tuning-newasset-h2-2022
+  status: 現行
+  verdict: 無法判定
+  statement: 2022 年 8 檔新上市商品上，小型 AI 看遮蔽後的商品描述猜誰會買，和「只學過去上市商品」的冷啟動統計模型差不多（相對改善 +0.4%），但區間很寬，無法判定；這個測試不支持「新商品交給代理人」，也沒有否定它
+  values:
+  - label: 代理人對冷啟動模型的相對改善（10 選 1 的條件負對數似然），2022 年 8 檔上市
+    show: '+0.4'
+    unit: '%'
+    ci:
+    - '-7.0'
+    - '+7.4'
+    key: true
+    source:
+      file: docs/experiments/far_newasset.json
+      path: comparisons.H2_A_vs_M.rel
+      ci_path:
+      - comparisons.H2_A_vs_M.rel_ci.0
+      - comparisons.H2_A_vs_M.rel_ci.1
+      scale: 100
+  - label: 計分題數（8 檔上市各取至多 80 位買進者）
+    show: '453'
+    unit: 題
+    source:
+      file: docs/experiments/far_newasset.json
+      path: n
+      scale: 1
+  source_doc: docs/far-trans-newasset.md
+  date: '2026-11-20'
+  note: 事先規則（第 4.7 節）：成功＝相對改善 ≥ 5% 且區間下界 > 0；較差＝區間上界 < −5%；未達門檻＝非劣（下界 > −5%）但不是成功；無法判定＝其餘。這一格下界 −7.0% 低於 −5%，所以無法判定，和結果檔的
+    inconclusive 一致。解讀規則（同節）事先寫定：只有這一格是成功才支持分工。檢定力限制也事先寫在第 5 節（8 檔上市只分得出約 9% 以上的差距）。2022 年的第九次使用，不是乾淨的盲測。
+- id: far-tuning-newasset-h1-h3-2022
+  status: 現行
+  verdict: 未達門檻
+  statement: 2022 年新上市商品上，小型 AI 比「最近買過同類資產」這條簡單規則好約 4.1%，把統計模型的機率交給它修改則比冷啟動模型好約 4.0%；兩者都沒達到 5% 的門檻
+  values:
+  - label: 代理人對簡單規則的相對改善，2022 年 8 檔上市
+    show: '+4.1'
+    unit: '%'
+    ci:
+    - '-0.4'
+    - '+8.2'
+    key: true
+    source:
+      file: docs/experiments/far_newasset.json
+      path: comparisons.H1_A_vs_R.rel
+      ci_path:
+      - comparisons.H1_A_vs_R.rel_ci.0
+      - comparisons.H1_A_vs_R.rel_ci.1
+      scale: 100
+  - label: 代理人加看統計模型機率，對冷啟動模型的相對改善
+    show: '+4.0'
+    unit: '%'
+    ci:
+    - '+0.6'
+    - '+7.7'
+    source:
+      file: docs/experiments/far_newasset.json
+      path: comparisons.H3_AM_vs_M.rel
+      ci_path:
+      - comparisons.H3_AM_vs_M.rel_ci.0
+      - comparisons.H3_AM_vs_M.rel_ci.1
+      scale: 100
+  source_doc: docs/far-trans-newasset.md
+  date: '2026-11-20'
+  note: 事先規則同上（第 4.7 節）。兩格的下界都 > −5%（非劣），點估計都 < 5%，所以是未達門檻，和結果檔的 non-inferior 一致；文件表格也寫未達門檻。這兩格是次要比較，標題是上一筆。三個比較沒有多重比較校正。
+- id: far-tuning-newasset-dev-39-launches
+  status: 描述
+  statement: 2022 年以前的 39 檔上市（907 題）上，小型 AI 比簡單規則好、但遠不如冷啟動統計模型（差約 35%）；把模型機率給它反而略差。基準臂是用這批資料調過的，有利於基準，所以只當補充
+  values:
+  - label: 代理人對冷啟動模型的相對改善，39 檔上市（以上市為單位重抽）
+    show: '-34.9'
+    unit: '%'
+    ci:
+    - '-44.3'
+    - '-26.1'
+    key: true
+    source:
+      file: docs/experiments/far_newasset_cal.json
+      path: launch_level.H2_A_vs_M.rel
+      ci_path:
+      - launch_level.H2_A_vs_M.rel_ci.0
+      - launch_level.H2_A_vs_M.rel_ci.1
+      scale: 100
+  - label: 39 檔中代理人較差的上市數
+    show: '34'
+    unit: 檔
+    source:
+      file: docs/experiments/far_newasset_cal.json
+      path: launch_level.H2_A_vs_M.n_launches_new_worse
+      scale: 1
+  - label: 代理人對簡單規則的相對改善，39 檔上市
+    show: '+12.1'
+    unit: '%'
+    ci:
+    - '+8.0'
+    - '+15.6'
+    source:
+      file: docs/experiments/far_newasset_cal.json
+      path: launch_level.H1_A_vs_R.rel
+      ci_path:
+      - launch_level.H1_A_vs_R.rel_ci.0
+      - launch_level.H1_A_vs_R.rel_ci.1
+      scale: 100
+  - label: 39 檔中代理人較好的上市數（對簡單規則）
+    show: '29'
+    unit: 檔
+    source:
+      file: docs/experiments/far_newasset_cal.json
+      path: launch_level.H1_A_vs_R.n_launches_new_better
+      scale: 1
+  - label: 代理人加看模型機率，對冷啟動模型的相對改善
+    show: '-5.4'
+    unit: '%'
+    ci:
+    - '-8.1'
+    - '-2.8'
+    source:
+      file: docs/experiments/far_newasset_cal.json
+      path: launch_level.H3_AM_vs_M.rel
+      ci_path:
+      - launch_level.H3_AM_vs_M.rel_ci.0
+      - launch_level.H3_AM_vs_M.rel_ci.1
+      scale: 100
+  source_doc: docs/far-trans-newasset.md
+  date: '2026-11-20'
+  note: 第 4.8 節事先寫明這是開發期補充證據，判定字「只是描述」，所以不下判定（文件表格的描述性判定寫較差、成功、無法判定）。解讀規則事先寫定：代理人輸了是弱證據、贏了才是較強證據；這裡輸的幅度（約 35%）遠大於基準被調過的優勢。
+- id: far-tuning-newasset-dh-mismatch
+  status: 描述
+  statement: 新商品研究抽「從沒進過任何擬合的客戶」時用錯了客戶表，和其他研究的保留客戶只重疊約四分之一；評估集不是同一批客戶，但登錄的判定不變，也沒有重跑
+  values:
+  - label: 這份研究的保留客戶群和正式的保留客戶群重疊的群數（共 5,007 群）
+    show: '1145'
+    unit: 群
+    key: true
+    source:
+      doc: docs/far-trans-newasset.md
+  - label: 這份研究的保留客戶群落在正式第一階段保留區的群數
+    show: '769'
+    unit: 群
+    source:
+      doc: docs/far-trans-newasset.md
+  source_doc: docs/far-trans-newasset.md
+  date: '2026-11-22'
+  note: 沒有結果檔，這是 2026-11-22 審視程式時發現並寫在文件第 13 節的稽核數字。數字取自第 13 節表格的「差多少」與「影響」兩列。
+- id: far-tuning-h1-2022
+  status: 現行
+  verdict: 未達門檻
+  statement: 只換超參數（用自動搜尋調出的設定取代預設）在 2022 年只好 0.10%，達不到 0.5% 的門檻：自動調參對這個統計模型幾乎沒有用
+  values:
+  - label: 調參版對預設超參數的相對改善（條件聯合負對數似然，兩邊都用常數閘），2022 年
+    show: '+0.10'
+    unit: '%'
+    ci:
+    - '+0.05'
+    - '+0.15'
+    key: true
+    source:
+      file: docs/experiments/far_joint_tune.json
+      path: main.H1_tuned_vs_locked.rel.value
+      ci_path:
+      - main.H1_tuned_vs_locked.rel.lo
+      - main.H1_tuned_vs_locked.rel.hi
+      scale: 100
+  - label: 同上，保留不用的兩成客戶
+    show: '+0.08'
+    unit: '%'
+    ci:
+    - '-0.03'
+    - '+0.19'
+    source:
+      file: docs/experiments/far_joint_tune.json
+      path: dh.H1_tuned_vs_locked.rel.value
+      ci_path:
+      - dh.H1_tuned_vs_locked.rel.lo
+      - dh.H1_tuned_vs_locked.rel.hi
+      scale: 100
+  source_doc: docs/far-joint-tune.md
+  date: '2026-11-20'
+  note: 事先規則（第 7.3 節）：H1 成功＝相對改善 ≥ 0.5% 且 95% 下界 > 0；未達門檻＝下界 > 0 但點估計 < 門檻。這一格下界 +0.05 > 0、點估計 +0.10 < 0.5，所以未達門檻，和結果檔的判定一致。這是
+    2022 年的第十次使用，次要分析，階段 6 的標題不變。H1 不受閘呼叫錯誤的影響（兩臂都用常數閘）。
+- id: far-tuning-vs-rule-2022
+  status: 現行
+  verdict: 成功
+  statement: 調參版統計模型在 2022 年仍比簡單規則好約 12.9%，和階段 6 的標題（12.8%）一致；這是重述標題，不是新發現
+  values:
+  - label: 調參版對簡單規則的相對改善（條件聯合負對數似然），2022 年
+    show: '+12.9'
+    unit: '%'
+    ci:
+    - '+12.5'
+    - '+13.4'
+    key: true
+    source:
+      file: docs/experiments/far_joint_tune.json
+      path: main.tuned_vs_rule.rel.value
+      ci_path:
+      - main.tuned_vs_rule.rel.lo
+      - main.tuned_vs_rule.rel.hi
+      scale: 100
+  source_doc: docs/far-joint-tune.md
+  date: '2026-11-20'
+  note: 事先規則（第 7.3 節）：對簡單規則重述階段 6 的 2% 門檻，下界 > 0 且點估計 ≥ 2% 為成功。+12.9% 超過門檻，下界 +12.5 > 0。
+- id: far-tuning-folds-not-robust
+  status: 現行
+  verdict: 較差
+  statement: 調參出來的超參數搬到 2022 年以前較早的六個季，沒有穩健：合併後反而略差 0.09%，兩個季明顯較差，沒有任何季明顯較好
+  values:
+  - label: 調參版對預設超參數的相對改善，乾淨六折合併（2020 年第一季到 2021 年第二季）
+    show: '-0.09'
+    unit: '%'
+    ci:
+    - '-0.13'
+    - '-0.05'
+    key: true
+    source:
+      file: docs/experiments/far_joint_tune_val.json
+      path: folds.pooled_clean.tuned_vs_locked.rel.value
+      ci_path:
+      - folds.pooled_clean.tuned_vs_locked.rel.lo
+      - folds.pooled_clean.tuned_vs_locked.rel.hi
+      scale: 100
+  - label: 乾淨六折中區間上界 < 0 的較差季數
+    show: '2'
+    unit: 季
+    source:
+      file: docs/experiments/far_joint_tune_val.json
+      path: folds.robust.n_clean_folds_worse
+      scale: 1
+  source_doc: docs/far-joint-tune.md
+  date: '2026-11-20'
+  note: 事先規則（第 6 節穩健性準則）：乾淨六折合併下界 > 0，且較差的乾淨折不超過 1 折。這裡下界為負、較差折 2 個，不穩健；合併區間上界 −0.05 < 0，所以依四個判定詞寫較差，和結果檔 pooled_clean_verdict
+    的「較差」一致。乾淨折的測試季不在調參用的驗證期，但超參數是用較晚的資料選的，檢驗的是往較早時期的移轉。
+- id: far-tuning-val-b-half-adoption
+  status: 描述
+  statement: 驗證期的獨立一半資料上，「買多少」「賣哪一檔」「賣幾成」三個階段的調參版比預設好 0.4% 到 1.2%，所以被採用；「有沒有交易」「買或賣」「買哪一檔」的區間含 0，不採用。這只是採用規則的依據，文件明說不是證據
+  values:
+  - label: 「買多少」調參對預設的相對改善（驗證期 B 半）
+    show: '+0.88'
+    unit: '%'
+    ci:
+    - '+0.58'
+    - '+1.17'
+    key: true
+    source:
+      file: docs/experiments/far_joint_tune_val.json
+      path: search_S4.best.B_vs_locked.rel.value
+      ci_path:
+      - search_S4.best.B_vs_locked.rel.lo
+      - search_S4.best.B_vs_locked.rel.hi
+      scale: 100
+  - label: 「賣哪一檔」同上
+    show: '+0.44'
+    unit: '%'
+    ci:
+    - '+0.19'
+    - '+0.70'
+    source:
+      file: docs/experiments/far_joint_tune_val.json
+      path: search_S5.best.B_vs_locked.rel.value
+      ci_path:
+      - search_S5.best.B_vs_locked.rel.lo
+      - search_S5.best.B_vs_locked.rel.hi
+      scale: 100
+  - label: 「賣幾成」同上
+    show: '+1.15'
+    unit: '%'
+    ci:
+    - '+0.30'
+    - '+2.06'
+    source:
+      file: docs/experiments/far_joint_tune_val.json
+      path: search_S6.best.B_vs_locked.rel.value
+      ci_path:
+      - search_S6.best.B_vs_locked.rel.lo
+      - search_S6.best.B_vs_locked.rel.hi
+      scale: 100
+  source_doc: docs/far-joint-tune.md
+  date: '2026-11-20'
+  note: 結果檔的 verdict_B 欄寫成功，那是採用規則（B 半下界 > 0）的輸出；第 4.4、9.2 節明說這一半的增益有選擇偏誤，不是證據，所以這裡不下判定。後續的折（上一筆）顯示這些增益沒有移轉到較早的時期。
+- id: far-tuning-importance
+  status: 描述
+  statement: 哪些超參數有影響因階段而異：「賣幾成」主要看每片葉子最少幾筆資料，清單外商品的學習式閘門幾乎只看正則化強度
+  values:
+  - label: 「賣幾成」階段，每片葉子最少資料筆數的重要性（各超參數加總為 1）
+    show: '0.62'
+    key: true
+    source:
+      file: docs/experiments/far_joint_tune_val.json
+      path: search_S6.importance.importance.min_data_in_leaf
+      scale: 1
+  - label: 清單外商品閘門，L2 正則化強度的重要性
+    show: '0.87'
+    source:
+      file: docs/experiments/far_joint_tune_val.json
+      path: search_G.importance.importance.lambda_l2
+      scale: 1
+  source_doc: docs/far-joint-tune.md
+  date: '2026-11-20'
+  note: 重要性用 fANOVA 估計，兩個階段完成的試驗各 63、64 個（可靠門檻 15）；文件提醒試驗少的階段（有沒有交易、買哪一檔）雜訊大，只當線索。
+- id: far-tuning-gate-val-tiers
+  status: 描述
+  statement: 驗證期上，把清單外商品的「常數閘」換成學習式閘，閘項的負對數似然在獨立的 B 半好 48.7%（規則式閘好 21.4%）；這是調參研究裡最大的改善，但它主要是閘的結構，不是調參
+  values:
+  - label: 學習式閘對常數閘的相對改善（閘項負對數似然，驗證期 B 半）
+    show: '+48.69'
+    unit: '%'
+    ci:
+    - '+45.71'
+    - '+51.58'
+    key: true
+    source:
+      file: docs/experiments/far_joint_tune_val.json
+      path: gate_tiers.model_vs_constant_B.rel.value
+      ci_path:
+      - gate_tiers.model_vs_constant_B.rel.lo
+      - gate_tiers.model_vs_constant_B.rel.hi
+      scale: 100
+  - label: 規則式閘對常數閘的相對改善，驗證期 B 半
+    show: '+21.36'
+    unit: '%'
+    ci:
+    - '+17.87'
+    - '+24.89'
+    source:
+      file: docs/experiments/far_joint_tune_val.json
+      path: gate_tiers.rule_vs_constant_B.rel.value
+      ci_path:
+      - gate_tiers.rule_vs_constant_B.rel.lo
+      - gate_tiers.rule_vs_constant_B.rel.hi
+      scale: 100
+  source_doc: docs/far-joint-tune.md
+  date: '2026-11-20'
+  note: 驗證期的校準列等於評估列，不受閘呼叫錯誤影響（far-gate.md 第 5.3 節的判讀，沒有重算）。這是驗證期（樣本內選層），不是證據；2022 年與較早折的結果見 far-tuning-gate 開頭的幾筆，結論是規則式閘更穩。
+- id: far-tuning-newlisting-infeasible
+  status: 描述
+  statement: 「把新發行商品加進候選集」做不到：驗證期有 99.8% 的清單外買進，那一檔的第一筆交易就發生在目標週當週，預測當時看不到它存在
+  values:
+  - label: 驗證期清單外買進中，該檔第一筆（非保留客戶）交易落在目標週的比例
+    show: '99.8'
+    unit: '%'
+    key: true
+    source:
+      doc: docs/far-joint-tune.md
+  - label: 訓練期同一比例
+    show: '96.6'
+    unit: '%'
+    source:
+      doc: docs/far-joint-tune.md
+  source_doc: docs/far-joint-tune.md
+  date: '2026-11-20'
+  note: 沒有結果檔：這是第 5 節的資料檢查表（登錄前的可行性檢查），結果檔 far_joint_tune_val.json 沒有存這張表。數字取自第 5 節表格的「第一筆（非 DH）交易在目標週 t+1」那一列。
+- id: far-tuning-gate-only-2022
+  status: 描述
+  statement: 正確呼叫下，2022 年只把常數閘換成別種閘：規則式閘好 3.01%、學習式閘好 2.65%，學習式的閘項比規則式差 13.7%；學習式閘在 2022 年不比規則式好
+  values:
+  - label: 規則式閘對常數閘的條件聯合改善，2022 年（只換閘）
+    show: '+3.01'
+    unit: '%'
+    key: true
+    source:
+      doc: docs/far-gate.md
+  - label: 學習式閘對常數閘的條件聯合改善，2022 年（只換閘）
+    show: '+2.65'
+    unit: '%'
+    source:
+      doc: docs/far-gate.md
+  - label: 條件聯合負對數似然，常數閘
+    show: '4.01618'
+    unit: nats
+    source:
+      file: docs/experiments/far_joint.json
+      path: main_design.s3_gate_secondary.secondary_conditional_joint_with_gate.constant.mean_cond_nll_nats.model.value
+      scale: 1
+  - label: 條件聯合負對數似然，規則式閘
+    show: '3.89516'
+    unit: nats
+    source:
+      file: docs/experiments/far_joint.json
+      path: main_design.s3_gate_secondary.secondary_conditional_joint_with_gate.rule.mean_cond_nll_nats.model.value
+      scale: 1
+  - label: 條件聯合負對數似然，學習式閘（正確呼叫）
+    show: '3.90977'
+    unit: nats
+    source:
+      file: docs/experiments/far_joint.json
+      path: main_design.s3_gate_secondary.secondary_conditional_joint_with_gate.model.mean_cond_nll_nats.model.value
+      scale: 1
+  - label: 學習式閘的閘項對規則式閘的相對改善（負值＝較差），2022 年
+    show: '-13.7'
+    unit: '%'
+    ci:
+    - '-18.1'
+    - '-9.4'
+    source:
+      file: docs/experiments/far_joint.json
+      path: main_design.s3_gate_secondary.model_vs_rule.rel.value
+      ci_path:
+      - main_design.s3_gate_secondary.model_vs_rule.rel.lo
+      - main_design.s3_gate_secondary.model_vs_rule.rel.hi
+      scale: 100
+  source_doc: docs/far-gate.md
+  date: '2026-11-21'
+  note: 這是階段 6 登錄的次要分析（不重跑 2022 年），文件第 5.4 節核對過三個 nats。+3.01% 與 +2.65% 是兩個 nats 與常數閘的比值，結果檔沒有直接存相對改善，所以兩個百分比只能對到文件；已用結果檔的
+    nats 自己算過（(4.01618−3.89516)÷4.01618＝3.01%、(4.01618−3.90977)÷4.01618＝2.65%）。這一筆取代 corrections.yaml 的 corrections-gate-2022（原來的「好
+    2.4%」是閘呼叫錯誤時的數字）。調參研究的 H2「成功」判定沒有用正確呼叫重算（見 far-tuning-h2-not-recomputed）。
+- id: far-tuning-h2-not-recomputed
+  status: 現行
+  verdict: 無法判定
+  statement: 調參版加學習式閘對預設設定的 2022 年判定（原本寫成功）是用閘呼叫錯誤的數字算的，沒有用正確呼叫重算，所以現在無法判定；依正確呼叫的數字推論仍會超過 1% 的門檻，但那只是推論
+  values: []
+  source_doc: docs/far-joint-tune.md
+  date: '2026-11-21'
+  note: 事先規則（第 7.3 節）：H2 成功＝相對改善 ≥ 1.0% 且下界 > 0。原判定依錯誤呼叫的數字，文件第 11 節已把那些數字劃掉並寫明「判定未重算」；重算需要再跑一次 2022 年（已用 11 次），沒有做。所以這筆登的是「無法判定（沒有重算）」，不是對統計結果的判定。registry.yaml
+    5.26 的 verdict 字串寫「H2 加閘 無法判定（勘誤後未重算）」，與這裡一致。
+- id: far-tuning-gate-learned-2020q1
+  status: 現行
+  verdict: 較差
+  statement: 正確呼叫下，學習式閘在 2020 年第一季比常數閘差 1.31%；先前報告的 6.76% 是程式呼叫錯誤造成的，錯誤呼叫與正確呼叫的差約 5 個百分點
+  values:
+  - label: 學習式閘（正確呼叫）對常數閘的相對改善，2020 年第一季
+    show: '-1.31'
+    unit: '%'
+    ci:
+    - '-1.53'
+    - '-1.10'
+    key: true
+    source:
+      file: docs/experiments/far_gate2.json
+      path: per_fold.2020Q1.vs_constant.learned.rel.value
+      ci_path:
+      - per_fold.2020Q1.vs_constant.learned.rel.lo
+      - per_fold.2020Q1.vs_constant.learned.rel.hi
+      scale: 100
+  - label: 正確呼叫對錯誤呼叫的條件聯合改善，同一季
+    show: '+5.11'
+    unit: '%'
+    ci:
+    - '+4.95'
+    - '+5.28'
+    source:
+      file: docs/experiments/far_gate2.json
+      path: per_fold.2020Q1.correct_vs_seen.rel.value
+      ci_path:
+      - per_fold.2020Q1.correct_vs_seen.rel.lo
+      - per_fold.2020Q1.correct_vs_seen.rel.hi
+      scale: 100
+  source_doc: docs/far-gate.md
+  date: '2026-11-21'
+  note: 事先規則（第 6 節規則 1「安全」）：最差的一折相對常數閘的改善點估計要 ≥ −0.5%。這一折 −1.31% 沒過；區間上界 −1.10 < 0，依四個判定詞寫較差。八折都是看過的折，結論上限只看方向。這一筆取代 corrections.yaml
+    的 corrections-gate-2020q1。2020Q1 的 −1.31% 為什麼出現沒有檢驗（校準季到測試季的清單外比例從 19.2% 掉到 0.3% 是可能原因之一）。
+- id: far-tuning-gate-learned-folds
+  status: 現行
+  verdict: 無法判定
+  statement: 正確呼叫的學習式閘在八個滾動季上和規則式閘打平（差 −0.02%，區間含 0），無法判定；2020 年略差、2021 年較好，之前報告的「大幅變差的風險」大部分是呼叫錯誤造成的
+  values:
+  - label: 學習式閘（正確呼叫）對規則式閘的相對改善，八折合併
+    show: '-0.02'
+    unit: '%'
+    ci:
+    - '-0.10'
+    - '+0.06'
+    key: true
+    source:
+      file: docs/experiments/far_gate2.json
+      path: pooled.all.vs_rule.learned.rel.value
+      ci_path:
+      - pooled.all.vs_rule.learned.rel.lo
+      - pooled.all.vs_rule.learned.rel.hi
+      scale: 100
+  - label: 學習式閘（正確呼叫）對常數閘的相對改善，八折合併
+    show: '+0.94'
+    unit: '%'
+    ci:
+    - '+0.84'
+    - '+1.04'
+    source:
+      file: docs/experiments/far_gate2.json
+      path: pooled.all.vs_constant.learned.rel.value
+      ci_path:
+      - pooled.all.vs_constant.learned.rel.lo
+      - pooled.all.vs_constant.learned.rel.hi
+      scale: 100
+  - label: 同上，2020 年四折
+    show: '-0.30'
+    unit: '%'
+    ci:
+    - '-0.37'
+    - '-0.22'
+    source:
+      file: docs/experiments/far_gate2.json
+      path: pooled.y2020.vs_constant.learned.rel.value
+      ci_path:
+      - pooled.y2020.vs_constant.learned.rel.lo
+      - pooled.y2020.vs_constant.learned.rel.hi
+      scale: 100
+  - label: 同上，2021 年四折
+    show: '+2.04'
+    unit: '%'
+    ci:
+    - '+1.87'
+    - '+2.22'
+    source:
+      file: docs/experiments/far_gate2.json
+      path: pooled.y2021.vs_constant.learned.rel.value
+      ci_path:
+      - pooled.y2021.vs_constant.learned.rel.lo
+      - pooled.y2021.vs_constant.learned.rel.hi
+      scale: 100
+  source_doc: docs/far-gate.md
+  date: '2026-11-21'
+  note: 事先規則（第 6 節規則 2「有用」）：八折合併相對規則式閘的 95% 下界要 > 0。這裡下界 −0.10 ≤ 0、區間含 0，沒過，依區間含 0 寫無法判定（規則 1 安全另外也沒過，見 far-tuning-gate-learned-2020q1）。正確呼叫的學習式閘是在看過錯誤呼叫的數字之後才列為候選（修訂
+    A1，第 10 節），八折全是看過的折，結論上限只看方向。取代之前報告的 2020 年四折 −1.95%、2021 年四折 +2.94%（錯誤呼叫的數字）。
+- id: far-tuning-gate-rolling-worse
+  status: 現行
+  verdict: 較差
+  statement: 用最近 13 週實際比例滾動校正的兩種閘（滾動校正的學習式閘、純滾動比例閘），在清單外商品比例高的季大幅變差，八折合併明顯不如規則式閘，不能用
+  values:
+  - label: 滾動校正的學習式閘對規則式閘的相對改善，八折合併
+    show: '-1.95'
+    unit: '%'
+    ci:
+    - '-2.13'
+    - '-1.78'
+    key: true
+    source:
+      file: docs/experiments/far_gate2.json
+      path: pooled.all.vs_rule.p_roll.rel.value
+      ci_path:
+      - pooled.all.vs_rule.p_roll.rel.lo
+      - pooled.all.vs_rule.p_roll.rel.hi
+      scale: 100
+  - label: 純滾動比例閘對規則式閘的相對改善，八折合併
+    show: '-3.52'
+    unit: '%'
+    ci:
+    - '-3.80'
+    - '-3.27'
+    source:
+      file: docs/experiments/far_gate2.json
+      path: pooled.all.vs_rule.p_const.rel.value
+      ci_path:
+      - pooled.all.vs_rule.p_const.rel.lo
+      - pooled.all.vs_rule.p_const.rel.hi
+      scale: 100
+  - label: 滾動校正的學習式閘最差一折（2021 年第四季）對常數閘的相對改善
+    show: '-12.41'
+    unit: '%'
+    source:
+      file: docs/experiments/far_gate2.json
+      path: decision.candidates.P-roll.worst_fold_rel
+      scale: 100
+  - label: 純滾動比例閘最差一折（2021 年第四季）對常數閘的相對改善
+    show: '-18.98'
+    unit: '%'
+    source:
+      file: docs/experiments/far_gate2.json
+      path: decision.candidates.P-const.worst_fold_rel
+      scale: 100
+  source_doc: docs/far-gate.md
+  date: '2026-11-21'
+  note: 事先規則（第 6 節）只定義兩條「過／未過」；較差是依第 7.3 節沿用的四個判定詞（區間上界 < 0）寫的，兩個區間的上界都 < 0。為什麼視窗內的類別組成會讓滾動式這樣變差，文件說沒有檢驗；補了平滑之後（修訂 A2，看過第一輪
+    10% 冒煙數字才改）才得到這組數字。只看方向。
+- id: far-tuning-gate-mix-safe-not-useful
+  status: 現行
+  verdict: 較差
+  statement: 學習式閘與純滾動比例閘各占一半的混合閘最差一折只差 0.39%，過了安全門檻，但八折合併比規則式閘差 0.23%，沒有用
+  values:
+  - label: 混合閘對規則式閘的相對改善，八折合併
+    show: '-0.23'
+    unit: '%'
+    ci:
+    - '-0.29'
+    - '-0.16'
+    key: true
+    source:
+      file: docs/experiments/far_gate2.json
+      path: pooled.all.vs_rule.p_mix.rel.value
+      ci_path:
+      - pooled.all.vs_rule.p_mix.rel.lo
+      - pooled.all.vs_rule.p_mix.rel.hi
+      scale: 100
+  - label: 混合閘最差一折（2020 年第四季）對常數閘的相對改善
+    show: '-0.39'
+    unit: '%'
+    source:
+      file: docs/experiments/far_gate2.json
+      path: decision.candidates.P-mix.worst_fold_rel
+      scale: 100
+  source_doc: docs/far-gate.md
+  date: '2026-11-21'
+  note: 事先規則（第 6 節）：規則 1 安全（最差一折 ≥ −0.5%）過；規則 2 有用（相對規則式閘下界 > 0）沒過，而且區間上界 −0.16 < 0，依四個判定詞寫較差。判定針對「有用」這條。
+- id: far-tuning-gate-decision
+  status: 現行
+  verdict: 未達門檻
+  statement: 四種新閘（學習式、滾動校正、純滾動比例、混合）沒有任何一種同時通過事先寫好的兩條規則，建議清單外商品用規則式閘：它八折合併好 0.96%，最差一折只差 0.04%，2022 年好 3.01%
+  values:
+  - label: 規則式閘對常數閘的相對改善，八折合併
+    show: '+0.96'
+    unit: '%'
+    ci:
+    - '+0.88'
+    - '+1.04'
+    key: true
+    source:
+      file: docs/experiments/far_gate2.json
+      path: pooled.all.vs_constant.rule.rel.value
+      ci_path:
+      - pooled.all.vs_constant.rule.rel.lo
+      - pooled.all.vs_constant.rule.rel.hi
+      scale: 100
+  - label: 規則式閘最差一折（2020 年第三季）對常數閘的相對改善
+    show: '-0.04'
+    unit: '%'
+    source:
+      file: docs/experiments/far_gate2.json
+      path: per_fold.2020Q3.vs_constant.rule.rel.value
+      scale: 100
+  source_doc: docs/far-gate.md
+  date: '2026-11-21'
+  note: 事先規則（第 6 節）：規則 1 安全（最差一折 ≥ −0.5%）、規則 2 有用（八折合併相對規則式閘下界 > 0），兩條都過才推薦；規則 4：都沒過就建議規則式閘。四個候選都沒有兩條都過，所以是未達門檻（沒有候選達到事先門檻）。八折都是看過的折，DH
+    客戶的一次性驗收沒有做，結論上限只看方向。

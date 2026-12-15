@@ -1,0 +1,19 @@
+---
+version: 2
+description: 單一人格的結構化欄位；v2：可附上依條件分布抽樣的生活屬性，敘事必須符合
+variables: [persona, attributes]
+---
+請依照下列欄位寫出這位人格的描述：
+- 性別：{{ persona.sex }}
+- 年齡：{{ persona.age }} 歲
+- 居住縣市：{{ persona.county }}
+- 婚姻狀況：{{ persona.marital }}
+- 教育程度：{{ persona.education }}
+- 勞動狀態：{{ persona.labor_status }}
+{% if attributes %}
+
+這個人的生活屬性（敘事必須符合，不要改寫成相反的情況）：
+{% for label, value in attributes %}
+- {{ label }}：{{ value }}
+{% endfor %}
+{% endif %}

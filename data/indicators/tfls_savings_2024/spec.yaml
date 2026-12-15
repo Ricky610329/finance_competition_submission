@@ -1,0 +1,52 @@
+id: tfls_savings_2024
+title: 緊急籌款能力與生活支出負擔（2024 台灣金融生活調查）
+domain: savings
+source:
+  organization: 台灣金融研訓院（2024台灣金融生活調查）
+  url: https://if.tabf.org.tw/materialDetail?catId=1014
+  document: https://if.tabf.org.tw/api/Material/File/material?id=1014&materialName=3fa9352d-e038-4e68-8ab9-e1076a9e3a0b.pdf
+    （2024台灣金融生活調查發布會簡報；完整報告須 email 索取）
+  license: 未載明，引用須註明出處
+  retrieved: '2026-11-07'
+survey:
+  mode: phone
+  population: 20歲以上民眾
+  age_min: 20
+  period: 2024-05
+  fieldwork: 2024年5-6月；家用電話訪問，依全國年齡及各縣市人口分布抽樣；世新大學團隊執行
+  n: 3009
+  weighted: false
+  population_filter: {}
+questions:
+- key: emergency_100k
+  text: 如果急需用錢，請問您有沒有辦法在一週內籌到10萬元？
+  wording: paraphrased
+  options:
+  - 有
+  - 沒有
+  - 未回答／其他
+  ask_options:
+  - 有
+  - 沒有
+  dont_know:
+  - 未回答／其他
+  ordinal: false
+- key: living_cost_ease
+  text: 請問您覺得以目前的收入支應日常生活開銷，是非常困難、中等，還是非常容易？
+  wording: paraphrased
+  options:
+  - 非常困難
+  - 中等
+  - 非常容易
+  - 未回答／其他
+  ask_options:
+  - 非常困難
+  - 中等
+  - 非常容易
+  dont_know:
+  - 未回答／其他
+  ordinal: true
+groups: {}
+notes: 簡報標題為『緊急籌款（一週內籌到10萬元）能力』與『支應生活能力難易度類別占比』，題幹逐字未公開，兩題皆為 paraphrased。emergency_100k：有78.4、沒有17.6（2022：76.4／18.8），餘4.0
+  為推算殘差（拒答／不知道）。living_cost_ease：簡報只畫三個類別（非常困難3.0、中等79.3、非常容易14.9），合計97.2，餘2.8 為推算殘差；原始量表可能不只三級（例如另有較困難／較容易），簡報可能已合併或僅挑選呈現，使用時請把『中等』視為相對寬的類別。ask_options
+  不含殘差類。僅家用電話（市話）訪問；簡報未提加權（weighted=false）。只有總計。2026 版（2026-11-02 發布，n=1,070）報導：51.6% 有足以支應至少半年基本開銷的存款緩衝（衍生指標，非單一題目），尚無分布表。

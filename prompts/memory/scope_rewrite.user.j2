@@ -1,0 +1,19 @@
+---
+version: 1
+description: 單一格的課程資料（教育程度、出生年代、學過與沒學過的條目）
+variables: [level, born, covered, not_covered]
+---
+教育程度：{{ level }}
+出生年：{{ born[0] }} 到 {{ born[1] }}
+
+學校教過的（原文）：
+{% for t in covered %}
+- {{ t }}
+{% endfor %}
+{% if not_covered %}
+
+學校沒有教過的（原文）：
+{% for t in not_covered %}
+- {{ t }}
+{% endfor %}
+{% endif %}

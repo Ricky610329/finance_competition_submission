@@ -1,0 +1,11 @@
+{
+ "relevant": [],
+ "rationale": "這題問的是最近三個月是否上網，答案主要取決於是否有網路設備與使用習慣，和收入、房屋、貸款、車輛、子女、照顧責任、投資或保險等財務與家庭事實沒有直接關係。因此不選任何項目，以免做出間接推論。",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "prompt_versions": {
+  "shared/simulator_background.system": 2,
+  "memory/life_relevance.system": 1,
+  "memory/life_relevance.user": 1
+ }
+}

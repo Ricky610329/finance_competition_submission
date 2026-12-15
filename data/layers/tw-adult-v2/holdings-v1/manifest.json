@@ -1,0 +1,709 @@
+{
+  "cells": {
+    "20-24 歲|女|國中以下|沒有工作": {
+      "commercial_insurance": 0.19333333333333333,
+      "reimbursement_medical": 0.08333333333333334,
+      "savings_or_property": 0.54
+    },
+    "20-24 歲|女|大專以上|有工作": {
+      "commercial_insurance": 0.5666666666666667,
+      "reimbursement_medical": 0.41666666666666663,
+      "savings_or_property": 0.8833333333333333
+    },
+    "20-24 歲|女|大專以上|沒有工作": {
+      "commercial_insurance": 0.38333333333333336,
+      "reimbursement_medical": 0.2333333333333333,
+      "savings_or_property": 0.7666666666666667
+    },
+    "20-24 歲|女|高中職|有工作": {
+      "commercial_insurance": 0.48333333333333334,
+      "reimbursement_medical": 0.29,
+      "savings_or_property": 0.8433333333333333
+    },
+    "20-24 歲|女|高中職|沒有工作": {
+      "commercial_insurance": 0.3433333333333334,
+      "reimbursement_medical": 0.18,
+      "savings_or_property": 0.7
+    },
+    "20-24 歲|男|國中以下|有工作": {
+      "commercial_insurance": 0.32666666666666666,
+      "reimbursement_medical": 0.11666666666666665,
+      "savings_or_property": 0.6833333333333332
+    },
+    "20-24 歲|男|國中以下|沒有工作": {
+      "commercial_insurance": 0.15333333333333335,
+      "reimbursement_medical": 0.05666666666666667,
+      "savings_or_property": 0.5433333333333333
+    },
+    "20-24 歲|男|大專以上|有工作": {
+      "commercial_insurance": 0.5433333333333333,
+      "reimbursement_medical": 0.35,
+      "savings_or_property": 0.8933333333333333
+    },
+    "20-24 歲|男|大專以上|沒有工作": {
+      "commercial_insurance": 0.37666666666666665,
+      "reimbursement_medical": 0.19666666666666668,
+      "savings_or_property": 0.7
+    },
+    "20-24 歲|男|高中職|有工作": {
+      "commercial_insurance": 0.42333333333333334,
+      "reimbursement_medical": 0.21666666666666667,
+      "savings_or_property": 0.81
+    },
+    "20-24 歲|男|高中職|沒有工作": {
+      "commercial_insurance": 0.28,
+      "reimbursement_medical": 0.14,
+      "savings_or_property": 0.63
+    },
+    "25-29 歲|女|國中以下|有工作": {
+      "commercial_insurance": 0.43333333333333335,
+      "reimbursement_medical": 0.2366666666666667,
+      "savings_or_property": 0.8433333333333333
+    },
+    "25-29 歲|女|大專以上|有工作": {
+      "commercial_insurance": 0.7333333333333333,
+      "reimbursement_medical": 0.5466666666666666,
+      "savings_or_property": 0.8933333333333333
+    },
+    "25-29 歲|女|大專以上|沒有工作": {
+      "commercial_insurance": 0.4733333333333334,
+      "reimbursement_medical": 0.31,
+      "savings_or_property": 0.7733333333333333
+    },
+    "25-29 歲|女|高中職|有工作": {
+      "commercial_insurance": 0.69,
+      "reimbursement_medical": 0.5166666666666666,
+      "savings_or_property": 0.9
+    },
+    "25-29 歲|女|高中職|沒有工作": {
+      "commercial_insurance": 0.45,
+      "reimbursement_medical": 0.2866666666666667,
+      "savings_or_property": 0.8266666666666667
+    },
+    "25-29 歲|男|國中以下|有工作": {
+      "commercial_insurance": 0.4,
+      "reimbursement_medical": 0.22,
+      "savings_or_property": 0.8766666666666667
+    },
+    "25-29 歲|男|大專以上|有工作": {
+      "commercial_insurance": 0.69,
+      "reimbursement_medical": 0.49,
+      "savings_or_property": 0.9333333333333332
+    },
+    "25-29 歲|男|大專以上|沒有工作": {
+      "commercial_insurance": 0.36333333333333334,
+      "reimbursement_medical": 0.22333333333333333,
+      "savings_or_property": 0.74
+    },
+    "25-29 歲|男|高中職|有工作": {
+      "commercial_insurance": 0.6366666666666666,
+      "reimbursement_medical": 0.41666666666666663,
+      "savings_or_property": 0.8366666666666667
+    },
+    "25-29 歲|男|高中職|沒有工作": {
+      "commercial_insurance": 0.38333333333333336,
+      "reimbursement_medical": 0.1733333333333333,
+      "savings_or_property": 0.7166666666666667
+    },
+    "30-34 歲|女|國中以下|有工作": {
+      "commercial_insurance": 0.48333333333333334,
+      "reimbursement_medical": 0.30333333333333334,
+      "savings_or_property": 0.8433333333333333
+    },
+    "30-34 歲|女|大專以上|有工作": {
+      "commercial_insurance": 0.83,
+      "reimbursement_medical": 0.6866666666666668,
+      "savings_or_property": 0.94
+    },
+    "30-34 歲|女|大專以上|沒有工作": {
+      "commercial_insurance": 0.59,
+      "reimbursement_medical": 0.44666666666666666,
+      "savings_or_property": 0.8766666666666667
+    },
+    "30-34 歲|女|高中職|有工作": {
+      "commercial_insurance": 0.7766666666666667,
+      "reimbursement_medical": 0.5966666666666667,
+      "savings_or_property": 0.8933333333333333
+    },
+    "30-34 歲|男|國中以下|有工作": {
+      "commercial_insurance": 0.48,
+      "reimbursement_medical": 0.25,
+      "savings_or_property": 0.7533333333333333
+    },
+    "30-34 歲|男|大專以上|有工作": {
+      "commercial_insurance": 0.83,
+      "reimbursement_medical": 0.67,
+      "savings_or_property": 0.9333333333333332
+    },
+    "30-34 歲|男|大專以上|沒有工作": {
+      "commercial_insurance": 0.5066666666666666,
+      "reimbursement_medical": 0.32666666666666666,
+      "savings_or_property": 0.8066666666666668
+    },
+    "30-34 歲|男|高中職|有工作": {
+      "commercial_insurance": 0.76,
+      "reimbursement_medical": 0.55,
+      "savings_or_property": 0.8933333333333333
+    },
+    "30-34 歲|男|高中職|沒有工作": {
+      "commercial_insurance": 0.38333333333333336,
+      "reimbursement_medical": 0.2033333333333333,
+      "savings_or_property": 0.74
+    },
+    "35-39 歲|女|國中以下|有工作": {
+      "commercial_insurance": 0.5066666666666666,
+      "reimbursement_medical": 0.30333333333333334,
+      "savings_or_property": 0.8566666666666667
+    },
+    "35-39 歲|女|國中以下|沒有工作": {
+      "commercial_insurance": 0.38333333333333336,
+      "reimbursement_medical": 0.2,
+      "savings_or_property": 0.7733333333333333
+    },
+    "35-39 歲|女|大專以上|有工作": {
+      "commercial_insurance": 0.8733333333333333,
+      "reimbursement_medical": 0.74,
+      "savings_or_property": 0.9633333333333333
+    },
+    "35-39 歲|女|大專以上|沒有工作": {
+      "commercial_insurance": 0.65,
+      "reimbursement_medical": 0.4666666666666666,
+      "savings_or_property": 0.8266666666666667
+    },
+    "35-39 歲|女|高中職|有工作": {
+      "commercial_insurance": 0.8,
+      "reimbursement_medical": 0.6333333333333333,
+      "savings_or_property": 0.93
+    },
+    "35-39 歲|男|國中以下|有工作": {
+      "commercial_insurance": 0.5666666666666667,
+      "reimbursement_medical": 0.3466666666666666,
+      "savings_or_property": 0.8533333333333333
+    },
+    "35-39 歲|男|大專以上|有工作": {
+      "commercial_insurance": 0.87,
+      "reimbursement_medical": 0.7333333333333333,
+      "savings_or_property": 0.9466666666666668
+    },
+    "35-39 歲|男|大專以上|沒有工作": {
+      "commercial_insurance": 0.5666666666666667,
+      "reimbursement_medical": 0.38,
+      "savings_or_property": 0.73
+    },
+    "35-39 歲|男|高中職|有工作": {
+      "commercial_insurance": 0.7866666666666667,
+      "reimbursement_medical": 0.6133333333333334,
+      "savings_or_property": 0.8933333333333333
+    },
+    "40-44 歲|女|國中以下|有工作": {
+      "commercial_insurance": 0.5766666666666667,
+      "reimbursement_medical": 0.3466666666666666,
+      "savings_or_property": 0.8766666666666667
+    },
+    "40-44 歲|女|大專以上|有工作": {
+      "commercial_insurance": 0.89,
+      "reimbursement_medical": 0.75,
+      "savings_or_property": 0.95
+    },
+    "40-44 歲|女|大專以上|沒有工作": {
+      "commercial_insurance": 0.66,
+      "reimbursement_medical": 0.49333333333333335,
+      "savings_or_property": 0.8533333333333333
+    },
+    "40-44 歲|女|高中職|有工作": {
+      "commercial_insurance": 0.8066666666666668,
+      "reimbursement_medical": 0.63,
+      "savings_or_property": 0.9333333333333332
+    },
+    "40-44 歲|女|高中職|沒有工作": {
+      "commercial_insurance": 0.6333333333333333,
+      "reimbursement_medical": 0.46,
+      "savings_or_property": 0.8966666666666667
+    },
+    "40-44 歲|男|國中以下|有工作": {
+      "commercial_insurance": 0.5666666666666667,
+      "reimbursement_medical": 0.36,
+      "savings_or_property": 0.88
+    },
+    "40-44 歲|男|大專以上|有工作": {
+      "commercial_insurance": 0.88,
+      "reimbursement_medical": 0.7266666666666667,
+      "savings_or_property": 0.9566666666666667
+    },
+    "40-44 歲|男|大專以上|沒有工作": {
+      "commercial_insurance": 0.5866666666666667,
+      "reimbursement_medical": 0.4,
+      "savings_or_property": 0.84
+    },
+    "40-44 歲|男|高中職|有工作": {
+      "commercial_insurance": 0.8233333333333333,
+      "reimbursement_medical": 0.65,
+      "savings_or_property": 0.9366666666666668
+    },
+    "40-44 歲|男|高中職|沒有工作": {
+      "commercial_insurance": 0.5333333333333333,
+      "reimbursement_medical": 0.31,
+      "savings_or_property": 0.84
+    },
+    "45-49 歲|女|國中以下|有工作": {
+      "commercial_insurance": 0.5666666666666667,
+      "reimbursement_medical": 0.34,
+      "savings_or_property": 0.9066666666666667
+    },
+    "45-49 歲|女|大專以上|有工作": {
+      "commercial_insurance": 0.88,
+      "reimbursement_medical": 0.77,
+      "savings_or_property": 0.96
+    },
+    "45-49 歲|女|大專以上|沒有工作": {
+      "commercial_insurance": 0.66,
+      "reimbursement_medical": 0.46,
+      "savings_or_property": 0.8733333333333333
+    },
+    "45-49 歲|女|高中職|有工作": {
+      "commercial_insurance": 0.7866666666666667,
+      "reimbursement_medical": 0.62,
+      "savings_or_property": 0.9533333333333333
+    },
+    "45-49 歲|女|高中職|沒有工作": {
+      "commercial_insurance": 0.63,
+      "reimbursement_medical": 0.42666666666666664,
+      "savings_or_property": 0.92
+    },
+    "45-49 歲|男|國中以下|有工作": {
+      "commercial_insurance": 0.5766666666666667,
+      "reimbursement_medical": 0.3433333333333334,
+      "savings_or_property": 0.8566666666666667
+    },
+    "45-49 歲|男|大專以上|有工作": {
+      "commercial_insurance": 0.8933333333333333,
+      "reimbursement_medical": 0.75,
+      "savings_or_property": 0.9466666666666668
+    },
+    "45-49 歲|男|大專以上|沒有工作": {
+      "commercial_insurance": 0.6933333333333332,
+      "reimbursement_medical": 0.44,
+      "savings_or_property": 0.8766666666666667
+    },
+    "45-49 歲|男|高中職|有工作": {
+      "commercial_insurance": 0.8233333333333333,
+      "reimbursement_medical": 0.6666666666666667,
+      "savings_or_property": 0.9466666666666668
+    },
+    "45-49 歲|男|高中職|沒有工作": {
+      "commercial_insurance": 0.5333333333333333,
+      "reimbursement_medical": 0.33333333333333337,
+      "savings_or_property": 0.8433333333333333
+    },
+    "50-54 歲|女|國中以下|有工作": {
+      "commercial_insurance": 0.5266666666666666,
+      "reimbursement_medical": 0.2533333333333333,
+      "savings_or_property": 0.8866666666666667
+    },
+    "50-54 歲|女|國中以下|沒有工作": {
+      "commercial_insurance": 0.4666666666666666,
+      "reimbursement_medical": 0.23,
+      "savings_or_property": 0.85
+    },
+    "50-54 歲|女|大專以上|有工作": {
+      "commercial_insurance": 0.87,
+      "reimbursement_medical": 0.7133333333333333,
+      "savings_or_property": 0.9533333333333333
+    },
+    "50-54 歲|女|大專以上|沒有工作": {
+      "commercial_insurance": 0.7666666666666667,
+      "reimbursement_medical": 0.6,
+      "savings_or_property": 0.92
+    },
+    "50-54 歲|女|高中職|有工作": {
+      "commercial_insurance": 0.7866666666666667,
+      "reimbursement_medical": 0.5833333333333334,
+      "savings_or_property": 0.9366666666666668
+    },
+    "50-54 歲|女|高中職|沒有工作": {
+      "commercial_insurance": 0.61,
+      "reimbursement_medical": 0.4066666666666666,
+      "savings_or_property": 0.8833333333333333
+    },
+    "50-54 歲|男|國中以下|有工作": {
+      "commercial_insurance": 0.5366666666666666,
+      "reimbursement_medical": 0.26666666666666666,
+      "savings_or_property": 0.91
+    },
+    "50-54 歲|男|國中以下|沒有工作": {
+      "commercial_insurance": 0.35,
+      "reimbursement_medical": 0.14333333333333334,
+      "savings_or_property": 0.8133333333333332
+    },
+    "50-54 歲|男|大專以上|有工作": {
+      "commercial_insurance": 0.8966666666666667,
+      "reimbursement_medical": 0.7433333333333333,
+      "savings_or_property": 0.9666666666666667
+    },
+    "50-54 歲|男|大專以上|沒有工作": {
+      "commercial_insurance": 0.72,
+      "reimbursement_medical": 0.55,
+      "savings_or_property": 0.8866666666666667
+    },
+    "50-54 歲|男|高中職|有工作": {
+      "commercial_insurance": 0.8366666666666667,
+      "reimbursement_medical": 0.6333333333333333,
+      "savings_or_property": 0.9533333333333333
+    },
+    "50-54 歲|男|高中職|沒有工作": {
+      "commercial_insurance": 0.59,
+      "reimbursement_medical": 0.33,
+      "savings_or_property": 0.8733333333333333
+    },
+    "55-59 歲|女|國中以下|有工作": {
+      "commercial_insurance": 0.5066666666666666,
+      "reimbursement_medical": 0.2633333333333333,
+      "savings_or_property": 0.9033333333333333
+    },
+    "55-59 歲|女|國中以下|沒有工作": {
+      "commercial_insurance": 0.46,
+      "reimbursement_medical": 0.23,
+      "savings_or_property": 0.8533333333333333
+    },
+    "55-59 歲|女|大專以上|有工作": {
+      "commercial_insurance": 0.8633333333333333,
+      "reimbursement_medical": 0.7066666666666667,
+      "savings_or_property": 0.9666666666666667
+    },
+    "55-59 歲|女|大專以上|沒有工作": {
+      "commercial_insurance": 0.8033333333333332,
+      "reimbursement_medical": 0.6033333333333334,
+      "savings_or_property": 0.9433333333333332
+    },
+    "55-59 歲|女|高中職|有工作": {
+      "commercial_insurance": 0.7666666666666667,
+      "reimbursement_medical": 0.5866666666666667,
+      "savings_or_property": 0.9466666666666668
+    },
+    "55-59 歲|女|高中職|沒有工作": {
+      "commercial_insurance": 0.66,
+      "reimbursement_medical": 0.44333333333333336,
+      "savings_or_property": 0.92
+    },
+    "55-59 歲|男|國中以下|有工作": {
+      "commercial_insurance": 0.5333333333333333,
+      "reimbursement_medical": 0.26666666666666666,
+      "savings_or_property": 0.9
+    },
+    "55-59 歲|男|國中以下|沒有工作": {
+      "commercial_insurance": 0.39,
+      "reimbursement_medical": 0.13333333333333333,
+      "savings_or_property": 0.8166666666666668
+    },
+    "55-59 歲|男|大專以上|有工作": {
+      "commercial_insurance": 0.87,
+      "reimbursement_medical": 0.7133333333333333,
+      "savings_or_property": 0.96
+    },
+    "55-59 歲|男|大專以上|沒有工作": {
+      "commercial_insurance": 0.75,
+      "reimbursement_medical": 0.49333333333333335,
+      "savings_or_property": 0.9266666666666667
+    },
+    "55-59 歲|男|高中職|有工作": {
+      "commercial_insurance": 0.7766666666666667,
+      "reimbursement_medical": 0.59,
+      "savings_or_property": 0.94
+    },
+    "55-59 歲|男|高中職|沒有工作": {
+      "commercial_insurance": 0.5833333333333334,
+      "reimbursement_medical": 0.38666666666666666,
+      "savings_or_property": 0.89
+    },
+    "60-64 歲|女|國中以下|有工作": {
+      "commercial_insurance": 0.48333333333333334,
+      "reimbursement_medical": 0.2366666666666667,
+      "savings_or_property": 0.91
+    },
+    "60-64 歲|女|國中以下|沒有工作": {
+      "commercial_insurance": 0.41666666666666663,
+      "reimbursement_medical": 0.14666666666666667,
+      "savings_or_property": 0.8833333333333333
+    },
+    "60-64 歲|女|大專以上|有工作": {
+      "commercial_insurance": 0.7933333333333333,
+      "reimbursement_medical": 0.6133333333333334,
+      "savings_or_property": 0.9533333333333333
+    },
+    "60-64 歲|女|大專以上|沒有工作": {
+      "commercial_insurance": 0.7266666666666667,
+      "reimbursement_medical": 0.5166666666666666,
+      "savings_or_property": 0.9433333333333332
+    },
+    "60-64 歲|女|高中職|有工作": {
+      "commercial_insurance": 0.6733333333333333,
+      "reimbursement_medical": 0.43333333333333335,
+      "savings_or_property": 0.9533333333333333
+    },
+    "60-64 歲|女|高中職|沒有工作": {
+      "commercial_insurance": 0.63,
+      "reimbursement_medical": 0.39333333333333337,
+      "savings_or_property": 0.9
+    },
+    "60-64 歲|男|國中以下|有工作": {
+      "commercial_insurance": 0.5166666666666666,
+      "reimbursement_medical": 0.23,
+      "savings_or_property": 0.91
+    },
+    "60-64 歲|男|國中以下|沒有工作": {
+      "commercial_insurance": 0.36666666666666664,
+      "reimbursement_medical": 0.13333333333333333,
+      "savings_or_property": 0.8733333333333333
+    },
+    "60-64 歲|男|大專以上|有工作": {
+      "commercial_insurance": 0.8166666666666668,
+      "reimbursement_medical": 0.5933333333333334,
+      "savings_or_property": 0.95
+    },
+    "60-64 歲|男|大專以上|沒有工作": {
+      "commercial_insurance": 0.7666666666666667,
+      "reimbursement_medical": 0.5733333333333334,
+      "savings_or_property": 0.9333333333333332
+    },
+    "60-64 歲|男|高中職|有工作": {
+      "commercial_insurance": 0.7133333333333333,
+      "reimbursement_medical": 0.5066666666666666,
+      "savings_or_property": 0.9366666666666668
+    },
+    "60-64 歲|男|高中職|沒有工作": {
+      "commercial_insurance": 0.61,
+      "reimbursement_medical": 0.36666666666666664,
+      "savings_or_property": 0.9033333333333333
+    },
+    "65-69 歲|女|國中以下|有工作": {
+      "commercial_insurance": 0.45,
+      "reimbursement_medical": 0.19666666666666668,
+      "savings_or_property": 0.91
+    },
+    "65-69 歲|女|國中以下|沒有工作": {
+      "commercial_insurance": 0.41666666666666663,
+      "reimbursement_medical": 0.21333333333333332,
+      "savings_or_property": 0.9166666666666667
+    },
+    "65-69 歲|女|大專以上|沒有工作": {
+      "commercial_insurance": 0.74,
+      "reimbursement_medical": 0.45,
+      "savings_or_property": 0.95
+    },
+    "65-69 歲|女|高中職|沒有工作": {
+      "commercial_insurance": 0.6633333333333333,
+      "reimbursement_medical": 0.39333333333333337,
+      "savings_or_property": 0.9366666666666668
+    },
+    "65-69 歲|男|國中以下|沒有工作": {
+      "commercial_insurance": 0.4066666666666666,
+      "reimbursement_medical": 0.15333333333333335,
+      "savings_or_property": 0.91
+    },
+    "65-69 歲|男|大專以上|有工作": {
+      "commercial_insurance": 0.8,
+      "reimbursement_medical": 0.5833333333333334,
+      "savings_or_property": 0.9633333333333333
+    },
+    "65-69 歲|男|大專以上|沒有工作": {
+      "commercial_insurance": 0.78,
+      "reimbursement_medical": 0.5333333333333333,
+      "savings_or_property": 0.94
+    },
+    "65-69 歲|男|高中職|有工作": {
+      "commercial_insurance": 0.6766666666666667,
+      "reimbursement_medical": 0.39,
+      "savings_or_property": 0.94
+    },
+    "65-69 歲|男|高中職|沒有工作": {
+      "commercial_insurance": 0.64,
+      "reimbursement_medical": 0.35,
+      "savings_or_property": 0.9466666666666668
+    },
+    "70-74 歲|女|國中以下|有工作": {
+      "commercial_insurance": 0.38333333333333336,
+      "reimbursement_medical": 0.12666666666666665,
+      "savings_or_property": 0.9066666666666667
+    },
+    "70-74 歲|女|國中以下|沒有工作": {
+      "commercial_insurance": 0.38333333333333336,
+      "reimbursement_medical": 0.14666666666666667,
+      "savings_or_property": 0.88
+    },
+    "70-74 歲|女|大專以上|沒有工作": {
+      "commercial_insurance": 0.7166666666666667,
+      "reimbursement_medical": 0.5,
+      "savings_or_property": 0.9566666666666667
+    },
+    "70-74 歲|女|高中職|有工作": {
+      "commercial_insurance": 0.5,
+      "reimbursement_medical": 0.26,
+      "savings_or_property": 0.8933333333333333
+    },
+    "70-74 歲|女|高中職|沒有工作": {
+      "commercial_insurance": 0.5733333333333334,
+      "reimbursement_medical": 0.31,
+      "savings_or_property": 0.95
+    },
+    "70-74 歲|男|國中以下|有工作": {
+      "commercial_insurance": 0.39,
+      "reimbursement_medical": 0.14333333333333334,
+      "savings_or_property": 0.8733333333333333
+    },
+    "70-74 歲|男|國中以下|沒有工作": {
+      "commercial_insurance": 0.41666666666666663,
+      "reimbursement_medical": 0.14666666666666667,
+      "savings_or_property": 0.8966666666666667
+    },
+    "70-74 歲|男|大專以上|沒有工作": {
+      "commercial_insurance": 0.7066666666666667,
+      "reimbursement_medical": 0.42333333333333334,
+      "savings_or_property": 0.9433333333333332
+    },
+    "70-74 歲|男|高中職|有工作": {
+      "commercial_insurance": 0.6,
+      "reimbursement_medical": 0.29333333333333333,
+      "savings_or_property": 0.93
+    },
+    "70-74 歲|男|高中職|沒有工作": {
+      "commercial_insurance": 0.6266666666666666,
+      "reimbursement_medical": 0.2733333333333333,
+      "savings_or_property": 0.9366666666666668
+    },
+    "75-79 歲|女|國中以下|有工作": {
+      "commercial_insurance": 0.36666666666666664,
+      "reimbursement_medical": 0.1,
+      "savings_or_property": 0.9033333333333333
+    },
+    "75-79 歲|女|國中以下|沒有工作": {
+      "commercial_insurance": 0.38333333333333336,
+      "reimbursement_medical": 0.12,
+      "savings_or_property": 0.9066666666666667
+    },
+    "75-79 歲|女|大專以上|沒有工作": {
+      "commercial_insurance": 0.6433333333333333,
+      "reimbursement_medical": 0.35,
+      "savings_or_property": 0.9333333333333332
+    },
+    "75-79 歲|女|高中職|有工作": {
+      "commercial_insurance": 0.5566666666666666,
+      "reimbursement_medical": 0.26666666666666666,
+      "savings_or_property": 0.95
+    },
+    "75-79 歲|女|高中職|沒有工作": {
+      "commercial_insurance": 0.5333333333333333,
+      "reimbursement_medical": 0.22666666666666668,
+      "savings_or_property": 0.9
+    },
+    "75-79 歲|男|國中以下|有工作": {
+      "commercial_insurance": 0.33333333333333337,
+      "reimbursement_medical": 0.13666666666666666,
+      "savings_or_property": 0.9
+    },
+    "75-79 歲|男|國中以下|沒有工作": {
+      "commercial_insurance": 0.38333333333333336,
+      "reimbursement_medical": 0.14,
+      "savings_or_property": 0.8933333333333333
+    },
+    "75-79 歲|男|大專以上|沒有工作": {
+      "commercial_insurance": 0.6966666666666668,
+      "reimbursement_medical": 0.38333333333333336,
+      "savings_or_property": 0.95
+    },
+    "75-79 歲|男|高中職|沒有工作": {
+      "commercial_insurance": 0.5766666666666667,
+      "reimbursement_medical": 0.2,
+      "savings_or_property": 0.94
+    },
+    "80-84 歲|女|國中以下|有工作": {
+      "commercial_insurance": 0.29,
+      "reimbursement_medical": 0.07333333333333333,
+      "savings_or_property": 0.8833333333333333
+    },
+    "80-84 歲|女|國中以下|沒有工作": {
+      "commercial_insurance": 0.37666666666666665,
+      "reimbursement_medical": 0.10666666666666666,
+      "savings_or_property": 0.9
+    },
+    "80-84 歲|女|大專以上|沒有工作": {
+      "commercial_insurance": 0.55,
+      "reimbursement_medical": 0.2733333333333333,
+      "savings_or_property": 0.93
+    },
+    "80-84 歲|女|高中職|沒有工作": {
+      "commercial_insurance": 0.44,
+      "reimbursement_medical": 0.18333333333333332,
+      "savings_or_property": 0.8933333333333333
+    },
+    "80-84 歲|男|國中以下|有工作": {
+      "commercial_insurance": 0.29333333333333333,
+      "reimbursement_medical": 0.07333333333333333,
+      "savings_or_property": 0.85
+    },
+    "80-84 歲|男|國中以下|沒有工作": {
+      "commercial_insurance": 0.31,
+      "reimbursement_medical": 0.06666666666666667,
+      "savings_or_property": 0.88
+    },
+    "80-84 歲|男|大專以上|有工作": {
+      "commercial_insurance": 0.6566666666666667,
+      "reimbursement_medical": 0.2833333333333333,
+      "savings_or_property": 0.96
+    },
+    "80-84 歲|男|大專以上|沒有工作": {
+      "commercial_insurance": 0.65,
+      "reimbursement_medical": 0.31,
+      "savings_or_property": 0.95
+    },
+    "80-84 歲|男|高中職|有工作": {
+      "commercial_insurance": 0.5333333333333333,
+      "reimbursement_medical": 0.22666666666666668,
+      "savings_or_property": 0.9066666666666667
+    },
+    "85 歲以上|女|國中以下|沒有工作": {
+      "commercial_insurance": 0.26,
+      "reimbursement_medical": 0.04666666666666667,
+      "savings_or_property": 0.85
+    },
+    "85 歲以上|女|高中職|沒有工作": {
+      "commercial_insurance": 0.33333333333333337,
+      "reimbursement_medical": 0.08666666666666666,
+      "savings_or_property": 0.8666666666666667
+    },
+    "85 歲以上|男|國中以下|沒有工作": {
+      "commercial_insurance": 0.2733333333333333,
+      "reimbursement_medical": 0.05,
+      "savings_or_property": 0.9
+    },
+    "85 歲以上|男|大專以上|沒有工作": {
+      "commercial_insurance": 0.5733333333333334,
+      "reimbursement_medical": 0.12666666666666665,
+      "savings_or_property": 0.9333333333333332
+    },
+    "85 歲以上|男|高中職|沒有工作": {
+      "commercial_insurance": 0.31666666666666665,
+      "reimbursement_medical": 0.09333333333333334,
+      "savings_or_property": 0.9166666666666667
+    }
+  },
+  "effort": "high",
+  "layer_id": "holdings-v1",
+  "model": "claude-haiku-5-5",
+  "n": 1000,
+  "persona_set": "tw-adult-v2",
+  "prompt_versions": {
+    "memory/holdings.system": 1,
+    "memory/holdings.user": 1,
+    "shared/simulator_background.system": 2
+  },
+  "records_sha256": "33066b05bac1aeb560a232b1f3f81a06f17e73c23f7cd97d4c1d4cf8dda3b0eb",
+  "reps": 3,
+  "rho": 0.4,
+  "traits_layer": "traits-v1",
+  "usage": {
+    "cache_read": 373188,
+    "calls": 411,
+    "input": 19870,
+    "output": 238986
+  }
+}

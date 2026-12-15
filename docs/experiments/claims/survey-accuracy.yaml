@@ -1,0 +1,305 @@
+topic:
+  id: survey-accuracy
+  title: 問卷式人群模擬：整體準確度與客群差距
+  order: 10
+  docs: []
+claims:
+- id: survey-accuracy-persona-fit
+  status: 現行
+  verdict: 成功
+  statement: 1,000 位虛構人格的人口結構和官方統計吻合：各欄位的分布差距最大 0.008，兩兩交叉最大 0.026，都低於事先訂的門檻（0.02、0.05）
+  values:
+  - label: 各欄位（性別、年齡、縣市、教育、婚姻、工作狀態）分布差距的最大值，對官方統計
+    show: '0.008'
+    key: true
+    source:
+      file: data/personas/tw-adult-v2/validation.json
+      path: marginals.marital
+  - label: 兩兩交叉分布差距的最大值（年齡 × 教育），對官方統計
+    show: '0.026'
+    source:
+      file: data/personas/tw-adult-v2/validation.json
+      path: pairs.age5×education
+  source_doc: docs/design-patterns.md
+  note: 判定「成功」是依檢查檔裡的 thresholds（欄位 0.02、兩兩 0.05）與 passed=true。這是人格集建好時的驗收，不是和調查結果比的準確度。
+- id: survey-accuracy-overall
+  status: 描述
+  statement: 26 組調查題組合計，模擬和真實的選項比例平均差 6.4 個百分點，相關 0.91（前 300 位人格，依各領域設定施測）
+  values:
+  - label: 26 組、所有選項合計的平均絕對誤差
+    show: '6.4'
+    unit: 個百分點
+    key: true
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，模擬與真實比例的相關係數
+    show: '0.91'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  source_doc: docs/real-vs-sim/findings.md
+  date: '2026-11-09'
+  note: 沒有結果檔：這兩個數字由 scripts/compare_real_sim.py 產生，只寫在 docs/real-vs-sim/README.md 與 findings.md。accuracy_promise.json 的全體平均是
+    6.33，但它只算 229 個選項（二選一題只算一個選項），和這裡 239 個選項的 6.4 計法不同，不能互相替代。各組實際作答的是前 300 位人格中符合該調查母體的人，139 到 300 位，見 docs/experiments/survey_baselines.json
+    的 items.*.personas。
+- id: survey-accuracy-uniform-baseline
+  status: 描述
+  statement: 對照基準：同樣 239 個選項，每個選項都猜相同比例時，平均差 15.5 個百分點；模擬遠好於亂猜，但這個基準很寬鬆。更強的「沿用上一期」基準只有消費者信心三個月能比，模擬較差（survey-baselines-prev-wave）
+  values:
+  - label: 每個選項都猜 1/k 的平均絕對誤差（26 組、239 個選項）
+    show: '15.5'
+    unit: 個百分點
+    key: true
+    source:
+      file: docs/experiments/uniform_baseline.json
+      path: uniform_mae_pp
+  - label: 計入的選項數
+    show: '239'
+    unit: 個
+    source:
+      file: docs/experiments/uniform_baseline.json
+      path: options
+  source_doc: docs/submission/report.md
+- id: survey-accuracy-by-role
+  status: 描述
+  statement: 越是沒拿來調整過設定的題組，誤差越大：選設定用的 5 組平均差 5.0 個百分點，驗證過的 14 組 6.2，最後才測的 7 組 8.0
+  values:
+  - label: 開發集（選設定用，5 組）平均絕對誤差
+    show: '5.0'
+    unit: 個百分點
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 保留集（驗證過，14 組）平均絕對誤差
+    show: '6.2'
+    unit: 個百分點
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 全新組（沒調參，7 組）平均絕對誤差
+    show: '8.0'
+    unit: 個百分點
+    key: true
+    source:
+      doc: docs/real-vs-sim/findings.md
+  source_doc: docs/real-vs-sim/findings.md
+  date: '2026-11-09'
+  note: 沒有結果檔（由 compare_real_sim.py 依 routing.yaml 的角色分組算出，只寫在文件）。findings.md 的 2026-11-22 補記說明，「全新」7 組中有 6 組在路由定案前其實看過結果（只是沒拿來調設定），所以「全新」不等於完全沒看過；全新組只有
+    1 組是金融題。
+- id: survey-accuracy-q90
+  status: 描述
+  statement: 全體選項的誤差有九成落在 ±15.4 個百分點以內；依題目大類各自設區間、留一題組驗證，實際涵蓋 91%，區間寬度中位數 ±14.6
+  values:
+  - label: 全部 229 個選項，誤差的 90% 分位數
+    show: '15.4'
+    unit: 個百分點
+    key: true
+    source:
+      file: docs/experiments/accuracy_promise.json
+      path: quantiles.全部.q90
+  - label: 留一題組驗證，90% 區間（依大類）實際涵蓋的比例
+    show: '91'
+    unit: '%'
+    source:
+      file: docs/experiments/accuracy_promise.json
+      path: conformal.by_group_90.coverage
+      scale: 100
+  - label: 同上，區間寬度的中位數
+    show: '14.6'
+    unit: 個百分點
+    source:
+      file: docs/experiments/accuracy_promise.json
+      path: conformal.by_group_90.median_width
+  source_doc: docs/accuracy-promise.md
+  date: '2026-11-08'
+  note: 這裡的選項數是 229（二選一題只算一個選項），和第一組 26 題組的 239 個選項計法不同。
+- id: survey-accuracy-q90-by-type
+  status: 描述
+  statement: 九成選項的誤差範圍依題目大類不同：金融類 ±14.0 個百分點，生活與社會類 ±19.0，政治類 ±8.8；政治題準，但可能是模型記得全國數字
+  values:
+  - label: 金融類（159 個選項），誤差的 90% 分位數
+    show: '14.0'
+    unit: 個百分點
+    key: true
+    source:
+      file: docs/experiments/accuracy_promise.json
+      path: quantiles.金融.q90
+  - label: 生活與社會類（57 個選項），誤差的 90% 分位數
+    show: '19.0'
+    unit: 個百分點
+    source:
+      file: docs/experiments/accuracy_promise.json
+      path: quantiles.生活與社會.q90
+  - label: 政治類（13 個選項），誤差的 90% 分位數
+    show: '8.8'
+    unit: 個百分點
+    source:
+      file: docs/experiments/accuracy_promise.json
+      path: quantiles.政治.q90
+  - label: 金融類，誤差的中位數（一半選項在這個範圍內）
+    show: '4.4'
+    unit: 個百分點
+    source:
+      file: docs/experiments/accuracy_promise.json
+      path: quantiles.金融.q50
+  source_doc: docs/accuracy-promise.md
+  date: '2026-11-08'
+- id: survey-accuracy-coverage-by-group
+  status: 描述
+  statement: 留一題組驗證時，金融類的 90% 區間實際涵蓋 94%（偏保守），生活與社會類只有 82%（不足），所以兩類要分開承諾
+  values:
+  - label: 金融類（159 個選項），90% 區間的實際涵蓋率
+    show: '94'
+    unit: '%'
+    key: true
+    source:
+      doc: docs/accuracy-promise.md
+  - label: 生活與社會類（57 個選項），90% 區間的實際涵蓋率
+    show: '82'
+    unit: '%'
+    source:
+      doc: docs/accuracy-promise.md
+  source_doc: docs/accuracy-promise.md
+  date: '2026-11-08'
+  note: accuracy_promise.json 只存各題組家族的涵蓋率與選項數（conformal.by_group_90.per_family），沒有直接存大類的涵蓋率；用各家族涵蓋率依選項數加權可算回 94.3% 與 82.5%，和文件一致，但沒有單一路徑可對，所以只對到文件。
+- id: survey-accuracy-seg-age
+  status: 描述
+  statement: 年齡差異可信：可比較年齡的 18 組中，14 組比「各年齡組都和全體一樣」的猜法更接近真實，平均誤差 5.5 對 9.8 個百分點
+  values:
+  - label: 模擬的年齡組間差異勝過「各組一樣」的題組數（共 18 組）
+    show: '14'
+    unit: 組
+    key: true
+    source:
+      file: docs/experiments/segments.json
+      path: A.summary.group_type=age.beats_flat
+  - label: 可比較年齡的題組數
+    show: '18'
+    unit: 組
+    source:
+      file: docs/experiments/segments.json
+      path: A.summary.group_type=age.indicators
+  - label: 模擬的年齡組間差異，平均誤差
+    show: '5.5'
+    unit: 個百分點
+    source:
+      file: docs/experiments/segments.json
+      path: A.summary.group_type=age.mean_err
+  - label: 「各組一樣」猜法的平均誤差（等於真實組間差異的大小）
+    show: '9.8'
+    unit: 個百分點
+    source:
+      file: docs/experiments/segments.json
+      path: A.summary.group_type=age.mean_flat
+  - label: 合併技巧（1 減誤差除以基準誤差，大於 0 表示比基準好）
+    show: '+0.44'
+    ci:
+    - '+0.21'
+    - '+0.58'
+    source:
+      file: docs/experiments/segments.json
+      path: A.summary.group_type=age.pooled_skill
+      ci_path:
+      - A.summary.group_type=age.skill_ci.0
+      - A.summary.group_type=age.skill_ci.1
+  source_doc: docs/segments.md
+  note: segments.md 與報告 5.3 標為「可信」（規則：技巧區間下界大於 0 且平均相關至少 0.3；門檻是作者自訂，施測前沒有另外登錄）。registry.yaml 的 5.3 是「彙整、描述」，所以這裡不下判定。
+- id: survey-accuracy-seg-sex
+  status: 描述
+  statement: 男女的客群差距被放大約 1.7 倍：真實的性別差異本來就小（2.7 個百分點），模擬的誤差（2.9）和「各性別一樣」的猜法差不多，只能看方向
+  values:
+  - label: 模擬的性別組間差異大小 ÷ 真實差異大小
+    show: '1.73'
+    unit: 倍
+    key: true
+    source:
+      file: docs/experiments/segments.json
+      path: A.summary.group_type=sex.mean_amp
+  - label: 合併技巧（大於 0 表示比「各組一樣」好）
+    show: '-0.05'
+    ci:
+    - '-0.54'
+    - '+0.19'
+    source:
+      file: docs/experiments/segments.json
+      path: A.summary.group_type=sex.pooled_skill
+      ci_path:
+      - A.summary.group_type=sex.skill_ci.0
+      - A.summary.group_type=sex.skill_ci.1
+  - label: 真實的性別組間差異（「各組一樣」猜法的誤差）
+    show: '2.7'
+    unit: 個百分點
+    source:
+      file: docs/experiments/segments.json
+      path: A.summary.group_type=sex.mean_flat
+  - label: 模擬的性別組間差異，平均誤差
+    show: '2.9'
+    unit: 個百分點
+    source:
+      file: docs/experiments/segments.json
+      path: A.summary.group_type=sex.mean_err
+  source_doc: docs/segments.md
+  note: 文件標為「只看方向」；技巧區間含 0。報告 5.3 寫「約 1.7 倍」，segments.md 寫 1.73，這裡照 segments.md 的位數登錄。
+- id: survey-accuracy-seg-education
+  status: 描述
+  statement: 教育差異只能看方向：模擬的組間差異形狀大致對，但幅度偏小（約真實的 0.83 倍），技巧區間下界剛好碰到 0
+  values:
+  - label: 合併技巧（大於 0 表示比「各組一樣」好）
+    show: '+0.32'
+    ci:
+    - '-0.00'
+    - '+0.51'
+    key: true
+    source:
+      file: docs/experiments/segments.json
+      path: A.summary.group_type=education.pooled_skill
+      ci_path:
+      - A.summary.group_type=education.skill_ci.0
+      - A.summary.group_type=education.skill_ci.1
+  - label: 模擬的教育組間差異大小 ÷ 真實差異大小
+    show: '0.83'
+    unit: 倍
+    source:
+      file: docs/experiments/segments.json
+      path: A.summary.group_type=education.mean_amp
+  - label: 模擬的教育組間差異勝過「各組一樣」的題組數
+    show: '10'
+    unit: 組
+    source:
+      file: docs/experiments/segments.json
+      path: A.summary.group_type=education.beats_flat
+  - label: 可比較教育的題組數
+    show: '16'
+    unit: 組
+    source:
+      file: docs/experiments/segments.json
+      path: A.summary.group_type=education.indicators
+  source_doc: docs/segments.md
+  note: 文件標為「只看方向」。技巧區間下界是 -0.0018，寫成 -0.00。
+- id: survey-accuracy-seg-county
+  status: 描述
+  statement: 縣市差異不可信：只有 2 組（共 11 組）比「各縣市一樣」的猜法更接近真實，模擬的誤差反而比基準還大
+  values:
+  - label: 模擬的縣市組間差異勝過「各組一樣」的題組數（共 11 組）
+    show: '2'
+    unit: 組
+    key: true
+    source:
+      file: docs/experiments/segments.json
+      path: A.summary.group_type=county.beats_flat
+  - label: 可比較縣市的題組數
+    show: '11'
+    unit: 組
+    source:
+      file: docs/experiments/segments.json
+      path: A.summary.group_type=county.indicators
+  - label: 合併技巧（小於 0 表示比「各組一樣」差）
+    show: '-0.23'
+    ci:
+    - '-0.53'
+    - '-0.05'
+    source:
+      file: docs/experiments/segments.json
+      path: A.summary.group_type=county.pooled_skill
+      ci_path:
+      - A.summary.group_type=county.skill_ci.0
+      - A.summary.group_type=county.skill_ci.1
+  source_doc: docs/segments.md
+  note: 文件標為「不可信」。技巧的區間全在 0 以下；若要換成判定用語會是「較差」，但 registry 的 5.3 是描述，所以這裡不下判定。

@@ -1,0 +1,134 @@
+{
+  "week_definition": "週一到週日；第 0 週 = 2018-01-01 起的七天",
+  "last_full_week": {
+    "index": 255,
+    "monday": "2022-11-21",
+    "sunday": "2022-11-27"
+  },
+  "transactions_in_partial_last_week_dropped": 830,
+  "opening_day": {
+    "date": "2018-01-02",
+    "rows": 35739,
+    "customers_starting_there": 18964
+  },
+  "customers_in_data": 29072,
+  "clusters": 25051,
+  "clusters_with_more_than_one_customer": 3075,
+  "customers_in_clusters_of_2plus": 7096,
+  "panel_rows": 5870414,
+  "panel_customers": 29052,
+  "positive_rate_all": 0.026881920082638126,
+  "by_split_t1": {
+    "train": {
+      "rows": 3803786,
+      "customers": 25233,
+      "positive_rate": 0.025141004252079376
+    },
+    "val": {
+      "rows": 668184,
+      "customers": 27685,
+      "positive_rate": 0.03392329059061576
+    },
+    "test": {
+      "rows": 1345490,
+      "customers": 29052,
+      "positive_rate": 0.028233580331329108
+    },
+    "dropped": {
+      "rows": 52954,
+      "customers": 27700,
+      "positive_rate": 0.028741926955470787
+    }
+  },
+  "kyc": {
+    "fallback_rate_all_rows": 0.08780096258969129,
+    "fallback_rate_test_rows": 0.014601371990873213,
+    "clean_rate_all_rows": 0.6949954466584469,
+    "clean_rate_test_rows": 0.9477528632691435,
+    "risk_predicted_rate": 0.2838253080844879,
+    "risk_na_rate": 0.013408253900706768,
+    "capacity_predicted_rate": 0.29117998480796814,
+    "capacity_na_rate": 0.013505009934306145
+  },
+  "positions": {
+    "rows": 9208974,
+    "stale_or_missing_price_rate": 0.0002812474006333387,
+    "cost_open_rate": 0.555020895921739,
+    "t3_rows_with_window": 8795147,
+    "t3_sell4_rate": 0.04699739526809501
+  },
+  "market_index": {
+    "weekly_ret_mean": 0.003618128266043079,
+    "note": "等權重指數有上漲趨勢（見 weekly_ret_mean），絕對水準不當特徵"
+  },
+  "features": {
+    "behaviour": [
+      "weeks_since_last",
+      "ever_traded",
+      "n_tx_1w",
+      "n_tx_4w",
+      "n_tx_13w",
+      "n_tx_52w",
+      "act_wk_4w",
+      "act_wk_13w",
+      "act_wk_52w",
+      "tenure_wk",
+      "opening_start",
+      "buy_share_all",
+      "buy_share_13w",
+      "cat_stock",
+      "cat_fund",
+      "cat_bond",
+      "ch_internet",
+      "ch_phone",
+      "ch_branch",
+      "n_pos",
+      "hold_value_log",
+      "unreal_pct",
+      "share_loss10",
+      "share_gain10",
+      "share_open_cost"
+    ],
+    "market": [
+      "idx_ret_1w",
+      "idx_ret_4w",
+      "idx_vol_4w"
+    ],
+    "kyc": [
+      "kyc_type",
+      "kyc_risk",
+      "kyc_risk_pred",
+      "kyc_risk_na",
+      "kyc_cap",
+      "kyc_cap_pred",
+      "kyc_cap_na"
+    ],
+    "own_history": [
+      "own_k",
+      "own_n",
+      "cum_buyonly",
+      "cum_sellonly",
+      "cum_both",
+      "cum_bv_stock",
+      "cum_bv_fund",
+      "cum_bv_bond"
+    ],
+    "targets": [
+      "y_trade",
+      "y_class",
+      "bv_next_stock",
+      "bv_next_fund",
+      "bv_next_bond",
+      "split1",
+      "split4"
+    ]
+  },
+  "target_notes": {
+    "y_trade": "t+1 週有沒有行為交易（不含期初載入）",
+    "y_class": "t+1 週有交易者：0 僅買、1 僅賣、2 買賣皆有；沒交易 = −1",
+    "bv_next_*": "t+1 週買進金額（股票、基金、債券）",
+    "split1/split4": "0 訓練、1 驗證、2 測試、−1 跨界或超出而丟棄（窗口 1 週 / 4 週）",
+    "y_sell4 (positions)": "t+1 到 t+4 週內有沒有賣出該部位"
+  },
+  "build_seconds": 10.1
+}

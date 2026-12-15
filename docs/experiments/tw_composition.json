@@ -1,0 +1,948 @@
+{
+  "note": "描述性：各客群結果已先看過，客群對應是假設；不下成功或較差的判定（docs/tw-composition.md）",
+  "run_id": "taiex_2024_crash_dall_x6_llm-ehigh_mem-ledger_tw2024",
+  "n_boot": 2000,
+  "overlay_shares": {
+    "dca_25_49_share_of_payers": 0.6137,
+    "dca_people_25_49": 625974.0,
+    "dca_low": 0.0789204061309762,
+    "dca_central": 0.11274343732996601,
+    "dca_high": 0.14742501854664924,
+    "social_low": 0.029769079497415245,
+    "social_central": 0.08,
+    "social_high": 0.15
+  },
+  "by_segment_as_run": {
+    "young_growth": {
+      "S1_count_ratio": 2.7380952380952386,
+      "S1b_any_ratio": 2.7380952380952386,
+      "S2_net_over_nav": -0.008632057065833131,
+      "S3_rebound_net_over_nav": 0.008975370342161573,
+      "S4_shares_change": -0.008736671416638031,
+      "crash_trade_share": 0.4791666666666667,
+      "pre_trade_share": 0.175
+    },
+    "mid_dividend": {
+      "S1_count_ratio": 3.0,
+      "S1b_any_ratio": 3.0,
+      "S2_net_over_nav": 0.014163045219850592,
+      "S3_rebound_net_over_nav": 0.004723960009989159,
+      "S4_shares_change": 0.030675596661882798,
+      "crash_trade_share": 0.1875,
+      "pre_trade_share": 0.0625
+    },
+    "pre_retire": {
+      "S1_count_ratio": 120.0,
+      "S1b_any_ratio": 120.0,
+      "S2_net_over_nav": -0.03342696159212852,
+      "S3_rebound_net_over_nav": -0.005673256740874028,
+      "S4_shares_change": -0.1473684210526316,
+      "crash_trade_share": 0.25,
+      "pre_trade_share": 0.0020833333333333333
+    },
+    "salary_dca": {
+      "S1_count_ratio": 1.7241379310344829,
+      "S1b_any_ratio": 1.7241379310344829,
+      "S2_net_over_nav": 0.019614418022608063,
+      "S3_rebound_net_over_nav": 0.0015629022276199334,
+      "S4_shares_change": 0.03617310059657197,
+      "crash_trade_share": 0.20833333333333334,
+      "pre_trade_share": 0.12083333333333333
+    },
+    "social_short": {
+      "S1_count_ratio": 1.341991341991342,
+      "S1b_any_ratio": 1.2888888888888888,
+      "S2_net_over_nav": -0.16289779938589655,
+      "S3_rebound_net_over_nav": 0.14195631414764606,
+      "S4_shares_change": -0.015356102727032028,
+      "crash_trade_share": 0.6041666666666666,
+      "pre_trade_share": 0.46875
+    }
+  },
+  "as_run_pooled": {
+    "S1_count_ratio": 2.103960396039604,
+    "S1b_any_ratio": 2.0854271356783918,
+    "S2_net_over_nav": -0.022523356855977426,
+    "S3_rebound_net_over_nav": 0.009034646518449183,
+    "S4_shares_change": -0.03147548528130706,
+    "crash_trade_share": 0.3458333333333333,
+    "pre_trade_share": 0.16583333333333333
+  },
+  "as_run_pooled_ci": {
+    "S2_net_over_nav": [
+      -0.029996348635895675,
+      -0.014280810217574696
+    ]
+  },
+  "equal_weights_S2_ci": [
+    -0.04461788107250025,
+    -0.022044036577245216
+  ],
+  "central_scenario": "A_account_2024-03|dca_central|social_central",
+  "scenarios": {
+    "A_account_2024-03|dca_low|social_low": {
+      "base": "A_account_2024-03",
+      "dca": "low",
+      "social": "low",
+      "weights": {
+        "young_growth": 0.19397470768332736,
+        "mid_dividend": 0.29900859008133984,
+        "pre_retire": 0.3712956296957481,
+        "salary_dca": 0.09854828278401362,
+        "social_short": 0.03717278975557106
+      }
+    },
+    "A_account_2024-03|dca_low|social_central": {
+      "base": "A_account_2024-03",
+      "dca": "low",
+      "social": "central",
+      "weights": {
+        "young_growth": 0.1556129550262566,
+        "mid_dividend": 0.28000782478059294,
+        "pre_retire": 0.3678018597537479,
+        "salary_dca": 0.09762097580625938,
+        "social_short": 0.09895638463314316
+      }
+    },
+    "A_account_2024-03|dca_low|social_high": {
+      "base": "A_account_2024-03",
+      "dca": "low",
+      "social": "high",
+      "weights": {
+        "young_growth": 0.1033418660160413,
+        "mid_dividend": 0.2541176965798292,
+        "pre_retire": 0.36304130667756185,
+        "salary_dca": 0.09635744267190839,
+        "social_short": 0.18314168805465922
+      }
+    },
+    "A_account_2024-03|dca_central|social_low": {
+      "base": "A_account_2024-03",
+      "dca": "central",
+      "social": "low",
+      "weights": {
+        "young_growth": 0.17175604043223652,
+        "mid_dividend": 0.2789922789964248,
+        "pre_retire": 0.3712956296957481,
+        "salary_dca": 0.1407832611200195,
+        "social_short": 0.03717278975557106
+      }
+    },
+    "A_account_2024-03|dca_central|social_central": {
+      "base": "A_account_2024-03",
+      "dca": "central",
+      "social": "central",
+      "weights": {
+        "young_growth": 0.13360335813739108,
+        "mid_dividend": 0.26017986060963305,
+        "pre_retire": 0.3678018597537479,
+        "salary_dca": 0.13945853686608484,
+        "social_short": 0.09895638463314316
+      }
+    },
+    "A_account_2024-03|dca_central|social_high": {
+      "base": "A_account_2024-03",
+      "dca": "central",
+      "social": "high",
+      "weights": {
+        "young_growth": 0.08161714494114,
+        "mid_dividend": 0.2345463707953412,
+        "pre_retire": 0.36304130667756185,
+        "salary_dca": 0.13765348953129772,
+        "social_short": 0.18314168805465922
+      }
+    },
+    "A_account_2024-03|dca_high|social_low": {
+      "base": "A_account_2024-03",
+      "dca": "high",
+      "social": "low",
+      "weights": {
+        "young_growth": 0.14897338360110718,
+        "mid_dividend": 0.2584678820414112,
+        "pre_retire": 0.3712956296957481,
+        "salary_dca": 0.18409031490616246,
+        "social_short": 0.03717278975557106
+      }
+    },
+    "A_account_2024-03|dca_high|social_central": {
+      "base": "A_account_2024-03",
+      "dca": "high",
+      "social": "central",
+      "weights": {
+        "young_growth": 0.11103507862522108,
+        "mid_dividend": 0.23984859148975676,
+        "pre_retire": 0.3678018597537479,
+        "salary_dca": 0.1823580854981311,
+        "social_short": 0.09895638463314316
+      }
+    },
+    "A_account_2024-03|dca_high|social_high": {
+      "base": "A_account_2024-03",
+      "dca": "high",
+      "social": "high",
+      "weights": {
+        "young_growth": 0.059340972414312104,
+        "mid_dividend": 0.21447825446598154,
+        "pre_retire": 0.36304130667756185,
+        "salary_dca": 0.17999777838748526,
+        "social_short": 0.18314168805465922
+      }
+    },
+    "B_wholeshare_le30|dca_low|social_low": {
+      "base": "B_wholeshare_le30",
+      "dca": "low",
+      "social": "low",
+      "weights": {
+        "young_growth": 0.21041078805718605,
+        "mid_dividend": 0.2904915309173242,
+        "pre_retire": 0.3599886449974548,
+        "salary_dca": 0.10100831332808648,
+        "social_short": 0.03810072269994843
+      }
+    },
+    "B_wholeshare_le30|dca_low|social_central": {
+      "base": "B_wholeshare_le30",
+      "dca": "low",
+      "social": "central",
+      "weights": {
+        "young_growth": 0.170879284589205,
+        "mid_dividend": 0.27231786351110177,
+        "pre_retire": 0.3557815460844917,
+        "salary_dca": 0.09982785396885908,
+        "social_short": 0.10119345184634242
+      }
+    },
+    "B_wholeshare_le30|dca_low|social_high": {
+      "base": "B_wholeshare_le30",
+      "dca": "low",
+      "social": "high",
+      "weights": {
+        "young_growth": 0.1173059344255271,
+        "mid_dividend": 0.24768879144708655,
+        "pre_retire": 0.3500800583224601,
+        "salary_dca": 0.09822808778093499,
+        "social_short": 0.18669712802399124
+      }
+    },
+    "B_wholeshare_le30|dca_central|social_low": {
+      "base": "B_wholeshare_le30",
+      "dca": "central",
+      "social": "low",
+      "weights": {
+        "young_growth": 0.18650202154296652,
+        "mid_dividend": 0.27111102029093526,
+        "pre_retire": 0.3599886449974548,
+        "salary_dca": 0.14429759046869498,
+        "social_short": 0.03810072269994843
+      }
+    },
+    "B_wholeshare_le30|dca_central|social_central": {
+      "base": "B_wholeshare_le30",
+      "dca": "central",
+      "social": "central",
+      "weights": {
+        "young_growth": 0.14724993395937533,
+        "mid_dividend": 0.2531638481542776,
+        "pre_retire": 0.3557815460844917,
+        "salary_dca": 0.14261121995551299,
+        "social_short": 0.10119345184634242
+      }
+    },
+    "B_wholeshare_le30|dca_central|social_high": {
+      "base": "B_wholeshare_le30",
+      "dca": "central",
+      "social": "high",
+      "weights": {
+        "young_growth": 0.09405525001636961,
+        "mid_dividend": 0.22884172395012906,
+        "pre_retire": 0.3500800583224601,
+        "salary_dca": 0.14032583968705,
+        "social_short": 0.18669712802399124
+      }
+    },
+    "B_wholeshare_le30|dca_high|social_low": {
+      "base": "B_wholeshare_le30",
+      "dca": "high",
+      "social": "low",
+      "weights": {
+        "young_growth": 0.16198636465889668,
+        "mid_dividend": 0.2512385626937588,
+        "pre_retire": 0.3599886449974548,
+        "salary_dca": 0.18868570494994122,
+        "social_short": 0.03810072269994843
+      }
+    },
+    "B_wholeshare_le30|dca_high|social_central": {
+      "base": "B_wholeshare_le30",
+      "dca": "high",
+      "social": "central",
+      "weights": {
+        "young_growth": 0.1230207855384496,
+        "mid_dividend": 0.2335236350901352,
+        "pre_retire": 0.3557815460844917,
+        "salary_dca": 0.18648058144058108,
+        "social_short": 0.10119345184634242
+      }
+    },
+    "B_wholeshare_le30|dca_high|social_high": {
+      "base": "B_wholeshare_le30",
+      "dca": "high",
+      "social": "high",
+      "weights": {
+        "young_growth": 0.07021437972489343,
+        "mid_dividend": 0.20951625018503484,
+        "pre_retire": 0.3500800583224601,
+        "salary_dca": 0.1834921837436204,
+        "social_short": 0.18669712802399124
+      }
+    },
+    "C_etf_2025-12|dca_low|social_low": {
+      "base": "C_etf_2025-12",
+      "dca": "low",
+      "social": "low",
+      "weights": {
+        "young_growth": 0.2914027045723635,
+        "mid_dividend": 0.3365873270166066,
+        "pre_retire": 0.23903498911557988,
+        "salary_dca": 0.09655431995635233,
+        "social_short": 0.036420659339097675
+      }
+    },
+    "C_etf_2025-12|dca_low|social_central": {
+      "base": "C_etf_2025-12",
+      "dca": "low",
+      "social": "central",
+      "weights": {
+        "young_growth": 0.2507950258471195,
+        "mid_dividend": 0.31945475549840896,
+        "pre_retire": 0.2369867694254093,
+        "salary_dca": 0.09572697472109051,
+        "social_short": 0.09703647450797165
+      }
+    },
+    "C_etf_2025-12|dca_low|social_high": {
+      "base": "C_etf_2025-12",
+      "dca": "low",
+      "social": "high",
+      "weights": {
+        "young_growth": 0.1953525667108383,
+        "mid_dividend": 0.29606332003311137,
+        "pre_retire": 0.23419029496443952,
+        "salary_dca": 0.0945973840663781,
+        "social_short": 0.17979643422523273
+      }
+    },
+    "C_etf_2025-12|dca_central|social_low": {
+      "base": "C_etf_2025-12",
+      "dca": "central",
+      "social": "low",
+      "weights": {
+        "young_growth": 0.2677153954744356,
+        "mid_dividend": 0.31889421327609774,
+        "pre_retire": 0.23903498911557988,
+        "salary_dca": 0.13793474279478907,
+        "social_short": 0.036420659339097675
+      }
+    },
+    "C_etf_2025-12|dca_central|social_central": {
+      "base": "C_etf_2025-12",
+      "dca": "central",
+      "social": "central",
+      "weights": {
+        "young_growth": 0.22731068625202902,
+        "mid_dividend": 0.30191324878446063,
+        "pre_retire": 0.2369867694254093,
+        "salary_dca": 0.13675282103012934,
+        "social_short": 0.09703647450797165
+      }
+    },
+    "C_etf_2025-12|dca_central|social_high": {
+      "base": "C_etf_2025-12",
+      "dca": "central",
+      "social": "high",
+      "weights": {
+        "young_growth": 0.1721453453534859,
+        "mid_dividend": 0.27872880536201594,
+        "pre_retire": 0.23419029496443952,
+        "salary_dca": 0.13513912009482587,
+        "social_short": 0.17979643422523273
+      }
+    },
+    "C_etf_2025-12|dca_high|social_low": {
+      "base": "C_etf_2025-12",
+      "dca": "high",
+      "social": "low",
+      "weights": {
+        "young_growth": 0.24342681739131572,
+        "mid_dividend": 0.3007519847585721,
+        "pre_retire": 0.23903498911557988,
+        "salary_dca": 0.1803655493954346,
+        "social_short": 0.036420659339097675
+      }
+    },
+    "C_etf_2025-12|dca_high|social_central": {
+      "base": "C_etf_2025-12",
+      "dca": "high",
+      "social": "central",
+      "weights": {
+        "young_growth": 0.20323022976675623,
+        "mid_dividend": 0.2839264756243731,
+        "pre_retire": 0.2369867694254093,
+        "salary_dca": 0.1788200506754897,
+        "social_short": 0.09703647450797165
+      }
+    },
+    "C_etf_2025-12|dca_high|social_high": {
+      "base": "C_etf_2025-12",
+      "dca": "high",
+      "social": "high",
+      "weights": {
+        "young_growth": 0.14834904136218072,
+        "mid_dividend": 0.2609542784463048,
+        "pre_retire": 0.23419029496443952,
+        "salary_dca": 0.17670995100184222,
+        "social_short": 0.17979643422523273
+      }
+    }
+  },
+  "equal": {
+    "weights": {
+      "young_growth": 0.2,
+      "mid_dividend": 0.2,
+      "pre_retire": 0.2,
+      "salary_dca": 0.2,
+      "social_short": 0.2
+    },
+    "point": {
+      "S1_count_ratio": 2.1039603960396045,
+      "S1b_any_ratio": 2.085427135678392,
+      "crash_trade_share": 0.3458333333333334,
+      "pre_trade_share": 0.16583333333333333,
+      "S2_net_over_nav": -0.034235870960279906,
+      "S2_dollar_weighted": -0.022523356855977422,
+      "S3_rebound_net_over_nav": 0.03030905799730854,
+      "S3_dollar_weighted": 0.009034646518449183,
+      "S4_shares_change": -0.020922499587569376
+    },
+    "ci": {
+      "S1_count_ratio": [
+        1.8749634074941453,
+        2.3498694516971277
+      ],
+      "S1b_any_ratio": [
+        1.845703281713873,
+        2.34159779614325
+      ],
+      "crash_trade_share": [
+        0.3041666666666667,
+        0.38333333333333336
+      ],
+      "pre_trade_share": [
+        0.15000000000000002,
+        0.1816770833333333
+      ],
+      "S2_net_over_nav": [
+        -0.04461788107250025,
+        -0.022044036577245216
+      ],
+      "S2_dollar_weighted": [
+        -0.02999634863589568,
+        -0.014280810217574701
+      ],
+      "S3_rebound_net_over_nav": [
+        0.01944637675846029,
+        0.04560651237586858
+      ],
+      "S3_dollar_weighted": [
+        0.0039026912633215683,
+        0.01475288238000024
+      ],
+      "S4_shares_change": [
+        -0.06066486629873521,
+        0.03187001857713385
+      ]
+    }
+  },
+  "central": {
+    "weights": {
+      "young_growth": 0.13360335813739108,
+      "mid_dividend": 0.26017986060963305,
+      "pre_retire": 0.3678018597537479,
+      "salary_dca": 0.13945853686608484,
+      "social_short": 0.09895638463314316
+    },
+    "point": {
+      "S1_count_ratio": 2.83857499948826,
+      "S1b_any_ratio": 2.8326702964733976,
+      "crash_trade_share": 0.2935924754732014,
+      "pre_trade_share": 0.10364512800473692,
+      "S2_net_over_nav": -0.0231472105730329,
+      "S2_dollar_weighted": -0.020884201111814556,
+      "S3_rebound_net_over_nav": 0.014607028176836422,
+      "S3_dollar_weighted": 0.001513122603445268,
+      "S4_shares_change": -0.0438633922335457
+    },
+    "ci": {
+      "S1_count_ratio": [
+        2.365656061726324,
+        3.371882886276832
+      ],
+      "S1b_any_ratio": [
+        2.349945968845213,
+        3.370189302354248
+      ],
+      "crash_trade_share": [
+        0.24870123170479472,
+        0.3326806824171604
+      ],
+      "pre_trade_share": [
+        0.08892752673304545,
+        0.12055818000953641
+      ],
+      "S2_net_over_nav": [
+        -0.030614458593123582,
+        -0.014772274947294347
+      ],
+      "S2_dollar_weighted": [
+        -0.02850366513333357,
+        -0.011643961539876837
+      ],
+      "S3_rebound_net_over_nav": [
+        0.00832073097022734,
+        0.022374697750927364
+      ],
+      "S3_dollar_weighted": [
+        -0.002716327141945617,
+        0.005763994005108993
+      ],
+      "S4_shares_change": [
+        -0.070129252126589,
+        -0.012919797470213613
+      ]
+    }
+  },
+  "grid_range_point": {
+    "S1_count_ratio": {
+      "min": 2.2005953588139575,
+      "max": 3.4417930356038435
+    },
+    "S1b_any_ratio": {
+      "min": 2.1834394391246534,
+      "max": 3.4424021362751196
+    },
+    "crash_trade_share": {
+      "min": 0.27348042436500686,
+      "max": 0.3360006851545019
+    },
+    "pre_trade_share": {
+      "min": 0.08266710890206666,
+      "max": 0.1488886489087406
+    },
+    "S2_net_over_nav": {
+      "min": -0.03769254116160026,
+      "max": -0.008227003595124847
+    },
+    "S2_dollar_weighted": {
+      "min": -0.025630055210387546,
+      "max": -0.011923076219110934
+    },
+    "S3_rebound_net_over_nav": {
+      "min": 0.00601625517708293,
+      "max": 0.027494416810016433
+    },
+    "S3_dollar_weighted": {
+      "min": -0.000498158651985671,
+      "max": 0.006938185192241285
+    },
+    "S4_shares_change": {
+      "min": -0.045935271212361364,
+      "max": -0.022162100683887576
+    }
+  },
+  "grid_weights_range": {
+    "young_growth": {
+      "min": 0.059340972414312104,
+      "max": 0.2914027045723635
+    },
+    "mid_dividend": {
+      "min": 0.20951625018503484,
+      "max": 0.3365873270166066
+    },
+    "pre_retire": {
+      "min": 0.23419029496443952,
+      "max": 0.3712956296957481
+    },
+    "salary_dca": {
+      "min": 0.0945973840663781,
+      "max": 0.18868570494994122
+    },
+    "social_short": {
+      "min": 0.036420659339097675,
+      "max": 0.18669712802399124
+    }
+  },
+  "grid_S2_negative_scenarios_point": 27,
+  "grid_S2_dollar_negative_scenarios_point": 27,
+  "grid_n": 27,
+  "grid_pooled": {
+    "S2_neg_share": 0.9979074074074074,
+    "S2_ci": [
+      -0.04343042811612001,
+      -0.00512170186981429
+    ]
+  },
+  "grid_S2_ci_class": {
+    "A_account_2024-03|dca_low|social_low": "負",
+    "A_account_2024-03|dca_low|social_central": "負",
+    "A_account_2024-03|dca_low|social_high": "負",
+    "A_account_2024-03|dca_central|social_low": "負",
+    "A_account_2024-03|dca_central|social_central": "負",
+    "A_account_2024-03|dca_central|social_high": "負",
+    "A_account_2024-03|dca_high|social_low": "負",
+    "A_account_2024-03|dca_high|social_central": "負",
+    "A_account_2024-03|dca_high|social_high": "負",
+    "B_wholeshare_le30|dca_low|social_low": "負",
+    "B_wholeshare_le30|dca_low|social_central": "負",
+    "B_wholeshare_le30|dca_low|social_high": "負",
+    "B_wholeshare_le30|dca_central|social_low": "負",
+    "B_wholeshare_le30|dca_central|social_central": "負",
+    "B_wholeshare_le30|dca_central|social_high": "負",
+    "B_wholeshare_le30|dca_high|social_low": "負",
+    "B_wholeshare_le30|dca_high|social_central": "負",
+    "B_wholeshare_le30|dca_high|social_high": "負",
+    "C_etf_2025-12|dca_low|social_low": "負",
+    "C_etf_2025-12|dca_low|social_central": "負",
+    "C_etf_2025-12|dca_low|social_high": "負",
+    "C_etf_2025-12|dca_central|social_low": "負",
+    "C_etf_2025-12|dca_central|social_central": "負",
+    "C_etf_2025-12|dca_central|social_high": "負",
+    "C_etf_2025-12|dca_high|social_low": "負",
+    "C_etf_2025-12|dca_high|social_central": "負",
+    "C_etf_2025-12|dca_high|social_high": "負"
+  },
+  "per_scenario_point": {
+    "A_account_2024-03|dca_low|social_low": {
+      "S1_count_ratio": 3.4417930356038435,
+      "S1b_any_ratio": 3.4424021362751196,
+      "crash_trade_share": 0.28482368488644294,
+      "pre_trade_share": 0.08273980598752441,
+      "S2_net_over_nav": -0.013973211751051231,
+      "S2_dollar_weighted": -0.01765614073752031,
+      "S3_rebound_net_over_nav": 0.0064779775776069165,
+      "S3_dollar_weighted": -0.00015222492301327615,
+      "S4_shares_change": -0.04424570929977056
+    },
+    "A_account_2024-03|dca_low|social_central": {
+      "S1_count_ratio": 2.890491185809989,
+      "S1b_any_ratio": 2.8852078899606104,
+      "crash_trade_share": 0.2991403253770408,
+      "pre_trade_share": 0.1036806832595778,
+      "S2_net_over_nav": -0.023876993727876494,
+      "S2_dollar_weighted": -0.020364721601781363,
+      "S3_rebound_net_over_nav": 0.014832850952440205,
+      "S3_dollar_weighted": 0.0016431975751288784,
+      "S4_shares_change": -0.04496084252297404
+    },
+    "A_account_2024-03|dca_low|social_high": {
+      "S1_count_ratio": 2.425799252199627,
+      "S1b_any_ratio": 2.410085442483182,
+      "crash_trade_share": 0.3186479426671324,
+      "pre_trade_share": 0.1322143759097686,
+      "S2_net_over_nav": -0.037371723071348784,
+      "S2_dollar_weighted": -0.024295998193427915,
+      "S3_rebound_net_over_nav": 0.02621706308031058,
+      "S3_dollar_weighted": 0.004249101844849635,
+      "S4_shares_change": -0.045935271212361364
+    },
+    "A_account_2024-03|dca_central|social_low": {
+      "S1_count_ratio": 3.3759386776393847,
+      "S1b_any_ratio": 3.3761780495519513,
+      "crash_trade_share": 0.2792231356535416,
+      "pre_trade_share": 0.08270391299137704,
+      "S2_net_over_nav": -0.013236496346185091,
+      "S2_dollar_weighted": -0.018107762560364418,
+      "S3_rebound_net_over_nav": 0.006250009699131301,
+      "S3_dollar_weighted": -0.00031920794784517855,
+      "S4_shares_change": -0.04313783427013941
+    },
+    "A_account_2024-03|dca_central|social_central": {
+      "S1_count_ratio": 2.83857499948826,
+      "S1b_any_ratio": 2.8326702964733976,
+      "crash_trade_share": 0.2935924754732014,
+      "pre_trade_share": 0.10364512800473692,
+      "S2_net_over_nav": -0.0231472105730329,
+      "S2_dollar_weighted": -0.020884201111814556,
+      "S3_rebound_net_over_nav": 0.014607028176836422,
+      "S3_dollar_weighted": 0.001513122603445268,
+      "S4_shares_change": -0.0438633922335457
+    },
+    "A_account_2024-03|dca_central|social_high": {
+      "S1_count_ratio": 2.385708769807144,
+      "S1b_any_ratio": 2.3692964432039494,
+      "crash_trade_share": 0.3131718999965235,
+      "pre_trade_share": 0.1321792808556399,
+      "S2_net_over_nav": -0.03665138568560779,
+      "S2_dollar_weighted": -0.024917615864309507,
+      "S3_rebound_net_over_nav": 0.025994163186363224,
+      "S3_dollar_weighted": 0.004175003621183629,
+      "S4_shares_change": -0.044852025501329655
+    },
+    "A_account_2024-03|dca_high|social_low": {
+      "S1_count_ratio": 3.3083536494029477,
+      "S1b_any_ratio": 3.3082132422096824,
+      "crash_trade_share": 0.27348042436500686,
+      "pre_trade_share": 0.08266710890206666,
+      "S2_net_over_nav": -0.012481080458202534,
+      "S2_dollar_weighted": -0.018591752135259976,
+      "S3_rebound_net_over_nav": 0.00601625517708293,
+      "S3_dollar_weighted": -0.000498158651985671,
+      "S4_shares_change": -0.042001837392980884
+    },
+    "A_account_2024-03|dca_high|social_central": {
+      "S1_count_ratio": 2.7853044302032712,
+      "S1b_any_ratio": 2.778761667082202,
+      "crash_trade_share": 0.2879038012119861,
+      "pre_trade_share": 0.10360867022982048,
+      "S2_net_over_nav": -0.022398902900477777,
+      "S2_dollar_weighted": -0.021441337630399245,
+      "S3_rebound_net_over_nav": 0.01437547320807557,
+      "S3_dollar_weighted": 0.0013736185123711475,
+      "S4_shares_change": -0.04273808471394
+    },
+    "A_account_2024-03|dca_high|social_high": {
+      "S1_count_ratio": 2.3445789111375754,
+      "S1b_any_ratio": 2.3274495749496165,
+      "crash_trade_share": 0.3075568556940359,
+      "pre_trade_share": 0.13214329496298272,
+      "S2_net_over_nav": -0.035912763549702485,
+      "S2_dollar_weighted": -0.025585035602578337,
+      "S3_rebound_net_over_nav": 0.02576560529249367,
+      "S3_dollar_weighted": 0.004095445688129359,
+      "S4_shares_change": -0.043741283123340434
+    },
+    "B_wholeshare_le30|dca_low|social_low": {
+      "S1_count_ratio": 3.37244188253637,
+      "S1b_any_ratio": 3.3726589855044677,
+      "crash_trade_share": 0.28934874448166714,
+      "pre_trade_share": 0.0857924698954963,
+      "S2_net_over_nav": -0.013960664452801383,
+      "S2_dollar_weighted": -0.0175895166781,
+      "S3_rebound_net_over_nav": 0.006784981393978191,
+      "S3_dollar_weighted": -3.475591839721439e-07,
+      "S4_shares_change": -0.04290954182445768
+    },
+    "B_wholeshare_le30|dca_low|social_central": {
+      "S1_count_ratio": 2.8409592532829935,
+      "S1b_any_ratio": 2.8351473666138256,
+      "crash_trade_share": 0.30381982319579276,
+      "pre_trade_share": 0.1071619157344409,
+      "S2_net_over_nav": -0.02403701095700312,
+      "S2_dollar_weighted": -0.020357672714501496,
+      "S3_rebound_net_over_nav": 0.015322754120951968,
+      "S3_dollar_weighted": 0.0018872315772243322,
+      "S4_shares_change": -0.04351322194050945
+    },
+    "B_wholeshare_le30|dca_low|social_high": {
+      "S1_count_ratio": 2.392175329560297,
+      "S1b_any_ratio": 2.376039841731963,
+      "crash_trade_share": 0.3234311230246983,
+      "pre_trade_share": 0.13612192747952415,
+      "S2_net_over_nav": -0.03769254116160026,
+      "S2_dollar_weighted": -0.02436374623328664,
+      "S3_rebound_net_over_nav": 0.026893199153242207,
+      "S3_dollar_weighted": 0.0046189348098234105,
+      "S4_shares_change": -0.0443313331532612
+    },
+    "B_wholeshare_le30|dca_central|social_low": {
+      "S1_count_ratio": 3.3083722112181833,
+      "S1b_any_ratio": 3.3082333784996543,
+      "crash_trade_share": 0.2832772141887825,
+      "pre_trade_share": 0.08562794149584876,
+      "S2_net_over_nav": -0.013179675686529875,
+      "S2_dollar_weighted": -0.01802731437427325,
+      "S3_rebound_net_over_nav": 0.006546495510591681,
+      "S3_dollar_weighted": -0.00017015261657314567,
+      "S4_shares_change": -0.04172926013776215
+    },
+    "B_wholeshare_le30|dca_central|social_central": {
+      "S1_count_ratio": 2.7898009157390455,
+      "S1b_any_ratio": 2.783375416189572,
+      "crash_trade_share": 0.2978192493868144,
+      "pre_trade_share": 0.10699931013780656,
+      "S2_net_over_nav": -0.023265149414701803,
+      "S2_dollar_weighted": -0.02086461710234008,
+      "S3_rebound_net_over_nav": 0.015087055363533722,
+      "S3_dollar_weighted": 0.0017570460697445807,
+      "S4_shares_change": -0.042346733916114356
+    },
+    "B_wholeshare_le30|dca_central|social_high": {
+      "S1_count_ratio": 2.3522487962842495,
+      "S1b_any_ratio": 2.335409002550817,
+      "crash_trade_share": 0.31752670990340476,
+      "pre_trade_share": 0.13596192767801732,
+      "S2_net_over_nav": -0.03693304889248313,
+      "S2_dollar_weighted": -0.024974252261904653,
+      "S3_rebound_net_over_nav": 0.02666127752703196,
+      "S3_dollar_weighted": 0.0045484589854027785,
+      "S4_shares_change": -0.043183538389572965
+    },
+    "B_wholeshare_le30|dca_high|social_low": {
+      "S1_count_ratio": 3.2424214713747666,
+      "S1b_any_ratio": 3.2419148251985663,
+      "crash_trade_share": 0.27705156664928804,
+      "pre_trade_share": 0.0854592367744636,
+      "S2_net_over_nav": -0.012378862620208026,
+      "S2_dollar_weighted": -0.01849676653686314,
+      "S3_rebound_net_over_nav": 0.0063019559988891135,
+      "S3_dollar_weighted": -0.0003522352362553236,
+      "S4_shares_change": -0.04051901866251207
+    },
+    "B_wholeshare_le30|dca_high|social_central": {
+      "S1_count_ratio": 2.7371841762765543,
+      "S1b_any_ratio": 2.730125656219211,
+      "crash_trade_share": 0.29166635946165,
+      "pre_trade_share": 0.10683257702708138,
+      "S2_net_over_nav": -0.022473695254077754,
+      "S2_dollar_weighted": -0.02140860701921417,
+      "S3_rebound_net_over_nav": 0.014845373725067317,
+      "S3_dollar_weighted": 0.0016173471104680612,
+      "S4_shares_change": -0.0411506362358581
+    },
+    "B_wholeshare_le30|dca_high|social_high": {
+      "S1_count_ratio": 2.31121273764692,
+      "S1b_any_ratio": 2.293647386233687,
+      "crash_trade_share": 0.31147242156956945,
+      "pre_trade_share": 0.13579786650685952,
+      "S2_net_over_nav": -0.03615427798162475,
+      "S2_dollar_weighted": -0.025630055210387546,
+      "S3_rebound_net_over_nav": 0.026423468896930345,
+      "S3_dollar_weighted": 0.0044727541581196855,
+      "S4_shares_change": -0.04200660847212292
+    },
+    "C_etf_2025-12|dca_low|social_low": {
+      "S1_count_ratio": 3.0094639114684805,
+      "S1b_any_ratio": 3.0080079502609673,
+      "crash_trade_share": 0.30461896537704447,
+      "pre_trade_share": 0.10126933519262024,
+      "S2_net_over_nav": -0.009777505107393133,
+      "S2_dollar_weighted": -0.011923076219110934,
+      "S3_rebound_net_over_nav": 0.008170412921986801,
+      "S3_dollar_weighted": 0.0018148932095200948,
+      "S4_shares_change": -0.024513691774384387
+    },
+    "C_etf_2025-12|dca_low|social_central": {
+      "S1_count_ratio": 2.6255406718849463,
+      "S1b_any_ratio": 2.6184689274656225,
+      "crash_trade_share": 0.3178863986461755,
+      "pre_trade_share": 0.12140163104927622,
+      "S2_net_over_nav": -0.019491571725840054,
+      "S2_dollar_weighted": -0.014857321816856122,
+      "S3_rebound_net_over_nav": 0.01634013510085315,
+      "S3_dollar_weighted": 0.003900234932090987,
+      "S4_shares_change": -0.025343375107372508
+    },
+    "C_etf_2025-12|dca_low|social_high": {
+      "S1_count_ratio": 2.2727342666072525,
+      "S1b_any_ratio": 2.2567246570989385,
+      "crash_trade_share": 0.3360006851545019,
+      "pre_trade_share": 0.1488886489087406,
+      "S2_net_over_nav": -0.0327543771470608,
+      "S2_dollar_weighted": -0.019131965190904758,
+      "S3_rebound_net_over_nav": 0.027494416810016433,
+      "S3_dollar_weighted": 0.006938185192241285,
+      "S4_shares_change": -0.026476158012706398
+    },
+    "C_etf_2025-12|dca_central|social_low": {
+      "S1_count_ratio": 2.9573179651694974,
+      "S1b_any_ratio": 2.9556233813643797,
+      "crash_trade_share": 0.29857225903261625,
+      "pre_trade_share": 0.10101837091801216,
+      "S2_net_over_nav": -0.009011970362005203,
+      "S2_dollar_weighted": -0.012240043490416512,
+      "S3_rebound_net_over_nav": 0.00793890254369534,
+      "S3_dollar_weighted": 0.001673386595178334,
+      "S4_shares_change": -0.02335263216078467
+    },
+    "C_etf_2025-12|dca_central|social_central": {
+      "S1_count_ratio": 2.581887753812952,
+      "S1b_any_ratio": 2.574364442397384,
+      "crash_trade_share": 0.31189150472904575,
+      "pre_trade_share": 0.12115281721285581,
+      "S2_net_over_nav": -0.01873259661987903,
+      "S2_dollar_weighted": -0.015250565243198285,
+      "S3_rebound_net_over_nav": 0.016110608466100865,
+      "S3_dollar_weighted": 0.0038059992764320704,
+      "S4_shares_change": -0.02419226426809589
+    },
+    "C_etf_2025-12|dca_central|social_high": {
+      "S1_count_ratio": 2.2371763738618853,
+      "S1b_any_ratio": 2.2206026522476883,
+      "crash_trade_share": 0.33007653175920004,
+      "pre_trade_share": 0.1486427711076979,
+      "S2_net_over_nav": -0.0320043580452914,
+      "S2_dollar_weighted": -0.019641012721130738,
+      "S3_rebound_net_over_nav": 0.02726759861917329,
+      "S3_dollar_weighted": 0.006916132581121062,
+      "S4_shares_change": -0.02533863042987733
+    },
+    "C_etf_2025-12|dca_high|social_low": {
+      "S1_count_ratio": 2.9035798480521255,
+      "S1b_any_ratio": 2.9016381370164384,
+      "crash_trade_share": 0.2923720655625531,
+      "pre_trade_share": 0.10076103626869884,
+      "S2_net_over_nav": -0.008227003595124847,
+      "S2_dollar_weighted": -0.012580912915313288,
+      "S3_rebound_net_over_nav": 0.007701515600461813,
+      "S3_dollar_weighted": 0.0015212091225607792,
+      "S4_shares_change": -0.022162100683887576
+    },
+    "C_etf_2025-12|dca_high|social_central": {
+      "S1_count_ratio": 2.536942041924518,
+      "S1b_any_ratio": 2.5289519177139965,
+      "crash_trade_share": 0.3057444388717862,
+      "pre_trade_share": 0.1208976875875753,
+      "S2_net_over_nav": -0.01795435599963521,
+      "S2_dollar_weighted": -0.015673844208342197,
+      "S3_rebound_net_over_nav": 0.015875255620942767,
+      "S3_dollar_weighted": 0.0037045659958353924,
+      "S4_shares_change": -0.023011934101148317
+    },
+    "C_etf_2025-12|dca_high|social_high": {
+      "S1_count_ratio": 2.2005953588139575,
+      "S1b_any_ratio": 2.1834394391246534,
+      "crash_trade_share": 0.3240020020722989,
+      "pre_trade_share": 0.1483906520449187,
+      "S2_net_over_nav": -0.031235300764793836,
+      "S2_dollar_weighted": -0.020189661798619557,
+      "S3_rebound_net_over_nav": 0.02703502296795896,
+      "S3_dollar_weighted": 0.006892364378686295,
+      "S4_shares_change": -0.024172228311214412
+    }
+  },
+  "simplex": {
+    "step": 0.05,
+    "n_weightings": 10626,
+    "share_net_sell": 0.9003387916431395,
+    "segment_S2": {
+      "young_growth": -0.008632057065833131,
+      "mid_dividend": 0.014163045219850592,
+      "pre_retire": -0.03342696159212852,
+      "salary_dca": 0.019614418022608063,
+      "social_short": -0.16289779938589655
+    }
+  },
+  "breakeven": {
+    "S2_social0_central_pr": -0.006049997174490851,
+    "S2_social0_pr0": 0.009877443585295551,
+    "others_avg_S2": 0.009877443585295551,
+    "pre_retire_weight_flip_when_social0": 0.22809327468709742,
+    "central_pre_retire": 0.3678018597537479
+  },
+  "real": {
+    "S1_count_ratio": 1.467,
+    "S1b_any_ratio": null,
+    "S2_net_over_nav": "三大法人以外淨買（+2,246.5 億元）",
+    "S3_rebound_net_over_nav": "三大法人以外淨賣（−270.0 億元）",
+    "S4_shares_change": "融資張數 −7.0%（不同定義）"
+  }
+}

@@ -1,0 +1,407 @@
+{
+ "main": {
+  "rows": 30043,
+  "clusters": 7530,
+  "mean_nll_nats": {
+   "locked": {
+    "value": 4.015893,
+    "lo": 3.927425,
+    "hi": 4.108566
+   },
+   "rule": {
+    "value": 4.607229,
+    "lo": 4.518678,
+    "hi": 4.700662
+   },
+   "L0": {
+    "value": 6.269093,
+    "lo": 6.154253,
+    "hi": 6.385322
+   },
+   "tuned": {
+    "value": 4.011921,
+    "lo": 3.923039,
+    "hi": 4.104938
+   },
+   "tuned_gate": {
+    "value": 3.916138,
+    "lo": 3.827659,
+    "hi": 4.008168
+   },
+   "rule_gate": {
+    "value": 4.511447,
+    "lo": 4.423813,
+    "hi": 4.604799
+   },
+   "locked_gate": {
+    "value": 3.92011,
+    "lo": 3.830863,
+    "hi": 4.012803
+   }
+  },
+  "H1_tuned_vs_locked": {
+   "gain": {
+    "value": 0.003972,
+    "lo": 0.001865,
+    "hi": 0.006138
+   },
+   "rel": {
+    "value": 0.000989,
+    "lo": 0.000464,
+    "hi": 0.001529
+   }
+  },
+  "H2_tuned_gate_vs_locked": {
+   "gain": {
+    "value": 0.099755,
+    "lo": 0.094249,
+    "hi": 0.104957
+   },
+   "rel": {
+    "value": 0.02484,
+    "lo": 0.023465,
+    "hi": 0.02614
+   }
+  },
+  "gate_only_locked_gate_vs_locked": {
+   "gain": {
+    "value": 0.095783,
+    "lo": 0.090573,
+    "hi": 0.100921
+   },
+   "rel": {
+    "value": 0.023851,
+    "lo": 0.022576,
+    "hi": 0.02513
+   }
+  },
+  "tuned_vs_rule": {
+   "gain": {
+    "value": 0.595308,
+    "lo": 0.579009,
+    "hi": 0.612555
+   },
+   "rel": {
+    "value": 0.129212,
+    "lo": 0.124905,
+    "hi": 0.133833
+   }
+  },
+  "tuned_gate_vs_rule_gate": {
+   "gain": {
+    "value": 0.595308,
+    "lo": 0.579009,
+    "hi": 0.612555
+   },
+   "rel": {
+    "value": 0.131955,
+    "lo": 0.1275,
+    "hi": 0.136662
+   }
+  },
+  "tuned_vs_L0": {
+   "gain": {
+    "value": 2.257173,
+    "lo": 2.199755,
+    "hi": 2.316359
+   },
+   "rel": {
+    "value": 0.360048,
+    "lo": 0.352598,
+    "hi": 0.367584
+   }
+  },
+  "locked_vs_rule_phase6_headline": {
+   "gain": {
+    "value": 0.591336,
+    "lo": 0.575137,
+    "hi": 0.608417
+   },
+   "rel": {
+    "value": 0.12835,
+    "lo": 0.124065,
+    "hi": 0.132951
+   }
+  },
+  "verdict": {
+   "H1": "未達門檻",
+   "H2": "成功",
+   "tuned_vs_rule_ge_2pct": "成功"
+  },
+  "stages": {
+   "S2": {
+    "value": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "S3": {
+    "value": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "S4": {
+    "value": 0.001796,
+    "lo": 4.5e-05,
+    "hi": 0.003611
+   },
+   "S5": {
+    "value": 0.001137,
+    "lo": -0.000671,
+    "hi": 0.002843
+   },
+   "S6": {
+    "value": 0.005721,
+    "lo": 0.002209,
+    "hi": 0.009005
+   }
+  }
+ },
+ "dh": {
+  "rows": 7945,
+  "clusters": 1919,
+  "mean_nll_nats": {
+   "locked": {
+    "value": 4.25569,
+    "lo": 4.058555,
+    "hi": 4.431664
+   },
+   "rule": {
+    "value": 4.859164,
+    "lo": 4.664428,
+    "hi": 5.036172
+   },
+   "L0": {
+    "value": 6.478899,
+    "lo": 6.246539,
+    "hi": 6.69827
+   },
+   "tuned": {
+    "value": 4.252228,
+    "lo": 4.054982,
+    "hi": 4.427324
+   },
+   "tuned_gate": {
+    "value": 4.162015,
+    "lo": 3.965257,
+    "hi": 4.337831
+   },
+   "rule_gate": {
+    "value": 4.768951,
+    "lo": 4.576069,
+    "hi": 4.944993
+   },
+   "locked_gate": {
+    "value": 4.165477,
+    "lo": 3.968406,
+    "hi": 4.3413
+   }
+  },
+  "H1_tuned_vs_locked": {
+   "gain": {
+    "value": 0.003462,
+    "lo": -0.001302,
+    "hi": 0.008109
+   },
+   "rel": {
+    "value": 0.000814,
+    "lo": -0.0003,
+    "hi": 0.001921
+   }
+  },
+  "H2_tuned_gate_vs_locked": {
+   "gain": {
+    "value": 0.093675,
+    "lo": 0.081583,
+    "hi": 0.105288
+   },
+   "rel": {
+    "value": 0.022012,
+    "lo": 0.019109,
+    "hi": 0.02492
+   }
+  },
+  "gate_only_locked_gate_vs_locked": {
+   "gain": {
+    "value": 0.090213,
+    "lo": 0.079616,
+    "hi": 0.100325
+   },
+   "rel": {
+    "value": 0.021198,
+    "lo": 0.018684,
+    "hi": 0.02375
+   }
+  },
+  "tuned_vs_rule": {
+   "gain": {
+    "value": 0.606936,
+    "lo": 0.56888,
+    "hi": 0.64275
+   },
+   "rel": {
+    "value": 0.124905,
+    "lo": 0.116695,
+    "hi": 0.133107
+   }
+  },
+  "tuned_gate_vs_rule_gate": {
+   "gain": {
+    "value": 0.606936,
+    "lo": 0.56888,
+    "hi": 0.64275
+   },
+   "rel": {
+    "value": 0.127268,
+    "lo": 0.118836,
+    "hi": 0.135653
+   }
+  },
+  "tuned_vs_L0": {
+   "gain": {
+    "value": 2.226671,
+    "lo": 2.101338,
+    "hi": 2.351139
+   },
+   "rel": {
+    "value": 0.34368,
+    "lo": 0.32809,
+    "hi": 0.359034
+   }
+  },
+  "locked_vs_rule_phase6_headline": {
+   "gain": {
+    "value": 0.603474,
+    "lo": 0.566346,
+    "hi": 0.639411
+   },
+   "rel": {
+    "value": 0.124193,
+    "lo": 0.116264,
+    "hi": 0.13234
+   }
+  },
+  "verdict": {
+   "H1": "無法判定",
+   "H2": "成功",
+   "tuned_vs_rule_ge_2pct": "成功"
+  },
+  "stages": {
+   "S2": {
+    "value": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "S3": {
+    "value": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "S4": {
+    "value": 0.00143,
+    "lo": -0.001939,
+    "hi": 0.00476
+   },
+   "S5": {
+    "value": 0.001103,
+    "lo": -0.002142,
+    "hi": 0.00419
+   },
+   "S6": {
+    "value": 0.00461,
+    "lo": -0.002846,
+    "hi": 0.012542
+   }
+  }
+ },
+ "gate_tier": "model",
+ "selected": {
+  "locked_arm": {
+   "S2": {
+    "model": "L3"
+   },
+   "S3": {
+    "rule": "rebuy_rec_pop4"
+   },
+   "S4": {
+    "model": "L3"
+   },
+   "S5": {
+    "rule": "value"
+   },
+   "S6": {
+    "model": "L3"
+   }
+  },
+  "tuned_arm": {
+   "S2": {
+    "model": "L3"
+   },
+   "S3": {
+    "rule": "rebuy_rec_pop4"
+   },
+   "S4": {
+    "model": "L3"
+   },
+   "S5": {
+    "rule": "value"
+   },
+   "S6": {
+    "model": "L3"
+   }
+  }
+ },
+ "config": {
+  "stage": "test",
+  "TUNED": {
+   "params": {
+    "S4": {
+     "num_leaves": 28,
+     "min_data_in_leaf": 33,
+     "feature_fraction": 0.908564,
+     "bagging_fraction": 0.935054,
+     "lambda_l2": 0.891352,
+     "lambda_l1": 4.95056,
+     "min_gain_to_split": 0.066757
+    },
+    "S5": {
+     "num_leaves": 36,
+     "min_data_in_leaf": 108,
+     "feature_fraction": 0.989599,
+     "bagging_fraction": 0.724659,
+     "lambda_l2": 20.187452,
+     "lambda_l1": 2.021112,
+     "min_gain_to_split": 0.002834
+    },
+    "S6": {
+     "num_leaves": 14,
+     "min_data_in_leaf": 43,
+     "feature_fraction": 0.97964,
+     "bagging_fraction": 0.911479,
+     "lambda_l2": 6.094496,
+     "lambda_l1": 0.001945,
+     "min_gain_to_split": 0.821815
+    },
+    "G": {
+     "num_leaves": 56,
+     "min_data_in_leaf": 64,
+     "feature_fraction": 0.651439,
+     "bagging_fraction": 0.515464,
+     "lambda_l2": 93.352345,
+     "lambda_l1": 0.862343,
+     "min_gain_to_split": 0.001783
+    }
+   },
+   "gate_tier": "model"
+  },
+  "thresholds": {
+   "H1": 0.005,
+   "H2": 0.01,
+   "vs_rule": 0.02
+  },
+  "reps": 2000,
+  "quick": false,
+  "threads": 3,
+  "runtime_seconds": 383,
+  "peak_memory_gb": 10.23
+ }
+}

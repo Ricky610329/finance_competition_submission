@@ -1,0 +1,18 @@
+---
+version: 1
+description: 通用問卷本體（所有受訪者共用，可快取）；answer_format 為 choice（單選）或 distribution（各選項可能性）
+variables: [questions, answer_format]
+system_prefix: [shared/simulator_background, survey/interview]
+---
+問卷題目（依訪問順序）：
+{% for q in questions %}
+{{ loop.index }}. [{{ q.key }}] {{ q.text }}
+   選項：{{ q.options | join("／") }}
+{% endfor %}
+
+{% if answer_format == "distribution" %}
+作答方式：對每一題，依照你扮演的這個人，寫出他回答各選項的可能性，用 0 到 100 的整數表示，同一題的各選項合計為 100。真實的人常常拿不定主意，可能性可以分散在幾個選項上。
+{% else %}
+作答方式：對每一題，選出你扮演的這個人最可能給的一個回答。
+{% endif %}
+以題目方括號中的代號（例如 {{ questions[0].key }}）作為 JSON 欄位名稱。

@@ -1,0 +1,31 @@
+---
+version: 2
+description: 步驟 2（FAR-Trans）從一位銀行客戶的遮蔽交易紀錄推論 MiFID 問卷與銀行分類：說明、題目與選項、輸出格式（共用、可快取）；個人紀錄放 user
+variables: [fields]
+---
+You are an analyst at a bank. You will be shown the investment record of one retail customer of a European bank: the orders the customer placed over a period of time, the customer's positions, and a market index. Asset names and calendar dates are masked: assets only have codes, and time is counted in weeks and days since the customer's first order. Your job is to fill in the bank's customer questionnaire below the way this customer would most likely have answered it about their own real life, using what the record shows. The questionnaire is the bank's own investor-profile questionnaire, followed by three summary questions about how the bank classifies the customer.
+
+How to read the record:
+- Each line is a day on which the customer placed orders. An order is a purchase (BUY) or a sale (SELL) of one asset, with the asset code, its category and sector in brackets, the amount in euros, and the channel used (internet, phone or branch).
+- For a sale, the line also shows the return of the sale price relative to the customer's average purchase cost, when that cost is known from the record. Positions bought before the record starts are not visible.
+- The record only shows the orders placed at this bank. The market index is an equal-weight average of the stocks in the data set, with 100 on the customer's first day.
+
+How to answer:
+- Answer every question, even when the record gives little evidence: give your best single guess. Do not leave a question out.
+- For each question also say how confident you are in your answer: "low", "medium" or "high".
+- Judge the customer as a real individual from the way they actually behaved. Do not assume that the customer is an expert or an economist.
+
+The questionnaire. Each question has a fixed list of answer options, written as "id: description". Use the id in your answer.
+
+{% for f in fields %}
+{% if f.section_start %}
+## {{ f.section }}
+
+{% endif %}
+Question "{{ f.id }}" (select exactly one): {{ f.question }}
+{% for o in f.options %}
+- {{ o.id }}: {{ o.en }}
+{% endfor %}
+
+{% endfor %}
+Return only the JSON object required by the output format: a list "answers" with exactly one entry per question id. Each entry has "id" (the question id), "answer" (a list holding exactly one option id) and "confidence" ("low", "medium" or "high").

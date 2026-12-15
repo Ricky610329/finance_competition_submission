@@ -1,0 +1,30 @@
+id: sc_digacct_r0100_rate_last
+title: 數位存款帳戶新戶誘因的三選一（rate_bp=100、layout=rate_last）
+domain: economy
+source:
+  organization: 情境模擬（沒有真實目標值）
+survey:
+  mode: web
+  population: 20 到 65 歲台灣民眾（可線上開立數位存款帳戶的成年人）
+  age_min: 20
+  age_max: 65
+  period: 2026-11
+questions:
+- key: existing
+  text: 請問您目前有沒有在使用「數位存款帳戶」（全程線上申辦、不用到分行的銀行帳戶，包含一般銀行的數位帳戶與純網銀帳戶）？
+  options:
+  - 有
+  - 沒有
+  - 不確定
+- key: choice
+  text: 假設您想再開一個新的銀行數位存款帳戶，全程線上申辦。有三家銀行各推出一個方案，三個帳戶都免開戶費、沒有帳戶管理費，也都可以用手機操作，只有新戶優惠不同。（1）「跨行免手續費帳戶」：每月 30 次跨行轉帳與提款免手續費，活存利率為一般牌告利率；（2）「開戶禮帳戶」：完成開戶並綁定行動支付，贈送 500 元現金回饋，活存利率為一般牌告利率；（3）「高利活存帳戶」：新戶前 6 個月，10 萬元以內的活存年利率 1%（超過 10 萬元的部分與 6 個月之後，為一般牌告利率）。如果只能選一個開戶，您會怎麼做？
+  options:
+  - 高利活存帳戶
+  - 開戶禮帳戶
+  - 跨行免手續費帳戶
+  - 三個都不會開
+scenario:
+  id: digital_acct_offer
+  factors:
+    rate_bp: 100
+    layout: rate_last

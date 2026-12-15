@@ -1,0 +1,30 @@
+---
+version: 1
+description: 步驟 2 預測後半段：條件資訊（KYC 標籤或輪廓，可關閉）、前半段紀錄（只有 H）、後半段行情、後半段開頭的持倉
+variables: [profile, record, market, start]
+---
+{% if profile %}
+# What is known about this customer
+
+Information about this customer. Only these items are known.
+
+{% for label, answer in profile %}
+- {{ label }}: {{ answer }}
+{% endfor %}
+
+{% endif %}
+{% if record %}
+# Record of the first part
+
+{{ record }}
+
+{% endif %}
+# The second part
+
+{{ market }}
+
+# Positions at the start of the second part
+
+{{ start }}
+
+Forecast this customer's trading in the second part: trade_days, buys, sells, stock_buy_share, size_band and gain_share, each with point, low and high.

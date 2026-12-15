@@ -1,0 +1,22 @@
+---
+version: 1
+description: 多日投資某一天的行情與消息（代理人與真人模式共用）；macro 為 None 表示這個人不看總經資訊；news 只含這個人的資訊管道
+variables: [day, macro, news]
+---
+收盤行情：
+{% for a in day.assets %}
+- {{ a.name }}（{{ a.desc }}）：收盤 {{ "%.2f"|format(a.close) }} 元，今天 {{ "%+.2f"|format(a.change_pct) }}%；近 5 日 {{ "%+.1f"|format(a.r5_pct) }}%、近 20 日 {{ "%+.1f"|format(a.r20_pct) }}%，距離近 20 日最高價 {{ "%+.1f"|format(a.from_high20_pct) }}%；成交量{{ a.volume }}。
+{% endfor %}
+{% if macro %}
+
+總體經濟：央行政策利率 {{ "%.3f"|format(macro.policy_rate) }}%{% if macro.rate_changed %}（今天調整）{% endif %}；美元兌新台幣 {{ "%.2f"|format(macro.fx_usd) }}；物價年增率 {{ macro.cpi_yoy }}%。
+{% endif %}
+
+{% if news %}
+今天看到的消息：
+{% for n in news %}
+- {{ n }}
+{% endfor %}
+{% else %}
+今天沒有看到特別的消息。
+{% endif %}

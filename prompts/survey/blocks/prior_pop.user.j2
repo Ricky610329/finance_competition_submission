@@ -1,0 +1,9 @@
+---
+version: 1
+description: 先驗資訊 P1（母體先驗）：上個月同一份調查、全體受訪者實際的回答比例（真實公布值，已換算成這次提供的選項），所有受訪者看到同一段
+variables: [period, lines]
+---
+上個月（{{ period }}）的同一份調查中，全體受訪者各題的回答比例是：
+{% for q in lines %}
+- [{{ q.key }}] {{ q.parts | join("、") }}
+{% endfor %}

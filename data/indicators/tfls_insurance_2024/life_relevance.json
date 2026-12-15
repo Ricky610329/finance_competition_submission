@@ -1,0 +1,16 @@
+{
+ "relevant": [
+  "income",
+  "minor_children",
+  "caregiving",
+  "commercial_insurance"
+ ],
+ "rationale": "這題問的是是否持有商業保險，以及對保障是否足夠的感受，最直接相關的是商業保險本身的持有狀況。收入會影響負擔保費的能力，家中有未成年子女或需要照顧家人，則會直接影響對保障需求與是否足夠的判斷。",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "prompt_versions": {
+  "shared/simulator_background.system": 2,
+  "memory/life_relevance.system": 1,
+  "memory/life_relevance.user": 1
+ }
+}

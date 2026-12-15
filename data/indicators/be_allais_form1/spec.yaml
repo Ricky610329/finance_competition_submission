@@ -1,0 +1,29 @@
+id: be_allais_form1
+title: Allais 悖論：第1式
+domain: behavioral_econ
+source:
+  organization: Twin-2K-500（Toubia, Gui, Peng, Merlau, Li & Chen, 2025；Columbia Business School）
+  url: https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500
+  document: 'arXiv:2505.17479 Twin-2K-500: A dataset for building digital twins of over 2,000 people based on their answers to over 500 questions'
+  license: cc-by-4.0（CC BY 4.0，引用須註明 Toubia et al. 2025, Twin-2K-500）
+  retrieved: '2026-11-07'
+survey:
+  mode: web
+  population: 美國成年人（Twin-2K-500 樣本）
+  age_min: 18
+  period: '2025'
+  fieldwork: Qualtrics 線上問卷，共 4 波（2025-01-29 至 2025-03-06）；本指標使用波 1-3 作答（wave1_3_response.csv）；受訪者被隨機分派至一個條件，每人只看到該實驗的其中一個版本。
+  n: 1051
+  weighted: false
+  population_filter: {}
+questions:
+- key: choice
+  text: 請在下列兩個選項中擇一（假設性情境）。選項A：確定得到3,000萬元。選項B：89%的機率得到3,000萬元、10%的機率得到1.5億元、1%的機率什麼都沒有。請問您選哪一個？
+  wording: translated
+  options:
+  - 選項A
+  - 選項B
+  dont_know: []
+  ordinal: false
+groups: {}
+notes: Twin-2K-500 題目 QID192（Allais Form 1），同一人只看到第1式或第2式其中一式（Form 1 n=1051、Form 2 n=1007，組間設計）。原文（英文，逐字，含原拼字錯誤）：『Choose between:』選項：One million dollars for sure / 89% probability of one million dollars 10% probablity of five miillion dollars 1% probability of nothing（依序為選項A／選項B）。金額換算：匯率 1 美元 = 新台幣 30 元（名目換算、未做購買力調整），金額比例與結構不變。（100萬美元→3,000萬元、500萬美元→1.5億元）。選項A在兩式都是『較安全』的選項（第1式為確定給付、第2式為較高機率的較小獎金）。預期效用理論：選第1式A者在第2式也應選A（兩式只差共同結果 89% 的 100 萬 vs 0）；實際上多數人在第1式選A、在第2式卻選B，構成 Allais 共同結果效應。以兩式選A占比之差衡量（組間）。

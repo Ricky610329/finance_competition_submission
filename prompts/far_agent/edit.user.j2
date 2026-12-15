@@ -1,0 +1,38 @@
+---
+version: 1
+description: FAR-Trans 階段 8：客戶資料（和階段 7 的 A、AM 臂完全相同的區塊）、統計模型的完整估計（最大的項目＋其餘的總質量）與問題
+variables: [activity, orders, holdings, own_history, market, candidates, bins, model_block]
+---
+# The customer
+
+{{ activity }}
+
+# Orders in recent weeks
+
+{{ orders }}
+
+# Positions at the end of week 0
+
+{{ holdings }}
+
+# This customer's own history of week types, purchase amounts and shares sold
+
+{{ own_history }}
+
+# Market
+
+{{ market }}
+
+# Candidate assets
+
+{{ candidates }}
+
+# The statistical model's estimates
+
+{{ model_block }}
+
+# Your task for week +1
+
+The customer places at least one order in week +1. {{ bins }}
+
+List your edits for Q1 to Q5 (empty lists if you make none).

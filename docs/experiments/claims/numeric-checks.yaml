@@ -1,0 +1,412 @@
+topic:
+  id: numeric-checks
+  title: 數值檢查：標準化效果量、處分效果 PGR − PLR、下單金額的整數堆積
+  order: 95
+  docs: []
+claims:
+- id: numeric-checks-g2a-medium
+  status: 描述
+  statement: 推理強度 medium 下，10 個有序型行為現象中有 9 個的倍數在兩個尺度（原始與標準化）上都小於 1，沒有任何一個是「標準化倍數大於 1、原始倍數小於 1」
+  values:
+  - label: 兩個尺度倍數都小於 1（B 類）的現象數，10 個有序型，medium
+    show: '9'
+    unit: 個
+    key: true
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2a.medium.aggregate.d10.classes.B
+  - label: 標準化倍數大於 1、原始倍數小於 1（A 類）的現象數，medium
+    show: '0'
+    unit: 個
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2a.medium.aggregate.d10.classes.A
+  - label: 無法判定（D 類，區間跨過 1）的現象數，10 個有序型，medium
+    show: '1'
+    unit: 個
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2a.medium.aggregate.d10.classes.D
+  - label: 標準化倍數的中位數（模擬 ÷ 人類），10 個有序型，medium
+    show: '0.342'
+    unit: 倍
+    ci:
+    - '0.289'
+    - '0.396'
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2a.medium.aggregate.d10.median_ratio_std.value
+      ci_path:
+      - g2a.medium.aggregate.d10.median_ratio_std.lo
+      - g2a.medium.aggregate.d10.median_ratio_std.hi
+  - label: 原始倍數的中位數（模擬 ÷ 人類），10 個有序型，medium
+    show: '0.354'
+    unit: 倍
+    ci:
+    - '0.289'
+    - '0.422'
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2a.medium.aggregate.d10.median_ratio_raw.value
+      ci_path:
+      - g2a.medium.aggregate.d10.median_ratio_raw.lo
+      - g2a.medium.aggregate.d10.median_ratio_raw.hi
+  source_doc: docs/numeric-checks.md
+  date: '2026-12-03'
+  note: 事先登錄的句子規則在 docs/numeric-checks.md 3.1；多數門檻為 10 個中的 6 個。沒有事先的成敗標準，所以只描述。重現檢查通過（重算的原始效果和 docs/behavioral-econ/medium.md
+    相差最多 0.0005，門檻 0.0015）。
+- id: numeric-checks-g2a-high
+  status: 描述
+  statement: 推理強度 high 下結果與 medium 相同：10 個有序型現象中有 9 個在兩個尺度上倍數都小於 1，沒有任何一個是 A 類
+  values:
+  - label: 兩個尺度倍數都小於 1（B 類）的現象數，10 個有序型，high
+    show: '9'
+    unit: 個
+    key: true
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2a.high.aggregate.d10.classes.B
+  - label: 標準化倍數大於 1、原始倍數小於 1（A 類）的現象數，high
+    show: '0'
+    unit: 個
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2a.high.aggregate.d10.classes.A
+  - label: 標準化倍數的中位數（模擬 ÷ 人類），10 個有序型，high
+    show: '0.324'
+    unit: 倍
+    ci:
+    - '0.280'
+    - '0.381'
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2a.high.aggregate.d10.median_ratio_std.value
+      ci_path:
+      - g2a.high.aggregate.d10.median_ratio_std.lo
+      - g2a.high.aggregate.d10.median_ratio_std.hi
+  - label: 原始倍數的中位數（模擬 ÷ 人類），10 個有序型，high
+    show: '0.317'
+    unit: 倍
+    ci:
+    - '0.271'
+    - '0.390'
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2a.high.aggregate.d10.median_ratio_raw.value
+      ci_path:
+      - g2a.high.aggregate.d10.median_ratio_raw.lo
+      - g2a.high.aggregate.d10.median_ratio_raw.hi
+  source_doc: docs/numeric-checks.md
+  date: '2026-12-03'
+  note: medium 與 high 的句子相同，所以依事先規則可以寫成一般性的句子。
+- id: numeric-checks-g2a-sd
+  status: 描述
+  statement: 模擬的彙總分布 SD 和人類的 SD 差不多（人類 SD ÷ 模擬 SD 約 0.8 到 1.2），所以標準化沒有放大模擬效果；只有把每位人格當成只給一個「平均答案」（人格期望位置的 SD）時，標準化倍數才會大幅變大
+  values:
+  - label: 人類 SD ÷ 模擬 SD 的最小值（Linda 合取謬誤），medium
+    show: '0.800'
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2a.medium.phenomena.conjunction_fallacy_linda.pooled_sd.human_over_sim
+  - label: 人類 SD ÷ 模擬 SD 的最大值（稟賦效應），medium
+    show: '1.240'
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2a.medium.phenomena.endowment_wta_wtp.pooled_sd.human_over_sim
+  - label: 結果偏誤的標準化倍數，改用人格期望位置的 SD（敏感度），medium
+    show: '2.59'
+    unit: 倍
+    ci:
+    - '2.16'
+    - '3.11'
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2a.medium.phenomena.outcome_bias.sensitivity.std_between.ratio_std.value
+      ci_path:
+      - g2a.medium.phenomena.outcome_bias.sensitivity.std_between.ratio_std.lo
+      - g2a.medium.phenomena.outcome_bias.sensitivity.std_between.ratio_std.hi
+  source_doc: docs/numeric-checks.md
+  date: '2026-12-03'
+  note: 主要口徑是彙總分布的 SD（和人類 targets.csv 同一種「一人一個答案」）；人格期望位置的 SD 是下限，只當敏感度。
+- id: numeric-checks-g2b-p1
+  status: 現行
+  verdict: 較差
+  statement: 主要比較（報告 5.11 的主實驗 vs 真實客戶 2018 到 2021 年，不含 DH）：代理人的 PGR − PLR 為負、真實客戶為正，兩個 95% 區間都不含 0，方向相反
+  values:
+  - label: 代理人（A1，主實驗）的 PGR − PLR
+    show: '-0.245'
+    ci:
+    - '-0.500'
+    - '-0.048'
+    key: true
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2b.pairs.A1_vs_W_FULL.agents.diff.value
+      ci_path:
+      - g2b.pairs.A1_vs_W_FULL.agents.diff.lo
+      - g2b.pairs.A1_vs_W_FULL.agents.diff.hi
+  - label: 真實客戶（2018 到 2021 年、股票、非 DH）的 PGR − PLR
+    show: '+0.044'
+    ci:
+    - '+0.033'
+    - '+0.056'
+    key: true
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2b.pairs.A1_vs_W_FULL.real.diff.value
+      ci_path:
+      - g2b.pairs.A1_vs_W_FULL.real.diff.lo
+      - g2b.pairs.A1_vs_W_FULL.real.diff.hi
+  - label: 真實減代理人的差
+    show: '+0.289'
+    ci:
+    - '+0.093'
+    - '+0.550'
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2b.pairs.A1_vs_W_FULL.real_minus_agents.value
+      ci_path:
+      - g2b.pairs.A1_vs_W_FULL.real_minus_agents.lo
+      - g2b.pairs.A1_vs_W_FULL.real_minus_agents.hi
+  source_doc: docs/numeric-checks.md
+  date: '2026-12-03'
+  note: 代理人只有 20 個賣單（29 個持股狀態），合成行情與真實 2018 到 2021 年不是同一個行情，所以只能比方向，不能比大小。A1 的數字和 docs/invest-runs.md 的 −0.245 逐位相同（重現檢查通過）。
+- id: numeric-checks-g2b-p2
+  status: 現行
+  verdict: 未達門檻
+  statement: 日曆對齊的次要比較（C0 代理人 vs 真實客戶 2020-01-02 到 07-06）：代理人的區間含 0，且比真實客戶偏小
+  values:
+  - label: 代理人（A2，C0）的 PGR − PLR
+    show: '-0.080'
+    ci:
+    - '-0.275'
+    - '+0.075'
+    key: true
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2b.pairs.A2_vs_W_2020.agents.diff.value
+      ci_path:
+      - g2b.pairs.A2_vs_W_2020.agents.diff.lo
+      - g2b.pairs.A2_vs_W_2020.agents.diff.hi
+  - label: 真實客戶（2020-01-02 到 07-06）的 PGR − PLR
+    show: '+0.088'
+    ci:
+    - '+0.070'
+    - '+0.109'
+    key: true
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2b.pairs.A2_vs_W_2020.real.diff.value
+      ci_path:
+      - g2b.pairs.A2_vs_W_2020.real.diff.lo
+      - g2b.pairs.A2_vs_W_2020.real.diff.hi
+  - label: 真實減代理人的差
+    show: '+0.168'
+    ci:
+    - '+0.011'
+    - '+0.359'
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2b.pairs.A2_vs_W_2020.real_minus_agents.value
+      ci_path:
+      - g2b.pairs.A2_vs_W_2020.real_minus_agents.lo
+      - g2b.pairs.A2_vs_W_2020.real_minus_agents.hi
+  source_doc: docs/numeric-checks.md
+  date: '2026-12-03'
+  note: 不是標題句（標題句只看 P1）。逐人格平均的敏感度（S4）代理人為 −0.374，區間排除 0，見 docs/numeric-checks.md。
+- id: numeric-checks-g2b-p3
+  status: 現行
+  verdict: 未達門檻
+  statement: 合併比較（7 個預設人格卡的完整 run 合併 vs 真實客戶 2018 到 2021 年）：代理人的區間含 0，且比真實客戶偏小
+  values:
+  - label: 代理人（A3 合併）的 PGR − PLR
+    show: '-0.063'
+    ci:
+    - '-0.120'
+    - '+0.014'
+    key: true
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2b.pairs.A3_vs_W_FULL.agents.diff.value
+      ci_path:
+      - g2b.pairs.A3_vs_W_FULL.agents.diff.lo
+      - g2b.pairs.A3_vs_W_FULL.agents.diff.hi
+  - label: 真實減代理人的差
+    show: '+0.107'
+    ci:
+    - '+0.029'
+    - '+0.167'
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2b.pairs.A3_vs_W_FULL.real_minus_agents.value
+      ci_path:
+      - g2b.pairs.A3_vs_W_FULL.real_minus_agents.lo
+      - g2b.pairs.A3_vs_W_FULL.real_minus_agents.hi
+  source_doc: docs/numeric-checks.md
+  date: '2026-12-03'
+  note: 真實客戶的值與 P1 相同（+0.044）。
+- id: numeric-checks-g2b-flip
+  status: 描述
+  statement: 代理人的處分效果方向在不同 run 之間變號：有完整 run 的區間排除 0 為負，也有完整 run 排除 0 為正；但為正且算得出來的都是人格卡寫了處分傾向（C1、C2）的 run；Haiku 預設人格卡的 run
+    沒有一個排除 0 為正
+  values:
+  - label: 預設人格卡、2020 年重播、medium、full 記憶的 run 的 PGR − PLR
+    show: '-0.576'
+    ci:
+    - '-0.790'
+    - '-0.446'
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2b.per_run.taiex_replay_dall_llm-emedium_mem-full_rf10-k3.diff.value
+      ci_path:
+      - g2b.per_run.taiex_replay_dall_llm-emedium_mem-full_rf10-k3.diff.lo
+      - g2b.per_run.taiex_replay_dall_llm-emedium_mem-full_rf10-k3.diff.hi
+  - label: C1（人格卡寫了白話傾向）的 PGR − PLR
+    show: '+0.485'
+    ci:
+    - '+0.402'
+    - '+0.567'
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g2b.per_run.taiex_replay_dall_segments_calibrated_x2_llm-ehigh_mem-ledger_tend_c1.diff.value
+      ci_path:
+      - g2b.per_run.taiex_replay_dall_segments_calibrated_x2_llm-ehigh_mem-ledger_tend_c1.diff.lo
+      - g2b.per_run.taiex_replay_dall_segments_calibrated_x2_llm-ehigh_mem-ledger_tend_c1.diff.hi
+  source_doc: docs/numeric-checks.md
+  date: '2026-12-03'
+  note: 句子依 docs/numeric-checks.md 3.2 的字面規則成立（至少一個完整 run 排除 0 為正、另一個為負）；上面的限定是事實補充。taiex_replay medium full 那個 run 的賣出集中在虧損（RG
+    0、RL 19），事件下限的檢查判為算不出來（重抽中有定義的比例 < 90%），仍列出當描述。另有一個 Sonnet 的 60 天 run 區間排除 0 為正（+0.583，RG 7、RL 0），同樣算不出來（賠錢的帳面部位只有 1 個），不計入。
+- id: numeric-checks-g4-primary
+  status: 現行
+  verdict: 成功
+  statement: 代理人選的買進金額比真實客戶的成交金額更「整」（有效位數 ≤ 2 的比例，依金額量級帶標準化），差的 95% 區間不含 0；但真實股票成交金額是單位數乘價格，不是自己選的金額
+  values:
+  - label: 代理人（A3）買單的整數比例（量級帶標準化）
+    show: '0.992'
+    ci:
+    - '0.986'
+    - '0.997'
+    key: true
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g4.sets.A3.strata.all.agents.value
+      ci_path:
+      - g4.sets.A3.strata.all.agents.lo
+      - g4.sets.A3.strata.all.agents.hi
+  - label: 真實客戶全部行為買進的整數比例（同一組權重）
+    show: '0.194'
+    ci:
+    - '0.186'
+    - '0.202'
+    key: true
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g4.sets.A3.strata.all.real.value
+      ci_path:
+      - g4.sets.A3.strata.all.real.lo
+      - g4.sets.A3.strata.all.real.hi
+  - label: 差（代理人減真實）
+    show: '+0.798'
+    ci:
+    - '+0.788'
+    - '+0.808'
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g4.sets.A3.strata.all.diff.value
+      ci_path:
+      - g4.sets.A3.strata.all.diff.lo
+      - g4.sets.A3.strata.all.diff.hi
+  source_doc: docs/numeric-checks.md
+  date: '2026-12-03'
+  note: 共同支撐是量級帶 2 與 3（歐元當量 100 到 9,999）；共同支撐內代理人買單 1,448 筆、真實 100,847 筆。標題句依規則要和基金買進層一致，兩層都是成功。
+- id: numeric-checks-g4-fund
+  status: 現行
+  verdict: 成功
+  statement: 只看最接近「自己選金額」的基金買進層，代理人仍然更整，差的 95% 區間不含 0；基金層的整數比例仍有約一半，所以差比全部買進小
+  values:
+  - label: 真實客戶基金買進的整數比例（量級帶標準化）
+    show: '0.499'
+    ci:
+    - '0.455'
+    - '0.548'
+    key: true
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g4.sets.A3.strata.fund.real.value
+      ci_path:
+      - g4.sets.A3.strata.fund.real.lo
+      - g4.sets.A3.strata.fund.real.hi
+  - label: 差（代理人減真實基金買進）
+    show: '+0.492'
+    ci:
+    - '+0.443'
+    - '+0.537'
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g4.sets.A3.strata.fund.diff.value
+      ci_path:
+      - g4.sets.A3.strata.fund.diff.lo
+      - g4.sets.A3.strata.fund.diff.hi
+  - label: 差（代理人減真實債券買進）
+    show: '+0.069'
+    ci:
+    - '+0.049'
+    - '+0.092'
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g4.sets.A3.strata.bond.diff.value
+      ci_path:
+      - g4.sets.A3.strata.bond.diff.lo
+      - g4.sets.A3.strata.bond.diff.hi
+  source_doc: docs/numeric-checks.md
+  date: '2026-12-03'
+  note: 「基金以金額下單」是登錄時的假設，未驗證；事後也無法由資料驗證，只知道基金層的整數比例明顯高於股票層（0.125）。
+- id: numeric-checks-g4-stock-units
+  status: 描述
+  statement: 真實客戶買股票時自己選的數量（單位數）有約 86% 是整數，和代理人選的金額（99%）接近；金額層的大差距主要是因為真實股票成交金額是單位數乘當日收盤價
+  values:
+  - label: 真實股票買進單位數的整數比例（單位數 ≥ 100）
+    show: '0.863'
+    ci:
+    - '0.851'
+    - '0.874'
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g4.sets.A3.real_units_stock_buys.share.value
+      ci_path:
+      - g4.sets.A3.real_units_stock_buys.share.lo
+      - g4.sets.A3.real_units_stock_buys.share.hi
+  - label: 真實股票買進成交金額的整數比例（量級帶標準化）
+    show: '0.125'
+    ci:
+    - '0.119'
+    - '0.131'
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g4.sets.A3.strata.stock.real.value
+      ci_path:
+      - g4.sets.A3.strata.stock.real.lo
+      - g4.sets.A3.strata.stock.real.hi
+  source_doc: docs/numeric-checks.md
+  date: '2026-12-03'
+  note: 單位數與金額不是同一個變數，不進判定；沒有事先標準，只描述。
+- id: numeric-checks-g4-secondary
+  status: 現行
+  verdict: 成功
+  statement: 日曆對齊的 C0 run（A2）結果與合併集合相同；主要實驗 run（A1）的買單太少（共同支撐內 43 筆，低於 100），無法判定
+  values:
+  - label: 差（A2 代理人減真實全部買進）
+    show: '+0.795'
+    ci:
+    - '+0.780'
+    - '+0.808'
+    key: true
+    source:
+      file: docs/experiments/numeric_checks.json
+      path: g4.sets.A2.strata.all.diff.value
+      ci_path:
+      - g4.sets.A2.strata.all.diff.lo
+      - g4.sets.A2.strata.all.diff.hi
+  source_doc: docs/numeric-checks.md
+  date: '2026-12-03'
+  note: A1 的判定是無法判定（事件下限），沒有數字可對。

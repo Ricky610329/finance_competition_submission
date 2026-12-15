@@ -1,0 +1,604 @@
+topic:
+  id: invest-sim
+  title: 連續多日的投資模擬
+  order: 40
+  docs: []
+claims:
+- id: invest-sim-known-answer
+  status: 現行
+  verdict: 成功
+  statement: 用規則寫死的假代理人檢查量尺：把處分傾向設成 0.8 時量得到處分效果，設成 0 時量不到，代表指標算得出設定的效果
+  values:
+  - label: 假代理人處分傾向 0.8 時，賣出賺錢部位的比例減賣出賠錢部位的比例（60 天、重複 5 次）
+    show: '0.265'
+    ci:
+    - '0.199'
+    - '0.324'
+    key: true
+    source:
+      doc: docs/invest-sim.md
+  - label: 假代理人處分傾向 0 時，同一個指標（60 天、重複 5 次）
+    show: '0.040'
+    ci:
+    - '-0.039'
+    - '0.116'
+    source:
+      doc: docs/invest-sim.md
+  source_doc: docs/invest-sim.md
+  note: 文件寫「已知答案檢查通過」，換成成功。這是假代理人的結果，不是 AI 代理人的研究結果；docs/experiments/ 裡找不到這三個數字（invest_assumptions_check.json 是設計依據核對，不含它們），所以只對到文件。對應的單元測試是
+    tests/test_invest_metrics.py。
+- id: invest-sim-de-main
+  status: 現行
+  verdict: 未達門檻
+  statement: AI 代理人在多日模擬裡沒有穩定出現處分效果：主實驗是負的，另外兩次重複合起來接近 0，方向會翻
+  values:
+  - label: 主實驗（20 位代理人、120 天、完整記憶）處分效果
+    show: '-0.245'
+    ci:
+    - '-0.500'
+    - '-0.048'
+    key: true
+    source:
+      doc: docs/invest-runs.md
+  - label: 主實驗這個數字所根據的持股狀態數
+    show: '29'
+    unit: 個
+    source:
+      doc: docs/invest-runs.md
+  - label: 另外 2 次重複（40 位代理人）合起來的處分效果
+    show: '+0.033'
+    ci:
+    - '-0.139'
+    - '+0.196'
+    source:
+      doc: docs/invest-runs.md
+  source_doc: docs/invest-runs.md
+  date: '2026-11-15'
+  note: 多日模擬的 AI 施測結果存在 outputs/（不進 git），docs/experiments/ 沒有對應的結果檔，所以只對到文件。判定依 registry.yaml 5.11 的 H1 未達門檻（主實驗為負、重複之間變號）。
+- id: invest-sim-trade-freq-memory
+  status: 描述
+  statement: 記憶設計影響交易頻率最大：給完整記憶時 AI 代理人幾乎不交易，只給帳本或不給記憶時交易多很多
+  values:
+  - label: 完整記憶時有成交的人天比例（合成行情、120 天）
+    show: '3.2'
+    unit: '%'
+    key: true
+    source:
+      doc: docs/invest-runs.md
+  - label: 只給帳本時有成交的人天比例（同上）
+    show: '15.5'
+    unit: '%'
+    source:
+      doc: docs/invest-runs.md
+  - label: 不給記憶時有成交的人天比例（同上）
+    show: '19.0'
+    unit: '%'
+    source:
+      doc: docs/invest-runs.md
+  source_doc: docs/invest-runs.md
+  date: '2026-11-15'
+  note: 結果在 outputs/（不進 git），沒有結果檔。2020 年行情前 57 天的旋鈕研究（invest-sim-knob-memory-none、invest-sim-knob-memory-full）是另一組設定，數字不同。
+- id: invest-sim-mask-reflection-error
+  status: 描述
+  statement: 讓 AI 看得到真實的股票名稱與日期時，它自己寫的反思有近三成和帳本對不上；遮蔽名稱與日期後降到幾乎沒有
+  values:
+  - label: 不遮蔽時反思與帳本不一致的比例（2020 年行情重播）
+    show: '28.5'
+    unit: '%'
+    key: true
+    source:
+      doc: docs/invest-runs.md
+  - label: 遮蔽後反思與帳本不一致的比例（同一行情）
+    show: '3.4'
+    unit: '%'
+    source:
+      doc: docs/invest-runs.md
+  source_doc: docs/invest-runs.md
+  date: '2026-11-15'
+  note: 結果在 outputs/（不進 git），沒有結果檔。文件說明多數是用真實名稱寫心得卻把標的代號標錯，不全是編造。
+- id: invest-sim-de-settings-not-eliciting
+  status: 現行
+  verdict: 未達門檻
+  statement: 把推理強度調低，或在提示裡加「跟著直覺」，處分效果都沒有出現，區間含 0
+  values:
+  - label: 推理強度調低時的處分效果（只給帳本、120 天、20 位）
+    show: '-0.066'
+    ci:
+    - '-0.262'
+    - '+0.079'
+    key: true
+    source:
+      doc: docs/invest-runs.md
+  - label: 加「跟著直覺」時的處分效果（同上）
+    show: '-0.043'
+    ci:
+    - '-0.164'
+    - '+0.154'
+    source:
+      doc: docs/invest-runs.md
+  source_doc: docs/invest-runs.md
+  date: '2026-11-16'
+  note: 結果在 outputs/（不進 git），沒有結果檔。判定依 registry.yaml 5.15（推理強度、直覺風格 未達門檻）。
+- id: invest-sim-de-memory-ablation
+  status: 描述
+  statement: 只給帳本或完全不給記憶時，處分效果同樣接近 0；本來就沒有處分效果可以被記憶縮小
+  values:
+  - label: 只給帳本時的處分效果（合成行情、120 天、20 位）
+    show: '-0.051'
+    ci:
+    - '-0.164'
+    - '+0.099'
+    key: true
+    source:
+      doc: docs/invest-runs.md
+  - label: 不給記憶時的處分效果（同上）
+    show: '-0.053'
+    ci:
+    - '-0.272'
+    - '+0.108'
+    source:
+      doc: docs/invest-runs.md
+  source_doc: docs/invest-runs.md
+  date: '2026-11-15'
+  note: 結果在 outputs/（不進 git），沒有結果檔。文件把事先假設「不給記憶時處分效果變小」記為不成立，但 registry.yaml 5.11 沒有給這一項判定，所以只寫描述。
+- id: invest-sim-de-persona-text
+  status: 現行
+  verdict: 成功
+  statement: 只有把處分傾向用白話寫進人格描述，才引得出處分效果；而且被演過頭，遠高於實驗室真人
+  values:
+  - label: 中年穩健配息族被寫入「賠錢想等回本」後的處分效果
+    show: '+0.667'
+    ci:
+    - '+0.567'
+    - '+0.767'
+    key: true
+    source:
+      doc: docs/invest-runs.md
+  - label: 實驗室 81 位真人的處分效果（80 人有定義）
+    show: '0.087'
+    ci:
+    - '0.032'
+    - '0.145'
+    source:
+      file: docs/experiments/lp_disposition_offline.json
+      path: human_de.primary.mean_DE_ci.value
+      ci_path:
+      - human_de.primary.mean_DE_ci.lo
+      - human_de.primary.mean_DE_ci.hi
+  source_doc: docs/invest-runs.md
+  date: '2026-11-16'
+  note: 這是可控性測試（等於告訴 AI 預期的行為），不算重現。第一個數字來自 outputs/（不進 git），沒有結果檔；真人的 0.087 對得到結果檔。判定依 registry.yaml 5.15（人格描述傾向 成功，可控性測試）。
+- id: invest-sim-de-sonnet
+  status: 現行
+  verdict: 無法判定
+  statement: 換成較強的模型（Sonnet）時，處分效果在機械規則下成立，但只有一個帳面虧損的持股狀態，證據不足，不當成處分效果出現
+  values:
+  - label: Sonnet（10 位、60 天、只給帳本）的處分效果
+    show: '+0.583'
+    ci:
+    - '+0.542'
+    - '+0.667'
+    key: true
+    source:
+      doc: docs/invest-runs.md
+  - label: Haiku 同一行情前 60 天（20 位）的處分效果
+    show: '-0.011'
+    source:
+      doc: docs/invest-runs.md
+  source_doc: docs/invest-runs.md
+  date: '2026-11-16'
+  note: 結果在 outputs/（不進 git），沒有結果檔。兩個模型的人格抽樣不完全相同，只當方向參考。判定依 registry.yaml 5.15（Sonnet 無法判定）。
+- id: invest-sim-behavioral-econ
+  status: 描述
+  statement: 單次問答的行為經濟題裡，13 個有實驗操弄的現象有 11 個方向和人一樣（推理強度 medium 與 high；low 時是 9 個），但幅度只有人的一成到六成
+  values:
+  - label: 有實驗操弄的現象數
+    show: '13'
+    unit: 個
+    source:
+      doc: docs/behavioral-econ/README.md
+  - label: 其中方向和人類一致、區間不含 0 的現象數
+    show: '11'
+    unit: 個
+    key: true
+    source:
+      doc: docs/behavioral-econ/README.md
+  - label: 多數現象的幅度下限（相對人類）
+    show: '0.1'
+    unit: 倍
+    source:
+      doc: docs/behavioral-econ/README.md
+  - label: 多數現象的幅度上限（相對人類）
+    show: '0.6'
+    unit: 倍
+    source:
+      doc: docs/behavioral-econ/README.md
+  source_doc: docs/behavioral-econ/README.md
+  note: docs/experiments/ 裡找不到存這四個數字的結果檔（behavior_guidance.json 是另一組 4 題的實驗），所以只對到文件。這是單次問答的實驗，不是多日模擬。
+- id: invest-sim-knob-memory-none
+  status: 現行
+  verdict: 成功
+  statement: 完全不給記憶時，AI 代理人崩盤前的每週交易率明顯變高、崩盤時的交易放大變小；換一批不重疊的人格重做仍然重現
+  values:
+  - label: 不給記憶對崩盤前每週交易率的效果（合併 40 位人格、對照是只給帳本）
+    show: '+20.0'
+    unit: 個百分點
+    ci:
+    - '+13.2'
+    - '+26.4'
+    key: true
+    source:
+      file: docs/experiments/sim_knobs.json
+      path: stage_b.cells.memory_none.pooled.m1_pre.effect
+      ci_path:
+      - stage_b.cells.memory_none.pooled.m1_pre.lo
+      - stage_b.cells.memory_none.pooled.m1_pre.hi
+      scale: 100
+  - label: 同一指標在第二批人格（20 位）上的效果
+    show: '+18.9'
+    unit: 個百分點
+    ci:
+    - '+10.0'
+    - '+27.5'
+    source:
+      file: docs/experiments/sim_knobs.json
+      path: stage_b.cells.memory_none.stage_b.m1_pre.effect
+      ci_path:
+      - stage_b.cells.memory_none.stage_b.m1_pre.lo
+      - stage_b.cells.memory_none.stage_b.m1_pre.hi
+      scale: 100
+  - label: 崩盤時交易放大倍數相對只給帳本的比值（合併 40 位人格）
+    show: '0.53'
+    unit: 倍
+    ci:
+    - '0.42'
+    - '0.64'
+    source:
+      doc: docs/sim-knobs.md
+  source_doc: docs/sim-knobs.md
+  date: '2026-11-20'
+  note: 倍數是不給記憶與只給帳本兩格的比值。結果檔 stage_b.cells.memory_none.pooled.m1_ratio 存的是比值的自然對數（effect、lo、hi），取指數後是 0.531 [0.421, 0.645]，和文件的
+    0.53 [0.42, 0.64] 一致；檢查程式只支援線性的 scale、不能取指數，所以這個數字只對到文件。判定依 registry.yaml 5.25（記憶設計 成功，在第二批人格重現）。
+- id: invest-sim-knob-memory-full
+  status: 現行
+  verdict: 成功
+  statement: 給完整記憶時，AI 代理人崩盤前的每週交易率明顯變低、崩盤時的交易放大縮成一半以下；換一批不重疊的人格重做仍然重現
+  values:
+  - label: 完整記憶對崩盤前每週交易率的效果（合併 40 位人格、對照是只給帳本）
+    show: '-14.8'
+    unit: 個百分點
+    ci:
+    - '-19.6'
+    - '-10.2'
+    key: true
+    source:
+      file: docs/experiments/sim_knobs.json
+      path: stage_b.cells.memory_full.pooled.m1_pre.effect
+      ci_path:
+      - stage_b.cells.memory_full.pooled.m1_pre.lo
+      - stage_b.cells.memory_full.pooled.m1_pre.hi
+      scale: 100
+  - label: 同一指標在第二批人格（20 位）上的效果
+    show: '-17.1'
+    unit: 個百分點
+    ci:
+    - '-25.4'
+    - '-10.0'
+    source:
+      file: docs/experiments/sim_knobs.json
+      path: stage_b.cells.memory_full.stage_b.m1_pre.effect
+      ci_path:
+      - stage_b.cells.memory_full.stage_b.m1_pre.lo
+      - stage_b.cells.memory_full.stage_b.m1_pre.hi
+      scale: 100
+  - label: 崩盤時交易放大倍數相對只給帳本的比值（合併 40 位人格）
+    show: '0.47'
+    unit: 倍
+    ci:
+    - '0.33'
+    - '0.65'
+    source:
+      doc: docs/sim-knobs.md
+  source_doc: docs/sim-knobs.md
+  date: '2026-11-20'
+  note: 倍數是完整記憶與只給帳本兩格的比值。結果檔 stage_b.cells.memory_full.pooled.m1_ratio 存的是比值的自然對數，取指數後是 0.466 [0.326, 0.651]，和文件的 0.47 [0.33,
+    0.65] 一致；檢查程式只支援線性的 scale、不能取指數，所以這個數字只對到文件。判定依 registry.yaml 5.25。
+- id: invest-sim-knob-forum-off-draw2
+  status: 現行
+  verdict: 無法判定
+  statement: 關掉討論區後崩盤前交易率的方向在第二批人格上和第一批一致，但區間含 0，不當成結論
+  values:
+  - label: 關掉討論區對崩盤前每週交易率的效果，第二批人格（20 位）
+    show: '+6.1'
+    unit: 個百分點
+    ci:
+    - '-1.1'
+    - '+12.1'
+    key: true
+    source:
+      file: docs/experiments/sim_knobs.json
+      path: stage_b.cells.forum_off.stage_b.m1_pre.effect
+      ci_path:
+      - stage_b.cells.forum_off.stage_b.m1_pre.lo
+      - stage_b.cells.forum_off.stage_b.m1_pre.hi
+      scale: 100
+  - label: 同一指標合併 40 位人格
+    show: '+10.0'
+    unit: 個百分點
+    ci:
+    - '+5.4'
+    - '+14.3'
+    source:
+      file: docs/experiments/sim_knobs.json
+      path: stage_b.cells.forum_off.pooled.m1_pre.effect
+      ci_path:
+      - stage_b.cells.forum_off.pooled.m1_pre.lo
+      - stage_b.cells.forum_off.pooled.m1_pre.hi
+      scale: 100
+  source_doc: docs/sim-knobs.md
+  date: '2026-11-20'
+  note: 判定依 registry.yaml 5.25（討論區關閉 無法判定，第二批區間含 0）；文件把合併數字標為「不當結論」。
+- id: invest-sim-knob-noise-row
+  status: 描述
+  statement: 沒有改任何設定的對照列，崩盤前交易率也會差出約 6 個百分點，接近判定門檻，所以只有超過門檻又在第二批人格重現的效果才算數
+  values:
+  - label: 不改設定的 2 對 2 對照列在崩盤前每週交易率的差
+    show: '+6.4'
+    unit: 個百分點
+    ci:
+    - '+1.1'
+    - '+11.8'
+    key: true
+    source:
+      file: docs/experiments/sim_knobs.json
+      path: main.rows.1.metrics.m1_pre.effect
+      ci_path:
+      - main.rows.1.metrics.m1_pre.lo
+      - main.rows.1.metrics.m1_pre.hi
+      scale: 100
+  - label: 判定「設定有移動這個指標」的門檻
+    show: '7'
+    unit: 個百分點
+    source:
+      doc: docs/sim-knobs.md
+  source_doc: docs/sim-knobs.md
+  date: '2026-11-20'
+  note: 門檻 7 個百分點是事先寫定的規則（文件 5.3），不在結果檔，所以只對到文件。
+- id: invest-sim-knob-stage-a-candidates
+  status: 描述
+  statement: 第一批人格上，推理強度調低、加「跟著直覺」看起來移動了崩盤前交易率，但這兩格沒有納入事先規則下的重現判定，只當候選；把討論區開給 5 個客群則沒有移動
+  values:
+  - label: 推理強度 high 改 low 對崩盤前每週交易率的效果（20 位人格、2 次重複）
+    show: '-8.9'
+    unit: 個百分點
+    ci:
+    - '-15.4'
+    - '-2.9'
+    key: true
+    source:
+      file: docs/experiments/sim_knobs.json
+      path: main.rows.3.metrics.m1_pre.effect
+      ci_path:
+      - main.rows.3.metrics.m1_pre.lo
+      - main.rows.3.metrics.m1_pre.hi
+      scale: 100
+  - label: 作答風格加「跟著直覺」的效果（同上）
+    show: '+11.8'
+    unit: 個百分點
+    ci:
+    - '+5.7'
+    - '+18.6'
+    source:
+      file: docs/experiments/sim_knobs.json
+      path: main.rows.6.metrics.m1_pre.effect
+      ci_path:
+      - main.rows.6.metrics.m1_pre.lo
+      - main.rows.6.metrics.m1_pre.hi
+      scale: 100
+  - label: 把討論區開給 5 個客群的效果（同上）
+    show: '0.0'
+    unit: 個百分點
+    ci:
+    - '-4.3'
+    - '+4.6'
+    source:
+      file: docs/experiments/sim_knobs.json
+      path: main.rows.8.metrics.m1_pre.effect
+      ci_path:
+      - main.rows.8.metrics.m1_pre.lo
+      - main.rows.8.metrics.m1_pre.hi
+      scale: 100
+  source_doc: docs/sim-knobs.md
+  date: '2026-11-20'
+  note: 文件 14.3 把推理強度 medium、low、直覺風格、討論區開給 5 群列為「階段 A 候選（未複製）」。關掉討論區已進階段 B 並另有一筆（invest-sim-knob-forum-off-draw2）。14.4 事後補跑的第二批人格結果，推理強度
+    low 與直覺風格在崩盤前交易率上機械判為「重現」，但不在事先登錄的判定家族裡，這一筆不收。
+- id: invest-sim-knob-forum-2024-mechanism
+  status: 現行
+  verdict: 成功
+  statement: 在 2024 年 8 月急跌的模擬裡，關掉討論區後，短線社群族的淨賣減少一半以上，所以討論區句子是這 4 位人格急跌淨賣的主因
+  values:
+  - label: 討論區開著時，短線社群族急跌兩天的淨流向占總資產
+    show: '-16.3'
+    unit: '%'
+    source:
+      file: docs/experiments/sim_knobs.json
+      path: forum2024.D2_social_short.S2_base
+      scale: 100
+  - label: 關掉討論區後的淨流向占總資產
+    show: '-4.1'
+    unit: '%'
+    source:
+      file: docs/experiments/sim_knobs.json
+      path: forum2024.D2_social_short.S2_cell
+      scale: 100
+  - label: 關掉討論區的效果（4 位人格全部同向）
+    show: '+12.2'
+    unit: 個百分點
+    ci:
+    - '+4.2'
+    - '+20.0'
+    key: true
+    source:
+      file: docs/experiments/sim_knobs.json
+      path: forum2024.D2_social_short.effect
+      ci_path:
+      - forum2024.D2_social_short.lo
+      - forum2024.D2_social_short.hi
+      scale: 100
+  - label: 事先算好的噪音帶（最大絕對值）
+    show: '7.8'
+    unit: 個百分點
+    source:
+      file: docs/experiments/sim_knobs.json
+      path: forum2024.D2_social_short.null_band_max_abs
+      scale: 100
+  source_doc: docs/sim-knobs.md
+  date: '2026-11-20'
+  note: 事先規則的輸出是「討論區是主因」，不在四種判定用語內；效果超過噪音帶、區間下界大於 0、4 位同向，規則的條件都成立，所以換成成功。這是機制檢查（2024 年已用過），區間只含 AI 取樣雜訊、不含人格抽樣，只適用這 4 位人格，不是新的樣本外證據。registry.yaml
+    5.25 的判定欄沒有列這一項。
+- id: invest-sim-level-vs-real
+  status: 描述
+  statement: 基準設定下，AI 代理人每週有交易的比例遠高於希臘銀行的真實客戶
+  values:
+  - label: 基準設定下崩盤前每週有交易的代理人比例（2020 年行情、前 57 天）
+    show: '27.5'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/sim_knobs.json
+      path: main.rows.2.metrics.m1_pre.base
+      scale: 100
+  - label: 希臘銀行真實客戶崩盤前的每週交易率
+    show: '3.8'
+    unit: '%'
+    source:
+      file: docs/sim-vs-real/data.json
+      path: real.overall.m1_pre.value
+      scale: 100
+  source_doc: docs/sim-knobs.md
+  date: '2026-11-20'
+  note: 希臘客戶是真實銀行資料，AI 代理人是台灣虛擬人，兩者人群不同，只比量級。
+- id: invest-sim-crash-2024-volume
+  status: 描述
+  statement: 2024 年 8 月台股急跌時，AI 代理人的成交筆數放大倍數比全市場的放大倍數更高，方向一致
+  values:
+  - label: 代理人急跌兩天的成交筆數相對前 20 個交易日的倍數
+    show: '2.10'
+    unit: 倍
+    ci:
+    - '1.67'
+    - '3.06'
+    key: true
+    source:
+      file: docs/experiments/tw_crash_2024.json
+      path: metrics.S1_count_ratio.value
+      ci_path:
+      - metrics.S1_count_ratio.lo
+      - metrics.S1_count_ratio.hi
+  - label: 全市場同一天數的成交筆數放大倍數（證交所）
+    show: '1.467'
+    unit: 倍
+    source:
+      file: docs/experiments/tw_crash_2024.json
+      path: targets.T1_count_ratio
+  source_doc: docs/tw-crash-2024.md
+  date: '2026-11-17'
+  note: 判定依 registry.yaml 5.20（交易量放大方向 描述）。代理人的單位是成交筆數、全市場的單位也是成交筆數但規模不同，只比量級。
+- id: invest-sim-crash-2024-flow
+  status: 現行
+  verdict: 未達門檻
+  statement: 2024 年 8 月台股急跌時，AI 代理人淨賣出，真實的非法人投資人淨買進，資金方向相反
+  values:
+  - label: 代理人急跌兩天的淨流向占總資產
+    show: '-2.25'
+    unit: '%'
+    ci:
+    - '-4.06'
+    - '-0.54'
+    key: true
+    source:
+      file: docs/experiments/tw_crash_2024.json
+      path: metrics.S2_net_over_nav.value
+      ci_path:
+      - metrics.S2_net_over_nav.lo
+      - metrics.S2_net_over_nav.hi
+      scale: 100
+  - label: 證交所三大法人以外的投資人同期淨買進
+    show: '2246.5'
+    unit: 億元
+    source:
+      file: docs/experiments/tw_crash_2024.json
+      path: targets.T2_non_institutional_net_e8
+  source_doc: docs/tw-crash-2024.md
+  date: '2026-11-17'
+  note: 事先登錄的整體判定「不成立」，依 registry.yaml 5.20 換成未達門檻。資金方向取決於客群組成，這一步的客群對應是假設。
+- id: invest-sim-crash-2024-reweight
+  status: 描述
+  statement: 依台灣散戶的客群組成重新加權後，AI 代理人在急跌時仍然是淨賣；27 種權重設定全部是淨賣
+  values:
+  - label: 台灣中心權重下，急跌兩天淨流向占總資產
+    show: '-2.31'
+    unit: '%'
+    ci:
+    - '-3.06'
+    - '-1.48'
+    key: true
+    source:
+      file: docs/experiments/tw_composition.json
+      path: central.point.S2_net_over_nav
+      ci_path:
+      - central.ci.S2_net_over_nav.0
+      - central.ci.S2_net_over_nav.1
+      scale: 100
+  - label: 27 種權重設定中，淨流向為負的設定數
+    show: '27'
+    unit: 種
+    source:
+      file: docs/experiments/tw_composition.json
+      path: grid_S2_negative_scenarios_point
+  - label: 27 種權重下淨流向的最小值（最偏淨賣）
+    show: '-3.77'
+    unit: '%'
+    source:
+      file: docs/experiments/tw_composition.json
+      path: grid_range_point.S2_net_over_nav.min
+      scale: 100
+  - label: 27 種權重下淨流向的最大值（最接近 0）
+    show: '-0.82'
+    unit: '%'
+    source:
+      file: docs/experiments/tw_composition.json
+      path: grid_range_point.S2_net_over_nav.max
+      scale: 100
+  source_doc: docs/tw-composition.md
+  date: '2026-11-20'
+  note: 文件明寫是描述性分析、不下判定；客群對應是假設，不是統計。
+- id: invest-sim-crash-anchored-persona
+  status: 現行
+  verdict: 未達門檻
+  statement: 在人格裡加傾向文字與數字錨點想把處分效果校準到真人，結果演過頭：賣出賺錢對賠錢的比值遠高於真實客戶
+  values:
+  - label: 人格加白話傾向後，賣出賺錢部位對賠錢部位的比值
+    show: '12.55'
+    key: true
+    source:
+      file: docs/sim-vs-real/calibration.json
+      path: variants.C1.metrics.m4_ratio.value
+  - label: 人格再加數字錨點後的同一比值（未達事件下限，不可算）
+    show: '33.67'
+    source:
+      file: docs/sim-vs-real/calibration.json
+      path: variants.C2.metrics.m4_ratio.value
+  - label: 不加描述的基準設定的同一比值
+    show: '2.84'
+    source:
+      file: docs/sim-vs-real/calibration.json
+      path: variants.C0.metrics.m4_ratio.value
+  - label: 希臘銀行真實客戶的同一比值
+    show: '1.65'
+    source:
+      file: docs/sim-vs-real/calibration.json
+      path: targets.m4_ratio
+  source_doc: docs/sim-vs-real.md
+  date: '2026-11-17'
+  note: 事先判定「校準失敗」（4 個指標 0 個比不加描述的基準更接近真實），依 registry.yaml 5.18 換成未達門檻。真實客戶是希臘銀行客戶。

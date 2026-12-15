@@ -1,0 +1,406 @@
+topic:
+  id: survey-events
+  title: 事件發生後與產品條件改變時的反應
+  order: 30
+  docs: []
+claims:
+- id: survey-events-six-rounds
+  status: 現行
+  verdict: 未達門檻
+  statement: 事件發生後民眾看法「怎麼變」，六輪測試（放近幾個月的新聞、連續七個月序列、四次歷史大事件、提醒「一般人不像經濟學家」、口語版新聞、生活經驗）都沒有達到事先訂的標準
+  values: []
+  source_doc: docs/stage4-events.md
+  date: '2026-11-08'
+  note: 量法是比「變化對變化」，對照是「維持上個月不變」。第 1 到 5 輪寫在 stage4-events.md（4A 到 4E），第 6 輪（生活經驗）寫在 lived-experience.md。判定詞由報告與文件的 [沒過] 換成「未達門檻」，換算依
+    registry.yaml 5.6 的 note。可能可用的只有新聞對直接相關題目的方向（見 survey-events-direct-items）。
+- id: survey-events-round1-recent-news
+  status: 現行
+  verdict: 未達門檻
+  statement: 第 1 輪，把 2026 年 6 到 10 月的真實新聞放進去：模擬的月變化和真實變化的相關是 -0.12（門檻 0.4），預測誤差 5.05 比「維持上個月不變」的 3.72 還大
+  values:
+  - label: 模擬月變化與真實月變化的相關，加入近期新聞（消費者信心 2026-08 到 10，18 組）
+    show: '-0.12'
+    key: true
+    source:
+      file: docs/experiments/anchored_cci_events.json
+      path: summary.change_corr
+  - label: 同上，不加新聞的相關
+    show: '0.11'
+    source:
+      file: docs/experiments/anchored_cci.json
+      path: summary.change_corr
+  - label: 預測的平均誤差（以上個月真實值加模擬變化預測），加入新聞
+    show: '5.05'
+    unit: 點
+    source:
+      file: docs/experiments/anchored_cci_events.json
+      path: summary.mae_anchored
+  - label: 「維持上個月不變」的平均誤差
+    show: '3.72'
+    unit: 點
+    source:
+      file: docs/experiments/anchored_cci_events.json
+      path: summary.mae_persistence
+  source_doc: docs/stage4-events.md
+  date: '2026-11-08'
+  note: 三項事先標準（相關至少 0.4、誤差小於維持不變、三個月中至少兩個月的水準不變差）都沒過。加入新聞後模擬會動了（月變化標準差 0.9 到 3.4，真實 4.8），但方向常常不對。
+- id: survey-events-round2-series
+  status: 現行
+  verdict: 未達門檻
+  statement: 第 2 輪，把 2026 年 4 到 10 月拉成連續七個月：相關 -0.02，預測誤差 4.69 比「維持不變」的 1.96 大一倍以上；不加新聞時模擬幾乎不動，加了又動得比真實大近一倍
+  values:
+  - label: 模擬月變化與真實月變化的相關，加入新聞（7 個月、54 組）
+    show: '-0.02'
+    key: true
+    source:
+      file: docs/experiments/anchored_series_events.json
+      path: summary.change_corr
+  - label: 預測的平均誤差，加入新聞
+    show: '4.69'
+    unit: 點
+    source:
+      file: docs/experiments/anchored_series_events.json
+      path: summary.mae_anchored
+  - label: 「維持上個月不變」的平均誤差
+    show: '1.96'
+    unit: 點
+    source:
+      file: docs/experiments/anchored_series_events.json
+      path: summary.mae_persistence
+  source_doc: docs/stage4-events.md
+  date: '2026-11-08'
+  note: 標準與第 1 輪相同，都沒過。水準的分布差距在 7 個月中有 6 個顯著變差。最明顯的是 7 月到 8 月：模型把官方的第 2 季經濟成長數字當成決定性消息，國內景氣模擬 +28，真實只有 +1。
+- id: survey-events-round3-shocks
+  status: 現行
+  verdict: 未達門檻
+  statement: 第 3 輪，四次歷史大事件（2025 關稅、2024 台股崩跌、2020 疫情、2021 三級警戒）：放入事件後相關 0.28，低於門檻 0.4；只換日期不放事件是 -0.07
+  values:
+  - label: 模擬變化與真實變化的相關，放入事件（35 組分項乘事件窗）
+    show: '0.28'
+    key: true
+    source:
+      file: docs/experiments/event_study.json
+      path: summary.sim_change_with_event.corr
+  - label: 同上，只換調查月份、不放事件
+    show: '-0.07'
+    source:
+      file: docs/experiments/event_study.json
+      path: summary.sim_change_month_only.corr
+  - label: 方向一致的組數（真實變動至少 1 點的 32 組），放入事件
+    show: '24'
+    unit: 組
+    source:
+      file: docs/experiments/event_study.json
+      path: summary.sim_change_with_event.same_direction
+  - label: 同上，只換月份
+    show: '19'
+    unit: 組
+    source:
+      file: docs/experiments/event_study.json
+      path: summary.sim_change_month_only.same_direction
+  source_doc: docs/stage4-events.md
+  date: '2026-11-08'
+  note: 事先標準是相關至少 0.4 且高於只換月份。放入事件確實比只換日期好，但沒到門檻。文件 11 月 8 日的更正：2020 疫情那一窗的衝擊事件日期（3/19）正好是電訪第一天，被「只放調查開始前已知的事實」排除，所以那一窗實際沒有放進事件；0.28
+    包含這個沒有事件的窗。只看真的有放進事件的三個窗，事後算相關 0.45、方向一致 18/24（事後分析，不是事先標準，這裡不登錄）。2020 年只換日期模型就有疫情反應，歷史回測會被模型本身的知識汙染。
+- id: survey-events-domestic-economy-overreaction
+  status: 描述
+  statement: 放入事件後，模型對「國內景氣」的反應比真實民眾大好幾倍：2025 年關稅真實 -2.8、模擬 -13.0；2021 三級警戒真實 -2.5、模擬 -11.2
+  values:
+  - label: 2025 關稅窗，國內景氣分項的真實變化
+    show: '-2.8'
+    source:
+      file: docs/experiments/event_study.json
+      path: rows.2.real_change
+  - label: 同上，模擬（放入事件）
+    show: '-13.0'
+    key: true
+    source:
+      file: docs/experiments/event_study.json
+      path: rows.2.sim_change_with_event
+  - label: 2021 三級警戒窗，國內景氣分項的真實變化
+    show: '-2.5'
+    source:
+      file: docs/experiments/event_study.json
+      path: rows.28.real_change
+  - label: 同上，模擬（放入事件）
+    show: '-11.2'
+    source:
+      file: docs/experiments/event_study.json
+      path: rows.28.sim_change_with_event
+  source_doc: docs/stage4-events.md
+  date: '2026-11-08'
+  note: 文件寫「反應過度約 3 到 4 倍」。照結果檔的列計算，關稅窗約 4.6 倍、三級警戒約 4.6 倍；文件表格另列的 2020 疫情窗（真實 -3.9、模擬 -10.1，約 2.6 倍）沒有放進事件（見 survey-events-round3-shocks
+    的 note），模擬的反應來自模型對 2020 年 3 月的既有知識，所以這裡不登錄。「3 到 4 倍」是文件的概略說法。物價分項方向相反（模型照「景氣差、物價跌」推理）也是同一個機制。
+- id: survey-events-direct-items
+  status: 描述
+  statement: 新聞直接對應的分項（股票投資時機）方向有時對有時錯：2025 年關稅對（真實 -11.3、模擬 -12.6），2024 年 8 月崩跌方向相反（真實 +2.5、模擬 -6.0，因為調查時股市已反彈）
+  values:
+  - label: 2025 關稅窗，投資股票時機的真實變化
+    show: '-11.3'
+    source:
+      file: docs/experiments/event_study.json
+      path: rows.4.real_change
+  - label: 同上，模擬（放入事件）
+    show: '-12.6'
+    key: true
+    source:
+      file: docs/experiments/event_study.json
+      path: rows.4.sim_change_with_event
+  - label: 2024 台股崩跌窗，投資股票時機的真實變化
+    show: '+2.5'
+    source:
+      file: docs/experiments/event_study.json
+      path: rows.13.real_change
+  - label: 同上，模擬（放入事件）
+    show: '-6.0'
+    source:
+      file: docs/experiments/event_study.json
+      path: rows.13.sim_change_with_event
+  source_doc: docs/stage4-events.md
+  date: '2026-11-08'
+  note: 這是事實表「可能可用的只有新聞對直接相關題目的方向」的依據。文件結論是「事件注入有用，但只在新聞直接對應的分項上」，不過文件自己的表格裡同類分項（股票時機）兩個窗一對一錯，所以依據偏薄；幅度和總體分項（景氣、就業、物價）都不能用。
+- id: survey-events-round4-lay-reminder
+  status: 現行
+  verdict: 未達門檻
+  statement: 第 4 輪，提醒模型「一般人不像經濟學家」幾乎沒用：四個事件窗的相關 0.27（不加提醒 0.28，門檻 0.4）；2026 年 8 到 10 月的相關 0.00，預測誤差 4.52 仍大於「維持不變」的 3.72
+  values:
+  - label: 四個事件窗的相關，加提醒
+    show: '0.27'
+    key: true
+    source:
+      file: docs/experiments/event_study_lay.json
+      path: summary.sim_change_with_event.corr
+  - label: 2026-08 到 10，模擬變化與真實變化的相關，加提醒
+    show: '0.00'
+    source:
+      file: docs/experiments/anchored_cci_lay.json
+      path: summary.change_corr
+  - label: 同上，預測的平均誤差
+    show: '4.52'
+    unit: 點
+    source:
+      file: docs/experiments/anchored_cci_lay.json
+      path: summary.mae_anchored
+  source_doc: docs/stage4-events.md
+  date: '2026-11-08'
+  note: 事先標準兩項都要過（開發相關至少 0.4；測試相關大於 0 且誤差不超過維持不變的 3.72），兩項都沒過，沒有採用。國內景氣照樣反應過度，物價方向錯得更多。水準的分布差距小幅改善，但不是這一輪要的「變化對變化」。
+- id: survey-events-round5-perceived-news
+  status: 現行
+  verdict: 未達門檻
+  statement: 第 5 輪，新聞改成沒有數字的口語版、並依注意力讓部分人看到：反應幅度變小，但漲跌仍對不上（四個事件窗相關 0.24，2026 年 4 到 10 月相關 -0.03），而且改寫會丟掉「後來反彈」的發展
+  values:
+  - label: 四個事件窗的相關，口語版新聞
+    show: '0.24'
+    key: true
+    source:
+      file: docs/experiments/event_study_perceived.json
+      path: summary.sim_change_with_event.corr
+  - label: 2026-08 到 10，模擬變化與真實變化的相關
+    show: '0.09'
+    source:
+      file: docs/experiments/anchored_cci_perceived.json
+      path: summary.change_corr
+  - label: 同上，預測的平均誤差
+    show: '4.27'
+    unit: 點
+    source:
+      file: docs/experiments/anchored_cci_perceived.json
+      path: summary.mae_anchored
+  - label: 2026-04 到 10 連續七個月，模擬變化與真實變化的相關
+    show: '-0.03'
+    source:
+      file: docs/experiments/anchored_series_perceived.json
+      path: summary.change_corr
+  - label: 同上，預測的平均誤差
+    show: '4.18'
+    unit: 點
+    source:
+      file: docs/experiments/anchored_series_perceived.json
+      path: summary.mae_anchored
+  source_doc: docs/stage4-events.md
+  date: '2026-11-08'
+  note: 事先標準三項都要過（四個窗相關至少 0.4；8 到 10 月相關大於 0 且誤差不超過 3.72；4 到 10 月相關大於 0 且誤差不超過 1.96），只有「8 到 10 月相關大於 0」過了，整體沒有採用。
+- id: survey-events-round6-lived
+  status: 現行
+  verdict: 未達門檻
+  statement: 第 6 輪，不放新聞、改給「這個人會經歷到的事」（物價、行業景氣、股市漲跌）：方向一致 16/26 是事件類實驗裡最好的一次，但預測誤差 2.95 仍大於「維持不變」的 1.96；四個事件窗只換月份加生活經驗的相關反而是
+    -0.32
+  values:
+  - label: 方向一致的組數（2026 年 4 到 10 月，真實變動至少 1 點的 26 組），加生活經驗
+    show: '16'
+    unit: 組
+    key: true
+    source:
+      file: docs/experiments/anchored_series_lived.json
+      path: summary.same_direction
+  - label: 同上，符合條件的總組數
+    show: '26'
+    unit: 組
+    source:
+      file: docs/experiments/anchored_series_lived.json
+      path: summary.moved
+  - label: 模擬變化與真實變化的相關（54 組）
+    show: '0.11'
+    source:
+      file: docs/experiments/anchored_series_lived.json
+      path: summary.change_corr
+  - label: 預測的平均誤差
+    show: '2.95'
+    unit: 點
+    source:
+      file: docs/experiments/anchored_series_lived.json
+      path: summary.mae_anchored
+  - label: 「維持上個月不變」的平均誤差
+    show: '1.96'
+    unit: 點
+    source:
+      file: docs/experiments/anchored_series_lived.json
+      path: summary.mae_persistence
+  - label: 四個事件窗，只換月份加生活經驗的相關（不加時是 -0.07）
+    show: '-0.32'
+    source:
+      file: docs/experiments/event_study_lived.json
+      path: summary.sim_change_month_only.corr
+  source_doc: docs/lived-experience.md
+  date: '2026-11-08'
+  note: 標準在施測前寫好，開發（四個事件窗）與測試一（2026 序列）都沒過，依規則不採用，鎖定的 2023 年序列保留、沒有跑。原因是 AI 對經驗的反應和真人相反：股票帳戶「這個月賠了不少」時，AI 推論「跌了正是買點」，真人是悲觀。
+- id: survey-events-group-reaction
+  status: 描述
+  statement: 真實資料裡各族群對事件的反應幾乎一樣（組間差平均只有 1 點左右），模擬的組間差是雜訊、和真實無關，所以「哪一群比較敏感」目前無法驗證
+  values:
+  - label: 年齡組，真實的組間差平均絕對值（四個事件窗、175 格）
+    show: '1.3'
+    unit: 點
+    key: true
+    source:
+      file: docs/experiments/event_study.json
+      path: groups.age.real_size
+  - label: 教育組，真實的組間差（175 格）
+    show: '1.0'
+    unit: 點
+    source:
+      file: docs/experiments/event_study.json
+      path: groups.education.real_size
+  - label: 性別組，真實的組間差（70 格）
+    show: '0.6'
+    unit: 點
+    source:
+      file: docs/experiments/event_study.json
+      path: groups.sex.real_size
+  - label: 年齡組，模擬與真實組間差的相關
+    show: '+0.02'
+    source:
+      file: docs/experiments/event_study.json
+      path: groups.age.corr
+  - label: 教育組，同上
+    show: '+0.05'
+    source:
+      file: docs/experiments/event_study.json
+      path: groups.education.corr
+  - label: 性別組，同上
+    show: '-0.46'
+    source:
+      file: docs/experiments/event_study.json
+      path: groups.sex.corr
+  source_doc: docs/stage4-events.md
+  date: '2026-11-08'
+  note: 模擬人數少於 15 的組不算。文件的「技巧」三項（年齡 -0.65、教育 -0.84、性別 -0.75）都小於 0，代表不如「各組都跟全體一樣」，但沒有區間，這裡沒有登錄。真實的組間差和消費者信心分組的抽樣誤差同一個量級。這一段沒有事先標準，所以不下判定。
+- id: survey-events-annuity
+  status: 描述
+  statement: 退休商品情境，年金每月給付從 3,000 元加倍到 6,000 元，選年金的比例只從 19.8% 變成 20.2%；模型主要依「這種人會選什麼」作答，幾乎不看商品條件
+  values:
+  - label: 年金每月給付 3,000 元時，選年金保險的比例（235 人）
+    show: '19.8'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/scenario_retire_income_product.json
+      path: by_level.level=3000.年金保險.0
+      scale: 100
+  - label: 年金每月給付 6,000 元時，選年金保險的比例
+    show: '20.2'
+    unit: '%'
+    source:
+      file: docs/experiments/scenario_retire_income_product.json
+      path: by_level.level=6000.年金保險.0
+      scale: 100
+  source_doc: docs/scenarios/applications.md
+  date: '2026-11-08'
+  note: 這個情境沒有真實的選擇比例可對照。applications.md 與報告 5.10 對這一列標「不能信」（條件加倍沒反應），事實表的總判定寫「只看方向」；registry.yaml 的 5.10 是描述，這裡不下判定。沒有做過專門的修正嘗試。商品條件是設計假設，不是銀行的實際商品。
+- id: survey-events-card-rebate
+  status: 描述
+  statement: 信用卡情境，現金回饋從 0.5% 提高到 3%，選現金回饋卡的比例從 44.8% 增加到 49.4%；方向對，但幅度太小
+  values:
+  - label: 現金回饋 0.5% 時，選現金回饋卡的比例（222 人）
+    show: '44.8'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/scenario_card_rebate_choice.json
+      path: by_level.level=50.現金回饋卡.0
+      scale: 100
+  - label: 現金回饋 3% 時，選現金回饋卡的比例
+    show: '49.4'
+    unit: '%'
+    source:
+      file: docs/experiments/scenario_card_rebate_choice.json
+      path: by_level.level=300.現金回饋卡.0
+      scale: 100
+  source_doc: docs/scenarios/applications.md
+  date: '2026-11-08'
+  note: 沒有真實的選擇比例可對照；文件標「只看方向」。level 的單位是基點（50 = 0.5%、300 = 3%）。
+- id: survey-events-monthly-annual
+  status: 描述
+  statement: 實支實付醫療險的價格呈現方式，月繳對年繳在 6 個價位上的接受度差都在 1.5 個百分點以內，區間多半含 0；真人實驗的呈現方式效果大得多
+  values:
+  - label: 每月保費 500 元，月繳呈現的接受度（250 人）
+    show: '36.5'
+    unit: '%'
+    source:
+      file: docs/experiments/segments.json
+      path: scenario.curve_mean.monthly-500
+      scale: 100
+  - label: 同上，年繳呈現
+    show: '34.9'
+    unit: '%'
+    source:
+      file: docs/experiments/segments.json
+      path: scenario.curve_mean.annual-500
+      scale: 100
+  - label: 每月保費 500 元，年繳呈現減月繳呈現（同一人配對）
+    show: '-1.5'
+    unit: 個百分點
+    ci:
+    - '-3.4'
+    - '+0.3'
+    key: true
+    source:
+      doc: docs/scenarios/med_reimb_pricing.md
+  - label: 每月保費 1,500 元，年繳呈現減月繳呈現（6 個價位中區間唯一貼近 0 的上界）
+    show: '+1.4'
+    unit: 個百分點
+    ci:
+    - '0.0'
+    - '+2.9'
+    source:
+      doc: docs/scenarios/med_reimb_pricing.md
+  source_doc: docs/scenarios/med_reimb_pricing.md
+  note: 這個情境沒有真實目標值。-1.5 沒有結果檔可對（文件表格的配對差沒有存進 JSON）；前兩個是 segments.json 裡的組平均，差為 -1.53，和文件的 -1.5 一致。「±1.5 以內」寫在 design-patterns.md；scenarios/README.md
+    寫「±2 個百分點內」、overview.md 寫「3 個百分點以內」，三份文件寫法不同。
+- id: survey-events-human-framing
+  status: 描述
+  statement: 真人的訂閱實驗中，價格寫成「每天多少錢」時有 24.5% 的人會買，寫成「每年多少錢」時只有 9.9%；呈現方式對真人的影響大，模擬只抓到很小的一部分
+  values:
+  - label: 價格寫成「每天多少錢」時，會買的比例（Atlas 與 Bartels 2018，Study 1b）
+    show: '24.5'
+    unit: '%'
+    key: true
+    source:
+      doc: docs/scenarios/README.md
+  - label: 價格寫成「每年多少錢」時，會買的比例
+    show: '9.9'
+    unit: '%'
+    source:
+      doc: docs/scenarios/README.md
+  source_doc: docs/scenarios/README.md
+  note: 這是外部文獻的真人實驗，不是本專案的實驗。文件說明月對年的差距應該比日對年小，但沒有直接證據。

@@ -1,0 +1,9 @@
+---
+version: 1
+description: 知識範圍參照（docs/knowledge-scope.md）：這個人那個年代、那個教育程度在學校學過與沒學過的內容
+variables: [lines]
+---
+這個人在學校學過的範圍（依他那個年代的課程；不代表他現在還記得多少，工作與生活中也可能學到更多）：
+{% for t in lines %}
+- {{ t }}
+{% endfor %}

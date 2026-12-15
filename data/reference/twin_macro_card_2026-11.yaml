@@ -1,0 +1,39 @@
+# 自我數位分身的「官方景氣卡」（docs/self-twin.md 第 5 節：H3、H6 的 C4_noM5_official 條件）
+# 數字全部取自本機的官方原始檔（data/raw/lived/，不進 git），並在 2026-11-15 逐一核對；核對不了的不放。
+# 每個數字都附「對應期間」，不寫成「11 月的數字」：本機最新的資料就是這些期間，之後才公布的不在內。
+# 讀法：scripts/experiments/twin_self.py 的 load_macro_card()。測試只讀這個檔，不讀 data/raw/。
+as_of: 2026-11-15
+note: 施測日是 2026-11-15；各數字是該日以前最新、而且本機有原始檔的期間。
+items:
+  - key: cpi_yoy
+    label: 消費者物價指數（CPI）年增率
+    value: 2.33
+    unit: "%"
+    period: 2026 年 10 月
+    released: 2026-11-05
+    source: 主計總處物價統計表 t11510_1（data/raw/lived/cpi_pr/t11510_1.ods）；data/lived/monthly.csv 的 cpi_all_yoy 同值
+    verified: 用 scripts/build_lived_data.py 的 cpi_official_yoy(2026, 10) 重新解析 .ods，得 2.33，與 monthly.csv 一致
+  - key: unemployment_rate
+    label: 失業率
+    value: 3.36
+    unit: "%"
+    period: 2026 年 9 月
+    released: 2026-10-23
+    source: 主計總處人力資源調查（data/raw/lived/dgbas_sdmx/A040107010_unemployment.json；data/lived/monthly.csv 的 unemployment_rate）
+    verified: 用 scripts/build_lived_data.py 的 sdmx_load 直接讀 SDMX 原始檔，2026-09 = 3.36；主計總處新聞稿列表（data/raw/lived/release_lists/unemployment_news.html）「115年9月…失業率為3.36%」，兩者與 monthly.csv 一致；10 月的失業率本機沒有（尚未公布）
+  - key: taiex_close
+    label: 發行量加權股價指數收盤
+    value: 45211.83
+    unit: 點
+    period: 2026 年 10 月 30 日
+    released: 2026-10-30
+    source: 臺灣證券交易所每日市場成交資訊（data/raw/lived/twse/FMTQIK_202610.json 的 115/10/30 列）
+    verified: 原始檔該列的「發行量加權股價指數」欄為 45,211.83；本機沒有 11 月的收盤資料，所以用最後一個有資料的交易日
+  - key: rediscount_rate
+    label: 中央銀行重貼現率
+    value: 2
+    unit: "%"
+    period: 2024 年 3 月 22 日起生效
+    released: 2024-03-22
+    source: 中央銀行首頁快照（data/raw/lived/cbc/home.html，「重貼現率 2024-03-22 2%」；同頁「金融業隔夜拆款利率 2026-11-06 0.812%」可確認快照日期）
+    verified: 首頁欄位逐字讀取；快照日是 2026-11-08（不是施測日 2026-11-15），之後有沒有變動本機沒有資料；2026-09-17 理監事會維持政策利率不變的新聞見 data/events/recent_events_2026.yaml（次級來源，只作旁證）

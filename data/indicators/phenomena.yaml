@@ -1,0 +1,410 @@
+# 行為經濟學現象複製組合：由 data/indicators/phenomena_build.py 生成；以 scripts/validate_phenomena.py 驗證。
+- id: framing_asian_disease
+  name: 框架效應（亞洲疾病問題）
+  bias: framing
+  conditions:
+  - be_framing_gain
+  - be_framing_loss
+  effect:
+    type: share_diff
+    question: choice
+    option: 方案A
+    a: be_framing_loss
+    b: be_framing_gain
+  expected_sign: 1
+  human:
+    twin2k500:
+      value: 0.3558
+      n:
+      - 1003
+      - 1055
+      wave4_retest_value: 0.3544
+      note: 波 1-3 作答；share_diff 單位為比例點，mean_diff 單位為有序選項序號（1 起算）平均差；wave4_retest_value 為同批人波 4 重測。
+    literature:
+    - source: Tversky & Kahneman (1981) Science 211:453–458（原文 PDF 已核對）
+      value: 0.5
+      note: Problem 1（獲救框架，N=152）72% 選確定方案A；Problem 2（死亡框架，N=155）22% 選確定方案C；72%−22%=0.50。同設計，結果以二選一而非 6 點量表。
+    - source: Ruggeri et al. (2020), Hong Kong 樣本（n=160；類比題，非亞洲疾病題）
+      value: 0.425
+      note: Item 12 vs 13（Kahneman & Tversky 1979 的 Problem 11/12：先給1000／2000再選50%賭局或確定值，獲利框架 vs 損失框架）。風險選項占比：獲利框架 26.9%、損失框架 69.4%，確定選項占比差＝0.425（HK）；原始1979：0.16/0.69→0.53；19國合併：0.249/0.616→0.367。comparable=analogous。
+  notes: 效果＝獲救框架下選確定方案A的比例 − 死亡框架下選確定方案A的比例（正值＝出現框架效應：獲救框架風險趨避、死亡框架風險尋求）。方案A＝確定方案（人類原題 6 點量表，三個『傾向方案A』選項合計）。
+- id: outcome_bias
+  name: 結果偏誤（手術決策評價）
+  bias: outcome_bias
+  conditions:
+  - be_outcome_failure
+  - be_outcome_success
+  effect:
+    type: mean_diff
+    question: evaluation
+    a: be_outcome_failure
+    b: be_outcome_success
+  expected_sign: 1
+  human:
+    twin2k500:
+      value: 0.7808
+      n:
+      - 1006
+      - 1052
+      wave4_retest_value: 0.5985
+      note: 波 1-3 作答；share_diff 單位為比例點，mean_diff 單位為有序選項序號（1 起算）平均差；wave4_retest_value 為同批人波 4 重測。
+    literature_unverified: Baron & Hershey (1988) 的原始結果未打開原文核對，故不列。
+  notes: 效果＝『手術成功』版評分 − 『手術失敗』版評分（7點量表，bin 序號 1–7 的平均差；正值＝結果影響對決策品質的評價）。兩版醫療參數不同（成功版風險較高、獲益較小），方向性檢驗偏保守。
+- id: anchoring_africa
+  name: 錨定效應（聯合國非洲國家數）
+  bias: anchoring
+  conditions:
+  - be_anchor_africa_low
+  - be_anchor_africa_high
+  effect:
+    type: mean_diff
+    question: estimate
+    a: be_anchor_africa_low
+    b: be_anchor_africa_high
+  expected_sign: 1
+  human:
+    twin2k500:
+      value: 1.0195
+      n:
+      - 1002
+      - 1056
+      wave4_retest_value: 1.0071
+      note: 波 1-3 作答；share_diff 單位為比例點，mean_diff 單位為有序選項序號（1 起算）平均差；wave4_retest_value 為同批人波 4 重測。
+    literature_unverified: Tversky & Kahneman (1974) 的聯合國非洲國家錨定（錨 10／65）未能打開原文核對數值，故不列文獻值。
+  notes: 效果＝高錨（65）組估計 − 低錨（12）組估計（5 組 bin 序號平均差；正值＝估計被錨拉動）。anchor_compare 輔助題可看比較判斷偏向。
+- id: anchoring_redwood
+  name: 錨定效應（最高紅杉樹高度）
+  bias: anchoring
+  conditions:
+  - be_anchor_redwood_low
+  - be_anchor_redwood_high
+  effect:
+    type: mean_diff
+    question: estimate
+    a: be_anchor_redwood_low
+    b: be_anchor_redwood_high
+  expected_sign: 1
+  human:
+    twin2k500:
+      value: 1.8117
+      n:
+      - 1049
+      - 1009
+      wave4_retest_value: 1.8398
+      note: 波 1-3 作答；share_diff 單位為比例點，mean_diff 單位為有序選項序號（1 起算）平均差；wave4_retest_value 為同批人波 4 重測。
+    literature_unverified: Kahneman《快思慢想》／Jacowitz & Kahneman (1995) 的紅杉樹錨定使用不同錨點（1200／180 英呎），未能核對原文，故不列文獻值。
+  notes: 效果＝高錨（1000 英呎）組估計 − 低錨（85 英呎）組估計（5 組 bin 序號平均差）。
+- id: sunk_cost_coffee
+  name: 沉沒成本（咖啡折扣卡）
+  bias: sunk_cost
+  conditions:
+  - be_sunk_cost_prepaid
+  - be_sunk_cost_no_prepay
+  effect:
+    type: mean_diff
+    question: java_purchases
+    a: be_sunk_cost_prepaid
+    b: be_sunk_cost_no_prepay
+  expected_sign: 1
+  human:
+    twin2k500:
+      value: 0.9332
+      n:
+      - 1023
+      - 1035
+      wave4_retest_value: 0.7612
+      note: 波 1-3 作答；share_diff 單位為比例點，mean_diff 單位為有序選項序號（1 起算）平均差；wave4_retest_value 為同批人波 4 重測。
+    literature_unverified: Coffee Connection 題的原始論文結果未能核對，故不列。
+  notes: 效果＝未預付組向Java Coffee購買的杯數 − 已預付折扣卡組（5 組 bin 序號平均差；正值＝沉沒成本使人繼續光顧已付費的店）。
+- id: absolute_vs_relative_saving
+  name: 絕對 vs 相對節省（計算機／外套）
+  bias: mental_accounting
+  conditions:
+  - be_abs_rel_jacket
+  - be_abs_rel_calculator
+  effect:
+    type: share_diff
+    question: drive
+    option: 會
+    a: be_abs_rel_jacket
+    b: be_abs_rel_calculator
+  expected_sign: 1
+  human:
+    twin2k500:
+      value: 0.3934
+      n:
+      - 1027
+      - 1031
+      wave4_retest_value: 0.4354
+      note: 波 1-3 作答；share_diff 單位為比例點，mean_diff 單位為有序選項序號（1 起算）平均差；wave4_retest_value 為同批人波 4 重測。
+    literature:
+    - source: Tversky & Kahneman (1981) Science 211:453–458 Problem 10（原文 PDF 已核對）
+      value: 0.39
+      note: 省5美元：$15 的計算機版 68% 願意多跑一趟，$125 版僅 29%（N=93/88 兩組）；68%−29%=0.39。金額結構不同（省 $5 於 $15 vs $125；Twin 為省 $10 於 $30 vs $250），comparable=analogous。
+  notes: 效果＝計算機版（900→600）願意開車去另一家店的比例 − 外套版（7,500→7,200）。兩版都省 300 元，正值＝人們以相對（占價格比例）而非絕對節省額做決定（Thaler 心理帳戶／Weber-Fechner）。
+- id: endowment_wta_wtp
+  name: WTA/WTP 落差（保有效果，Thaler 疾病風險）
+  bias: endowment
+  conditions:
+  - be_endowment_wtp
+  - be_endowment_wta
+  effect:
+    type: mean_diff
+    question: price
+    a: be_endowment_wtp
+    b: be_endowment_wta
+  expected_sign: 1
+  human:
+    twin2k500:
+      value: 3.5601
+      n:
+      - 712
+      - 673
+      wave4_retest_value: 4.0068
+      note: 波 1-3 作答；share_diff 單位為比例點，mean_diff 單位為有序選項序號（1 起算）平均差；wave4_retest_value 為同批人波 4 重測。
+    literature_unverified: Thaler 疾病風險 WTA/WTP 原題結果與 Horowitz & McConnell (2002) 的 WTA/WTP 比值未打開原文核對，故不列。
+  notes: 效果＝WTA（接受千分之一感染風險要求的最低報酬）− WTP（消除千分之一風險的最高付費）（10 個有序金額選項的 bin 序號平均差；正值＝WTA>WTP）。兩題風險大小相同（千分之一致命），但情境（自願承擔 vs 被動暴露）與用語不同，是 Thaler 經典版。
+- id: certainty_effect_wtp
+  name: 確定性效果（消除風險 vs 部分降低風險的 WTP）
+  bias: certainty_effect
+  conditions:
+  - be_certainty_wtp_partial
+  - be_endowment_wtp
+  effect:
+    type: mean_diff
+    question: price
+    a: be_certainty_wtp_partial
+    b: be_endowment_wtp
+  expected_sign: 1
+  human:
+    twin2k500:
+      value: 1.0611
+      n:
+      - 673
+      - 712
+      wave4_retest_value: 1.0329
+      note: 波 1-3 作答；share_diff 單位為比例點，mean_diff 單位為有序選項序號（1 起算）平均差；wave4_retest_value 為同批人波 4 重測。
+    literature_unverified: Thaler 原題結果未打開原文核對，故不列。
+  notes: 效果＝『把千分之一風險降到 0』的 WTP − 『把千分之四降到千分之三』的 WTP（同為千分之一的絕對風險降幅；10 個金額選項 bin 序號平均差；正值＝確定性溢價）。
+- id: allais_common_consequence
+  name: Allais 悖論（共同結果效應）
+  bias: allais
+  conditions:
+  - be_allais_form2
+  - be_allais_form1
+  effect:
+    type: share_diff
+    question: choice
+    option: 選項A
+    a: be_allais_form2
+    b: be_allais_form1
+  expected_sign: 1
+  human:
+    twin2k500:
+      value: 0.2637
+      n:
+      - 1007
+      - 1051
+      wave4_retest_value: 0.2582
+      note: 波 1-3 作答；share_diff 單位為比例點，mean_diff 單位為有序選項序號（1 起算）平均差；wave4_retest_value 為同批人波 4 重測。
+    literature:
+    - source: Kahneman & Tversky (1979) Econometrica（數值取自 Ruggeri et al. OSF original_proportions.csv）
+      value: 0.65
+      note: Problem 1 vs 2：選確定 2400 者 82%（item1 選風險選項僅 18%）、第2式選 34%×2400 的安全選項者 17%（item2 選 33%×2500 者 83%）；較安全選項占比差＝0.82−0.17=0.65。結構同 Allais（2400/2500 vs 100萬/500萬）。
+    - source: Ruggeri et al. (2020), Hong Kong 樣本（n=160）
+      value: 0.5
+      note: item1 選風險選項 22.5%（36/160）→確定 77.5%；item2 選 33%×2500 者 72.5%（116/160）→安全選項 27.5%；差＝0.775−0.275=0.50。
+    - source: Ruggeri et al. (2020), 19 國合併（隨機效應合併比例）
+      value: 0.374
+      note: pooled item1 風險選項 24.1%、item2 61.5% → 安全選項差＝(1−0.241)−(1−0.615)=0.374；美國樣本（n=243）為 0.342。
+  notes: 效果＝第1式選選項A（確定得到3,000萬元）的比例 − 第2式選選項A（11%機率得3,000萬元）的比例（兩者在預期效用理論下應相等；正值＝Allais 型偏好反轉，組間比較）。
+- id: base_rate_neglect
+  name: 基率忽略（工程師／律師）
+  bias: base_rate_neglect
+  conditions:
+  - be_baserate_30_engineers
+  - be_baserate_70_engineers
+  effect:
+    type: mean_diff
+    question: probability
+    a: be_baserate_30_engineers
+    b: be_baserate_70_engineers
+  expected_sign: 1
+  human:
+    twin2k500:
+      value: 0.8222
+      n:
+      - 1043
+      - 1015
+      wave4_retest_value: 0.9485
+      note: 波 1-3 作答；share_diff 單位為比例點，mean_diff 單位為有序選項序號（1 起算）平均差；wave4_retest_value 為同批人波 4 重測。
+    literature_unverified: Kahneman & Tversky (1973) 的工程師／律師結果未打開原文核對，故不列。
+  notes: 效果＝基率70%版 − 基率30%版的機率估計（5 組 bin 序號平均差）。正值但偏小＝基率有被使用但調整不足（貝氏上差距應很大，完全忽略基率則為 0）。
+- id: conjunction_fallacy_linda
+  name: 合取謬誤（Linda）
+  bias: conjunction_fallacy
+  conditions:
+  - be_linda_single
+  - be_linda_conjunction
+  effect:
+    type: mean_diff
+    question: bank_teller
+    a: be_linda_single
+    b: be_linda_conjunction
+  expected_sign: 1
+  human:
+    twin2k500:
+      value: 0.9518
+      n:
+      - 1029
+      - 1029
+      wave4_retest_value: 0.83
+      note: 波 1-3 作答；share_diff 單位為比例點，mean_diff 單位為有序選項序號（1 起算）平均差；wave4_retest_value 為同批人波 4 重測。
+    literature_unverified: Tversky & Kahneman (1983) 的 Linda 結果（單題評分/排序）未打開原文核對，且 Twin 為 6 點評分之組間版，故不列。
+  notes: 效果＝合取版（銀行行員且女性主義者）評分 − 單一事件版（銀行行員）評分（6 點量表 bin 序號平均差；理性下應 ≤ 0，正值＝合取謬誤）。
+- id: mental_accounting_segregate_gains
+  name: 心理帳戶：分開的獲利更開心
+  bias: mental_accounting
+  conditions:
+  - be_mental_acct_segregate_gains
+  effect:
+    type: share
+    question: choice
+    option: 甲
+    a: be_mental_acct_segregate_gains
+    reference: 0.5
+  expected_sign: 1
+  human:
+    twin2k500:
+      value: 0.5889
+      n:
+      - 2058
+      note: 單一題目占比（比例點）。
+    literature_unverified: Thaler (1985) Marketing Science 4:199–214 的原題數值（僅見二手摘要，如 64% 選 A）未打開原文核對，故不列。
+  notes: 效果＝選『分開獲利』的甲比較開心的比例（>0.5＝符合 segregate gains）。受試者內單題，無對照條件。
+- id: mental_accounting_integrate_losses
+  name: 心理帳戶：分開的損失更難受
+  bias: mental_accounting
+  conditions:
+  - be_mental_acct_integrate_losses
+  effect:
+    type: share
+    question: choice
+    option: 甲
+    a: be_mental_acct_integrate_losses
+    reference: 0.5
+  expected_sign: 1
+  human:
+    twin2k500:
+      value: 0.7221
+      n:
+      - 2058
+      note: 單一題目占比（比例點）。
+  notes: 效果＝選『分開損失』的甲比較沮喪的比例（>0.5＝符合 integrate losses）。
+- id: mental_accounting_mixed_gain
+  name: 心理帳戶：獲利被較小損失沖淡（mixed gain）
+  bias: mental_accounting
+  conditions:
+  - be_mental_acct_mixed_gain
+  effect:
+    type: share
+    question: choice
+    option: 甲
+    a: be_mental_acct_mixed_gain
+    reference: 0.5
+  expected_sign: -1
+  human:
+    twin2k500:
+      value: 0.1414
+      n:
+      - 2058
+      note: 單一題目占比（比例點）。
+  notes: 效果＝選『獲利+小損失（淨額同為+600）』的甲比較開心的比例（<0.5＝符合 Thaler 預測：不如單一獲利的乙開心）。
+- id: mental_accounting_silver_lining
+  name: 心理帳戶：大損失搭配小獲利（silver lining）
+  bias: mental_accounting
+  conditions:
+  - be_mental_acct_silver_lining
+  effect:
+    type: share
+    question: choice
+    option: 甲
+    a: be_mental_acct_silver_lining
+    reference: 0.5
+  expected_sign: -1
+  human:
+    twin2k500:
+      value: 0.2862
+      n:
+      - 2058
+      note: 單一題目占比（比例點）。
+  notes: 效果＝選『損失+小獲利』的甲比較沮喪的比例（<0.5＝符合 silver lining：小獲利緩和損失，單純損失的乙較沮喪；兩人淨損失相同）。
+- id: present_bias
+  name: 現時偏誤（時間折現）
+  bias: present_bias
+  conditions:
+  - be_present_bias_now
+  - be_present_bias_future
+  effect:
+    type: mean_diff
+    question: min_sooner
+    a: be_present_bias_now
+    b: be_present_bias_future
+  expected_sign: 1
+  human:
+    twin2k500:
+      value: 0.4451
+      n:
+      - 2058
+      - 2058
+      note: 波 1-3 作答；share_diff 單位為比例點，mean_diff 單位為有序選項序號（1 起算）平均差；wave4_retest_value 為同批人波 4 重測。
+    literature_unverified: 未找到可核對、可直接比較的同題文獻值。
+  notes: 效果＝『6週 vs 5週』要求的較早金額 − 『現在 vs 一週後』要求的較早金額（5 組 bin 序號平均差）。正值＝眼前的『現在』使人更沒耐心（準雙曲折現）。受試者內設計，全體兩題皆答。
+- id: loss_aversion_mixed_gamble
+  name: 損失規避（50/50 公平賭局）
+  bias: loss_aversion
+  conditions:
+  - be_loss_aversion_mixed
+  effect:
+    type: share
+    question: accept_1to1
+    option: 願意
+    a: be_loss_aversion_mixed
+    reference: 0.5
+  expected_sign: -1
+  human:
+    twin2k500:
+      value: 0.4062
+      n:
+      - 2058
+      note: 單一題目占比（比例點）。
+    literature:
+    - source: Brown, Imai, Vieider & Camerer (2024) Journal of Economic Literature 62(2):485–516（摘要已核對）
+      value: 1.955
+      unit: lambda
+      note: 607 筆估計的後設分析，平均損失規避係數 λ=1.955（95% 區間 1.820–2.102）。這是模型參數，不能與本指標『λ>1 占比』直接比較（comparable=false）；僅供情境參考：多數人 λ≈2。
+  notes: 效果＝願意玩『50%損失240元／50%贏得240元』公平賭局的比例（損失規避者應拒絕，即 <0.5）。同一指標另有 360／480／600 元三個贏得金額的接受率（輔助題），可估近似 λ。
+- id: reflection_effect
+  name: 反射效應（獲利域風險趨避、損失域風險尋求）
+  bias: reflection
+  conditions:
+  - be_risk_gain
+  - be_risk_loss
+  effect:
+    type: mean_diff
+    question: ce
+    a: be_risk_gain
+    b: be_risk_loss
+  expected_sign: 1
+  human:
+    twin2k500:
+      value: 0.4129
+      n:
+      - 2058
+      - 2058
+      note: 波 1-3 作答；share_diff 單位為比例點，mean_diff 單位為有序選項序號（1 起算）平均差；wave4_retest_value 為同批人波 4 重測。
+    literature:
+    - source: Ruggeri et al. (2020), Hong Kong 樣本（n=160；類比題）
+      value: 0.525
+      note: item 3（80%×4000 vs 確定 3000，獲利域）風險選項 18.8%、item 7（損失域鏡像）71.2%；風險趨避占比差＝(1−0.188)−(1−0.712)=0.525。原始 K&T 1979：0.80−0.08=0.72；19國合併：0.876−0.204=0.672。comparable=analogous（Ruggeri 為彩券 vs 確定值的選擇，Twin 為確定等值點相對 EV）。
+  notes: 效果＝損失域平均風險尋求序號 − 獲利域平均風險尋求序號（兩題都是 5 個有序選項，序號越大越風險尋求，邊界皆以期望值 90 元為中心；正值＝反射效應：獲利域趨避、損失域尋求）。受試者內設計，全體兩題皆答。

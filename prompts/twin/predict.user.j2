@@ -1,0 +1,38 @@
+---
+version: 1
+description: Twin-2K-500 個人層級預測：一位受訪者的已知資料，加上他在第 4 波要回答的題目（含他所屬的實驗條件）
+variables: [source, profile, groups]
+---
+# What is known about the participant
+
+Source of information: {{ source }}.
+
+{{ profile }}
+
+# Questions to predict
+
+Predict this participant's answer to every item below.
+{% for g in groups %}
+
+## Question {{ loop.index }}
+{{ g.stem }}
+{% if g.kind == "choice" %}
+Options (answer with the option number):
+{% for option in g.options %}
+{{ loop.index }} = {{ option }}
+{% endfor %}
+{% elif g.kind == "slider" %}
+Give a number from {{ "%g"|format(g.lo) }} to {{ "%g"|format(g.hi) }} for each item.
+{% elif g.hi is not none %}
+Give a number from {{ "%g"|format(g.lo) }} to {{ "%g"|format(g.hi) }}.
+{% else %}
+Give a number.
+{% endif %}
+Items:
+{% for e in g.entries %}
+- id: {{ e.id }}{% if e.label %} | {{ e.label }}{% endif %}
+
+{% endfor %}
+{% endfor %}
+
+Return one answer for each id listed above.

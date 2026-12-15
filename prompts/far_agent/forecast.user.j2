@@ -1,0 +1,40 @@
+---
+version: 1
+description: FAR-Trans 階段 7：客戶資料（活動摘要、近期訂單、持倉、自己的歷史型態、行情、候選資產），模型估計區塊（只有 AM 臂；A 臂傳 None）與問題
+variables: [activity, orders, holdings, own_history, market, candidates, bins, model_block]
+---
+# The customer
+
+{{ activity }}
+
+# Orders in recent weeks
+
+{{ orders }}
+
+# Positions at the end of week 0
+
+{{ holdings }}
+
+# This customer's own history of week types, purchase amounts and shares sold
+
+{{ own_history }}
+
+# Market
+
+{{ market }}
+
+# Candidate assets that you may name in Q2
+
+{{ candidates }}
+
+{% if model_block %}
+# A statistical model's estimate
+
+{{ model_block }}
+
+{% endif %}
+# Questions about week +1
+
+The customer places at least one order in week +1. {{ bins }}
+
+Give the probabilities for Q1 to Q5.

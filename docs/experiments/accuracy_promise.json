@@ -1,0 +1,1038 @@
+{
+ "options": 229,
+ "families": 24,
+ "quantiles": {
+  "政治": {
+   "options": 13,
+   "q50": 2.7292517006802726,
+   "q80": 5.9116430716430735,
+   "q90": 8.763537414965988,
+   "mean": 3.910905253762397
+  },
+  "生活與社會": {
+   "options": 57,
+   "q50": 6.170550550550551,
+   "q80": 14.931386408193319,
+   "q90": 19.016418589100635,
+   "mean": 8.263483542628823
+  },
+  "金融": {
+   "options": 159,
+   "q50": 4.362092092092092,
+   "q80": 9.64614924322422,
+   "q90": 14.045750729544821,
+   "mean": 5.838211534722979
+  },
+  "全部": {
+   "options": 229,
+   "q50": 4.630000000000001,
+   "q80": 10.378380952380951,
+   "q90": 15.43628571428572,
+   "mean": 6.33247145960571
+  }
+ },
+ "conformal": {
+  "by_group_50": {
+   "level": 0.5,
+   "coverage": 0.5740740740740741,
+   "options": 216,
+   "median_width": 4.4066666666666645,
+   "per_family": {
+    "cci": {
+     "group": "金融",
+     "q": 6.276666666666667,
+     "coverage": 0.675,
+     "options": 120
+    },
+    "digital_internet_2025": {
+     "group": "生活與社會",
+     "q": 6.269999999999996,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "gender_attitudes_2026": {
+     "group": "生活與社會",
+     "q": 4.259999999999998,
+     "coverage": 0.05,
+     "options": 20
+    },
+    "labor_job_satisfaction_2025": {
+     "group": "生活與社會",
+     "q": 6.08364364364364,
+     "coverage": 0.2,
+     "options": 5
+    },
+    "labor_retirement_age_2025": {
+     "group": "金融",
+     "q": 4.362092092092092,
+     "coverage": 0.3333333333333333,
+     "options": 3
+    },
+    "labor_retirement_plan_2025": {
+     "group": "金融",
+     "q": 4.362092092092092,
+     "coverage": 0.0,
+     "options": 1
+    },
+    "mohw_elderly_family_support_2022": {
+     "group": "金融",
+     "q": 4.4066666666666645,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "mohw_elderly_income_source_2022": {
+     "group": "金融",
+     "q": 4.4066666666666645,
+     "coverage": 0.5555555555555556,
+     "options": 9
+    },
+    "mohw_elderly_insurance_2022": {
+     "group": "金融",
+     "q": 4.362092092092092,
+     "coverage": 0.0,
+     "options": 1
+    },
+    "mohw_elderly_living_cost_2022": {
+     "group": "金融",
+     "q": 4.362092092092092,
+     "coverage": 0.5,
+     "options": 4
+    },
+    "mohw_elderly_savings_2022": {
+     "group": "金融",
+     "q": 4.362092092092092,
+     "coverage": 0.0,
+     "options": 1
+    },
+    "nhis_health_2021": {
+     "group": "生活與社會",
+     "q": 6.170550550550551,
+     "coverage": 0.4,
+     "options": 5
+    },
+    "sports_exercise_freq_2024": {
+     "group": "生活與社會",
+     "q": 8.067857142857143,
+     "coverage": 1.0,
+     "options": 9
+    },
+    "sports_life_happiness_2024": {
+     "group": "生活與社會",
+     "q": 6.269999999999996,
+     "coverage": 0.6,
+     "options": 5
+    },
+    "tfls_financial_literacy_2024": {
+     "group": "金融",
+     "q": 4.290000000000001,
+     "coverage": 0.375,
+     "options": 8
+    },
+    "tfls_insurance_2024": {
+     "group": "金融",
+     "q": 4.362092092092092,
+     "coverage": 0.4,
+     "options": 5
+    },
+    "tfls_savings_2024": {
+     "group": "金融",
+     "q": 4.290000000000001,
+     "coverage": 0.25,
+     "options": 4
+    },
+    "transport_commute_mode_2024": {
+     "group": "生活與社會",
+     "q": 7.553571428571431,
+     "coverage": 0.8,
+     "options": 10
+    },
+    "twnic_crypto_holding_2025": {
+     "group": "金融",
+     "q": 4.4066666666666645,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "twnic_mobile_payment_2025": {
+     "group": "生活與社會",
+     "q": 6.269999999999996,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "twnic_online_shopping_2025": {
+     "group": "生活與社會",
+     "q": 6.269999999999996,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "twnic_scam_victim_2025": {
+     "group": "金融",
+     "q": 4.362092092092092,
+     "coverage": 0.0,
+     "options": 1
+    }
+   }
+  },
+  "by_group_80": {
+   "level": 0.8,
+   "coverage": 0.8611111111111112,
+   "options": 216,
+   "median_width": 9.756726726726727,
+   "per_family": {
+    "cci": {
+     "group": "金融",
+     "q": 16.41666666666667,
+     "coverage": 0.9833333333333333,
+     "options": 120
+    },
+    "digital_internet_2025": {
+     "group": "生活與社會",
+     "q": 15.342857142857142,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "gender_attitudes_2026": {
+     "group": "生活與社會",
+     "q": 9.383333333333333,
+     "coverage": 0.35,
+     "options": 20
+    },
+    "labor_job_satisfaction_2025": {
+     "group": "生活與社會",
+     "q": 16.105671342685376,
+     "coverage": 1.0,
+     "options": 5
+    },
+    "labor_retirement_age_2025": {
+     "group": "金融",
+     "q": 9.572470960929248,
+     "coverage": 0.3333333333333333,
+     "options": 3
+    },
+    "labor_retirement_plan_2025": {
+     "group": "金融",
+     "q": 9.756666666666675,
+     "coverage": 0.0,
+     "options": 1
+    },
+    "mohw_elderly_family_support_2022": {
+     "group": "金融",
+     "q": 9.756726726726727,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "mohw_elderly_income_source_2022": {
+     "group": "金融",
+     "q": 9.756666666666675,
+     "coverage": 0.7777777777777778,
+     "options": 9
+    },
+    "mohw_elderly_insurance_2022": {
+     "group": "金融",
+     "q": 9.756726726726727,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "mohw_elderly_living_cost_2022": {
+     "group": "金融",
+     "q": 9.756666666666675,
+     "coverage": 0.75,
+     "options": 4
+    },
+    "mohw_elderly_savings_2022": {
+     "group": "金融",
+     "q": 9.756666666666675,
+     "coverage": 0.0,
+     "options": 1
+    },
+    "nhis_health_2021": {
+     "group": "生活與社會",
+     "q": 16.105671342685376,
+     "coverage": 1.0,
+     "options": 5
+    },
+    "sports_exercise_freq_2024": {
+     "group": "生活與社會",
+     "q": 16.436288866599806,
+     "coverage": 1.0,
+     "options": 9
+    },
+    "sports_life_happiness_2024": {
+     "group": "生活與社會",
+     "q": 15.008659308399102,
+     "coverage": 0.6,
+     "options": 5
+    },
+    "tfls_financial_literacy_2024": {
+     "group": "金融",
+     "q": 9.756726726726727,
+     "coverage": 0.875,
+     "options": 8
+    },
+    "tfls_insurance_2024": {
+     "group": "金融",
+     "q": 9.572470960929248,
+     "coverage": 0.6,
+     "options": 5
+    },
+    "tfls_savings_2024": {
+     "group": "金融",
+     "q": 9.14,
+     "coverage": 0.25,
+     "options": 4
+    },
+    "transport_commute_mode_2024": {
+     "group": "生活與社會",
+     "q": 16.436288866599806,
+     "coverage": 1.0,
+     "options": 10
+    },
+    "twnic_crypto_holding_2025": {
+     "group": "金融",
+     "q": 9.756726726726727,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "twnic_mobile_payment_2025": {
+     "group": "生活與社會",
+     "q": 15.342857142857142,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "twnic_online_shopping_2025": {
+     "group": "生活與社會",
+     "q": 15.342857142857142,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "twnic_scam_victim_2025": {
+     "group": "金融",
+     "q": 9.756726726726727,
+     "coverage": 1.0,
+     "options": 1
+    }
+   }
+  },
+  "by_group_90": {
+   "level": 0.9,
+   "coverage": 0.9120370370370371,
+   "options": 216,
+   "median_width": 14.59,
+   "per_family": {
+    "cci": {
+     "group": "金融",
+     "q": 19.764362139917687,
+     "coverage": 1.0,
+     "options": 120
+    },
+    "digital_internet_2025": {
+     "group": "生活與社會",
+     "q": 19.89002596426497,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "gender_attitudes_2026": {
+     "group": "生活與社會",
+     "q": 15.342857142857142,
+     "coverage": 0.6,
+     "options": 20
+    },
+    "labor_job_satisfaction_2025": {
+     "group": "生活與社會",
+     "q": 19.89002596426497,
+     "coverage": 1.0,
+     "options": 5
+    },
+    "labor_retirement_age_2025": {
+     "group": "金融",
+     "q": 13.941217440960045,
+     "coverage": 0.3333333333333333,
+     "options": 3
+    },
+    "labor_retirement_plan_2025": {
+     "group": "金融",
+     "q": 14.46388388388388,
+     "coverage": 0.0,
+     "options": 1
+    },
+    "mohw_elderly_family_support_2022": {
+     "group": "金融",
+     "q": 14.59,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "mohw_elderly_income_source_2022": {
+     "group": "金融",
+     "q": 14.46388388388388,
+     "coverage": 0.8888888888888888,
+     "options": 9
+    },
+    "mohw_elderly_insurance_2022": {
+     "group": "金融",
+     "q": 14.59,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "mohw_elderly_living_cost_2022": {
+     "group": "金融",
+     "q": 14.59,
+     "coverage": 1.0,
+     "options": 4
+    },
+    "mohw_elderly_savings_2022": {
+     "group": "金融",
+     "q": 14.59,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "nhis_health_2021": {
+     "group": "生活與社會",
+     "q": 19.89002596426497,
+     "coverage": 1.0,
+     "options": 5
+    },
+    "sports_exercise_freq_2024": {
+     "group": "生活與社會",
+     "q": 20.619020394516884,
+     "coverage": 1.0,
+     "options": 9
+    },
+    "sports_life_happiness_2024": {
+     "group": "生活與社會",
+     "q": 18.88495486459378,
+     "coverage": 0.6,
+     "options": 5
+    },
+    "tfls_financial_literacy_2024": {
+     "group": "金融",
+     "q": 14.46388388388388,
+     "coverage": 0.875,
+     "options": 8
+    },
+    "tfls_insurance_2024": {
+     "group": "金融",
+     "q": 13.941217440960045,
+     "coverage": 0.6,
+     "options": 5
+    },
+    "tfls_savings_2024": {
+     "group": "金融",
+     "q": 13.941217440960045,
+     "coverage": 0.5,
+     "options": 4
+    },
+    "transport_commute_mode_2024": {
+     "group": "生活與社會",
+     "q": 20.619020394516884,
+     "coverage": 1.0,
+     "options": 10
+    },
+    "twnic_crypto_holding_2025": {
+     "group": "金融",
+     "q": 14.59,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "twnic_mobile_payment_2025": {
+     "group": "生活與社會",
+     "q": 19.89002596426497,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "twnic_online_shopping_2025": {
+     "group": "生活與社會",
+     "q": 19.89002596426497,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "twnic_scam_victim_2025": {
+     "group": "金融",
+     "q": 14.59,
+     "coverage": 1.0,
+     "options": 1
+    }
+   }
+  },
+  "pooled_50": {
+   "level": 0.5,
+   "coverage": 0.5545851528384279,
+   "options": 229,
+   "median_width": 4.644324324324325,
+   "per_family": {
+    "cci": {
+     "group": "金融",
+     "q": 5.825710859883522,
+     "coverage": 0.6583333333333333,
+     "options": 120
+    },
+    "digital_internet_2025": {
+     "group": "生活與社會",
+     "q": 4.644324324324325,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "gender_attitudes_2026": {
+     "group": "生活與社會",
+     "q": 4.033333333333331,
+     "coverage": 0.05,
+     "options": 20
+    },
+    "labor_job_satisfaction_2025": {
+     "group": "生活與社會",
+     "q": 4.543655495200026,
+     "coverage": 0.2,
+     "options": 5
+    },
+    "labor_retirement_age_2025": {
+     "group": "金融",
+     "q": 4.630000000000001,
+     "coverage": 0.3333333333333333,
+     "options": 3
+    },
+    "labor_retirement_plan_2025": {
+     "group": "金融",
+     "q": 4.630000000000001,
+     "coverage": 0.0,
+     "options": 1
+    },
+    "mohw_elderly_family_support_2022": {
+     "group": "金融",
+     "q": 4.644324324324325,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "mohw_elderly_income_source_2022": {
+     "group": "金融",
+     "q": 4.644324324324325,
+     "coverage": 0.5555555555555556,
+     "options": 9
+    },
+    "mohw_elderly_insurance_2022": {
+     "group": "金融",
+     "q": 4.630000000000001,
+     "coverage": 0.0,
+     "options": 1
+    },
+    "mohw_elderly_living_cost_2022": {
+     "group": "金融",
+     "q": 4.644324324324325,
+     "coverage": 0.75,
+     "options": 4
+    },
+    "mohw_elderly_savings_2022": {
+     "group": "金融",
+     "q": 4.630000000000001,
+     "coverage": 0.0,
+     "options": 1
+    },
+    "nhis_health_2021": {
+     "group": "生活與社會",
+     "q": 4.543655495200026,
+     "coverage": 0.2,
+     "options": 5
+    },
+    "party_id_2025": {
+     "group": "政治",
+     "q": 4.644324324324325,
+     "coverage": 0.6666666666666666,
+     "options": 6
+    },
+    "sports_exercise_freq_2024": {
+     "group": "生活與社會",
+     "q": 4.644324324324325,
+     "coverage": 0.5555555555555556,
+     "options": 9
+    },
+    "sports_life_happiness_2024": {
+     "group": "生活與社會",
+     "q": 4.644324324324325,
+     "coverage": 0.6,
+     "options": 5
+    },
+    "tfls_financial_literacy_2024": {
+     "group": "金融",
+     "q": 4.543655495200026,
+     "coverage": 0.375,
+     "options": 8
+    },
+    "tfls_insurance_2024": {
+     "group": "金融",
+     "q": 4.630000000000001,
+     "coverage": 0.4,
+     "options": 5
+    },
+    "tfls_savings_2024": {
+     "group": "金融",
+     "q": 4.543655495200026,
+     "coverage": 0.25,
+     "options": 4
+    },
+    "tongdu_2025": {
+     "group": "政治",
+     "q": 4.666696636696631,
+     "coverage": 0.7142857142857143,
+     "options": 7
+    },
+    "transport_commute_mode_2024": {
+     "group": "生活與社會",
+     "q": 4.750536250536252,
+     "coverage": 0.8,
+     "options": 10
+    },
+    "twnic_crypto_holding_2025": {
+     "group": "金融",
+     "q": 4.644324324324325,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "twnic_mobile_payment_2025": {
+     "group": "生活與社會",
+     "q": 4.644324324324325,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "twnic_online_shopping_2025": {
+     "group": "生活與社會",
+     "q": 4.644324324324325,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "twnic_scam_victim_2025": {
+     "group": "金融",
+     "q": 4.630000000000001,
+     "coverage": 0.0,
+     "options": 1
+    }
+   }
+  },
+  "pooled_80": {
+   "level": 0.8,
+   "coverage": 0.834061135371179,
+   "options": 229,
+   "median_width": 10.386666666666667,
+   "per_family": {
+    "cci": {
+     "group": "金融",
+     "q": 14.622294807370183,
+     "coverage": 0.9583333333333334,
+     "options": 120
+    },
+    "digital_internet_2025": {
+     "group": "生活與社會",
+     "q": 10.386666666666667,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "gender_attitudes_2026": {
+     "group": "生活與社會",
+     "q": 9.282993197278913,
+     "coverage": 0.35,
+     "options": 20
+    },
+    "labor_job_satisfaction_2025": {
+     "group": "生活與社會",
+     "q": 10.376666666666665,
+     "coverage": 0.6,
+     "options": 5
+    },
+    "labor_retirement_age_2025": {
+     "group": "金融",
+     "q": 10.376666666666665,
+     "coverage": 0.3333333333333333,
+     "options": 3
+    },
+    "labor_retirement_plan_2025": {
+     "group": "金融",
+     "q": 10.380952380952381,
+     "coverage": 0.0,
+     "options": 1
+    },
+    "mohw_elderly_family_support_2022": {
+     "group": "金融",
+     "q": 10.386666666666667,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "mohw_elderly_income_source_2022": {
+     "group": "金融",
+     "q": 10.380952380952381,
+     "coverage": 0.7777777777777778,
+     "options": 9
+    },
+    "mohw_elderly_insurance_2022": {
+     "group": "金融",
+     "q": 10.386666666666667,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "mohw_elderly_living_cost_2022": {
+     "group": "金融",
+     "q": 10.380952380952381,
+     "coverage": 0.75,
+     "options": 4
+    },
+    "mohw_elderly_savings_2022": {
+     "group": "金融",
+     "q": 10.380952380952381,
+     "coverage": 0.0,
+     "options": 1
+    },
+    "nhis_health_2021": {
+     "group": "生活與社會",
+     "q": 10.380952380952381,
+     "coverage": 0.8,
+     "options": 5
+    },
+    "party_id_2025": {
+     "group": "政治",
+     "q": 10.387688442211058,
+     "coverage": 1.0,
+     "options": 6
+    },
+    "sports_exercise_freq_2024": {
+     "group": "生活與社會",
+     "q": 10.387688442211058,
+     "coverage": 1.0,
+     "options": 9
+    },
+    "sports_life_happiness_2024": {
+     "group": "生活與社會",
+     "q": 10.376666666666665,
+     "coverage": 0.6,
+     "options": 5
+    },
+    "tfls_financial_literacy_2024": {
+     "group": "金融",
+     "q": 10.386666666666667,
+     "coverage": 0.875,
+     "options": 8
+    },
+    "tfls_insurance_2024": {
+     "group": "金融",
+     "q": 10.376666666666665,
+     "coverage": 0.6,
+     "options": 5
+    },
+    "tfls_savings_2024": {
+     "group": "金融",
+     "q": 9.881371371371372,
+     "coverage": 0.25,
+     "options": 4
+    },
+    "tongdu_2025": {
+     "group": "政治",
+     "q": 10.386666666666667,
+     "coverage": 0.8571428571428571,
+     "options": 7
+    },
+    "transport_commute_mode_2024": {
+     "group": "生活與社會",
+     "q": 10.386666666666667,
+     "coverage": 0.9,
+     "options": 10
+    },
+    "twnic_crypto_holding_2025": {
+     "group": "金融",
+     "q": 10.386666666666667,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "twnic_mobile_payment_2025": {
+     "group": "生活與社會",
+     "q": 10.386666666666667,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "twnic_online_shopping_2025": {
+     "group": "生活與社會",
+     "q": 10.386666666666667,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "twnic_scam_victim_2025": {
+     "group": "金融",
+     "q": 10.386666666666667,
+     "coverage": 1.0,
+     "options": 1
+    }
+   }
+  },
+  "pooled_90": {
+   "level": 0.9,
+   "coverage": 0.9170305676855895,
+   "options": 229,
+   "median_width": 15.828341658341657,
+   "per_family": {
+    "cci": {
+     "group": "金融",
+     "q": 19.213614175860915,
+     "coverage": 1.0,
+     "options": 120
+    },
+    "digital_internet_2025": {
+     "group": "生活與社會",
+     "q": 15.828341658341657,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "gender_attitudes_2026": {
+     "group": "生活與社會",
+     "q": 13.941217440960045,
+     "coverage": 0.55,
+     "options": 20
+    },
+    "labor_job_satisfaction_2025": {
+     "group": "生活與社會",
+     "q": 15.828341658341657,
+     "coverage": 1.0,
+     "options": 5
+    },
+    "labor_retirement_age_2025": {
+     "group": "金融",
+     "q": 15.342857142857142,
+     "coverage": 0.3333333333333333,
+     "options": 3
+    },
+    "labor_retirement_plan_2025": {
+     "group": "金融",
+     "q": 15.809999999999999,
+     "coverage": 0.0,
+     "options": 1
+    },
+    "mohw_elderly_family_support_2022": {
+     "group": "金融",
+     "q": 15.828341658341657,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "mohw_elderly_income_source_2022": {
+     "group": "金融",
+     "q": 15.809999999999999,
+     "coverage": 0.8888888888888888,
+     "options": 9
+    },
+    "mohw_elderly_insurance_2022": {
+     "group": "金融",
+     "q": 15.828341658341657,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "mohw_elderly_living_cost_2022": {
+     "group": "金融",
+     "q": 15.828341658341657,
+     "coverage": 1.0,
+     "options": 4
+    },
+    "mohw_elderly_savings_2022": {
+     "group": "金融",
+     "q": 15.828341658341657,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "nhis_health_2021": {
+     "group": "生活與社會",
+     "q": 15.828341658341657,
+     "coverage": 1.0,
+     "options": 5
+    },
+    "party_id_2025": {
+     "group": "政治",
+     "q": 15.828341658341657,
+     "coverage": 1.0,
+     "options": 6
+    },
+    "sports_exercise_freq_2024": {
+     "group": "生活與社會",
+     "q": 15.828341658341657,
+     "coverage": 1.0,
+     "options": 9
+    },
+    "sports_life_happiness_2024": {
+     "group": "生活與社會",
+     "q": 15.342857142857142,
+     "coverage": 0.6,
+     "options": 5
+    },
+    "tfls_financial_literacy_2024": {
+     "group": "金融",
+     "q": 15.828341658341657,
+     "coverage": 1.0,
+     "options": 8
+    },
+    "tfls_insurance_2024": {
+     "group": "金融",
+     "q": 15.342857142857142,
+     "coverage": 0.6,
+     "options": 5
+    },
+    "tfls_savings_2024": {
+     "group": "金融",
+     "q": 15.342857142857142,
+     "coverage": 0.5,
+     "options": 4
+    },
+    "tongdu_2025": {
+     "group": "政治",
+     "q": 15.828341658341657,
+     "coverage": 1.0,
+     "options": 7
+    },
+    "transport_commute_mode_2024": {
+     "group": "生活與社會",
+     "q": 15.828341658341657,
+     "coverage": 1.0,
+     "options": 10
+    },
+    "twnic_crypto_holding_2025": {
+     "group": "金融",
+     "q": 15.828341658341657,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "twnic_mobile_payment_2025": {
+     "group": "生活與社會",
+     "q": 15.828341658341657,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "twnic_online_shopping_2025": {
+     "group": "生活與社會",
+     "q": 15.828341658341657,
+     "coverage": 1.0,
+     "options": 1
+    },
+    "twnic_scam_victim_2025": {
+     "group": "金融",
+     "q": 15.828341658341657,
+     "coverage": 1.0,
+     "options": 1
+    }
+   }
+  }
+ },
+ "related": {
+  "pairs": [
+   {
+    "family": "cci",
+    "related_mae": 8.598738583144149,
+    "own_mae": 5.066942587775921
+   },
+   {
+    "family": "digital_internet_2025",
+    "related_mae": 6.837019572313068,
+    "own_mae": 3.836666666666659
+   },
+   {
+    "family": "gender_attitudes_2026",
+    "related_mae": 5.709187098279708,
+    "own_mae": 12.859326458933548
+   },
+   {
+    "family": "labor_job_satisfaction_2025",
+    "related_mae": 6.171781477074973,
+    "own_mae": 9.15857142857143
+   },
+   {
+    "family": "labor_retirement_age_2025",
+    "related_mae": 8.022571100379444,
+    "own_mae": 11.980952380952381
+   },
+   {
+    "family": "labor_retirement_plan_2025",
+    "related_mae": 7.331995703554047,
+    "own_mae": 20.267857142857146
+   },
+   {
+    "family": "mohw_elderly_family_support_2022",
+    "related_mae": 8.809089314379674,
+    "own_mae": 2.542733812949635
+   },
+   {
+    "family": "mohw_elderly_income_source_2022",
+    "related_mae": 8.435465797351712,
+    "own_mae": 7.026216017285181
+   },
+   {
+    "family": "mohw_elderly_insurance_2022",
+    "related_mae": 8.616349506226197,
+    "own_mae": 4.855611510791363
+   },
+   {
+    "family": "mohw_elderly_living_cost_2022",
+    "related_mae": 8.560506308838024,
+    "own_mae": 5.525729879449432
+   },
+   {
+    "family": "mohw_elderly_savings_2022",
+    "related_mae": 7.85921567871214,
+    "own_mae": 13.941217440960045
+   },
+   {
+    "family": "nhis_health_2021",
+    "related_mae": 6.5241029056464015,
+    "own_mae": 6.339999999999999
+   },
+   {
+    "family": "party_id_2025",
+    "related_mae": 3.7433818658308473,
+    "own_mae": 4.106349206349205
+   },
+   {
+    "family": "sports_exercise_freq_2024",
+    "related_mae": 6.826080450778518,
+    "own_mae": 3.924179638943059
+   },
+   {
+    "family": "sports_life_happiness_2024",
+    "related_mae": 6.0087054474112875,
+    "own_mae": 10.463179665880908
+   },
+   {
+    "family": "tfls_financial_literacy_2024",
+    "related_mae": 8.498844731062535,
+    "own_mae": 6.265668812755295
+   },
+   {
+    "family": "tfls_insurance_2024",
+    "related_mae": 8.239106443533492,
+    "own_mae": 9.382528263103803
+   },
+   {
+    "family": "tfls_savings_2024",
+    "related_mae": 7.9398992651844615,
+    "own_mae": 12.97301440329218
+   },
+   {
+    "family": "tongdu_2025",
+    "related_mae": 4.106349206349205,
+    "own_mae": 3.7433818658308473
+   },
+   {
+    "family": "transport_commute_mode_2024",
+    "related_mae": 6.859407149041116,
+    "own_mae": 3.6575660528422747
+   },
+   {
+    "family": "twnic_crypto_holding_2025",
+    "related_mae": 8.842094909903254,
+    "own_mae": 2.1466666666666665
+   },
+   {
+    "family": "twnic_mobile_payment_2025",
+    "related_mae": 6.812436238979734,
+    "own_mae": 4.033333333333331
+   },
+   {
+    "family": "twnic_online_shopping_2025",
+    "related_mae": 6.784102905646401,
+    "own_mae": 4.259999999999998
+   },
+   {
+    "family": "twnic_scam_victim_2025",
+    "related_mae": 8.497928243236588,
+    "own_mae": 6.276666666666667
+   }
+  ],
+  "corr": 0.022200561677649222,
+  "mean_abs_gap": 3.6755960259116875
+ }
+}

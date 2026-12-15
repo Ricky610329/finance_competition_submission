@@ -1,0 +1,2155 @@
+{
+ "experiment": "twin_individual",
+ "design": {
+  "dataset": "Twin-2K-500 (LLM-Digital-Twin/Twin-2K-500)",
+  "n_requested": 10,
+  "pid_range": [
+   1,
+   10
+  ],
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "conditions": {
+   "A": "人口欄位",
+   "B": "摘要"
+  },
+  "prompt_versions": {
+   "twin/predict.system": 1,
+   "twin/predict.user": 1
+  },
+  "truth": "wave 4 answers (wave_split.wave4_Q_wave4_A)",
+  "retest": "wave 1-3 answers to the same questions",
+  "accuracy": "1 - |pred - truth| / range, mean over items within task, then mean over 17 tasks; items with both waves answered only",
+  "open_numeric_cap": {
+   "QID166_TEXT": 80.0,
+   "QID170_TEXT": 2000.0,
+   "QID164_TEXT": 54.0,
+   "QID168_TEXT": 400.0
+  },
+  "baseline_pool": "all persons not in the evaluated set (wave 4 answers)",
+  "bootstrap": {
+   "reps": 2000,
+   "seed": 0,
+   "unit": "person",
+   "interval": "95% percentile"
+  }
+ },
+ "usage": {
+  "input": 281947,
+  "output": 30754,
+  "cache_read": 9350,
+  "cache_write": 9350
+ },
+ "cost_usd": 0.045,
+ "responses": {
+  "A": {
+   "persons_with_response": 10,
+   "mean_item_coverage": 1.0,
+   "stop_reasons": {
+    "end_turn": 10
+   }
+  },
+  "B": {
+   "persons_with_response": 10,
+   "mean_item_coverage": 1.0,
+   "stop_reasons": {
+    "end_turn": 10
+   }
+  }
+ },
+ "primary_wave4": {
+  "n_persons": 10,
+  "dropped_pids": [],
+  "series": {
+   "retest": {
+    "accuracy": {
+     "value": 0.7953,
+     "lo": 0.7589,
+     "hi": 0.8317
+    },
+    "normalized": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0
+    },
+    "item_level_accuracy": 0.8395,
+    "exact_match_choice": 0.7073,
+    "mean_items_scored": 95.2,
+    "by_task": {
+     "Allais": {
+      "accuracy": 0.9,
+      "retest": 0.9,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "WTA/WTP Thaler": {
+      "accuracy": 0.9,
+      "retest": 0.9,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "absolute vs relative savings": {
+      "accuracy": 0.6,
+      "retest": 0.6,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "anchoring": {
+      "accuracy": 0.7581,
+      "retest": 0.7581,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "base rate": {
+      "accuracy": 0.879,
+      "retest": 0.879,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "conjunction (Linda)": {
+      "accuracy": 0.8533,
+      "retest": 0.8533,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "denominator neglect": {
+      "accuracy": 0.7,
+      "retest": 0.7,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "false consensus": {
+      "accuracy": 0.8752,
+      "retest": 0.8752,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "framing": {
+      "accuracy": 0.64,
+      "retest": 0.64,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "less is more / proportion dominance": {
+      "accuracy": 0.8167,
+      "retest": 0.8167,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "myside": {
+      "accuracy": 0.82,
+      "retest": 0.82,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "non-separability": {
+      "accuracy": 0.8375,
+      "retest": 0.8375,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "omission": {
+      "accuracy": 0.7333,
+      "retest": 0.7333,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "outcome bias": {
+      "accuracy": 0.8667,
+      "retest": 0.8667,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "pricing": {
+      "accuracy": 0.8625,
+      "retest": 0.8625,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "probability matching": {
+      "accuracy": 0.7333,
+      "retest": 0.7333,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "sunk cost": {
+      "accuracy": 0.745,
+      "retest": 0.745,
+      "normalized": 1.0,
+      "n": 10
+     }
+    }
+   },
+   "baseline_median": {
+    "accuracy": {
+     "value": 0.7636,
+     "lo": 0.7181,
+     "hi": 0.8055
+    },
+    "normalized": {
+     "value": 0.9601,
+     "lo": 0.9243,
+     "hi": 0.9953
+    },
+    "item_level_accuracy": 0.7316,
+    "exact_match_choice": 0.5562,
+    "mean_items_scored": 95.2,
+    "by_task": {
+     "Allais": {
+      "accuracy": 0.8,
+      "retest": 0.9,
+      "normalized": 0.8889,
+      "n": 10
+     },
+     "WTA/WTP Thaler": {
+      "accuracy": 0.8222,
+      "retest": 0.9,
+      "normalized": 0.9136,
+      "n": 10
+     },
+     "absolute vs relative savings": {
+      "accuracy": 0.7,
+      "retest": 0.6,
+      "normalized": 1.1667,
+      "n": 10
+     },
+     "anchoring": {
+      "accuracy": 0.8045,
+      "retest": 0.7581,
+      "normalized": 1.0612,
+      "n": 10
+     },
+     "base rate": {
+      "accuracy": 0.844,
+      "retest": 0.879,
+      "normalized": 0.9602,
+      "n": 10
+     },
+     "conjunction (Linda)": {
+      "accuracy": 0.8467,
+      "retest": 0.8533,
+      "normalized": 0.9922,
+      "n": 10
+     },
+     "denominator neglect": {
+      "accuracy": 0.4,
+      "retest": 0.7,
+      "normalized": 0.5714,
+      "n": 10
+     },
+     "false consensus": {
+      "accuracy": 0.8177,
+      "retest": 0.8752,
+      "normalized": 0.9342,
+      "n": 10
+     },
+     "framing": {
+      "accuracy": 0.74,
+      "retest": 0.64,
+      "normalized": 1.1563,
+      "n": 10
+     },
+     "less is more / proportion dominance": {
+      "accuracy": 0.82,
+      "retest": 0.8167,
+      "normalized": 1.0041,
+      "n": 10
+     },
+     "myside": {
+      "accuracy": 0.7,
+      "retest": 0.82,
+      "normalized": 0.8537,
+      "n": 10
+     },
+     "non-separability": {
+      "accuracy": 0.8333,
+      "retest": 0.8375,
+      "normalized": 0.995,
+      "n": 10
+     },
+     "omission": {
+      "accuracy": 0.7333,
+      "retest": 0.7333,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "outcome bias": {
+      "accuracy": 0.8833,
+      "retest": 0.8667,
+      "normalized": 1.0192,
+      "n": 10
+     },
+     "pricing": {
+      "accuracy": 0.63,
+      "retest": 0.8625,
+      "normalized": 0.7304,
+      "n": 10
+     },
+     "probability matching": {
+      "accuracy": 0.7667,
+      "retest": 0.7333,
+      "normalized": 1.0455,
+      "n": 10
+     },
+     "sunk cost": {
+      "accuracy": 0.84,
+      "retest": 0.745,
+      "normalized": 1.1275,
+      "n": 10
+     }
+    }
+   },
+   "baseline_majority": {
+    "accuracy": {
+     "value": 0.751,
+     "lo": 0.7094,
+     "hi": 0.7926
+    },
+    "normalized": {
+     "value": 0.9443,
+     "lo": 0.9155,
+     "hi": 0.9721
+    },
+    "item_level_accuracy": 0.7268,
+    "exact_match_choice": 0.5696,
+    "mean_items_scored": 95.2,
+    "by_task": {
+     "Allais": {
+      "accuracy": 0.8,
+      "retest": 0.9,
+      "normalized": 0.8889,
+      "n": 10
+     },
+     "WTA/WTP Thaler": {
+      "accuracy": 0.8,
+      "retest": 0.9,
+      "normalized": 0.8889,
+      "n": 10
+     },
+     "absolute vs relative savings": {
+      "accuracy": 0.7,
+      "retest": 0.6,
+      "normalized": 1.1667,
+      "n": 10
+     },
+     "anchoring": {
+      "accuracy": 0.8045,
+      "retest": 0.7581,
+      "normalized": 1.0612,
+      "n": 10
+     },
+     "base rate": {
+      "accuracy": 0.844,
+      "retest": 0.879,
+      "normalized": 0.9602,
+      "n": 10
+     },
+     "conjunction (Linda)": {
+      "accuracy": 0.8467,
+      "retest": 0.8533,
+      "normalized": 0.9922,
+      "n": 10
+     },
+     "denominator neglect": {
+      "accuracy": 0.4,
+      "retest": 0.7,
+      "normalized": 0.5714,
+      "n": 10
+     },
+     "false consensus": {
+      "accuracy": 0.8202,
+      "retest": 0.8752,
+      "normalized": 0.9371,
+      "n": 10
+     },
+     "framing": {
+      "accuracy": 0.66,
+      "retest": 0.64,
+      "normalized": 1.0312,
+      "n": 10
+     },
+     "less is more / proportion dominance": {
+      "accuracy": 0.775,
+      "retest": 0.8167,
+      "normalized": 0.949,
+      "n": 10
+     },
+     "myside": {
+      "accuracy": 0.66,
+      "retest": 0.82,
+      "normalized": 0.8049,
+      "n": 10
+     },
+     "non-separability": {
+      "accuracy": 0.8042,
+      "retest": 0.8375,
+      "normalized": 0.9602,
+      "n": 10
+     },
+     "omission": {
+      "accuracy": 0.7333,
+      "retest": 0.7333,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "outcome bias": {
+      "accuracy": 0.8833,
+      "retest": 0.8667,
+      "normalized": 1.0192,
+      "n": 10
+     },
+     "pricing": {
+      "accuracy": 0.63,
+      "retest": 0.8625,
+      "normalized": 0.7304,
+      "n": 10
+     },
+     "probability matching": {
+      "accuracy": 0.7667,
+      "retest": 0.7333,
+      "normalized": 1.0455,
+      "n": 10
+     },
+     "sunk cost": {
+      "accuracy": 0.84,
+      "retest": 0.745,
+      "normalized": 1.1275,
+      "n": 10
+     }
+    }
+   },
+   "baseline_random": {
+    "accuracy": {
+     "value": 0.6753,
+     "lo": 0.6373,
+     "hi": 0.7153
+    },
+    "normalized": {
+     "value": 0.8491,
+     "lo": 0.7947,
+     "hi": 0.9169
+    },
+    "item_level_accuracy": 0.6347,
+    "exact_match_choice": 0.4632,
+    "mean_items_scored": 95.2,
+    "by_task": {
+     "Allais": {
+      "accuracy": 0.6,
+      "retest": 0.9,
+      "normalized": 0.6667,
+      "n": 10
+     },
+     "WTA/WTP Thaler": {
+      "accuracy": 0.7889,
+      "retest": 0.9,
+      "normalized": 0.8765,
+      "n": 10
+     },
+     "absolute vs relative savings": {
+      "accuracy": 0.6,
+      "retest": 0.6,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "anchoring": {
+      "accuracy": 0.7151,
+      "retest": 0.7581,
+      "normalized": 0.9433,
+      "n": 10
+     },
+     "base rate": {
+      "accuracy": 0.686,
+      "retest": 0.879,
+      "normalized": 0.7804,
+      "n": 10
+     },
+     "conjunction (Linda)": {
+      "accuracy": 0.7267,
+      "retest": 0.8533,
+      "normalized": 0.8516,
+      "n": 10
+     },
+     "denominator neglect": {
+      "accuracy": 0.3,
+      "retest": 0.7,
+      "normalized": 0.4286,
+      "n": 10
+     },
+     "false consensus": {
+      "accuracy": 0.7247,
+      "retest": 0.8752,
+      "normalized": 0.8279,
+      "n": 10
+     },
+     "framing": {
+      "accuracy": 0.74,
+      "retest": 0.64,
+      "normalized": 1.1563,
+      "n": 10
+     },
+     "less is more / proportion dominance": {
+      "accuracy": 0.7733,
+      "retest": 0.8167,
+      "normalized": 0.9469,
+      "n": 10
+     },
+     "myside": {
+      "accuracy": 0.7,
+      "retest": 0.82,
+      "normalized": 0.8537,
+      "n": 10
+     },
+     "non-separability": {
+      "accuracy": 0.7583,
+      "retest": 0.8375,
+      "normalized": 0.9055,
+      "n": 10
+     },
+     "omission": {
+      "accuracy": 0.6333,
+      "retest": 0.7333,
+      "normalized": 0.8636,
+      "n": 10
+     },
+     "outcome bias": {
+      "accuracy": 0.9,
+      "retest": 0.8667,
+      "normalized": 1.0385,
+      "n": 10
+     },
+     "pricing": {
+      "accuracy": 0.5125,
+      "retest": 0.8625,
+      "normalized": 0.5942,
+      "n": 10
+     },
+     "probability matching": {
+      "accuracy": 0.7567,
+      "retest": 0.7333,
+      "normalized": 1.0318,
+      "n": 10
+     },
+     "sunk cost": {
+      "accuracy": 0.565,
+      "retest": 0.745,
+      "normalized": 0.7584,
+      "n": 10
+     }
+    }
+   },
+   "gpt41mini_demographics": {
+    "accuracy": {
+     "value": 0.6775,
+     "lo": 0.6423,
+     "hi": 0.7148
+    },
+    "normalized": {
+     "value": 0.8519,
+     "lo": 0.7797,
+     "hi": 0.9321
+    },
+    "item_level_accuracy": 0.6355,
+    "exact_match_choice": 0.459,
+    "mean_items_scored": 95.2,
+    "by_task": {
+     "Allais": {
+      "accuracy": 0.2,
+      "retest": 0.9,
+      "normalized": 0.2222,
+      "n": 10
+     },
+     "WTA/WTP Thaler": {
+      "accuracy": 0.7889,
+      "retest": 0.9,
+      "normalized": 0.8765,
+      "n": 10
+     },
+     "absolute vs relative savings": {
+      "accuracy": 0.4,
+      "retest": 0.6,
+      "normalized": 0.6667,
+      "n": 10
+     },
+     "anchoring": {
+      "accuracy": 0.7148,
+      "retest": 0.7581,
+      "normalized": 0.9429,
+      "n": 10
+     },
+     "base rate": {
+      "accuracy": 0.742,
+      "retest": 0.879,
+      "normalized": 0.8441,
+      "n": 10
+     },
+     "conjunction (Linda)": {
+      "accuracy": 0.7867,
+      "retest": 0.8533,
+      "normalized": 0.9219,
+      "n": 10
+     },
+     "denominator neglect": {
+      "accuracy": 0.6,
+      "retest": 0.7,
+      "normalized": 0.8571,
+      "n": 10
+     },
+     "false consensus": {
+      "accuracy": 0.7236,
+      "retest": 0.8752,
+      "normalized": 0.8267,
+      "n": 10
+     },
+     "framing": {
+      "accuracy": 0.56,
+      "retest": 0.64,
+      "normalized": 0.875,
+      "n": 10
+     },
+     "less is more / proportion dominance": {
+      "accuracy": 0.7483,
+      "retest": 0.8167,
+      "normalized": 0.9163,
+      "n": 10
+     },
+     "myside": {
+      "accuracy": 0.8,
+      "retest": 0.82,
+      "normalized": 0.9756,
+      "n": 10
+     },
+     "non-separability": {
+      "accuracy": 0.7854,
+      "retest": 0.8375,
+      "normalized": 0.9378,
+      "n": 10
+     },
+     "omission": {
+      "accuracy": 0.7333,
+      "retest": 0.7333,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "outcome bias": {
+      "accuracy": 0.8833,
+      "retest": 0.8667,
+      "normalized": 1.0192,
+      "n": 10
+     },
+     "pricing": {
+      "accuracy": 0.5,
+      "retest": 0.8625,
+      "normalized": 0.5797,
+      "n": 10
+     },
+     "probability matching": {
+      "accuracy": 0.7667,
+      "retest": 0.7333,
+      "normalized": 1.0455,
+      "n": 10
+     },
+     "sunk cost": {
+      "accuracy": 0.785,
+      "retest": 0.745,
+      "normalized": 1.0537,
+      "n": 10
+     }
+    }
+   },
+   "gpt41mini_summary": {
+    "accuracy": {
+     "value": 0.6879,
+     "lo": 0.6522,
+     "hi": 0.7201
+    },
+    "normalized": {
+     "value": 0.8649,
+     "lo": 0.7978,
+     "hi": 0.9373
+    },
+    "item_level_accuracy": 0.6431,
+    "exact_match_choice": 0.4749,
+    "mean_items_scored": 95.2,
+    "by_task": {
+     "Allais": {
+      "accuracy": 0.5,
+      "retest": 0.9,
+      "normalized": 0.5556,
+      "n": 10
+     },
+     "WTA/WTP Thaler": {
+      "accuracy": 0.8,
+      "retest": 0.9,
+      "normalized": 0.8889,
+      "n": 10
+     },
+     "absolute vs relative savings": {
+      "accuracy": 0.5,
+      "retest": 0.6,
+      "normalized": 0.8333,
+      "n": 10
+     },
+     "anchoring": {
+      "accuracy": 0.7016,
+      "retest": 0.7581,
+      "normalized": 0.9255,
+      "n": 10
+     },
+     "base rate": {
+      "accuracy": 0.642,
+      "retest": 0.879,
+      "normalized": 0.7304,
+      "n": 10
+     },
+     "conjunction (Linda)": {
+      "accuracy": 0.7333,
+      "retest": 0.8533,
+      "normalized": 0.8594,
+      "n": 10
+     },
+     "denominator neglect": {
+      "accuracy": 0.6,
+      "retest": 0.7,
+      "normalized": 0.8571,
+      "n": 10
+     },
+     "false consensus": {
+      "accuracy": 0.7141,
+      "retest": 0.8752,
+      "normalized": 0.8159,
+      "n": 10
+     },
+     "framing": {
+      "accuracy": 0.54,
+      "retest": 0.64,
+      "normalized": 0.8438,
+      "n": 10
+     },
+     "less is more / proportion dominance": {
+      "accuracy": 0.7233,
+      "retest": 0.8167,
+      "normalized": 0.8857,
+      "n": 10
+     },
+     "myside": {
+      "accuracy": 0.82,
+      "retest": 0.82,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "non-separability": {
+      "accuracy": 0.7917,
+      "retest": 0.8375,
+      "normalized": 0.9453,
+      "n": 10
+     },
+     "omission": {
+      "accuracy": 0.7333,
+      "retest": 0.7333,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "outcome bias": {
+      "accuracy": 0.9,
+      "retest": 0.8667,
+      "normalized": 1.0385,
+      "n": 10
+     },
+     "pricing": {
+      "accuracy": 0.5225,
+      "retest": 0.8625,
+      "normalized": 0.6058,
+      "n": 10
+     },
+     "probability matching": {
+      "accuracy": 0.7667,
+      "retest": 0.7333,
+      "normalized": 1.0455,
+      "n": 10
+     },
+     "sunk cost": {
+      "accuracy": 0.705,
+      "retest": 0.745,
+      "normalized": 0.9463,
+      "n": 10
+     }
+    }
+   },
+   "A": {
+    "accuracy": {
+     "value": 0.7082,
+     "lo": 0.6885,
+     "hi": 0.7276
+    },
+    "normalized": {
+     "value": 0.8905,
+     "lo": 0.8499,
+     "hi": 0.9342
+    },
+    "item_level_accuracy": 0.7116,
+    "exact_match_choice": 0.5348,
+    "mean_items_scored": 95.2,
+    "by_task": {
+     "Allais": {
+      "accuracy": 0.5,
+      "retest": 0.9,
+      "normalized": 0.5556,
+      "n": 10
+     },
+     "WTA/WTP Thaler": {
+      "accuracy": 0.7444,
+      "retest": 0.9,
+      "normalized": 0.8272,
+      "n": 10
+     },
+     "absolute vs relative savings": {
+      "accuracy": 0.4,
+      "retest": 0.6,
+      "normalized": 0.6667,
+      "n": 10
+     },
+     "anchoring": {
+      "accuracy": 0.723,
+      "retest": 0.7581,
+      "normalized": 0.9537,
+      "n": 10
+     },
+     "base rate": {
+      "accuracy": 0.722,
+      "retest": 0.879,
+      "normalized": 0.8214,
+      "n": 10
+     },
+     "conjunction (Linda)": {
+      "accuracy": 0.78,
+      "retest": 0.8533,
+      "normalized": 0.9141,
+      "n": 10
+     },
+     "denominator neglect": {
+      "accuracy": 0.7,
+      "retest": 0.7,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "false consensus": {
+      "accuracy": 0.7649,
+      "retest": 0.8752,
+      "normalized": 0.874,
+      "n": 10
+     },
+     "framing": {
+      "accuracy": 0.74,
+      "retest": 0.64,
+      "normalized": 1.1563,
+      "n": 10
+     },
+     "less is more / proportion dominance": {
+      "accuracy": 0.77,
+      "retest": 0.8167,
+      "normalized": 0.9429,
+      "n": 10
+     },
+     "myside": {
+      "accuracy": 0.62,
+      "retest": 0.82,
+      "normalized": 0.7561,
+      "n": 10
+     },
+     "non-separability": {
+      "accuracy": 0.7854,
+      "retest": 0.8375,
+      "normalized": 0.9378,
+      "n": 10
+     },
+     "omission": {
+      "accuracy": 0.6667,
+      "retest": 0.7333,
+      "normalized": 0.9091,
+      "n": 10
+     },
+     "outcome bias": {
+      "accuracy": 0.8667,
+      "retest": 0.8667,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "pricing": {
+      "accuracy": 0.65,
+      "retest": 0.8625,
+      "normalized": 0.7536,
+      "n": 10
+     },
+     "probability matching": {
+      "accuracy": 0.7667,
+      "retest": 0.7333,
+      "normalized": 1.0455,
+      "n": 10
+     },
+     "sunk cost": {
+      "accuracy": 0.84,
+      "retest": 0.745,
+      "normalized": 1.1275,
+      "n": 10
+     }
+    }
+   },
+   "B": {
+    "accuracy": {
+     "value": 0.7028,
+     "lo": 0.6658,
+     "hi": 0.74
+    },
+    "normalized": {
+     "value": 0.8837,
+     "lo": 0.8234,
+     "hi": 0.9525
+    },
+    "item_level_accuracy": 0.7145,
+    "exact_match_choice": 0.5412,
+    "mean_items_scored": 95.2,
+    "by_task": {
+     "Allais": {
+      "accuracy": 0.6,
+      "retest": 0.9,
+      "normalized": 0.6667,
+      "n": 10
+     },
+     "WTA/WTP Thaler": {
+      "accuracy": 0.7667,
+      "retest": 0.9,
+      "normalized": 0.8519,
+      "n": 10
+     },
+     "absolute vs relative savings": {
+      "accuracy": 0.4,
+      "retest": 0.6,
+      "normalized": 0.6667,
+      "n": 10
+     },
+     "anchoring": {
+      "accuracy": 0.6218,
+      "retest": 0.7581,
+      "normalized": 0.8202,
+      "n": 10
+     },
+     "base rate": {
+      "accuracy": 0.692,
+      "retest": 0.879,
+      "normalized": 0.7873,
+      "n": 10
+     },
+     "conjunction (Linda)": {
+      "accuracy": 0.7533,
+      "retest": 0.8533,
+      "normalized": 0.8828,
+      "n": 10
+     },
+     "denominator neglect": {
+      "accuracy": 0.6,
+      "retest": 0.7,
+      "normalized": 0.8571,
+      "n": 10
+     },
+     "false consensus": {
+      "accuracy": 0.7811,
+      "retest": 0.8752,
+      "normalized": 0.8924,
+      "n": 10
+     },
+     "framing": {
+      "accuracy": 0.72,
+      "retest": 0.64,
+      "normalized": 1.125,
+      "n": 10
+     },
+     "less is more / proportion dominance": {
+      "accuracy": 0.7517,
+      "retest": 0.8167,
+      "normalized": 0.9204,
+      "n": 10
+     },
+     "myside": {
+      "accuracy": 0.64,
+      "retest": 0.82,
+      "normalized": 0.7805,
+      "n": 10
+     },
+     "non-separability": {
+      "accuracy": 0.7917,
+      "retest": 0.8375,
+      "normalized": 0.9453,
+      "n": 10
+     },
+     "omission": {
+      "accuracy": 0.7,
+      "retest": 0.7333,
+      "normalized": 0.9545,
+      "n": 10
+     },
+     "outcome bias": {
+      "accuracy": 0.8833,
+      "retest": 0.8667,
+      "normalized": 1.0192,
+      "n": 10
+     },
+     "pricing": {
+      "accuracy": 0.66,
+      "retest": 0.8625,
+      "normalized": 0.7652,
+      "n": 10
+     },
+     "probability matching": {
+      "accuracy": 0.7667,
+      "retest": 0.7333,
+      "normalized": 1.0455,
+      "n": 10
+     },
+     "sunk cost": {
+      "accuracy": 0.82,
+      "retest": 0.745,
+      "normalized": 1.1007,
+      "n": 10
+     }
+    }
+   }
+  },
+  "paired": {
+   "B - A": {
+    "accuracy": {
+     "value": -0.0054,
+     "lo": -0.0329,
+     "hi": 0.0223
+    },
+    "normalized": {
+     "value": -0.0068,
+     "lo": -0.0413,
+     "hi": 0.0292
+    }
+   },
+   "A - baseline_majority": {
+    "accuracy": {
+     "value": -0.0428,
+     "lo": -0.0854,
+     "hi": -0.0005
+    },
+    "normalized": {
+     "value": -0.0538,
+     "lo": -0.1034,
+     "hi": -0.0006
+    }
+   },
+   "A - baseline_median": {
+    "accuracy": {
+     "value": -0.0554,
+     "lo": -0.0969,
+     "hi": -0.0147
+    },
+    "normalized": {
+     "value": -0.0697,
+     "lo": -0.1177,
+     "hi": -0.0191
+    }
+   },
+   "A - gpt41mini_demographics": {
+    "accuracy": {
+     "value": 0.0307,
+     "lo": -0.0014,
+     "hi": 0.0605
+    },
+    "normalized": {
+     "value": 0.0386,
+     "lo": -0.0019,
+     "hi": 0.0736
+    }
+   },
+   "B - baseline_majority": {
+    "accuracy": {
+     "value": -0.0482,
+     "lo": -0.1068,
+     "hi": 0.0117
+    },
+    "normalized": {
+     "value": -0.0606,
+     "lo": -0.1303,
+     "hi": 0.015
+    }
+   },
+   "B - baseline_median": {
+    "accuracy": {
+     "value": -0.0608,
+     "lo": -0.1191,
+     "hi": 0.0003
+    },
+    "normalized": {
+     "value": -0.0764,
+     "lo": -0.1473,
+     "hi": 0.0004
+    }
+   },
+   "B - gpt41mini_summary": {
+    "accuracy": {
+     "value": 0.015,
+     "lo": -0.0205,
+     "hi": 0.0531
+    },
+    "normalized": {
+     "value": 0.0188,
+     "lo": -0.0261,
+     "hi": 0.0665
+    }
+   }
+  }
+ },
+ "alt_reference_wave1_3": {
+  "n_persons": 10,
+  "dropped_pids": [],
+  "series": {
+   "retest": {
+    "accuracy": {
+     "value": 0.7953,
+     "lo": 0.7589,
+     "hi": 0.8317
+    },
+    "normalized": {
+     "value": 1.0,
+     "lo": 1.0,
+     "hi": 1.0
+    },
+    "item_level_accuracy": 0.8395,
+    "exact_match_choice": 0.7073,
+    "mean_items_scored": 95.2,
+    "by_task": {
+     "Allais": {
+      "accuracy": 0.9,
+      "retest": 0.9,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "WTA/WTP Thaler": {
+      "accuracy": 0.9,
+      "retest": 0.9,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "absolute vs relative savings": {
+      "accuracy": 0.6,
+      "retest": 0.6,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "anchoring": {
+      "accuracy": 0.7581,
+      "retest": 0.7581,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "base rate": {
+      "accuracy": 0.879,
+      "retest": 0.879,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "conjunction (Linda)": {
+      "accuracy": 0.8533,
+      "retest": 0.8533,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "denominator neglect": {
+      "accuracy": 0.7,
+      "retest": 0.7,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "false consensus": {
+      "accuracy": 0.8752,
+      "retest": 0.8752,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "framing": {
+      "accuracy": 0.64,
+      "retest": 0.64,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "less is more / proportion dominance": {
+      "accuracy": 0.8167,
+      "retest": 0.8167,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "myside": {
+      "accuracy": 0.82,
+      "retest": 0.82,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "non-separability": {
+      "accuracy": 0.8375,
+      "retest": 0.8375,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "omission": {
+      "accuracy": 0.7333,
+      "retest": 0.7333,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "outcome bias": {
+      "accuracy": 0.8667,
+      "retest": 0.8667,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "pricing": {
+      "accuracy": 0.8625,
+      "retest": 0.8625,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "probability matching": {
+      "accuracy": 0.7333,
+      "retest": 0.7333,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "sunk cost": {
+      "accuracy": 0.745,
+      "retest": 0.745,
+      "normalized": 1.0,
+      "n": 10
+     }
+    }
+   },
+   "baseline_median": {
+    "accuracy": {
+     "value": 0.7645,
+     "lo": 0.7131,
+     "hi": 0.8082
+    },
+    "normalized": {
+     "value": 0.9612,
+     "lo": 0.9212,
+     "hi": 1.0029
+    },
+    "item_level_accuracy": 0.7183,
+    "exact_match_choice": 0.5239,
+    "mean_items_scored": 95.2,
+    "by_task": {
+     "Allais": {
+      "accuracy": 0.7,
+      "retest": 0.9,
+      "normalized": 0.7778,
+      "n": 10
+     },
+     "WTA/WTP Thaler": {
+      "accuracy": 0.8111,
+      "retest": 0.9,
+      "normalized": 0.9012,
+      "n": 10
+     },
+     "absolute vs relative savings": {
+      "accuracy": 0.9,
+      "retest": 0.6,
+      "normalized": 1.5,
+      "n": 10
+     },
+     "anchoring": {
+      "accuracy": 0.6788,
+      "retest": 0.7581,
+      "normalized": 0.8954,
+      "n": 10
+     },
+     "base rate": {
+      "accuracy": 0.807,
+      "retest": 0.879,
+      "normalized": 0.9181,
+      "n": 10
+     },
+     "conjunction (Linda)": {
+      "accuracy": 0.82,
+      "retest": 0.8533,
+      "normalized": 0.9609,
+      "n": 10
+     },
+     "denominator neglect": {
+      "accuracy": 0.7,
+      "retest": 0.7,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "false consensus": {
+      "accuracy": 0.8139,
+      "retest": 0.8752,
+      "normalized": 0.9298,
+      "n": 10
+     },
+     "framing": {
+      "accuracy": 0.74,
+      "retest": 0.64,
+      "normalized": 1.1563,
+      "n": 10
+     },
+     "less is more / proportion dominance": {
+      "accuracy": 0.7933,
+      "retest": 0.8167,
+      "normalized": 0.9714,
+      "n": 10
+     },
+     "myside": {
+      "accuracy": 0.72,
+      "retest": 0.82,
+      "normalized": 0.878,
+      "n": 10
+     },
+     "non-separability": {
+      "accuracy": 0.7958,
+      "retest": 0.8375,
+      "normalized": 0.9502,
+      "n": 10
+     },
+     "omission": {
+      "accuracy": 0.7333,
+      "retest": 0.7333,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "outcome bias": {
+      "accuracy": 0.8167,
+      "retest": 0.8667,
+      "normalized": 0.9423,
+      "n": 10
+     },
+     "pricing": {
+      "accuracy": 0.6275,
+      "retest": 0.8625,
+      "normalized": 0.7275,
+      "n": 10
+     },
+     "probability matching": {
+      "accuracy": 0.7333,
+      "retest": 0.7333,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "sunk cost": {
+      "accuracy": 0.805,
+      "retest": 0.745,
+      "normalized": 1.0805,
+      "n": 10
+     }
+    }
+   },
+   "baseline_majority": {
+    "accuracy": {
+     "value": 0.7636,
+     "lo": 0.7163,
+     "hi": 0.8081
+    },
+    "normalized": {
+     "value": 0.96,
+     "lo": 0.92,
+     "hi": 1.0078
+    },
+    "item_level_accuracy": 0.7163,
+    "exact_match_choice": 0.5548,
+    "mean_items_scored": 95.2,
+    "by_task": {
+     "Allais": {
+      "accuracy": 0.7,
+      "retest": 0.9,
+      "normalized": 0.7778,
+      "n": 10
+     },
+     "WTA/WTP Thaler": {
+      "accuracy": 0.8333,
+      "retest": 0.9,
+      "normalized": 0.9259,
+      "n": 10
+     },
+     "absolute vs relative savings": {
+      "accuracy": 0.9,
+      "retest": 0.6,
+      "normalized": 1.5,
+      "n": 10
+     },
+     "anchoring": {
+      "accuracy": 0.6788,
+      "retest": 0.7581,
+      "normalized": 0.8954,
+      "n": 10
+     },
+     "base rate": {
+      "accuracy": 0.807,
+      "retest": 0.879,
+      "normalized": 0.9181,
+      "n": 10
+     },
+     "conjunction (Linda)": {
+      "accuracy": 0.82,
+      "retest": 0.8533,
+      "normalized": 0.9609,
+      "n": 10
+     },
+     "denominator neglect": {
+      "accuracy": 0.7,
+      "retest": 0.7,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "false consensus": {
+      "accuracy": 0.8089,
+      "retest": 0.8752,
+      "normalized": 0.9241,
+      "n": 10
+     },
+     "framing": {
+      "accuracy": 0.74,
+      "retest": 0.64,
+      "normalized": 1.1563,
+      "n": 10
+     },
+     "less is more / proportion dominance": {
+      "accuracy": 0.765,
+      "retest": 0.8167,
+      "normalized": 0.9367,
+      "n": 10
+     },
+     "myside": {
+      "accuracy": 0.72,
+      "retest": 0.82,
+      "normalized": 0.878,
+      "n": 10
+     },
+     "non-separability": {
+      "accuracy": 0.7917,
+      "retest": 0.8375,
+      "normalized": 0.9453,
+      "n": 10
+     },
+     "omission": {
+      "accuracy": 0.7333,
+      "retest": 0.7333,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "outcome bias": {
+      "accuracy": 0.8167,
+      "retest": 0.8667,
+      "normalized": 0.9423,
+      "n": 10
+     },
+     "pricing": {
+      "accuracy": 0.6275,
+      "retest": 0.8625,
+      "normalized": 0.7275,
+      "n": 10
+     },
+     "probability matching": {
+      "accuracy": 0.7333,
+      "retest": 0.7333,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "sunk cost": {
+      "accuracy": 0.805,
+      "retest": 0.745,
+      "normalized": 1.0805,
+      "n": 10
+     }
+    }
+   },
+   "baseline_random": {
+    "accuracy": {
+     "value": 0.6587,
+     "lo": 0.6136,
+     "hi": 0.6995
+    },
+    "normalized": {
+     "value": 0.8282,
+     "lo": 0.7831,
+     "hi": 0.8592
+    },
+    "item_level_accuracy": 0.6248,
+    "exact_match_choice": 0.4409,
+    "mean_items_scored": 95.2,
+    "by_task": {
+     "Allais": {
+      "accuracy": 0.5,
+      "retest": 0.9,
+      "normalized": 0.5556,
+      "n": 10
+     },
+     "WTA/WTP Thaler": {
+      "accuracy": 0.7778,
+      "retest": 0.9,
+      "normalized": 0.8642,
+      "n": 10
+     },
+     "absolute vs relative savings": {
+      "accuracy": 0.6,
+      "retest": 0.6,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "anchoring": {
+      "accuracy": 0.5954,
+      "retest": 0.7581,
+      "normalized": 0.7854,
+      "n": 10
+     },
+     "base rate": {
+      "accuracy": 0.691,
+      "retest": 0.879,
+      "normalized": 0.7861,
+      "n": 10
+     },
+     "conjunction (Linda)": {
+      "accuracy": 0.78,
+      "retest": 0.8533,
+      "normalized": 0.9141,
+      "n": 10
+     },
+     "denominator neglect": {
+      "accuracy": 0.4,
+      "retest": 0.7,
+      "normalized": 0.5714,
+      "n": 10
+     },
+     "false consensus": {
+      "accuracy": 0.7057,
+      "retest": 0.8752,
+      "normalized": 0.8063,
+      "n": 10
+     },
+     "framing": {
+      "accuracy": 0.74,
+      "retest": 0.64,
+      "normalized": 1.1563,
+      "n": 10
+     },
+     "less is more / proportion dominance": {
+      "accuracy": 0.73,
+      "retest": 0.8167,
+      "normalized": 0.8939,
+      "n": 10
+     },
+     "myside": {
+      "accuracy": 0.64,
+      "retest": 0.82,
+      "normalized": 0.7805,
+      "n": 10
+     },
+     "non-separability": {
+      "accuracy": 0.7708,
+      "retest": 0.8375,
+      "normalized": 0.9204,
+      "n": 10
+     },
+     "omission": {
+      "accuracy": 0.6333,
+      "retest": 0.7333,
+      "normalized": 0.8636,
+      "n": 10
+     },
+     "outcome bias": {
+      "accuracy": 0.8333,
+      "retest": 0.8667,
+      "normalized": 0.9615,
+      "n": 10
+     },
+     "pricing": {
+      "accuracy": 0.52,
+      "retest": 0.8625,
+      "normalized": 0.6029,
+      "n": 10
+     },
+     "probability matching": {
+      "accuracy": 0.71,
+      "retest": 0.7333,
+      "normalized": 0.9682,
+      "n": 10
+     },
+     "sunk cost": {
+      "accuracy": 0.57,
+      "retest": 0.745,
+      "normalized": 0.7651,
+      "n": 10
+     }
+    }
+   },
+   "gpt41mini_demographics": {
+    "accuracy": {
+     "value": 0.6694,
+     "lo": 0.647,
+     "hi": 0.6952
+    },
+    "normalized": {
+     "value": 0.8417,
+     "lo": 0.7854,
+     "hi": 0.8939
+    },
+    "item_level_accuracy": 0.6283,
+    "exact_match_choice": 0.4604,
+    "mean_items_scored": 95.2,
+    "by_task": {
+     "Allais": {
+      "accuracy": 0.3,
+      "retest": 0.9,
+      "normalized": 0.3333,
+      "n": 10
+     },
+     "WTA/WTP Thaler": {
+      "accuracy": 0.7333,
+      "retest": 0.9,
+      "normalized": 0.8148,
+      "n": 10
+     },
+     "absolute vs relative savings": {
+      "accuracy": 0.6,
+      "retest": 0.6,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "anchoring": {
+      "accuracy": 0.6642,
+      "retest": 0.7581,
+      "normalized": 0.8761,
+      "n": 10
+     },
+     "base rate": {
+      "accuracy": 0.789,
+      "retest": 0.879,
+      "normalized": 0.8976,
+      "n": 10
+     },
+     "conjunction (Linda)": {
+      "accuracy": 0.7867,
+      "retest": 0.8533,
+      "normalized": 0.9219,
+      "n": 10
+     },
+     "denominator neglect": {
+      "accuracy": 0.3,
+      "retest": 0.7,
+      "normalized": 0.4286,
+      "n": 10
+     },
+     "false consensus": {
+      "accuracy": 0.7395,
+      "retest": 0.8752,
+      "normalized": 0.8449,
+      "n": 10
+     },
+     "framing": {
+      "accuracy": 0.68,
+      "retest": 0.64,
+      "normalized": 1.0625,
+      "n": 10
+     },
+     "less is more / proportion dominance": {
+      "accuracy": 0.755,
+      "retest": 0.8167,
+      "normalized": 0.9245,
+      "n": 10
+     },
+     "myside": {
+      "accuracy": 0.78,
+      "retest": 0.82,
+      "normalized": 0.9512,
+      "n": 10
+     },
+     "non-separability": {
+      "accuracy": 0.7771,
+      "retest": 0.8375,
+      "normalized": 0.9279,
+      "n": 10
+     },
+     "omission": {
+      "accuracy": 0.7333,
+      "retest": 0.7333,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "outcome bias": {
+      "accuracy": 0.8167,
+      "retest": 0.8667,
+      "normalized": 0.9423,
+      "n": 10
+     },
+     "pricing": {
+      "accuracy": 0.4925,
+      "retest": 0.8625,
+      "normalized": 0.571,
+      "n": 10
+     },
+     "probability matching": {
+      "accuracy": 0.7333,
+      "retest": 0.7333,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "sunk cost": {
+      "accuracy": 0.7,
+      "retest": 0.745,
+      "normalized": 0.9396,
+      "n": 10
+     }
+    }
+   },
+   "gpt41mini_summary": {
+    "accuracy": {
+     "value": 0.6748,
+     "lo": 0.6601,
+     "hi": 0.6887
+    },
+    "normalized": {
+     "value": 0.8485,
+     "lo": 0.8083,
+     "hi": 0.8923
+    },
+    "item_level_accuracy": 0.64,
+    "exact_match_choice": 0.4866,
+    "mean_items_scored": 95.2,
+    "by_task": {
+     "Allais": {
+      "accuracy": 0.4,
+      "retest": 0.9,
+      "normalized": 0.4444,
+      "n": 10
+     },
+     "WTA/WTP Thaler": {
+      "accuracy": 0.7667,
+      "retest": 0.9,
+      "normalized": 0.8519,
+      "n": 10
+     },
+     "absolute vs relative savings": {
+      "accuracy": 0.7,
+      "retest": 0.6,
+      "normalized": 1.1667,
+      "n": 10
+     },
+     "anchoring": {
+      "accuracy": 0.6587,
+      "retest": 0.7581,
+      "normalized": 0.8689,
+      "n": 10
+     },
+     "base rate": {
+      "accuracy": 0.729,
+      "retest": 0.879,
+      "normalized": 0.8294,
+      "n": 10
+     },
+     "conjunction (Linda)": {
+      "accuracy": 0.7467,
+      "retest": 0.8533,
+      "normalized": 0.875,
+      "n": 10
+     },
+     "denominator neglect": {
+      "accuracy": 0.3,
+      "retest": 0.7,
+      "normalized": 0.4286,
+      "n": 10
+     },
+     "false consensus": {
+      "accuracy": 0.7242,
+      "retest": 0.8752,
+      "normalized": 0.8275,
+      "n": 10
+     },
+     "framing": {
+      "accuracy": 0.74,
+      "retest": 0.64,
+      "normalized": 1.1563,
+      "n": 10
+     },
+     "less is more / proportion dominance": {
+      "accuracy": 0.7667,
+      "retest": 0.8167,
+      "normalized": 0.9388,
+      "n": 10
+     },
+     "myside": {
+      "accuracy": 0.8,
+      "retest": 0.82,
+      "normalized": 0.9756,
+      "n": 10
+     },
+     "non-separability": {
+      "accuracy": 0.7917,
+      "retest": 0.8375,
+      "normalized": 0.9453,
+      "n": 10
+     },
+     "omission": {
+      "accuracy": 0.6667,
+      "retest": 0.7333,
+      "normalized": 0.9091,
+      "n": 10
+     },
+     "outcome bias": {
+      "accuracy": 0.8333,
+      "retest": 0.8667,
+      "normalized": 0.9615,
+      "n": 10
+     },
+     "pricing": {
+      "accuracy": 0.525,
+      "retest": 0.8625,
+      "normalized": 0.6087,
+      "n": 10
+     },
+     "probability matching": {
+      "accuracy": 0.7333,
+      "retest": 0.7333,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "sunk cost": {
+      "accuracy": 0.59,
+      "retest": 0.745,
+      "normalized": 0.7919,
+      "n": 10
+     }
+    }
+   },
+   "A": {
+    "accuracy": {
+     "value": 0.6822,
+     "lo": 0.6499,
+     "hi": 0.7174
+    },
+    "normalized": {
+     "value": 0.8578,
+     "lo": 0.8284,
+     "hi": 0.8867
+    },
+    "item_level_accuracy": 0.7066,
+    "exact_match_choice": 0.5358,
+    "mean_items_scored": 95.2,
+    "by_task": {
+     "Allais": {
+      "accuracy": 0.4,
+      "retest": 0.9,
+      "normalized": 0.4444,
+      "n": 10
+     },
+     "WTA/WTP Thaler": {
+      "accuracy": 0.6889,
+      "retest": 0.9,
+      "normalized": 0.7654,
+      "n": 10
+     },
+     "absolute vs relative savings": {
+      "accuracy": 0.6,
+      "retest": 0.6,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "anchoring": {
+      "accuracy": 0.6739,
+      "retest": 0.7581,
+      "normalized": 0.889,
+      "n": 10
+     },
+     "base rate": {
+      "accuracy": 0.789,
+      "retest": 0.879,
+      "normalized": 0.8976,
+      "n": 10
+     },
+     "conjunction (Linda)": {
+      "accuracy": 0.7667,
+      "retest": 0.8533,
+      "normalized": 0.8984,
+      "n": 10
+     },
+     "denominator neglect": {
+      "accuracy": 0.4,
+      "retest": 0.7,
+      "normalized": 0.5714,
+      "n": 10
+     },
+     "false consensus": {
+      "accuracy": 0.7784,
+      "retest": 0.8752,
+      "normalized": 0.8893,
+      "n": 10
+     },
+     "framing": {
+      "accuracy": 0.54,
+      "retest": 0.64,
+      "normalized": 0.8438,
+      "n": 10
+     },
+     "less is more / proportion dominance": {
+      "accuracy": 0.7567,
+      "retest": 0.8167,
+      "normalized": 0.9265,
+      "n": 10
+     },
+     "myside": {
+      "accuracy": 0.68,
+      "retest": 0.82,
+      "normalized": 0.8293,
+      "n": 10
+     },
+     "non-separability": {
+      "accuracy": 0.7854,
+      "retest": 0.8375,
+      "normalized": 0.9378,
+      "n": 10
+     },
+     "omission": {
+      "accuracy": 0.8,
+      "retest": 0.7333,
+      "normalized": 1.0909,
+      "n": 10
+     },
+     "outcome bias": {
+      "accuracy": 0.8333,
+      "retest": 0.8667,
+      "normalized": 0.9615,
+      "n": 10
+     },
+     "pricing": {
+      "accuracy": 0.6575,
+      "retest": 0.8625,
+      "normalized": 0.7623,
+      "n": 10
+     },
+     "probability matching": {
+      "accuracy": 0.7333,
+      "retest": 0.7333,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "sunk cost": {
+      "accuracy": 0.715,
+      "retest": 0.745,
+      "normalized": 0.9597,
+      "n": 10
+     }
+    }
+   },
+   "B": {
+    "accuracy": {
+     "value": 0.6985,
+     "lo": 0.6702,
+     "hi": 0.7287
+    },
+    "normalized": {
+     "value": 0.8783,
+     "lo": 0.8419,
+     "hi": 0.9167
+    },
+    "item_level_accuracy": 0.7193,
+    "exact_match_choice": 0.5596,
+    "mean_items_scored": 95.2,
+    "by_task": {
+     "Allais": {
+      "accuracy": 0.7,
+      "retest": 0.9,
+      "normalized": 0.7778,
+      "n": 10
+     },
+     "WTA/WTP Thaler": {
+      "accuracy": 0.7111,
+      "retest": 0.9,
+      "normalized": 0.7901,
+      "n": 10
+     },
+     "absolute vs relative savings": {
+      "accuracy": 0.6,
+      "retest": 0.6,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "anchoring": {
+      "accuracy": 0.6822,
+      "retest": 0.7581,
+      "normalized": 0.8998,
+      "n": 10
+     },
+     "base rate": {
+      "accuracy": 0.759,
+      "retest": 0.879,
+      "normalized": 0.8635,
+      "n": 10
+     },
+     "conjunction (Linda)": {
+      "accuracy": 0.7667,
+      "retest": 0.8533,
+      "normalized": 0.8984,
+      "n": 10
+     },
+     "denominator neglect": {
+      "accuracy": 0.3,
+      "retest": 0.7,
+      "normalized": 0.4286,
+      "n": 10
+     },
+     "false consensus": {
+      "accuracy": 0.7965,
+      "retest": 0.8752,
+      "normalized": 0.91,
+      "n": 10
+     },
+     "framing": {
+      "accuracy": 0.64,
+      "retest": 0.64,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "less is more / proportion dominance": {
+      "accuracy": 0.7417,
+      "retest": 0.8167,
+      "normalized": 0.9082,
+      "n": 10
+     },
+     "myside": {
+      "accuracy": 0.66,
+      "retest": 0.82,
+      "normalized": 0.8049,
+      "n": 10
+     },
+     "non-separability": {
+      "accuracy": 0.7833,
+      "retest": 0.8375,
+      "normalized": 0.9353,
+      "n": 10
+     },
+     "omission": {
+      "accuracy": 0.7667,
+      "retest": 0.7333,
+      "normalized": 1.0455,
+      "n": 10
+     },
+     "outcome bias": {
+      "accuracy": 0.9167,
+      "retest": 0.8667,
+      "normalized": 1.0577,
+      "n": 10
+     },
+     "pricing": {
+      "accuracy": 0.6725,
+      "retest": 0.8625,
+      "normalized": 0.7797,
+      "n": 10
+     },
+     "probability matching": {
+      "accuracy": 0.7333,
+      "retest": 0.7333,
+      "normalized": 1.0,
+      "n": 10
+     },
+     "sunk cost": {
+      "accuracy": 0.645,
+      "retest": 0.745,
+      "normalized": 0.8658,
+      "n": 10
+     }
+    }
+   }
+  },
+  "paired": {
+   "B - A": {
+    "accuracy": {
+     "value": 0.0163,
+     "lo": -0.0076,
+     "hi": 0.0363
+    },
+    "normalized": {
+     "value": 0.0204,
+     "lo": -0.0094,
+     "hi": 0.0468
+    }
+   },
+   "A - baseline_majority": {
+    "accuracy": {
+     "value": -0.0813,
+     "lo": -0.1357,
+     "hi": -0.0322
+    },
+    "normalized": {
+     "value": -0.1022,
+     "lo": -0.1697,
+     "hi": -0.0416
+    }
+   },
+   "A - baseline_median": {
+    "accuracy": {
+     "value": -0.0822,
+     "lo": -0.1329,
+     "hi": -0.0319
+    },
+    "normalized": {
+     "value": -0.1034,
+     "lo": -0.1664,
+     "hi": -0.0408
+    }
+   },
+   "A - gpt41mini_demographics": {
+    "accuracy": {
+     "value": 0.0128,
+     "lo": -0.0351,
+     "hi": 0.0615
+    },
+    "normalized": {
+     "value": 0.0161,
+     "lo": -0.0449,
+     "hi": 0.0752
+    }
+   },
+   "B - baseline_majority": {
+    "accuracy": {
+     "value": -0.0651,
+     "lo": -0.1179,
+     "hi": -0.0152
+    },
+    "normalized": {
+     "value": -0.0818,
+     "lo": -0.1471,
+     "hi": -0.0194
+    }
+   },
+   "B - baseline_median": {
+    "accuracy": {
+     "value": -0.066,
+     "lo": -0.1142,
+     "hi": -0.0148
+    },
+    "normalized": {
+     "value": -0.0829,
+     "lo": -0.1421,
+     "hi": -0.0193
+    }
+   },
+   "B - gpt41mini_summary": {
+    "accuracy": {
+     "value": 0.0237,
+     "lo": -0.0034,
+     "hi": 0.053
+    },
+    "normalized": {
+     "value": 0.0298,
+     "lo": -0.0044,
+     "hi": 0.0648
+    }
+   }
+  }
+ },
+ "published_text_gpt41mini": {
+  "accuracy": 0.717,
+  "retest": 0.817,
+  "random_baseline": 0.592,
+  "n": 2058,
+  "reference": "wave1_3"
+ }
+}

@@ -1,0 +1,29 @@
+id: be_mental_acct_silver_lining
+title: 心理帳戶（享樂編輯）：較大損失搭配小獲利（silver lining）
+domain: behavioral_econ
+source:
+  organization: Twin-2K-500（Toubia, Gui, Peng, Merlau, Li & Chen, 2025；Columbia Business School）
+  url: https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500
+  document: 'arXiv:2505.17479 Twin-2K-500: A dataset for building digital twins of over 2,000 people based on their answers to over 500 questions'
+  license: cc-by-4.0（CC BY 4.0，引用須註明 Toubia et al. 2025, Twin-2K-500）
+  retrieved: '2026-11-07'
+survey:
+  mode: web
+  population: 美國成年人（Twin-2K-500 樣本）
+  age_min: 18
+  period: '2025'
+  fieldwork: Qualtrics 線上問卷，共 4 波（2025-01-29 至 2025-03-06）；本指標使用波 1-3 作答（wave1_3_response.csv）；此題全體 2,058 人都作答（受試者內設計，非隨機分派條件）。
+  n: 2058
+  weighted: false
+  population_filter: {}
+questions:
+- key: choice
+  text: 甲的車在停車場被撞壞，必須花6,000元修理。車子被撞壞的同一天，他在公司同事間的足球賽小賭局中贏了750元。乙的車也在停車場被撞壞，必須花5,250元修理。請問誰比較沮喪？
+  wording: translated
+  options:
+  - 甲
+  - 乙
+  dont_know: []
+  ordinal: false
+groups: {}
+notes: Twin-2K-500 題目 QID152（Economic preferences 區塊中 Thaler 式享樂編輯題）。原文（英文，逐字）：Person A's car was damaged in a parking lot. They had to spend $200 to repair the damage. The same day the car was damaged, they won $25 in the office football pool. Person B's car was damaged in a parking lot. They had to spend $175 to repair the damage. Who was more upset? 選項 Person A／Person B 譯為『甲／乙』。金額換算：匯率 1 美元 = 新台幣 30 元（名目換算、未做購買力調整），金額比例與結構不變。$200→6,000、$25→750、$175→5,250；兩人淨損失皆為 5,250 元；silver lining 預測小獲利可緩和大損失的痛苦，故乙（只有損失）預期較沮喪。預測：選甲（較沮喪）< 50%。此題無條件操弄，檢驗的是單一題目的選擇比例是否偏離 50%（方向是否符合享樂編輯預測）。

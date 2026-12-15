@@ -1,0 +1,59 @@
+id: nhis_health_2021
+title: 18歲以上國人自覺目前健康狀況（2021 國民健康訪問調查）
+domain: health
+source:
+  organization: 衛生福利部國民健康署（與國家衛生研究院合作）
+  url: https://data.gov.tw/dataset/173397
+  document: https://www.hpa.gov.tw/Pages/ashx/GetFile.ashx?lang=c&type=1&sid=7fa48f36430a45a4b14388ac19c81622
+    （資料表 ODS，工作表『110』）；調查報告 https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=364&pid=18514
+  license: 政府資料開放授權條款-第1版
+  retrieved: '2026-11-07'
+survey:
+  mode: face_to_face
+  population: 設籍臺灣本島（含澎湖縣）之非機構常住人口（不含金門、連江），本表為18歲以上
+  age_min: 20
+  period: '2021'
+  fieldwork: 電腦輔助面訪（CAPI）；實地訪查 2021年10-12月及2022年7-11月（疫情延後，2021年未足額地區於2022年補訪）
+  n: 19509
+  weighted: true
+  population_filter: {}
+questions:
+- key: self_rated_health
+  text: 請問您覺得您目前的健康狀況如何？（很好／好／普通／不好／很不好）
+  wording: paraphrased
+  options:
+  - 很好
+  - 好
+  - 普通
+  - 不好
+  - 很不好
+  dont_know: []
+  ordinal: true
+groups:
+  sex:
+    field: sex
+    map:
+      男:
+      - 男
+      女:
+      - 女
+  age:
+    field: age
+    bins:
+      20-29:
+      - 20
+      - 29
+      30-39:
+      - 30
+      - 39
+      40-49:
+      - 40
+      - 49
+      50-64:
+      - 50
+      - 64
+      65+:
+      - 65
+      - 200
+notes: 題目為問卷 B1a（12-64歲與65歲以上問卷），報告 p.95（頁碼 76）載有逐字題幹「一般來說，您認為您目前的健康狀況是? 很好、好、普通、不好、很不好」；本規格的 text 是語意相同的改寫，為了與既有實驗的 prompt 一致暫不更換，所以仍標為 paraphrased。年齡組『20-29』在來源是『18-29歲』（含18-19歲），其他組別對應來源同名組；來源為18歲以上，樣本數19,509為最大可利用值。樣本因加重抽選65歲以上而偏老，百分比已加權。因重病、重度障礙等改由代答者的個案，本題以遺漏值處理（排除，不在分母內）。百分比取來源兩位小數（原始4位小數），每組加總
+  100±0.01。面訪（CAPI）。來源表同時有性別×年齡交叉，本檔未採用。調查每4年辦理一次，這是目前最新一波。

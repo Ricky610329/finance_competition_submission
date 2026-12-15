@@ -1,0 +1,29 @@
+---
+version: 1
+description: 框架實驗用的問卷本體（所有受訪者共用，可快取）；依 frame 說明數值意義；self_aware 時先自我定位並附台灣參照點（由資料檔帶入）
+variables: [questions, frame, self_aware, reference_points]
+---
+問卷題目（依訪問順序）：
+{% for q in questions %}
+{{ loop.index }}. [{{ q.key }}] {{ q.text }}
+   選項：{{ q.options | join("／") }}
+{% endfor %}
+
+{% if self_aware %}
+台灣的參照點（判斷自己的位置用）：
+{% for r in reference_points %}
+- {{ r.label }}（{{ r.period }}）：{{ r.value }}
+{% endfor %}
+
+作答前，先在 self_assessment 欄位用兩到三句話寫出{% if frame == "group" %}這個族群{% else %}這個人{% endif %}對自己處境的定位：收入與財富在台灣大概落在什麼位置（相對上面的參照點）、目前的生活與經濟壓力、這些題目跟自己有什麼切身關係。之後的回答都要依這個定位。
+{% endif %}
+{% if frame == "peer" %}
+作答方式：對每一題，寫出在跟你條件相近的人之中，回答各選項的人各占多少百分比，用 0 到 100 的整數表示，同一題合計為 100。
+{% elif frame == "group" %}
+作答方式：對每一題，寫出這個族群中回答各選項的人各占多少百分比，用 0 到 100 的整數表示，同一題合計為 100。
+{% elif frame == "roleplay" %}
+作答方式：對每一題，依照你扮演的這個人，寫出他回答各選項的可能性，用 0 到 100 的整數表示，同一題的各選項合計為 100。真實的人常常拿不定主意，可能性可以分散在幾個選項上。
+{% else %}
+作答方式：對每一題，寫出這位受訪者回答各選項的機率，用 0 到 100 的整數表示，同一題合計為 100。
+{% endif %}
+以題目方括號中的代號（例如 {{ questions[0].key }}）作為 JSON 欄位名稱。

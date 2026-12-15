@@ -1,0 +1,119 @@
+# 生活經驗層（docs/lived-experience.md）：真實月資料 → 生活感受的等級。
+# 2026-11-08 在看到任何資料與施測結果之前定好，之後不改；要改就出新版本（lived-v2）。
+#
+# 每個項目：
+#   who:     給誰（all、vehicle、renter、employed、investing、mortgage；後四個看生活知識層與行業層）
+#   series:  data/lived/monthly.csv 的 series 名稱；employed 的 {industry} 換成行業層的代碼
+#   measure: yoy＝直接用年增率（%）；diff12＝和 12 個月前相差幾個單位；pct12＝和 12 個月前相差幾 %；
+#            taiex_1m＝調查開始前一天的收盤，和一個月前比的漲跌 %
+#   levels:  由小到大的門檻 [上限, 等級名稱]，最後一個的上限寫 null（以上全部）
+# 資料月份：只用「發布日 ≤ 調查開始前一天」的最新一個月。
+
+version: lived-v1
+cutoff_day: 17   # CCI 每月 18 日左右開始電訪
+
+items:
+  food:
+    who: all
+    label: 買菜、外食的花費
+    series: [cpi_food_yoy, cpi_dining_out_yoy]   # 取兩者平均
+    measure: yoy
+    levels:
+      - [0.0, 比去年便宜]
+      - [1.5, 差不多]
+      - [3.0, 有慢慢在漲]
+      - [null, 漲得很有感]
+  vegetable:
+    who: all
+    label: 菜價
+    series: [cpi_vegetable_yoy]
+    measure: yoy
+    levels:
+      - [-10.0, 菜價明顯便宜]
+      - [15.0, null]          # 中間不提
+      - [null, 菜價明顯變貴]
+  fuel:
+    who: vehicle
+    label: 加油的花費
+    series: [cpi_fuel_yoy]
+    measure: yoy
+    levels:
+      - [-5.0, 油價比去年便宜]
+      - [5.0, 差不多]
+      - [null, 油價變貴]
+  rent:
+    who: renter
+    label: 房租
+    series: [cpi_rent_yoy]
+    measure: yoy
+    levels:
+      - [1.0, 差不多]
+      - [2.5, 小漲]
+      - [null, 漲得有感]
+  job_hours:
+    who: employed
+    label: 工作的忙碌程度
+    series: ["overtime_hours_{industry}"]
+    measure: pct12
+    levels:
+      - [-15.0, 變閒，加班少很多]
+      - [-5.0, 比較不忙]
+      - [5.0, 差不多]
+      - [15.0, 比較忙]
+      - [null, 很忙，常常加班]
+  job_wage:
+    who: employed
+    label: 薪水
+    series: ["regular_wage_yoy_{industry}"]
+    measure: yoy
+    levels:
+      - [1.0, 沒什麼調]
+      - [3.0, 小幅調薪]
+      - [null, 調薪有感]
+  furlough:
+    who: employed
+    industries: [electronics, manufacturing_other]
+    label: 公司或同業減班
+    series: [furlough_persons]
+    measure: level
+    levels:
+      - [5000, null]         # 不提
+      - [20000, 聽說同業有人在放無薪假]
+      - [null, 很多工廠在放無薪假]
+  stock:
+    who: investing
+    label: 股票帳戶
+    series: [taiex]
+    measure: taiex_1m
+    levels:
+      - [-5.0, 這個月賠了不少]
+      - [-1.0, 這個月小賠]
+      - [1.0, 這個月差不多]
+      - [5.0, 這個月小賺]
+      - [null, 這個月賺了不少]
+  mortgage:
+    who: mortgage
+    label: 房貸
+    series: [mortgage_rate_new]
+    measure: diff12
+    levels:
+      - [-0.25, 房貸利率降了，月付少一點]
+      - [0.25, null]         # 不提
+      - [null, 房貸利率調高，月付變多]
+
+# 行業層代碼 → data/lived/ 的行業 series 後綴（2026-11-08 資料到齊後對齊名稱，門檻未改）；沒有對應資料的行業（農林漁牧、公共行政、教育）不給工作項目
+industry_series:
+  electronics: electronic_parts
+  manufacturing_other: manufacturing
+  construction: construction
+  wholesale_retail: wholesale_retail
+  accommodation_food: accommodation_food
+  transport_storage: transport_storage
+  info_comm: information_communication
+  finance_insurance: finance_insurance
+  real_estate: real_estate
+  professional: professional_scientific_tech
+  support_services: support_services
+  health_social: health_social_work
+  arts_recreation: arts_recreation
+  other_services: other_services

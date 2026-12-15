@@ -1,0 +1,516 @@
+topic:
+  id: persona-bias
+  title: 偏差交易者角色：原型，以及對真實客戶的比較
+  order: 90
+  docs: []
+claims:
+- id: persona-bias-controllable
+  status: 描述
+  statement: 偏差角色的各項偏差等級控制得住：13 項指標中有 12 項隨偏差等級單調變化，唯一的例外是這項指標不適合讀「不太看帳戶」這個偏差
+  values:
+  - label: 檢查的指標數
+    show: '13'
+    unit: 項
+    source:
+      doc: docs/persona-bias.md
+  - label: 其中隨偏差等級單調變化的指標數
+    show: '12'
+    unit: 項
+    key: true
+    source:
+      doc: docs/persona-bias.md
+  source_doc: docs/persona-bias.md
+  date: '2026-11-24'
+  note: 這兩個數字是從結果檔 persona_bias.json 的 dose_response 數出來的（13 個指標、12 個嚴格單調，已對過），結果檔沒有直接存這兩個計數，所以只對到文件。沒有和真人比對過，只說明偏差做得出來、控制得住，不代表符合真人。
+- id: persona-bias-dose-response
+  status: 描述
+  statement: 偏差等級從 −2 調到 +2，對應的行為指標明顯單調移動（例如處分效果、過度自信的交易頻率、從眾的買進集中度）
+  values:
+  - label: 處分效果指標（賣出賺錢部位的比例減賣出賠錢部位的比例），偏差等級 -2
+    show: '-0.152'
+    source:
+      file: docs/experiments/persona_bias.json
+      path: dose_response.disposition.metrics.pgr_minus_plr.values.0
+  - label: 同一指標，偏差等級 +2
+    show: '+0.244'
+    key: true
+    source:
+      file: docs/experiments/persona_bias.json
+      path: dose_response.disposition.metrics.pgr_minus_plr.values.4
+  - label: 過度自信偏差等級 -2 時的每週交易比例
+    show: '0.008'
+    source:
+      file: docs/experiments/persona_bias.json
+      path: dose_response.overconfidence.metrics.trade_share.values.0
+  - label: 過度自信偏差等級 +2 時的每週交易比例
+    show: '0.243'
+    source:
+      file: docs/experiments/persona_bias.json
+      path: dose_response.overconfidence.metrics.trade_share.values.4
+  - label: 從眾偏差等級 -2 時，買進集中在前 5 熱門商品的占比
+    show: '0.122'
+    source:
+      file: docs/experiments/persona_bias.json
+      path: dose_response.herding.metrics.buy_concentration_top5.values.0
+  - label: 從眾偏差等級 +2 時的同一占比
+    show: '0.591'
+    source:
+      file: docs/experiments/persona_bias.json
+      path: dose_response.herding.metrics.buy_concentration_top5.values.4
+  source_doc: docs/persona-bias.md
+  date: '2026-11-24'
+  note: 每個等級 300 位角色、用 2019 到 2021 年真實價格逐週重播。沒有和真人比對過。
+- id: persona-bias-archetypes
+  status: 描述
+  statement: 只開一兩項偏差的角色原型，在對應的指標上明顯偏離「沒有偏差」的對照組
+  values:
+  - label: 處分型角色的處分效果指標
+    show: '0.172'
+    key: true
+    source:
+      file: docs/experiments/persona_bias.json
+      path: archetypes.處分型(disposition).pgr_minus_plr.value
+  - label: 沒有偏差的對照組的處分效果指標
+    show: '0.018'
+    source:
+      file: docs/experiments/persona_bias.json
+      path: archetypes.none.pgr_minus_plr.value
+  - label: 從眾型角色買進集中在前 5 熱門商品的占比
+    show: '0.622'
+    source:
+      file: docs/experiments/persona_bias.json
+      path: archetypes.羊群型(herding).buy_concentration_top5.value
+  - label: 對照組的同一占比
+    show: '0.384'
+    source:
+      file: docs/experiments/persona_bias.json
+      path: archetypes.none.buy_concentration_top5.value
+  - label: 恐慌型角色的崩盤週交易放大倍數
+    show: '3.21'
+    unit: 倍
+    source:
+      file: docs/experiments/persona_bias.json
+      path: archetypes.恐慌型(panic).crash_amplification.value
+  - label: 對照組的崩盤週交易放大倍數
+    show: '1.56'
+    unit: 倍
+    source:
+      file: docs/experiments/persona_bias.json
+      path: archetypes.none.crash_amplification.value
+  - label: 恐慌型角色崩盤週的賣出占比
+    show: '0.56'
+    source:
+      file: docs/experiments/persona_bias.json
+      path: archetypes.恐慌型(panic).crash_sell_share.value
+  - label: 對照組崩盤週的賣出占比
+    show: '0.44'
+    source:
+      file: docs/experiments/persona_bias.json
+      path: archetypes.none.crash_sell_share.value
+  source_doc: docs/persona-bias.md
+  date: '2026-11-24'
+  note: 每種原型 100 位 × 3 批，開環重播。沒有和真人比對過。
+- id: persona-bias-population-sample
+  status: 描述
+  statement: 依固定機率隨機抽各項偏差等級的 200 位群體角色，每週交易比例與處分效果的平均水準
+  values:
+  - label: 群體抽樣角色的每週交易比例
+    show: '0.138'
+    key: true
+    source:
+      file: docs/experiments/persona_bias.json
+      path: population.population.trade_share.value
+  - label: 群體抽樣角色的處分效果指標
+    show: '0.059'
+    source:
+      file: docs/experiments/persona_bias.json
+      path: population.population.pgr_minus_plr.value
+  source_doc: docs/persona-bias.md
+  date: '2026-11-24'
+  note: 各項偏差等級獨立、以固定機率抽取，是設計假設，不是從真實客戶估出來的；尚未與真實分布比較。
+- id: persona-bias-taiwan-levels
+  status: 描述
+  statement: 請 AI 讀 340 位有投資的台灣人格來定偏差等級時，處分效果與回本就賣幾乎全部定成 0，因為人格背景裡沒有「怎麼賣股票」的線索
+  values:
+  - label: 有投資的台灣人格數
+    show: '340'
+    unit: 位
+    source:
+      doc: docs/persona-bias.md
+  - label: 處分效果定成 0 的人格數
+    show: '337'
+    unit: 位
+    key: true
+    source:
+      doc: docs/persona-bias.md
+  - label: 回本就賣定成 0 的人格數
+    show: '339'
+    unit: 位
+    source:
+      doc: docs/persona-bias.md
+  source_doc: docs/persona-bias.md
+  date: '2026-11-24'
+  note: 等級分布存在 data/layers/tw-adult-v2/bias-v1/ 與文件的表格，不在 docs/experiments/ 的結果檔，所以只對到文件。
+- id: persona-bias-taiwan-raw
+  status: 描述
+  statement: 直接用 AI 定的原始偏差等級重播時，台灣人格幾乎都不交易：每週交易比例不到 1%，七成以上的人 155 週都沒交易
+  values:
+  - label: 原始等級下的每週交易比例
+    show: '0.5'
+    unit: '%'
+    source:
+      file: docs/experiments/persona_bias.json
+      path: taiwan.taiwan.trade_share.value
+      scale: 100
+  - label: 155 週都沒交易的人格比例
+    show: '73.3'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/persona_bias.json
+      path: taiwan.taiwan.share_never_traded.value
+      scale: 100
+  source_doc: docs/persona-bias.md
+  date: '2026-11-24'
+  note: 可能的原因是 AI 的「0」是一般台灣散戶、基底模型的平均是希臘銀行客戶（兩把尺），也可能是 AI 系統性地把人格評低；兩者沒有分開。結果檔的每週交易比例是 0.0048，文件寫 0.5%。
+- id: persona-bias-taiwan-centered
+  status: 描述
+  statement: 把每項等級減掉 340 位的中位數（相對其他台灣人格）後，每週交易比例回到 6% 左右、從沒交易的人降到不到一半，但仍高於不加偏差的對照
+  values:
+  - label: 置中後的每週交易比例
+    show: '6.4'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/persona_bias.json
+      path: taiwan_centered.taiwan_centered.trade_share.value
+      scale: 100
+  - label: 置中後 155 週都沒交易的人格比例
+    show: '48.2'
+    unit: '%'
+    source:
+      file: docs/experiments/persona_bias.json
+      path: taiwan_centered.taiwan_centered.share_never_traded.value
+      scale: 100
+  - label: 不加偏差的對照組每週交易比例
+    show: '3.6'
+    unit: '%'
+    source:
+      file: docs/experiments/persona_bias.json
+      path: archetypes.none.trade_share.value
+      scale: 100
+  source_doc: docs/persona-bias.md
+  date: '2026-11-24'
+  note: 置中只是讓兩把尺的中心對齊，不是校準；置中後仍高於對照，因為交易這一步會被習慣放大，少數高等級的人拉高平均。之後驗證時再決定用哪一把尺。結果檔的每週交易比例是 0.0642。
+- id: persona-bias-closed-loop
+  status: 描述
+  statement: 把商品熱門度改成模擬角色自己的買進（閉環）後，交易量幾乎不變，但買進跟著模擬裡的人群，和真實熱門商品的重疊多半變少，交易頻繁的組變少最多
+  values:
+  - label: 各組閉環與開環每週交易比例的差距上限（群體抽樣組最大）
+    show: '0.35'
+    unit: 個百分點
+    sign: any
+    source:
+      file: docs/experiments/persona_bias.json
+      path: loop.population.population.trade_share
+      scale: 100
+  - label: 從眾型角色照模擬自己的熱門度，前 5 熱門集中度的變化
+    show: '+15.8'
+    unit: 個百分點
+    key: true
+    source:
+      file: docs/experiments/persona_bias.json
+      path: loop.archetypes.羊群型(herding).buy_concentration_top5
+      scale: 100
+  - label: 過度自信型角色照真實熱門度，前 5 熱門集中度的變化
+    show: '-17.6'
+    unit: 個百分點
+    source:
+      file: docs/experiments/persona_bias.json
+      path: loop.archetypes.過度自信型(overconfidence+activity).buy_concentration_top5_real
+      scale: 100
+  - label: 群體抽樣的 200 位角色照真實熱門度，前 5 熱門集中度的變化
+    show: '-14.0'
+    unit: 個百分點
+    source:
+      file: docs/experiments/persona_bias.json
+      path: loop.population.population.buy_concentration_top5_real
+      scale: 100
+  source_doc: docs/persona-bias.md
+  date: '2026-11-24'
+  note: 同一批初始狀態與亂數，閉環減開環。「交易頻繁的組自己的買進主導熱門度」是文件列的可能解釋，沒有另外檢驗。
+- id: persona-bias-base-model-sanity
+  status: 描述
+  statement: 基底習慣模型（學自希臘銀行 2018 到 2020 年交易）在 2021 年的預測比常數基準好，只是確認模型正常運作，不是證據
+  values:
+  - label: 「這週有沒有交易」模型在 2021 年的對數損失
+    show: '0.114'
+    key: true
+    source:
+      file: docs/experiments/persona_bias.json
+      path: base.t1_trade.logloss_2021
+  - label: 同一指標，只預測常數機率的基準
+    show: '0.167'
+    source:
+      file: docs/experiments/persona_bias.json
+      path: base.t1_trade.logloss_const_2021
+  - label: 2021 年實際有交易的客戶週比例
+    show: '3.8'
+    unit: '%'
+    source:
+      file: docs/experiments/persona_bias.json
+      path: base.t1_trade.trade_rate_2021
+      scale: 100
+  source_doc: docs/persona-bias.md
+  date: '2026-11-24'
+  note: 文件明寫「這些只是確認模型正常運作，不是證據」。2021 年只用來健檢，沒有用來調模型。
+- id: persona-bias-real-control-matches
+  status: 描述
+  statement: 不加偏差的模擬器，每週交易比例和崩盤時的交易放大接近真實客戶（同一批 14,088 位來源客戶、同一段 155 週、同一套指標程式）
+  values:
+  - label: 不加偏差的對照組，每週交易比例
+    show: '0.034'
+    key: true
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.trade_share.control.value
+  - label: 真實客戶，每週交易比例
+    show: '0.032'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.trade_share.real
+  - label: 對照組，崩盤放大（崩盤窗每週交易率 ÷ 對照窗）
+    show: '1.572'
+    unit: 倍
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.crash_amplification.control.value
+  - label: 真實客戶，崩盤放大
+    show: '1.661'
+    unit: 倍
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.crash_amplification.real
+  - label: 2021 年單獨一年（擬合期之外），對照組每週交易比例
+    show: '0.044'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.trade_share_2021.control.value
+  - label: 2021 年單獨一年，真實客戶每週交易比例
+    show: '0.043'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.trade_share_2021.real
+  source_doc: docs/persona-bias-real.md
+  date: '2026-11-26'
+  note: 2019–2020 年是基底模型的擬合期，水準接近有一部分是擬合出來的；2021 年在擬合期之外。
+- id: persona-bias-real-control-deviates
+  status: 描述
+  statement: 不加偏差的模擬器有幾處對不上真實客戶：從沒交易的人太多、處分效果指標只有一半、崩盤週賣得比真實多；15 個指標裡 11 個偏離超過雜訊
+  values:
+  - label: 對照組，155 週從沒交易的比例
+    show: '0.362'
+    key: true
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.share_never_traded.control.value
+  - label: 真實客戶，從沒交易的比例
+    show: '0.232'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.share_never_traded.real
+  - label: 對照組，處分效果指標（賣出賺錢部位的比例 − 賣出賠錢部位的比例；模擬器的定義）
+    show: '0.048'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.pgr_minus_plr.control.value
+  - label: 真實客戶，處分效果指標（同一個定義）
+    show: '0.092'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.pgr_minus_plr.real
+  - label: 對照組，崩盤週的賣出占比
+    show: '0.454'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.crash_sell_share.control.value
+  - label: 真實客戶，崩盤週的賣出占比
+    show: '0.377'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.crash_sell_share.real
+  - label: 對照組，買進虧損持股的占比
+    show: '0.192'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.share_buys_into_losers.control.value
+  - label: 真實客戶，買進虧損持股的占比
+    show: '0.259'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.share_buys_into_losers.real
+  source_doc: docs/persona-bias-real.md
+  date: '2026-11-26'
+  note: 「15 個指標裡 11 個」是結果檔 comparison 各指標 sim_self_deviation 旗標的計數（不含 2021 年與百分位），沒有單一欄位。這裡的處分效果指標用模擬器的成本定義（起始持股成本重設），不能和其他文件的處分效果數字直接比。
+- id: persona-bias-real-h1-shape
+  status: 現行
+  verdict: 無法判定
+  statement: 照原型的抽樣假設做出來的一群偏差角色，每人交易活動的不平均程度有沒有比不加偏差更接近真實客戶，分不出來
+  values:
+  - label: 偏差的淨效果（群體抽樣離真實的距離 − 對照組離真實的距離；負值 = 較近），每人交易週數的吉尼係數
+    show: '+0.007'
+    ci:
+    - '-0.005'
+    - '+0.019'
+    key: true
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.trade_weeks_gini.population.delta
+      ci_path:
+      - comparison.trade_weeks_gini.population.delta_lo
+      - comparison.trade_weeks_gini.population.delta_hi
+  - label: 吉尼係數，真實客戶
+    show: '0.775'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.trade_weeks_gini.real
+  - label: 吉尼係數，對照組
+    show: '0.764'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.trade_weeks_gini.control.value
+  - label: 吉尼係數，群體抽樣
+    show: '0.793'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.trade_weeks_gini.population.value
+  - label: 偏差的淨效果，交易最多的一成客戶占全部交易週數
+    show: '+0.025'
+    ci:
+    - '+0.011'
+    - '+0.038'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.trade_weeks_top10_share.population.delta
+      ci_path:
+      - comparison.trade_weeks_top10_share.population.delta_lo
+      - comparison.trade_weeks_top10_share.population.delta_hi
+  source_doc: docs/persona-bias-real.md
+  date: '2026-11-26'
+  note: 事先登錄的主要判定（第 7 節 H1）：Δ 的區間含 0 → 無法判定。登錄時預測「較近」，預測錯了。2021 年單獨一年吉尼係數是較近（−0.027 [−0.040, −0.015]），但那是次要結果，不改判定。
+- id: persona-bias-real-h2-level
+  status: 現行
+  verdict: 較差
+  statement: 照原型的抽樣假設做出來的偏差角色交易太頻繁：每週交易比例約是真實客戶的 4 倍，比不加偏差離真實更遠
+  values:
+  - label: 群體抽樣，每週交易比例
+    show: '0.127'
+    key: true
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.trade_share.population.value
+  - label: 真實客戶，每週交易比例
+    show: '0.032'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.trade_share.real
+  - label: 偏差的淨效果（正值 = 較遠）
+    show: '+0.093'
+    ci:
+    - '+0.089'
+    - '+0.097'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.trade_share.population.delta
+      ci_path:
+      - comparison.trade_share.population.delta_lo
+      - comparison.trade_share.population.delta_hi
+  source_doc: docs/persona-bias-real.md
+  date: '2026-11-26'
+  note: 事先登錄的 H2；登錄時就寫明已可預見（原型的數字是 0.138 對真實約 0.04），不當成發現。
+- id: persona-bias-real-h3-behaviour
+  status: 現行
+  verdict: 較差
+  statement: 賣出、買進與崩盤的 10 個行為指標裡，照原型抽樣假設做出來的偏差角色有 8 個比不加偏差離真實客戶更遠，只有處分效果 1 個變近
+  values:
+  - label: 可讀的行為指標數
+    show: '10'
+    unit: ' 個'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: verdicts.population.H3.n_readable
+  - label: 變遠的指標數（Δ 的區間整段在 0 以上）
+    show: '8'
+    unit: ' 個'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: verdicts.population.H3.n_farther
+  - label: 變近的指標數
+    show: '1'
+    unit: ' 個'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: verdicts.population.H3.n_closer
+  - label: 在成本附近賣出的占比，群體抽樣
+    show: '0.409'
+    key: true
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.share_sells_near_cost.population.value
+  - label: 在成本附近賣出的占比，真實客戶
+    show: '0.132'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.share_sells_near_cost.real
+  - label: 買已持有的占比，群體抽樣
+    show: '0.370'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.share_buys_already_held.population.value
+  - label: 買已持有的占比，真實客戶
+    show: '0.539'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.share_buys_already_held.real
+  - label: 崩盤放大，群體抽樣
+    show: '1.292'
+    unit: 倍
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.crash_amplification.population.value
+  - label: 處分效果指標，群體抽樣（對照 0.048、真實 0.092）
+    show: '0.060'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.pgr_minus_plr.population.value
+  source_doc: docs/persona-bias-real.md
+  date: '2026-11-26'
+  note: 事先登錄的 H3（第 7 節）：較遠的指標數 ≥ 可讀數的一半 → 較差。登錄時預測「不到門檻」，預測錯了。沒過只說明原型的抽樣假設不符合這批真實客戶，不等於偏差層的結構沒有用。合併指標是加總再相除，交易多的角色權重大；群體抽樣的交易量是真實的
+    4 倍。
+- id: persona-bias-real-taiwan-groups
+  status: 描述
+  statement: 台灣人格的兩組和希臘銀行的真實客戶都不像：原始等級幾乎不交易，置中之後平均回來了，但交易極頻繁的角色太多（只描述；希臘客戶不能驗證台灣人格）
+  values:
+  - label: 台灣原始等級，每週交易比例
+    show: '0.006'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.trade_share.taiwan_raw.value
+  - label: 台灣原始等級，從沒交易的比例
+    show: '0.727'
+    key: true
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.share_never_traded.taiwan_raw.value
+  - label: 台灣置中，每週交易比例
+    show: '0.063'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.trade_share.taiwan_centered.value
+  - label: 台灣置中，從沒交易的比例
+    show: '0.463'
+    source:
+      file: docs/experiments/persona_bias_real.json
+      path: comparison.share_never_traded.taiwan_centered.value
+  source_doc: docs/persona-bias-real.md
+  date: '2026-11-26'

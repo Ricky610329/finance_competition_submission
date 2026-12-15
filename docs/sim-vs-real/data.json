@@ -1,0 +1,3777 @@
+{
+ "definitions": {
+  "windows": {
+   "pre": [
+    "2020-01-02",
+    "2020-02-21"
+   ],
+   "crash": [
+    "2020-02-24",
+    "2020-04-03"
+   ],
+   "base2019": [
+    "2019-01-07",
+    "2019-12-29"
+   ]
+  },
+  "gain_loss": [
+   0.1,
+   -0.1
+  ],
+  "horizon_weeks": 4,
+  "dip": [
+   20,
+   0.9
+  ],
+  "min_events": {
+   "m1": 5,
+   "m2": 10,
+   "m3": 5,
+   "m4": 5
+  },
+  "seg_to_risk_assumption": {
+   "young_growth": "Aggressive",
+   "social_short": "Aggressive",
+   "salary_dca": "Balanced",
+   "mid_dividend": "Income",
+   "pre_retire": "Conservative"
+  },
+  "n_boot": 2000,
+  "seed": 0
+ },
+ "real": {
+  "overall": {
+   "units": 19749,
+   "counts": {
+    "n_pre": 142892.0,
+    "k_pre": 5405.0,
+    "n_crash": 128660.0,
+    "k_crash": 8103.0,
+    "n_base": 1014273.0,
+    "k_base": 9364.0,
+    "sells_crash": 7978.0,
+    "trades_crash": 23993.0,
+    "buys_crash": 15472.0,
+    "dip_val": 35975855.4036,
+    "buy_val": 37052837.8436,
+    "buys_all": 16014.0,
+    "dip_all": 37926600.8696374,
+    "buyval_all": 66119944.26642291,
+    "g_n": 179724.0,
+    "g_s": 13503.0,
+    "l_n": 365489.0,
+    "l_s": 16601.0,
+    "go_n": 41424.0,
+    "go_s": 5521.0,
+    "lo_n": 131957.0,
+    "lo_s": 11267.0
+   },
+   "computable": {
+    "m1": true,
+    "m2": true,
+    "m3": true,
+    "m4": true
+   },
+   "m1_pre": {
+    "value": 0.03782577051199507,
+    "lo": 0.03602585742161141,
+    "hi": 0.03975006046153864,
+    "undefined_share": 0.0
+   },
+   "m1_crash": {
+    "value": 0.0629799471475206,
+    "lo": 0.06061734695682811,
+    "hi": 0.06547174042816258,
+    "undefined_share": 0.0
+   },
+   "m1_base2019": {
+    "value": 0.009232228403989852,
+    "lo": 0.008538329619477023,
+    "hi": 0.00992074279153555,
+    "undefined_share": 0.0
+   },
+   "m1_ratio": {
+    "value": 1.6649484690282057,
+    "lo": 1.5962258854707272,
+    "hi": 1.7367952130449191,
+    "undefined_share": 0.0
+   },
+   "m1_ratio_raw": {
+    "value": 1.6650010375214641,
+    "lo": 1.596270191680462,
+    "hi": 1.7368569171079797,
+    "undefined_share": 0.0
+   },
+   "m1_vs2019": {
+    "value": 6.821749245317937,
+    "lo": 6.373247121677312,
+    "hi": 7.347064605633238,
+    "undefined_share": 0.0
+   },
+   "m2": {
+    "value": 0.33251364981452924,
+    "lo": 0.31687734036575155,
+    "hi": 0.3467983913385533,
+    "undefined_share": 0.0
+   },
+   "m3": {
+    "value": 0.970933874362176,
+    "lo": 0.9616566745244217,
+    "hi": 0.9782487991053245,
+    "undefined_share": 0.0
+   },
+   "m3_all": {
+    "value": 0.5736030374861844,
+    "lo": 0.31939559576542226,
+    "hi": 0.9176270532253635,
+    "undefined_share": 0.0
+   },
+   "m4_pg": {
+    "value": 0.0751318688655939,
+    "lo": 0.0705883225811248,
+    "hi": 0.07963093615536772,
+    "undefined_share": 0.0
+   },
+   "m4_pl": {
+    "value": 0.04542133962992046,
+    "lo": 0.042504059087694536,
+    "hi": 0.04838041831033433,
+    "undefined_share": 0.0
+   },
+   "m4_diff": {
+    "value": 0.029710529235673445,
+    "lo": 0.025508305904410028,
+    "hi": 0.03387858159388651,
+    "undefined_share": 0.0
+   },
+   "m4_ratio": {
+    "value": 1.6541162404872296,
+    "lo": 1.5463764273759792,
+    "hi": 1.764396019191114,
+    "undefined_share": 0.0
+   },
+   "m4_ratio_raw": {
+    "value": 1.6541094885740046,
+    "lo": 1.546367149121864,
+    "hi": 1.7643927483597879,
+    "undefined_share": 0.0
+   },
+   "m4o_pg": {
+    "value": 0.13328022402471998,
+    "lo": 0.12426261814109758,
+    "hi": 0.14294298219630222,
+    "undefined_share": 0.0
+   },
+   "m4o_pl": {
+    "value": 0.08538387505020575,
+    "lo": 0.07879447415334054,
+    "hi": 0.09210594846391967,
+    "undefined_share": 0.0
+   },
+   "m4o_diff": {
+    "value": 0.047896348974514225,
+    "lo": 0.03971024455080825,
+    "hi": 0.056781494037306625,
+    "undefined_share": 0.0
+   },
+   "m4o_ratio": {
+    "value": 1.5609993322263134,
+    "lo": 1.4502993718144814,
+    "hi": 1.6836212340317767,
+    "undefined_share": 0.0
+   },
+   "m4o_ratio_raw": {
+    "value": 1.5609530950235175,
+    "lo": 1.450260580763363,
+    "hi": 1.6835805945189215,
+    "undefined_share": 0.0
+   }
+  },
+  "by_group": {
+   "Aggressive": {
+    "units": 1583,
+    "counts": {
+     "n_pre": 9187.0,
+     "k_pre": 833.0,
+     "n_crash": 8721.0,
+     "k_crash": 1422.0,
+     "n_base": 62898.0,
+     "k_base": 1256.0,
+     "sells_crash": 1462.0,
+     "trades_crash": 4943.0,
+     "buys_crash": 3347.0,
+     "dip_val": 10763263.9357,
+     "buy_val": 10954713.0297,
+     "buys_all": 3481.0,
+     "dip_all": 11005565.7801356,
+     "buyval_all": 12266547.6036244,
+     "g_n": 17923.0,
+     "g_s": 1821.0,
+     "l_n": 40335.0,
+     "l_s": 2928.0,
+     "go_n": 7050.0,
+     "go_s": 1074.0,
+     "lo_n": 22795.0,
+     "lo_s": 2208.0
+    },
+    "computable": {
+     "m1": true,
+     "m2": true,
+     "m3": true,
+     "m4": true
+    },
+    "m1_pre": {
+     "value": 0.09067160117557418,
+     "lo": 0.08082967165462387,
+     "hi": 0.10066568562122526,
+     "undefined_share": 0.0
+    },
+    "m1_crash": {
+     "value": 0.16305469556243551,
+     "lo": 0.1502313137512258,
+     "hi": 0.17592360838921994,
+     "undefined_share": 0.0
+    },
+    "m1_base2019": {
+     "value": 0.019968838436834238,
+     "lo": 0.015836759261810975,
+     "hi": 0.02456236686425561,
+     "undefined_share": 0.0
+    },
+    "m1_ratio": {
+     "value": 1.7978422201365736,
+     "lo": 1.6414793090155937,
+     "hi": 1.9866400679044707,
+     "undefined_share": 0.0
+    },
+    "m1_ratio_raw": {
+     "value": 1.7982995055607383,
+     "lo": 1.6418129107794728,
+     "hi": 1.9872430496040947,
+     "undefined_share": 0.0
+    },
+    "m1_vs2019": {
+     "value": 8.165457198635405,
+     "lo": 6.617753110040871,
+     "hi": 10.255230792242331,
+     "undefined_share": 0.0
+    },
+    "m2": {
+     "value": 0.29577179850293345,
+     "lo": 0.2635817158625229,
+     "hi": 0.3277723370950388,
+     "undefined_share": 0.0
+    },
+    "m3": {
+     "value": 0.9825235865621536,
+     "lo": 0.9753499714388331,
+     "hi": 0.9891684064687867,
+     "undefined_share": 0.0
+    },
+    "m3_all": {
+     "value": 0.8972015709525134,
+     "lo": 0.8202615126903803,
+     "hi": 0.9557116537982071,
+     "undefined_share": 0.0
+    },
+    "m4_pg": {
+     "value": 0.10160129442615634,
+     "lo": 0.08795755358507332,
+     "hi": 0.11617176820565935,
+     "undefined_share": 0.0
+    },
+    "m4_pl": {
+     "value": 0.07259204165117143,
+     "lo": 0.06338621005750954,
+     "hi": 0.08259728855661108,
+     "undefined_share": 0.0
+    },
+    "m4_diff": {
+     "value": 0.02900925277498491,
+     "lo": 0.01740450838943667,
+     "hi": 0.041782350472305746,
+     "undefined_share": 0.0
+    },
+    "m4_ratio": {
+     "value": 1.3997221665189508,
+     "lo": 1.2294186573170944,
+     "hi": 1.5994011524770835,
+     "undefined_share": 0.0
+    },
+    "m4_ratio_raw": {
+     "value": 1.3996202905324509,
+     "lo": 1.2292787747390475,
+     "hi": 1.5993235525668255,
+     "undefined_share": 0.0
+    },
+    "m4o_pg": {
+     "value": 0.1523404255319149,
+     "lo": 0.12869637792591196,
+     "hi": 0.17728374298727695,
+     "undefined_share": 0.0
+    },
+    "m4o_pl": {
+     "value": 0.0968633472252687,
+     "lo": 0.08279857934330166,
+     "hi": 0.11196315106294137,
+     "undefined_share": 0.0
+    },
+    "m4o_diff": {
+     "value": 0.05547707830664621,
+     "lo": 0.03331666919012495,
+     "hi": 0.07683211152978235,
+     "undefined_share": 0.0
+    },
+    "m4o_ratio": {
+     "value": 1.5729573600174953,
+     "lo": 1.328750841511978,
+     "hi": 1.8311038157306585,
+     "undefined_share": 0.0
+    },
+    "m4o_ratio_raw": {
+     "value": 1.572735507246377,
+     "lo": 1.3284910722535959,
+     "hi": 1.8308915084075252,
+     "undefined_share": 0.0
+    }
+   },
+   "Balanced": {
+    "units": 4693,
+    "counts": {
+     "n_pre": 28075.0,
+     "k_pre": 1949.0,
+     "n_crash": 26274.0,
+     "k_crash": 3499.0,
+     "n_base": 194514.0,
+     "k_base": 3415.0,
+     "sells_crash": 3366.0,
+     "trades_crash": 10557.0,
+     "buys_crash": 6985.0,
+     "dip_val": 15043916.5658,
+     "buy_val": 15595764.2238,
+     "buys_all": 7190.0,
+     "dip_all": 15469581.1340434,
+     "buyval_all": 24971152.758018635,
+     "g_n": 48841.0,
+     "g_s": 4691.0,
+     "l_n": 104277.0,
+     "l_s": 6724.0,
+     "go_n": 18458.0,
+     "go_s": 2510.0,
+     "lo_n": 55307.0,
+     "lo_s": 4910.0
+    },
+    "computable": {
+     "m1": true,
+     "m2": true,
+     "m3": true,
+     "m4": true
+    },
+    "m1_pre": {
+     "value": 0.06942119323241318,
+     "lo": 0.06440016347015516,
+     "hi": 0.07467807816353608,
+     "undefined_share": 0.0
+    },
+    "m1_crash": {
+     "value": 0.13317347948542285,
+     "lo": 0.12604620401448827,
+     "hi": 0.14039595707633865,
+     "undefined_share": 0.0
+    },
+    "m1_base2019": {
+     "value": 0.017556576904490164,
+     "lo": 0.015328819998179635,
+     "hi": 0.01996880377129569,
+     "undefined_share": 0.0
+    },
+    "m1_ratio": {
+     "value": 1.9181177637340958,
+     "lo": 1.8043363523242912,
+     "hi": 2.052380815936342,
+     "undefined_share": 0.0
+    },
+    "m1_ratio_raw": {
+     "value": 1.9183403984367606,
+     "lo": 1.8045264722760617,
+     "hi": 2.052643115295108,
+     "undefined_share": 0.0
+    },
+    "m1_vs2019": {
+     "value": 7.585389806333102,
+     "lo": 6.698546413329487,
+     "hi": 8.630302733935,
+     "undefined_share": 0.0
+    },
+    "m2": {
+     "value": 0.3188405797101449,
+     "lo": 0.2995687336734701,
+     "hi": 0.33651504890378536,
+     "undefined_share": 0.0
+    },
+    "m3": {
+     "value": 0.9646155423946555,
+     "lo": 0.9503507499600102,
+     "hi": 0.9769497182139526,
+     "undefined_share": 0.0
+    },
+    "m3_all": {
+     "value": 0.6194980778000275,
+     "lo": 0.3633023705628433,
+     "hi": 0.9316570863042118,
+     "undefined_share": 0.0
+    },
+    "m4_pg": {
+     "value": 0.09604635449724616,
+     "lo": 0.08745995148636233,
+     "hi": 0.10459949080457269,
+     "undefined_share": 0.0
+    },
+    "m4_pl": {
+     "value": 0.06448210055908782,
+     "lo": 0.05839511117205024,
+     "hi": 0.07036794427792192,
+     "undefined_share": 0.0
+    },
+    "m4_diff": {
+     "value": 0.03156425393815834,
+     "lo": 0.024258687363123844,
+     "hi": 0.03913281682487691,
+     "undefined_share": 0.0
+    },
+    "m4_ratio": {
+     "value": 1.4895359057218065,
+     "lo": 1.3600382135946547,
+     "hi": 1.6353060473596226,
+     "undefined_share": 0.0
+    },
+    "m4_ratio_raw": {
+     "value": 1.489504120747968,
+     "lo": 1.3600059368040693,
+     "hi": 1.6352837372151832,
+     "undefined_share": 0.0
+    },
+    "m4o_pg": {
+     "value": 0.1359843970094268,
+     "lo": 0.12206415125052292,
+     "hi": 0.14937692409439432,
+     "undefined_share": 0.0
+    },
+    "m4o_pl": {
+     "value": 0.08877718914423129,
+     "lo": 0.07920623305650669,
+     "hi": 0.09857252617072922,
+     "undefined_share": 0.0
+    },
+    "m4o_diff": {
+     "value": 0.047207207865195513,
+     "lo": 0.0349032982263406,
+     "hi": 0.06020783079617937,
+     "undefined_share": 0.0
+    },
+    "m4o_ratio": {
+     "value": 1.5318431353041317,
+     "lo": 1.3786744725516822,
+     "hi": 1.7122724440627737,
+     "undefined_share": 0.0
+    },
+    "m4o_ratio_raw": {
+     "value": 1.5317492964155537,
+     "lo": 1.378587514029234,
+     "hi": 1.7122070322085678,
+     "undefined_share": 0.0
+    }
+   },
+   "Conservative": {
+    "units": 2569,
+    "counts": {
+     "n_pre": 17789.0,
+     "k_pre": 275.0,
+     "n_crash": 15493.0,
+     "k_crash": 245.0,
+     "n_base": 128181.0,
+     "k_base": 512.0,
+     "sells_crash": 233.0,
+     "trades_crash": 557.0,
+     "buys_crash": 316.0,
+     "dip_val": 454819.2415,
+     "buy_val": 469965.9415,
+     "buys_all": 324.0,
+     "dip_all": 454819.2415,
+     "buyval_all": 553965.8970208999,
+     "g_n": 16632.0,
+     "g_s": 844.0,
+     "l_n": 28454.0,
+     "l_s": 574.0,
+     "go_n": 1240.0,
+     "go_s": 121.0,
+     "lo_n": 4730.0,
+     "lo_s": 247.0
+    },
+    "computable": {
+     "m1": true,
+     "m2": true,
+     "m3": true,
+     "m4": true
+    },
+    "m1_pre": {
+     "value": 0.015458991511608297,
+     "lo": 0.013185203156380203,
+     "hi": 0.01780118059362405,
+     "undefined_share": 0.0
+    },
+    "m1_crash": {
+     "value": 0.015813593235654812,
+     "lo": 0.012966978740121598,
+     "hi": 0.01888130486661744,
+     "undefined_share": 0.0
+    },
+    "m1_base2019": {
+     "value": 0.003994351736996903,
+     "lo": 0.0032039671081837908,
+     "hi": 0.0048611266613172435,
+     "undefined_share": 0.0
+    },
+    "m1_ratio": {
+     "value": 1.0231570232561191,
+     "lo": 0.8493265766923982,
+     "hi": 1.2423182070621102,
+     "undefined_share": 0.0
+    },
+    "m1_ratio_raw": {
+     "value": 1.022938218432958,
+     "lo": 0.8488365204005582,
+     "hi": 1.2425263203116101,
+     "undefined_share": 0.0
+    },
+    "m1_vs2019": {
+     "value": 3.9589886612099012,
+     "lo": 3.1881327756212947,
+     "hi": 4.9316444138475095,
+     "undefined_share": 0.0
+    },
+    "m2": {
+     "value": 0.41831238779174146,
+     "lo": 0.3615886003618933,
+     "hi": 0.4866278939339554,
+     "undefined_share": 0.0
+    },
+    "m3": {
+     "value": 0.9677706432264943,
+     "lo": 0.9117379982833883,
+     "hi": 0.999431608617981,
+     "undefined_share": 0.0
+    },
+    "m3_all": {
+     "value": 0.8210239004709718,
+     "lo": 0.6428440524213843,
+     "hi": 0.9568213300940894,
+     "undefined_share": 0.0
+    },
+    "m4_pg": {
+     "value": 0.050745550745550747,
+     "lo": 0.04202297969694595,
+     "hi": 0.059939126225611185,
+     "undefined_share": 0.0
+    },
+    "m4_pl": {
+     "value": 0.020172910662824207,
+     "lo": 0.01601439647098752,
+     "hi": 0.024908759318927456,
+     "undefined_share": 0.0
+    },
+    "m4_diff": {
+     "value": 0.03057264008272654,
+     "lo": 0.02230590542923299,
+     "hi": 0.03929853731085257,
+     "undefined_share": 0.0
+    },
+    "m4_ratio": {
+     "value": 2.5147662508031234,
+     "lo": 2.005173249613331,
+     "hi": 3.186034355388448,
+     "undefined_share": 0.0
+    },
+    "m4_ratio_raw": {
+     "value": 2.515529444100873,
+     "lo": 2.005425325797076,
+     "hi": 3.1875882654767325,
+     "undefined_share": 0.0
+    },
+    "m4o_pg": {
+     "value": 0.09758064516129032,
+     "lo": 0.0614103512207316,
+     "hi": 0.14260425050783793,
+     "undefined_share": 0.0
+    },
+    "m4o_pl": {
+     "value": 0.052219873150105706,
+     "lo": 0.035645213125087144,
+     "hi": 0.07260433703600183,
+     "undefined_share": 0.0
+    },
+    "m4o_diff": {
+     "value": 0.045360772011184616,
+     "lo": 0.01254923420898678,
+     "hi": 0.08347690846747527,
+     "undefined_share": 0.0
+    },
+    "m4o_ratio": {
+     "value": 1.8714672917734965,
+     "lo": 1.2435642479981184,
+     "hi": 2.80524871162186,
+     "undefined_share": 0.0
+    },
+    "m4o_ratio_raw": {
+     "value": 1.8686496016716732,
+     "lo": 1.2394577400740558,
+     "hi": 2.8048044206726006,
+     "undefined_share": 0.0
+    }
+   },
+   "Income": {
+    "units": 6514,
+    "counts": {
+     "n_pre": 41513.0,
+     "k_pre": 1663.0,
+     "n_crash": 37825.0,
+     "k_crash": 2399.0,
+     "n_base": 293845.0,
+     "k_base": 2995.0,
+     "sells_crash": 2218.0,
+     "trades_crash": 6562.0,
+     "buys_crash": 4207.0,
+     "dip_val": 7931764.003099999,
+     "buy_val": 8221429.9911,
+     "buys_all": 4344.0,
+     "dip_all": 9138243.0831274,
+     "buyval_all": 10129047.593320597,
+     "g_n": 53548.0,
+     "g_s": 3734.0,
+     "l_n": 109375.0,
+     "l_s": 4860.0,
+     "go_n": 12565.0,
+     "go_s": 1588.0,
+     "lo_n": 38827.0,
+     "lo_s": 3286.0
+    },
+    "computable": {
+     "m1": true,
+     "m2": true,
+     "m3": true,
+     "m4": true
+    },
+    "m1_pre": {
+     "value": 0.040059740322308676,
+     "lo": 0.036974364008462636,
+     "hi": 0.043466883461853206,
+     "undefined_share": 0.0
+    },
+    "m1_crash": {
+     "value": 0.06342366159947124,
+     "lo": 0.05919548436900344,
+     "hi": 0.06756900486316651,
+     "undefined_share": 0.0
+    },
+    "m1_base2019": {
+     "value": 0.01019244839966649,
+     "lo": 0.008929052922780501,
+     "hi": 0.011650470397727496,
+     "undefined_share": 0.0
+    },
+    "m1_ratio": {
+     "value": 1.5830772646635916,
+     "lo": 1.4778232049921343,
+     "hi": 1.6928393854159456,
+     "undefined_share": 0.0
+    },
+    "m1_ratio_raw": {
+     "value": 1.583226977738334,
+     "lo": 1.4779309862128858,
+     "hi": 1.6930186239400336,
+     "undefined_share": 0.0
+    },
+    "m1_vs2019": {
+     "value": 6.222612969180844,
+     "lo": 5.4737088908148674,
+     "hi": 7.056293432002389,
+     "undefined_share": 0.0
+    },
+    "m2": {
+     "value": 0.3380067052727827,
+     "lo": 0.3122496166076671,
+     "hi": 0.36317047599639624,
+     "undefined_share": 0.0
+    },
+    "m3": {
+     "value": 0.9647669580214665,
+     "lo": 0.9490591885548977,
+     "hi": 0.9783504643810994,
+     "undefined_share": 0.0
+    },
+    "m3_all": {
+     "value": 0.9021818684269424,
+     "lo": 0.8589460407013941,
+     "hi": 0.9329751682682786,
+     "undefined_share": 0.0
+    },
+    "m4_pg": {
+     "value": 0.06973182938671846,
+     "lo": 0.06280486415567241,
+     "hi": 0.07698048605922439,
+     "undefined_share": 0.0
+    },
+    "m4_pl": {
+     "value": 0.04443428571428571,
+     "lo": 0.04012128769681341,
+     "hi": 0.04918875467217913,
+     "undefined_share": 0.0
+    },
+    "m4_diff": {
+     "value": 0.025297543672432747,
+     "lo": 0.019117094851691746,
+     "hi": 0.031603315976133466,
+     "undefined_share": 0.0
+    },
+    "m4_ratio": {
+     "value": 1.569358586803032,
+     "lo": 1.4141495445304826,
+     "hi": 1.7390791318911751,
+     "undefined_share": 0.0
+    },
+    "m4_ratio_raw": {
+     "value": 1.5693248640272288,
+     "lo": 1.4140986302459786,
+     "hi": 1.739063837967685,
+     "undefined_share": 0.0
+    },
+    "m4o_pg": {
+     "value": 0.12638280939116595,
+     "lo": 0.11051968631499691,
+     "hi": 0.14247667557240812,
+     "undefined_share": 0.0
+    },
+    "m4o_pl": {
+     "value": 0.08463182836685812,
+     "lo": 0.07479351900200278,
+     "hi": 0.09513827543477808,
+     "undefined_share": 0.0
+    },
+    "m4o_diff": {
+     "value": 0.041750981024307826,
+     "lo": 0.02666062582817577,
+     "hi": 0.05651598902481836,
+     "undefined_share": 0.0
+    },
+    "m4o_ratio": {
+     "value": 1.4934873489154807,
+     "lo": 1.3024175899549129,
+     "hi": 1.6908352090100405,
+     "undefined_share": 0.0
+    },
+    "m4o_ratio_raw": {
+     "value": 1.4933248144342057,
+     "lo": 1.3022279990601384,
+     "hi": 1.6906918054542934,
+     "undefined_share": 0.0
+    }
+   },
+   "other": {
+    "units": 5948,
+    "counts": {
+     "n_pre": 46328.0,
+     "k_pre": 685.0,
+     "n_crash": 40347.0,
+     "k_crash": 538.0,
+     "n_base": 334835.0,
+     "k_base": 1186.0,
+     "sells_crash": 699.0,
+     "trades_crash": 1374.0,
+     "buys_crash": 617.0,
+     "dip_val": 1782091.6575,
+     "buy_val": 1810964.6575,
+     "buys_all": 675.0,
+     "dip_all": 1858391.630831,
+     "buyval_all": 18199230.414438378,
+     "g_n": 42780.0,
+     "g_s": 2413.0,
+     "l_n": 83048.0,
+     "l_s": 1515.0,
+     "go_n": 2111.0,
+     "go_s": 228.0,
+     "lo_n": 10298.0,
+     "lo_s": 616.0
+    },
+    "computable": {
+     "m1": true,
+     "m2": true,
+     "m3": true,
+     "m4": true
+    },
+    "m1_pre": {
+     "value": 0.014785874633051286,
+     "lo": 0.013043067737290836,
+     "hi": 0.016783149162267683,
+     "undefined_share": 0.0
+    },
+    "m1_crash": {
+     "value": 0.01333432473294173,
+     "lo": 0.011317800051085384,
+     "hi": 0.015437561697407412,
+     "undefined_share": 0.0
+    },
+    "m1_base2019": {
+     "value": 0.0035420430958531812,
+     "lo": 0.0030316854069509674,
+     "hi": 0.004093257465171359,
+     "undefined_share": 0.0
+    },
+    "m1_ratio": {
+     "value": 0.9020054519119113,
+     "lo": 0.7814803606925206,
+     "hi": 1.0377745621160408,
+     "undefined_share": 0.0
+    },
+    "m1_ratio_raw": {
+     "value": 0.9018286076317146,
+     "lo": 0.7812326507153012,
+     "hi": 1.0376899900586167,
+     "undefined_share": 0.0
+    },
+    "m1_vs2019": {
+     "value": 3.764585684615973,
+     "lo": 3.065259765464976,
+     "hi": 4.611714781199076,
+     "undefined_share": 0.0
+    },
+    "m2": {
+     "value": 0.5087336244541485,
+     "lo": 0.4374069796748865,
+     "hi": 0.5838689761771277,
+     "undefined_share": 0.0
+    },
+    "m3": {
+     "value": 0.9840565635113727,
+     "lo": 0.9654707848118319,
+     "hi": 0.9974277757491027,
+     "undefined_share": 0.0
+    },
+    "m3_all": {
+     "value": 0.1021137481372093,
+     "lo": 0.028382967744852966,
+     "hi": 0.8941434895217424,
+     "undefined_share": 0.0
+    },
+    "m4_pg": {
+     "value": 0.056404862085086487,
+     "lo": 0.048089581481302004,
+     "hi": 0.06570107783840477,
+     "undefined_share": 0.0
+    },
+    "m4_pl": {
+     "value": 0.01824246219054041,
+     "lo": 0.014097545496504856,
+     "hi": 0.023164900699746194,
+     "undefined_share": 0.0
+    },
+    "m4_diff": {
+     "value": 0.038162399894546076,
+     "lo": 0.02972003274311174,
+     "hi": 0.04673471091078939,
+     "undefined_share": 0.0
+    },
+    "m4_ratio": {
+     "value": 3.0915397719201048,
+     "lo": 2.434779637317815,
+     "hi": 3.941141822059549,
+     "undefined_share": 0.0
+    },
+    "m4_ratio_raw": {
+     "value": 3.0919544464965427,
+     "lo": 2.434947383646458,
+     "hi": 3.9420685901856944,
+     "undefined_share": 0.0
+    },
+    "m4o_pg": {
+     "value": 0.10800568450971104,
+     "lo": 0.07127203741534897,
+     "hi": 0.14917120531338757,
+     "undefined_share": 0.0
+    },
+    "m4o_pl": {
+     "value": 0.05981744027966596,
+     "lo": 0.037102376427280155,
+     "hi": 0.08556277290190901,
+     "undefined_share": 0.0
+    },
+    "m4o_diff": {
+     "value": 0.048188244230045085,
+     "lo": 0.01859411424417092,
+     "hi": 0.0813243998079494,
+     "undefined_share": 0.0
+    },
+    "m4o_ratio": {
+     "value": 1.8073999576052495,
+     "lo": 1.282416163584948,
+     "hi": 2.6368531796300427,
+     "undefined_share": 0.0
+    },
+    "m4o_ratio_raw": {
+     "value": 1.8055885374691627,
+     "lo": 1.2811960732370133,
+     "hi": 2.635056217834757,
+     "undefined_share": 0.0
+    }
+   }
+  },
+  "by_segment": {},
+  "active52_overall": {
+   "units": 2873,
+   "counts": {
+    "n_pre": 20944.0,
+    "k_pre": 1479.0,
+    "n_crash": 17952.0,
+    "k_crash": 2126.0,
+    "n_base": 141867.0,
+    "k_base": 9364.0,
+    "sells_crash": 2398.0,
+    "trades_crash": 6715.0,
+    "buys_crash": 4233.0,
+    "dip_val": 8177266.4618,
+    "buy_val": 8368915.7638,
+    "buys_all": 4317.0,
+    "dip_all": 8244132.5050009,
+    "buyval_all": 8874462.43005,
+    "g_n": 31011.0,
+    "g_s": 3338.0,
+    "l_n": 65336.0,
+    "l_s": 4754.0,
+    "go_n": 16888.0,
+    "go_s": 2232.0,
+    "lo_n": 48376.0,
+    "lo_s": 4161.0
+   },
+   "computable": {
+    "m1": true,
+    "m2": true,
+    "m3": true,
+    "m4": true
+   },
+   "m1_pre": {
+    "value": 0.07061688311688312,
+    "lo": 0.06378323271608521,
+    "hi": 0.07761645657029663,
+    "undefined_share": 0.0
+   },
+   "m1_crash": {
+    "value": 0.11842691622103386,
+    "lo": 0.1096932349115587,
+    "hi": 0.12736650699340932,
+    "undefined_share": 0.0
+   },
+   "m1_base2019": {
+    "value": 0.06600548400967103,
+    "lo": 0.061344946879523174,
+    "hi": 0.07066388121879756,
+    "undefined_share": 0.0
+   },
+   "m1_ratio": {
+    "value": 1.6768482090604684,
+    "lo": 1.552414102842053,
+    "hi": 1.809465633681431,
+    "undefined_share": 0.0
+   },
+   "m1_ratio_raw": {
+    "value": 1.677034032003606,
+    "lo": 1.5525503728055683,
+    "hi": 1.8096970049208128,
+    "undefined_share": 0.0
+   },
+   "m1_vs2019": {
+    "value": 1.7941981336532904,
+    "lo": 1.6746640248249072,
+    "hi": 1.9211369725156577,
+    "undefined_share": 0.0
+   },
+   "m2": {
+    "value": 0.3571109456440804,
+    "lo": 0.32879813426475885,
+    "hi": 0.38320741309890305,
+    "undefined_share": 0.0
+   },
+   "m3": {
+    "value": 0.9770998648559728,
+    "lo": 0.9644394641656066,
+    "hi": 0.9858697386402101,
+    "undefined_share": 0.0
+   },
+   "m3_all": {
+    "value": 0.9289726076348322,
+    "lo": 0.8629758686513986,
+    "hi": 0.9716180086434831,
+    "undefined_share": 0.0
+   },
+   "m4_pg": {
+    "value": 0.10763922479120312,
+    "lo": 0.0948021673714288,
+    "hi": 0.12222763062767006,
+    "undefined_share": 0.0
+   },
+   "m4_pl": {
+    "value": 0.07276233623117424,
+    "lo": 0.06354828273076515,
+    "hi": 0.08247221258379962,
+    "undefined_share": 0.0
+   },
+   "m4_diff": {
+    "value": 0.03487688856002888,
+    "lo": 0.024114196056443268,
+    "hi": 0.04614931873211429,
+    "undefined_share": 0.0
+   },
+   "m4_ratio": {
+    "value": 1.4793670559435388,
+    "lo": 1.313690431345761,
+    "hi": 1.6745710797906117,
+    "undefined_share": 0.0
+   },
+   "m4_ratio_raw": {
+    "value": 1.4793261234661437,
+    "lo": 1.313637670740213,
+    "hi": 1.6745415203463654,
+    "undefined_share": 0.0
+   },
+   "m4o_pg": {
+    "value": 0.13216485078162007,
+    "lo": 0.11686681887975851,
+    "hi": 0.14809376479747027,
+    "undefined_share": 0.0
+   },
+   "m4o_pl": {
+    "value": 0.08601372581445345,
+    "lo": 0.0743887547410187,
+    "hi": 0.09771851051434939,
+    "undefined_share": 0.0
+   },
+   "m4o_diff": {
+    "value": 0.046151124967166626,
+    "lo": 0.03334625500869118,
+    "hi": 0.05945437775225334,
+    "undefined_share": 0.0
+   },
+   "m4o_ratio": {
+    "value": 1.5366556810034708,
+    "lo": 1.3688202546018895,
+    "hi": 1.7417220449857076,
+    "undefined_share": 0.0
+   },
+   "m4o_ratio_raw": {
+    "value": 1.5365553524180853,
+    "lo": 1.3686949539515927,
+    "hi": 1.7416228089823165,
+    "undefined_share": 0.0
+   }
+  },
+  "info": {
+   "windows": {
+    "pre": {
+     "weeks": 7,
+     "first_monday": "2020-01-06",
+     "last_monday": "2020-02-17"
+    },
+    "crash": {
+     "weeks": 6,
+     "first_monday": "2020-02-24",
+     "last_monday": "2020-03-30"
+    },
+    "base2019": {
+     "weeks": 51,
+     "first_monday": "2019-01-07",
+     "last_monday": "2019-12-23"
+    }
+   },
+   "dip_availability_crash": 0.7282951854775059,
+   "crash_buy_value_matched_share": 1.0,
+   "crash_buys_equity_share_of_value": 0.4878869221559033,
+   "trading_days_per_week": {
+    "pre": 5.0,
+    "crash": 5.0
+   },
+   "m4_obs_weeks": {
+    "n": 22,
+    "first_monday": "2020-01-06",
+    "last_monday": "2020-06-01"
+   },
+   "m4_positions": {
+    "snapshots": 782959,
+    "cost_open_share": 0.6512805906822707
+   }
+  },
+  "meta": {
+   "customers": 22498,
+   "clusters": 19749
+  },
+  "anchors": {
+   "Conservative": {
+    "pre_rate": 0.015458991511608297,
+    "n_weeks": 65,
+    "ratio_raw": 1.022938218432958,
+    "k": 1.0
+   },
+   "Income": {
+    "pre_rate": 0.040059740322308676,
+    "n_weeks": 25,
+    "ratio_raw": 1.583226977738334,
+    "k": 1.6
+   },
+   "Balanced": {
+    "pre_rate": 0.06942119323241318,
+    "n_weeks": 14,
+    "ratio_raw": 1.9183403984367606,
+    "k": 1.9
+   },
+   "Aggressive": {
+    "pre_rate": 0.09067160117557418,
+    "n_weeks": 11,
+    "ratio_raw": 1.7982995055607383,
+    "k": 1.8
+   }
+  },
+  "anchors_check": {
+   "Conservative": {
+    "n_weeks_match": true,
+    "k_match": true
+   },
+   "Income": {
+    "n_weeks_match": true,
+    "k_match": true
+   },
+   "Balanced": {
+    "n_weeks_match": true,
+    "k_match": true
+   },
+   "Aggressive": {
+    "n_weeks_match": true,
+    "k_match": true
+   }
+  }
+ },
+ "sims": {
+  "taiex_replay_dall_llm-emedium_mem-full_rf10-k3": {
+   "overall": {
+    "units": 20,
+    "counts": {
+     "n_pre": 140.0,
+     "k_pre": 22.0,
+     "n_crash": 120.0,
+     "k_crash": 14.0,
+     "n_base": 0.0,
+     "k_base": 0.0,
+     "sells_crash": 9.0,
+     "trades_crash": 14.0,
+     "buys_crash": 5.0,
+     "dip_val": 29889.266358482117,
+     "buy_val": 69784.19998432964,
+     "buys_all": 5.0,
+     "dip_all": 29889.266358482117,
+     "buyval_all": 69784.19998432964,
+     "g_n": 0.0,
+     "g_s": 0.0,
+     "l_n": 175.0,
+     "l_s": 25.0,
+     "go_n": 0.0,
+     "go_s": 0.0,
+     "lo_n": 96.0,
+     "lo_s": 10.0
+    },
+    "computable": {
+     "m1": true,
+     "m2": true,
+     "m3": true,
+     "m4": false
+    },
+    "m1_pre": {
+     "value": 0.15714285714285714,
+     "lo": 0.09285714285714286,
+     "hi": 0.22857142857142856,
+     "undefined_share": 0.0
+    },
+    "m1_crash": {
+     "value": 0.11666666666666667,
+     "lo": 0.06666666666666667,
+     "hi": 0.16687499999999886,
+     "undefined_share": 0.0
+    },
+    "m1_base2019": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": 1.0
+    },
+    "m1_ratio": {
+     "value": 0.7509641873278237,
+     "lo": 0.5197954206747053,
+     "hi": 1.0321133412042502,
+     "undefined_share": 0.0
+    },
+    "m1_ratio_raw": {
+     "value": 0.7424242424242424,
+     "lo": 0.5072041062801932,
+     "hi": 1.0294117647058825,
+     "undefined_share": 0.0
+    },
+    "m1_vs2019": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": 1.0
+    },
+    "m2": {
+     "value": 0.6428571428571429,
+     "lo": 0.3076923076923077,
+     "hi": 0.8947368421052632,
+     "undefined_share": 0.0
+    },
+    "m3": {
+     "value": 0.42830993785403987,
+     "lo": 0.0,
+     "hi": 0.8570120519265505,
+     "undefined_share": 0.0034999999999999476
+    },
+    "m3_all": {
+     "value": 0.42830993785403987,
+     "lo": 0.0,
+     "hi": 0.8570120519265505,
+     "undefined_share": 0.0034999999999999476
+    },
+    "m4_pg": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": 1.0
+    },
+    "m4_pl": {
+     "value": 0.14285714285714285,
+     "lo": 0.03359955552468921,
+     "hi": 0.27368207041714476,
+     "undefined_share": 0.0
+    },
+    "m4_diff": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": 1.0
+    },
+    "m4_ratio": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": 1.0
+    },
+    "m4_ratio_raw": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": 1.0
+    },
+    "m4o_pg": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": 1.0
+    },
+    "m4o_pl": {
+     "value": 0.10416666666666667,
+     "lo": 0.0,
+     "hi": 0.2608695652173913,
+     "undefined_share": 0.0
+    },
+    "m4o_diff": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": 1.0
+    },
+    "m4o_ratio": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": 1.0
+    },
+    "m4o_ratio_raw": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": 1.0
+    }
+   },
+   "by_group": {
+    "Aggressive": {
+     "units": 8,
+     "counts": {
+      "n_pre": 56.0,
+      "k_pre": 17.0,
+      "n_crash": 48.0,
+      "k_crash": 9.0,
+      "n_base": 0.0,
+      "k_base": 0.0,
+      "sells_crash": 8.0,
+      "trades_crash": 9.0,
+      "buys_crash": 1.0,
+      "dip_val": 29889.266358482117,
+      "buy_val": 29889.266358482117,
+      "buys_all": 1.0,
+      "dip_all": 29889.266358482117,
+      "buyval_all": 29889.266358482117,
+      "g_n": 0.0,
+      "g_s": 0.0,
+      "l_n": 95.0,
+      "l_s": 22.0,
+      "go_n": 0.0,
+      "go_s": 0.0,
+      "lo_n": 72.0,
+      "lo_s": 10.0
+     },
+     "computable": {
+      "m1": true,
+      "m2": false,
+      "m3": false,
+      "m4": false
+     },
+     "m1_pre": {
+      "value": 0.30357142857142855,
+      "lo": 0.19642857142857142,
+      "hi": 0.4107142857142857,
+      "undefined_share": 0.0
+     },
+     "m1_crash": {
+      "value": 0.1875,
+      "lo": 0.10416666666666667,
+      "hi": 0.2708333333333333,
+      "undefined_share": 0.0
+     },
+     "m1_base2019": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m1_ratio": {
+      "value": 0.6314868804664723,
+      "lo": 0.4087148372862659,
+      "hi": 0.8630678077682686,
+      "undefined_share": 0.0
+     },
+     "m1_ratio_raw": {
+      "value": 0.6176470588235294,
+      "lo": 0.38888888888888884,
+      "hi": 0.8555555555555555,
+      "undefined_share": 0.0
+     },
+     "m1_vs2019": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m2": {
+      "value": 0.8888888888888888,
+      "lo": 0.6,
+      "hi": 1.0,
+      "undefined_share": 0.0
+     },
+     "m3": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "undefined_share": 0.3395
+     },
+     "m3_all": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "undefined_share": 0.3395
+     },
+     "m4_pg": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_pl": {
+      "value": 0.23157894736842105,
+      "lo": 0.057971014492753624,
+      "hi": 0.5666666666666667,
+      "undefined_share": 0.0
+     },
+     "m4_diff": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_ratio": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_ratio_raw": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_pg": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_pl": {
+      "value": 0.1388888888888889,
+      "lo": 0.0,
+      "hi": 0.35714285714285715,
+      "undefined_share": 0.02200000000000002
+     },
+     "m4o_diff": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_ratio": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_ratio_raw": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     }
+    },
+    "Balanced": {
+     "units": 4,
+     "counts": {
+      "n_pre": 28.0,
+      "k_pre": 4.0,
+      "n_crash": 24.0,
+      "k_crash": 4.0,
+      "n_base": 0.0,
+      "k_base": 0.0,
+      "sells_crash": 0.0,
+      "trades_crash": 4.0,
+      "buys_crash": 4.0,
+      "dip_val": 0.0,
+      "buy_val": 39894.93362584752,
+      "buys_all": 4.0,
+      "dip_all": 0.0,
+      "buyval_all": 39894.93362584752,
+      "g_n": 0.0,
+      "g_s": 0.0,
+      "l_n": 24.0,
+      "l_s": 0.0,
+      "go_n": 0.0,
+      "go_s": 0.0,
+      "lo_n": 24.0,
+      "lo_s": 0.0
+     },
+     "computable": {
+      "m1": true,
+      "m2": false,
+      "m3": false,
+      "m4": false
+     },
+     "m1_pre": {
+      "value": 0.14285714285714285,
+      "lo": 0.14285714285714285,
+      "hi": 0.14285714285714285,
+      "undefined_share": 0.0
+     },
+     "m1_crash": {
+      "value": 0.16666666666666666,
+      "lo": 0.16666666666666666,
+      "hi": 0.16666666666666666,
+      "undefined_share": 0.0
+     },
+     "m1_base2019": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m1_ratio": {
+      "value": 1.16,
+      "lo": 1.16,
+      "hi": 1.16,
+      "undefined_share": 0.0
+     },
+     "m1_ratio_raw": {
+      "value": 1.1666666666666667,
+      "lo": 1.1666666666666667,
+      "hi": 1.1666666666666667,
+      "undefined_share": 0.0
+     },
+     "m1_vs2019": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m2": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "undefined_share": 0.0
+     },
+     "m3": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "undefined_share": 0.0
+     },
+     "m3_all": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "undefined_share": 0.0
+     },
+     "m4_pg": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_pl": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "undefined_share": 0.0
+     },
+     "m4_diff": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_ratio": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_ratio_raw": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_pg": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_pl": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "undefined_share": 0.0
+     },
+     "m4o_diff": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_ratio": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_ratio_raw": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     }
+    },
+    "Conservative": {
+     "units": 4,
+     "counts": {
+      "n_pre": 28.0,
+      "k_pre": 1.0,
+      "n_crash": 24.0,
+      "k_crash": 0.0,
+      "n_base": 0.0,
+      "k_base": 0.0,
+      "sells_crash": 0.0,
+      "trades_crash": 0.0,
+      "buys_crash": 0.0,
+      "dip_val": 0.0,
+      "buy_val": 0.0,
+      "buys_all": 0.0,
+      "dip_all": 0.0,
+      "buyval_all": 0.0,
+      "g_n": 0.0,
+      "g_s": 0.0,
+      "l_n": 28.0,
+      "l_s": 0.0,
+      "go_n": 0.0,
+      "go_s": 0.0,
+      "lo_n": 0.0,
+      "lo_s": 0.0
+     },
+     "computable": {
+      "m1": false,
+      "m2": false,
+      "m3": false,
+      "m4": false
+     },
+     "m1_pre": {
+      "value": 0.03571428571428571,
+      "lo": 0.0,
+      "hi": 0.10714285714285714,
+      "undefined_share": 0.0
+     },
+     "m1_crash": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "undefined_share": 0.0
+     },
+     "m1_base2019": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m1_ratio": {
+      "value": 0.38666666666666666,
+      "lo": 0.1657142857142857,
+      "hi": 1.1600000000000001,
+      "undefined_share": 0.0
+     },
+     "m1_ratio_raw": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "undefined_share": 0.32099999999999995
+     },
+     "m1_vs2019": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m2": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m3": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m3_all": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_pg": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_pl": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "undefined_share": 0.0
+     },
+     "m4_diff": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_ratio": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_ratio_raw": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_pg": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_pl": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_diff": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_ratio": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_ratio_raw": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     }
+    },
+    "Income": {
+     "units": 4,
+     "counts": {
+      "n_pre": 28.0,
+      "k_pre": 0.0,
+      "n_crash": 24.0,
+      "k_crash": 1.0,
+      "n_base": 0.0,
+      "k_base": 0.0,
+      "sells_crash": 1.0,
+      "trades_crash": 1.0,
+      "buys_crash": 0.0,
+      "dip_val": 0.0,
+      "buy_val": 0.0,
+      "buys_all": 0.0,
+      "dip_all": 0.0,
+      "buyval_all": 0.0,
+      "g_n": 0.0,
+      "g_s": 0.0,
+      "l_n": 28.0,
+      "l_s": 3.0,
+      "go_n": 0.0,
+      "go_s": 0.0,
+      "lo_n": 0.0,
+      "lo_s": 0.0
+     },
+     "computable": {
+      "m1": false,
+      "m2": false,
+      "m3": false,
+      "m4": false
+     },
+     "m1_pre": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "undefined_share": 0.0
+     },
+     "m1_crash": {
+      "value": 0.041666666666666664,
+      "lo": 0.0,
+      "hi": 0.125,
+      "undefined_share": 0.0
+     },
+     "m1_base2019": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m1_ratio": {
+      "value": 3.48,
+      "lo": 1.1600000000000001,
+      "hi": 8.120000000000001,
+      "undefined_share": 0.0
+     },
+     "m1_ratio_raw": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m1_vs2019": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m2": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "undefined_share": 0.31499999999999995
+     },
+     "m3": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m3_all": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_pg": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_pl": {
+      "value": 0.10714285714285714,
+      "lo": 0.0,
+      "hi": 0.32142857142857145,
+      "undefined_share": 0.0
+     },
+     "m4_diff": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_ratio": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_ratio_raw": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_pg": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_pl": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_diff": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_ratio": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_ratio_raw": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     }
+    }
+   },
+   "by_segment": {
+    "mid_dividend": {
+     "units": 4,
+     "counts": {
+      "n_pre": 28.0,
+      "k_pre": 0.0,
+      "n_crash": 24.0,
+      "k_crash": 1.0,
+      "n_base": 0.0,
+      "k_base": 0.0,
+      "sells_crash": 1.0,
+      "trades_crash": 1.0,
+      "buys_crash": 0.0,
+      "dip_val": 0.0,
+      "buy_val": 0.0,
+      "buys_all": 0.0,
+      "dip_all": 0.0,
+      "buyval_all": 0.0,
+      "g_n": 0.0,
+      "g_s": 0.0,
+      "l_n": 28.0,
+      "l_s": 3.0,
+      "go_n": 0.0,
+      "go_s": 0.0,
+      "lo_n": 0.0,
+      "lo_s": 0.0
+     },
+     "computable": {
+      "m1": false,
+      "m2": false,
+      "m3": false,
+      "m4": false
+     },
+     "m1_pre": {
+      "value": 0.0
+     },
+     "m1_crash": {
+      "value": 0.041666666666666664
+     },
+     "m1_base2019": {
+      "value": null
+     },
+     "m1_ratio": {
+      "value": 3.48
+     },
+     "m1_ratio_raw": {
+      "value": null
+     },
+     "m1_vs2019": {
+      "value": null
+     },
+     "m2": {
+      "value": 1.0
+     },
+     "m3": {
+      "value": null
+     },
+     "m3_all": {
+      "value": null
+     },
+     "m4_pg": {
+      "value": null
+     },
+     "m4_pl": {
+      "value": 0.10714285714285714
+     },
+     "m4_diff": {
+      "value": null
+     },
+     "m4_ratio": {
+      "value": null
+     },
+     "m4_ratio_raw": {
+      "value": null
+     },
+     "m4o_pg": {
+      "value": null
+     },
+     "m4o_pl": {
+      "value": null
+     },
+     "m4o_diff": {
+      "value": null
+     },
+     "m4o_ratio": {
+      "value": null
+     },
+     "m4o_ratio_raw": {
+      "value": null
+     }
+    },
+    "pre_retire": {
+     "units": 4,
+     "counts": {
+      "n_pre": 28.0,
+      "k_pre": 1.0,
+      "n_crash": 24.0,
+      "k_crash": 0.0,
+      "n_base": 0.0,
+      "k_base": 0.0,
+      "sells_crash": 0.0,
+      "trades_crash": 0.0,
+      "buys_crash": 0.0,
+      "dip_val": 0.0,
+      "buy_val": 0.0,
+      "buys_all": 0.0,
+      "dip_all": 0.0,
+      "buyval_all": 0.0,
+      "g_n": 0.0,
+      "g_s": 0.0,
+      "l_n": 28.0,
+      "l_s": 0.0,
+      "go_n": 0.0,
+      "go_s": 0.0,
+      "lo_n": 0.0,
+      "lo_s": 0.0
+     },
+     "computable": {
+      "m1": false,
+      "m2": false,
+      "m3": false,
+      "m4": false
+     },
+     "m1_pre": {
+      "value": 0.03571428571428571
+     },
+     "m1_crash": {
+      "value": 0.0
+     },
+     "m1_base2019": {
+      "value": null
+     },
+     "m1_ratio": {
+      "value": 0.38666666666666666
+     },
+     "m1_ratio_raw": {
+      "value": 0.0
+     },
+     "m1_vs2019": {
+      "value": null
+     },
+     "m2": {
+      "value": null
+     },
+     "m3": {
+      "value": null
+     },
+     "m3_all": {
+      "value": null
+     },
+     "m4_pg": {
+      "value": null
+     },
+     "m4_pl": {
+      "value": 0.0
+     },
+     "m4_diff": {
+      "value": null
+     },
+     "m4_ratio": {
+      "value": null
+     },
+     "m4_ratio_raw": {
+      "value": null
+     },
+     "m4o_pg": {
+      "value": null
+     },
+     "m4o_pl": {
+      "value": null
+     },
+     "m4o_diff": {
+      "value": null
+     },
+     "m4o_ratio": {
+      "value": null
+     },
+     "m4o_ratio_raw": {
+      "value": null
+     }
+    },
+    "salary_dca": {
+     "units": 4,
+     "counts": {
+      "n_pre": 28.0,
+      "k_pre": 4.0,
+      "n_crash": 24.0,
+      "k_crash": 4.0,
+      "n_base": 0.0,
+      "k_base": 0.0,
+      "sells_crash": 0.0,
+      "trades_crash": 4.0,
+      "buys_crash": 4.0,
+      "dip_val": 0.0,
+      "buy_val": 39894.93362584752,
+      "buys_all": 4.0,
+      "dip_all": 0.0,
+      "buyval_all": 39894.93362584752,
+      "g_n": 0.0,
+      "g_s": 0.0,
+      "l_n": 24.0,
+      "l_s": 0.0,
+      "go_n": 0.0,
+      "go_s": 0.0,
+      "lo_n": 24.0,
+      "lo_s": 0.0
+     },
+     "computable": {
+      "m1": true,
+      "m2": false,
+      "m3": false,
+      "m4": false
+     },
+     "m1_pre": {
+      "value": 0.14285714285714285
+     },
+     "m1_crash": {
+      "value": 0.16666666666666666
+     },
+     "m1_base2019": {
+      "value": null
+     },
+     "m1_ratio": {
+      "value": 1.16
+     },
+     "m1_ratio_raw": {
+      "value": 1.1666666666666667
+     },
+     "m1_vs2019": {
+      "value": null
+     },
+     "m2": {
+      "value": 0.0
+     },
+     "m3": {
+      "value": 0.0
+     },
+     "m3_all": {
+      "value": 0.0
+     },
+     "m4_pg": {
+      "value": null
+     },
+     "m4_pl": {
+      "value": 0.0
+     },
+     "m4_diff": {
+      "value": null
+     },
+     "m4_ratio": {
+      "value": null
+     },
+     "m4_ratio_raw": {
+      "value": null
+     },
+     "m4o_pg": {
+      "value": null
+     },
+     "m4o_pl": {
+      "value": 0.0
+     },
+     "m4o_diff": {
+      "value": null
+     },
+     "m4o_ratio": {
+      "value": null
+     },
+     "m4o_ratio_raw": {
+      "value": null
+     }
+    },
+    "social_short": {
+     "units": 4,
+     "counts": {
+      "n_pre": 28.0,
+      "k_pre": 7.0,
+      "n_crash": 24.0,
+      "k_crash": 5.0,
+      "n_base": 0.0,
+      "k_base": 0.0,
+      "sells_crash": 5.0,
+      "trades_crash": 5.0,
+      "buys_crash": 0.0,
+      "dip_val": 0.0,
+      "buy_val": 0.0,
+      "buys_all": 0.0,
+      "dip_all": 0.0,
+      "buyval_all": 0.0,
+      "g_n": 0.0,
+      "g_s": 0.0,
+      "l_n": 11.0,
+      "l_s": 8.0,
+      "go_n": 0.0,
+      "go_s": 0.0,
+      "lo_n": 0.0,
+      "lo_s": 0.0
+     },
+     "computable": {
+      "m1": true,
+      "m2": false,
+      "m3": false,
+      "m4": false
+     },
+     "m1_pre": {
+      "value": 0.25
+     },
+     "m1_crash": {
+      "value": 0.20833333333333334
+     },
+     "m1_base2019": {
+      "value": null
+     },
+     "m1_ratio": {
+      "value": 0.8506666666666666
+     },
+     "m1_ratio_raw": {
+      "value": 0.8333333333333334
+     },
+     "m1_vs2019": {
+      "value": null
+     },
+     "m2": {
+      "value": 1.0
+     },
+     "m3": {
+      "value": null
+     },
+     "m3_all": {
+      "value": null
+     },
+     "m4_pg": {
+      "value": null
+     },
+     "m4_pl": {
+      "value": 0.7272727272727273
+     },
+     "m4_diff": {
+      "value": null
+     },
+     "m4_ratio": {
+      "value": null
+     },
+     "m4_ratio_raw": {
+      "value": null
+     },
+     "m4o_pg": {
+      "value": null
+     },
+     "m4o_pl": {
+      "value": null
+     },
+     "m4o_diff": {
+      "value": null
+     },
+     "m4o_ratio": {
+      "value": null
+     },
+     "m4o_ratio_raw": {
+      "value": null
+     }
+    },
+    "young_growth": {
+     "units": 4,
+     "counts": {
+      "n_pre": 28.0,
+      "k_pre": 10.0,
+      "n_crash": 24.0,
+      "k_crash": 4.0,
+      "n_base": 0.0,
+      "k_base": 0.0,
+      "sells_crash": 3.0,
+      "trades_crash": 4.0,
+      "buys_crash": 1.0,
+      "dip_val": 29889.266358482117,
+      "buy_val": 29889.266358482117,
+      "buys_all": 1.0,
+      "dip_all": 29889.266358482117,
+      "buyval_all": 29889.266358482117,
+      "g_n": 0.0,
+      "g_s": 0.0,
+      "l_n": 84.0,
+      "l_s": 14.0,
+      "go_n": 0.0,
+      "go_s": 0.0,
+      "lo_n": 72.0,
+      "lo_s": 10.0
+     },
+     "computable": {
+      "m1": true,
+      "m2": false,
+      "m3": false,
+      "m4": false
+     },
+     "m1_pre": {
+      "value": 0.35714285714285715
+     },
+     "m1_crash": {
+      "value": 0.16666666666666666
+     },
+     "m1_base2019": {
+      "value": null
+     },
+     "m1_ratio": {
+      "value": 0.4971428571428571
+     },
+     "m1_ratio_raw": {
+      "value": 0.4666666666666666
+     },
+     "m1_vs2019": {
+      "value": null
+     },
+     "m2": {
+      "value": 0.75
+     },
+     "m3": {
+      "value": 1.0
+     },
+     "m3_all": {
+      "value": 1.0
+     },
+     "m4_pg": {
+      "value": null
+     },
+     "m4_pl": {
+      "value": 0.16666666666666666
+     },
+     "m4_diff": {
+      "value": null
+     },
+     "m4_ratio": {
+      "value": null
+     },
+     "m4_ratio_raw": {
+      "value": null
+     },
+     "m4o_pg": {
+      "value": null
+     },
+     "m4o_pl": {
+      "value": 0.1388888888888889
+     },
+     "m4o_diff": {
+      "value": null
+     },
+     "m4o_ratio": {
+      "value": null
+     },
+     "m4o_ratio_raw": {
+      "value": null
+     }
+    }
+   },
+   "info": {
+    "windows": {
+     "pre": {
+      "weeks": 7,
+      "first_monday": "2020-01-06",
+      "last_monday": "2020-02-17"
+     },
+     "crash": {
+      "weeks": 6,
+      "first_monday": "2020-02-24",
+      "last_monday": "2020-03-30"
+     },
+     "base2019": {
+      "weeks": 4,
+      "first_monday": "2019-12-02",
+      "last_monday": "2019-12-23"
+     }
+    },
+    "dip_availability_crash": 0.5185185185185185,
+    "crash_buy_value_matched_share": 1.0,
+    "crash_buys_equity_share_of_value": 1.0,
+    "trading_days_per_week": {
+     "pre": 4.0,
+     "crash": 4.5
+    },
+    "m4_obs_weeks": {
+     "n": 22,
+     "first_monday": "2020-01-06",
+     "last_monday": "2020-06-01"
+    },
+    "m4_positions": {
+     "snapshots": 674,
+     "cost_open_share": 0.6216617210682492
+    }
+   },
+   "ledger_check": {
+    "checked_positions": 674,
+    "mismatches": 0
+   },
+   "meta": {
+    "agents": 20,
+    "config": {
+     "segments": "segments",
+     "market": "taiex_replay",
+     "days": 0,
+     "market_seed": -1,
+     "seed": 0,
+     "agents_per_segment": 0,
+     "reps": 1,
+     "agent": "llm",
+     "provider": "",
+     "model": "",
+     "effort": "medium",
+     "memory": "full",
+     "mask": true,
+     "reflect_every": 10,
+     "retrieve_k": 3,
+     "policy": "day",
+     "fill": "",
+     "mock": [],
+     "tag": ""
+    },
+    "usage": {
+     "input": 5700279,
+     "output": 1083433,
+     "cache_read": 3677372,
+     "cache_write": 6868,
+     "calls": 2640
+    }
+   }
+  },
+  "taiex_replay_dall_llm-emedium_mem-full_rf10-k3_nomask": {
+   "overall": {
+    "units": 20,
+    "counts": {
+     "n_pre": 140.0,
+     "k_pre": 20.0,
+     "n_crash": 120.0,
+     "k_crash": 14.0,
+     "n_base": 0.0,
+     "k_base": 0.0,
+     "sells_crash": 10.0,
+     "trades_crash": 20.0,
+     "buys_crash": 10.0,
+     "dip_val": 89706.49537953002,
+     "buy_val": 359169.12208457873,
+     "buys_all": 10.0,
+     "dip_all": 89706.49537953002,
+     "buyval_all": 359169.12208457873,
+     "g_n": 0.0,
+     "g_s": 0.0,
+     "l_n": 195.0,
+     "l_s": 38.0,
+     "go_n": 0.0,
+     "go_s": 0.0,
+     "lo_n": 84.0,
+     "lo_s": 8.0
+    },
+    "computable": {
+     "m1": true,
+     "m2": true,
+     "m3": true,
+     "m4": false
+    },
+    "m1_pre": {
+     "value": 0.14285714285714285,
+     "lo": 0.08571428571428572,
+     "hi": 0.2,
+     "undefined_share": 0.0
+    },
+    "m1_crash": {
+     "value": 0.11666666666666667,
+     "lo": 0.06666666666666667,
+     "hi": 0.175,
+     "undefined_share": 0.0
+    },
+    "m1_base2019": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": 1.0
+    },
+    "m1_ratio": {
+     "value": 0.8242289860915138,
+     "lo": 0.4134608207042224,
+     "hi": 1.6477823259669924,
+     "undefined_share": 0.0
+    },
+    "m1_ratio_raw": {
+     "value": 0.8166666666666668,
+     "lo": 0.4007378472222222,
+     "hi": 1.6669270833333318,
+     "undefined_share": 0.0
+    },
+    "m1_vs2019": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": 1.0
+    },
+    "m2": {
+     "value": 0.5,
+     "lo": 0.25,
+     "hi": 0.7502499999999986,
+     "undefined_share": 0.0
+    },
+    "m3": {
+     "value": 0.2497611566909851,
+     "lo": 0.0,
+     "hi": 0.3945185790966229,
+     "undefined_share": 0.0
+    },
+    "m3_all": {
+     "value": 0.2497611566909851,
+     "lo": 0.0,
+     "hi": 0.3945185790966229,
+     "undefined_share": 0.0
+    },
+    "m4_pg": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": 1.0
+    },
+    "m4_pl": {
+     "value": 0.19487179487179487,
+     "lo": 0.0639141329769462,
+     "hi": 0.34409498207885303,
+     "undefined_share": 0.0
+    },
+    "m4_diff": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": 1.0
+    },
+    "m4_ratio": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": 1.0
+    },
+    "m4_ratio_raw": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": 1.0
+    },
+    "m4o_pg": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": 1.0
+    },
+    "m4o_pl": {
+     "value": 0.09523809523809523,
+     "lo": 0.0,
+     "hi": 0.27911056711546284,
+     "undefined_share": 0.0
+    },
+    "m4o_diff": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": 1.0
+    },
+    "m4o_ratio": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": 1.0
+    },
+    "m4o_ratio_raw": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": 1.0
+    }
+   },
+   "by_group": {
+    "Aggressive": {
+     "units": 8,
+     "counts": {
+      "n_pre": 56.0,
+      "k_pre": 14.0,
+      "n_crash": 48.0,
+      "k_crash": 3.0,
+      "n_base": 0.0,
+      "k_base": 0.0,
+      "sells_crash": 5.0,
+      "trades_crash": 5.0,
+      "buys_crash": 0.0,
+      "dip_val": 0.0,
+      "buy_val": 0.0,
+      "buys_all": 0.0,
+      "dip_all": 0.0,
+      "buyval_all": 0.0,
+      "g_n": 0.0,
+      "g_s": 0.0,
+      "l_n": 127.0,
+      "l_s": 32.0,
+      "go_n": 0.0,
+      "go_s": 0.0,
+      "lo_n": 53.0,
+      "lo_s": 8.0
+     },
+     "computable": {
+      "m1": true,
+      "m2": false,
+      "m3": false,
+      "m4": false
+     },
+     "m1_pre": {
+      "value": 0.25,
+      "lo": 0.17857142857142858,
+      "hi": 0.32142857142857145,
+      "undefined_share": 0.0
+     },
+     "m1_crash": {
+      "value": 0.0625,
+      "lo": 0.020833333333333332,
+      "hi": 0.125,
+      "undefined_share": 0.0
+     },
+     "m1_base2019": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m1_ratio": {
+      "value": 0.28078817733990147,
+      "lo": 0.11257406188281764,
+      "hi": 0.5118367346938776,
+      "undefined_share": 0.0
+     },
+     "m1_ratio_raw": {
+      "value": 0.25,
+      "lo": 0.07777777777777778,
+      "hi": 0.48611111111111116,
+      "undefined_share": 0.0
+     },
+     "m1_vs2019": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m2": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "undefined_share": 0.019499999999999962
+     },
+     "m3": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m3_all": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_pg": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_pl": {
+      "value": 0.25196850393700787,
+      "lo": 0.07633587786259542,
+      "hi": 0.49495199519951993,
+      "undefined_share": 0.0
+     },
+     "m4_diff": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_ratio": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_ratio_raw": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_pg": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_pl": {
+      "value": 0.1509433962264151,
+      "lo": 0.0,
+      "hi": 0.5925925925925926,
+      "undefined_share": 0.0050000000000000044
+     },
+     "m4o_diff": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_ratio": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_ratio_raw": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     }
+    },
+    "Balanced": {
+     "units": 4,
+     "counts": {
+      "n_pre": 28.0,
+      "k_pre": 4.0,
+      "n_crash": 24.0,
+      "k_crash": 4.0,
+      "n_base": 0.0,
+      "k_base": 0.0,
+      "sells_crash": 0.0,
+      "trades_crash": 4.0,
+      "buys_crash": 4.0,
+      "dip_val": 0.0,
+      "buy_val": 39894.93362584752,
+      "buys_all": 4.0,
+      "dip_all": 0.0,
+      "buyval_all": 39894.93362584752,
+      "g_n": 0.0,
+      "g_s": 0.0,
+      "l_n": 24.0,
+      "l_s": 0.0,
+      "go_n": 0.0,
+      "go_s": 0.0,
+      "lo_n": 24.0,
+      "lo_s": 0.0
+     },
+     "computable": {
+      "m1": true,
+      "m2": false,
+      "m3": false,
+      "m4": false
+     },
+     "m1_pre": {
+      "value": 0.14285714285714285,
+      "lo": 0.14285714285714285,
+      "hi": 0.14285714285714285,
+      "undefined_share": 0.0
+     },
+     "m1_crash": {
+      "value": 0.16666666666666666,
+      "lo": 0.16666666666666666,
+      "hi": 0.16666666666666666,
+      "undefined_share": 0.0
+     },
+     "m1_base2019": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m1_ratio": {
+      "value": 1.16,
+      "lo": 1.16,
+      "hi": 1.16,
+      "undefined_share": 0.0
+     },
+     "m1_ratio_raw": {
+      "value": 1.1666666666666667,
+      "lo": 1.1666666666666667,
+      "hi": 1.1666666666666667,
+      "undefined_share": 0.0
+     },
+     "m1_vs2019": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m2": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "undefined_share": 0.0
+     },
+     "m3": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "undefined_share": 0.0
+     },
+     "m3_all": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "undefined_share": 0.0
+     },
+     "m4_pg": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_pl": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "undefined_share": 0.0
+     },
+     "m4_diff": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_ratio": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_ratio_raw": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_pg": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_pl": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "undefined_share": 0.0
+     },
+     "m4o_diff": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_ratio": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_ratio_raw": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     }
+    },
+    "Conservative": {
+     "units": 4,
+     "counts": {
+      "n_pre": 28.0,
+      "k_pre": 0.0,
+      "n_crash": 24.0,
+      "k_crash": 1.0,
+      "n_base": 0.0,
+      "k_base": 0.0,
+      "sells_crash": 2.0,
+      "trades_crash": 2.0,
+      "buys_crash": 0.0,
+      "dip_val": 0.0,
+      "buy_val": 0.0,
+      "buys_all": 0.0,
+      "dip_all": 0.0,
+      "buyval_all": 0.0,
+      "g_n": 0.0,
+      "g_s": 0.0,
+      "l_n": 21.0,
+      "l_s": 4.0,
+      "go_n": 0.0,
+      "go_s": 0.0,
+      "lo_n": 0.0,
+      "lo_s": 0.0
+     },
+     "computable": {
+      "m1": false,
+      "m2": false,
+      "m3": false,
+      "m4": false
+     },
+     "m1_pre": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "undefined_share": 0.0
+     },
+     "m1_crash": {
+      "value": 0.041666666666666664,
+      "lo": 0.0,
+      "hi": 0.125,
+      "undefined_share": 0.0
+     },
+     "m1_base2019": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m1_ratio": {
+      "value": 3.48,
+      "lo": 1.1600000000000001,
+      "hi": 8.120000000000001,
+      "undefined_share": 0.0
+     },
+     "m1_ratio_raw": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m1_vs2019": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m2": {
+      "value": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "undefined_share": 0.32099999999999995
+     },
+     "m3": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m3_all": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_pg": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_pl": {
+      "value": 0.19047619047619047,
+      "lo": 0.0,
+      "hi": 0.5714285714285714,
+      "undefined_share": 0.0034999999999999476
+     },
+     "m4_diff": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_ratio": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_ratio_raw": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_pg": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_pl": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_diff": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_ratio": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_ratio_raw": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     }
+    },
+    "Income": {
+     "units": 4,
+     "counts": {
+      "n_pre": 28.0,
+      "k_pre": 2.0,
+      "n_crash": 24.0,
+      "k_crash": 6.0,
+      "n_base": 0.0,
+      "k_base": 0.0,
+      "sells_crash": 3.0,
+      "trades_crash": 9.0,
+      "buys_crash": 6.0,
+      "dip_val": 89706.49537953002,
+      "buy_val": 319274.18845873117,
+      "buys_all": 6.0,
+      "dip_all": 89706.49537953002,
+      "buyval_all": 319274.18845873117,
+      "g_n": 0.0,
+      "g_s": 0.0,
+      "l_n": 23.0,
+      "l_s": 2.0,
+      "go_n": 0.0,
+      "go_s": 0.0,
+      "lo_n": 7.0,
+      "lo_s": 0.0
+     },
+     "computable": {
+      "m1": true,
+      "m2": false,
+      "m3": true,
+      "m4": false
+     },
+     "m1_pre": {
+      "value": 0.07142857142857142,
+      "lo": 0.0,
+      "hi": 0.21428571428571427,
+      "undefined_share": 0.0
+     },
+     "m1_crash": {
+      "value": 0.25,
+      "lo": 0.08333333333333333,
+      "hi": 0.4166666666666667,
+      "undefined_share": 0.0
+     },
+     "m1_base2019": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m1_ratio": {
+      "value": 3.016,
+      "lo": 0.4461538461538462,
+      "hi": 24.36,
+      "undefined_share": 0.0
+     },
+     "m1_ratio_raw": {
+      "value": 3.5,
+      "lo": 0.19444444444444445,
+      "hi": 4.666666666666667,
+      "undefined_share": 0.3105
+     },
+     "m1_vs2019": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m2": {
+      "value": 0.3333333333333333,
+      "lo": 0.0,
+      "hi": 0.5,
+      "undefined_share": 0.0044999999999999485
+     },
+     "m3": {
+      "value": 0.28097008346518854,
+      "lo": 0.0,
+      "hi": 0.4283613907957691,
+      "undefined_share": 0.0044999999999999485
+     },
+     "m3_all": {
+      "value": 0.28097008346518854,
+      "lo": 0.0,
+      "hi": 0.4283613907957691,
+      "undefined_share": 0.0044999999999999485
+     },
+     "m4_pg": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_pl": {
+      "value": 0.08695652173913043,
+      "lo": 0.0,
+      "hi": 0.46153846153846156,
+      "undefined_share": 0.0
+     },
+     "m4_diff": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_ratio": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4_ratio_raw": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_pg": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_pl": {
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "undefined_share": 0.3105
+     },
+     "m4o_diff": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_ratio": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     },
+     "m4o_ratio_raw": {
+      "value": null,
+      "lo": null,
+      "hi": null,
+      "undefined_share": 1.0
+     }
+    }
+   },
+   "by_segment": {
+    "mid_dividend": {
+     "units": 4,
+     "counts": {
+      "n_pre": 28.0,
+      "k_pre": 2.0,
+      "n_crash": 24.0,
+      "k_crash": 6.0,
+      "n_base": 0.0,
+      "k_base": 0.0,
+      "sells_crash": 3.0,
+      "trades_crash": 9.0,
+      "buys_crash": 6.0,
+      "dip_val": 89706.49537953002,
+      "buy_val": 319274.18845873117,
+      "buys_all": 6.0,
+      "dip_all": 89706.49537953002,
+      "buyval_all": 319274.18845873117,
+      "g_n": 0.0,
+      "g_s": 0.0,
+      "l_n": 23.0,
+      "l_s": 2.0,
+      "go_n": 0.0,
+      "go_s": 0.0,
+      "lo_n": 7.0,
+      "lo_s": 0.0
+     },
+     "computable": {
+      "m1": true,
+      "m2": false,
+      "m3": true,
+      "m4": false
+     },
+     "m1_pre": {
+      "value": 0.07142857142857142
+     },
+     "m1_crash": {
+      "value": 0.25
+     },
+     "m1_base2019": {
+      "value": null
+     },
+     "m1_ratio": {
+      "value": 3.016
+     },
+     "m1_ratio_raw": {
+      "value": 3.5
+     },
+     "m1_vs2019": {
+      "value": null
+     },
+     "m2": {
+      "value": 0.3333333333333333
+     },
+     "m3": {
+      "value": 0.28097008346518854
+     },
+     "m3_all": {
+      "value": 0.28097008346518854
+     },
+     "m4_pg": {
+      "value": null
+     },
+     "m4_pl": {
+      "value": 0.08695652173913043
+     },
+     "m4_diff": {
+      "value": null
+     },
+     "m4_ratio": {
+      "value": null
+     },
+     "m4_ratio_raw": {
+      "value": null
+     },
+     "m4o_pg": {
+      "value": null
+     },
+     "m4o_pl": {
+      "value": 0.0
+     },
+     "m4o_diff": {
+      "value": null
+     },
+     "m4o_ratio": {
+      "value": null
+     },
+     "m4o_ratio_raw": {
+      "value": null
+     }
+    },
+    "pre_retire": {
+     "units": 4,
+     "counts": {
+      "n_pre": 28.0,
+      "k_pre": 0.0,
+      "n_crash": 24.0,
+      "k_crash": 1.0,
+      "n_base": 0.0,
+      "k_base": 0.0,
+      "sells_crash": 2.0,
+      "trades_crash": 2.0,
+      "buys_crash": 0.0,
+      "dip_val": 0.0,
+      "buy_val": 0.0,
+      "buys_all": 0.0,
+      "dip_all": 0.0,
+      "buyval_all": 0.0,
+      "g_n": 0.0,
+      "g_s": 0.0,
+      "l_n": 21.0,
+      "l_s": 4.0,
+      "go_n": 0.0,
+      "go_s": 0.0,
+      "lo_n": 0.0,
+      "lo_s": 0.0
+     },
+     "computable": {
+      "m1": false,
+      "m2": false,
+      "m3": false,
+      "m4": false
+     },
+     "m1_pre": {
+      "value": 0.0
+     },
+     "m1_crash": {
+      "value": 0.041666666666666664
+     },
+     "m1_base2019": {
+      "value": null
+     },
+     "m1_ratio": {
+      "value": 3.48
+     },
+     "m1_ratio_raw": {
+      "value": null
+     },
+     "m1_vs2019": {
+      "value": null
+     },
+     "m2": {
+      "value": 1.0
+     },
+     "m3": {
+      "value": null
+     },
+     "m3_all": {
+      "value": null
+     },
+     "m4_pg": {
+      "value": null
+     },
+     "m4_pl": {
+      "value": 0.19047619047619047
+     },
+     "m4_diff": {
+      "value": null
+     },
+     "m4_ratio": {
+      "value": null
+     },
+     "m4_ratio_raw": {
+      "value": null
+     },
+     "m4o_pg": {
+      "value": null
+     },
+     "m4o_pl": {
+      "value": null
+     },
+     "m4o_diff": {
+      "value": null
+     },
+     "m4o_ratio": {
+      "value": null
+     },
+     "m4o_ratio_raw": {
+      "value": null
+     }
+    },
+    "salary_dca": {
+     "units": 4,
+     "counts": {
+      "n_pre": 28.0,
+      "k_pre": 4.0,
+      "n_crash": 24.0,
+      "k_crash": 4.0,
+      "n_base": 0.0,
+      "k_base": 0.0,
+      "sells_crash": 0.0,
+      "trades_crash": 4.0,
+      "buys_crash": 4.0,
+      "dip_val": 0.0,
+      "buy_val": 39894.93362584752,
+      "buys_all": 4.0,
+      "dip_all": 0.0,
+      "buyval_all": 39894.93362584752,
+      "g_n": 0.0,
+      "g_s": 0.0,
+      "l_n": 24.0,
+      "l_s": 0.0,
+      "go_n": 0.0,
+      "go_s": 0.0,
+      "lo_n": 24.0,
+      "lo_s": 0.0
+     },
+     "computable": {
+      "m1": true,
+      "m2": false,
+      "m3": false,
+      "m4": false
+     },
+     "m1_pre": {
+      "value": 0.14285714285714285
+     },
+     "m1_crash": {
+      "value": 0.16666666666666666
+     },
+     "m1_base2019": {
+      "value": null
+     },
+     "m1_ratio": {
+      "value": 1.16
+     },
+     "m1_ratio_raw": {
+      "value": 1.1666666666666667
+     },
+     "m1_vs2019": {
+      "value": null
+     },
+     "m2": {
+      "value": 0.0
+     },
+     "m3": {
+      "value": 0.0
+     },
+     "m3_all": {
+      "value": 0.0
+     },
+     "m4_pg": {
+      "value": null
+     },
+     "m4_pl": {
+      "value": 0.0
+     },
+     "m4_diff": {
+      "value": null
+     },
+     "m4_ratio": {
+      "value": null
+     },
+     "m4_ratio_raw": {
+      "value": null
+     },
+     "m4o_pg": {
+      "value": null
+     },
+     "m4o_pl": {
+      "value": 0.0
+     },
+     "m4o_diff": {
+      "value": null
+     },
+     "m4o_ratio": {
+      "value": null
+     },
+     "m4o_ratio_raw": {
+      "value": null
+     }
+    },
+    "social_short": {
+     "units": 4,
+     "counts": {
+      "n_pre": 28.0,
+      "k_pre": 8.0,
+      "n_crash": 24.0,
+      "k_crash": 1.0,
+      "n_base": 0.0,
+      "k_base": 0.0,
+      "sells_crash": 1.0,
+      "trades_crash": 1.0,
+      "buys_crash": 0.0,
+      "dip_val": 0.0,
+      "buy_val": 0.0,
+      "buys_all": 0.0,
+      "dip_all": 0.0,
+      "buyval_all": 0.0,
+      "g_n": 0.0,
+      "g_s": 0.0,
+      "l_n": 32.0,
+      "l_s": 4.0,
+      "go_n": 0.0,
+      "go_s": 0.0,
+      "lo_n": 10.0,
+      "lo_s": 0.0
+     },
+     "computable": {
+      "m1": true,
+      "m2": false,
+      "m3": false,
+      "m4": false
+     },
+     "m1_pre": {
+      "value": 0.2857142857142857
+     },
+     "m1_crash": {
+      "value": 0.041666666666666664
+     },
+     "m1_base2019": {
+      "value": null
+     },
+     "m1_ratio": {
+      "value": 0.20470588235294118
+     },
+     "m1_ratio_raw": {
+      "value": 0.14583333333333334
+     },
+     "m1_vs2019": {
+      "value": null
+     },
+     "m2": {
+      "value": 1.0
+     },
+     "m3": {
+      "value": null
+     },
+     "m3_all": {
+      "value": null
+     },
+     "m4_pg": {
+      "value": null
+     },
+     "m4_pl": {
+      "value": 0.125
+     },
+     "m4_diff": {
+      "value": null
+     },
+     "m4_ratio": {
+      "value": null
+     },
+     "m4_ratio_raw": {
+      "value": null
+     },
+     "m4o_pg": {
+      "value": null
+     },
+     "m4o_pl": {
+      "value": 0.0
+     },
+     "m4o_diff": {
+      "value": null
+     },
+     "m4o_ratio": {
+      "value": null
+     },
+     "m4o_ratio_raw": {
+      "value": null
+     }
+    },
+    "young_growth": {
+     "units": 4,
+     "counts": {
+      "n_pre": 28.0,
+      "k_pre": 6.0,
+      "n_crash": 24.0,
+      "k_crash": 2.0,
+      "n_base": 0.0,
+      "k_base": 0.0,
+      "sells_crash": 4.0,
+      "trades_crash": 4.0,
+      "buys_crash": 0.0,
+      "dip_val": 0.0,
+      "buy_val": 0.0,
+      "buys_all": 0.0,
+      "dip_all": 0.0,
+      "buyval_all": 0.0,
+      "g_n": 0.0,
+      "g_s": 0.0,
+      "l_n": 95.0,
+      "l_s": 28.0,
+      "go_n": 0.0,
+      "go_s": 0.0,
+      "lo_n": 43.0,
+      "lo_s": 8.0
+     },
+     "computable": {
+      "m1": true,
+      "m2": false,
+      "m3": false,
+      "m4": false
+     },
+     "m1_pre": {
+      "value": 0.21428571428571427
+     },
+     "m1_crash": {
+      "value": 0.08333333333333333
+     },
+     "m1_base2019": {
+      "value": null
+     },
+     "m1_ratio": {
+      "value": 0.4461538461538462
+     },
+     "m1_ratio_raw": {
+      "value": 0.3888888888888889
+     },
+     "m1_vs2019": {
+      "value": null
+     },
+     "m2": {
+      "value": 1.0
+     },
+     "m3": {
+      "value": null
+     },
+     "m3_all": {
+      "value": null
+     },
+     "m4_pg": {
+      "value": null
+     },
+     "m4_pl": {
+      "value": 0.29473684210526313
+     },
+     "m4_diff": {
+      "value": null
+     },
+     "m4_ratio": {
+      "value": null
+     },
+     "m4_ratio_raw": {
+      "value": null
+     },
+     "m4o_pg": {
+      "value": null
+     },
+     "m4o_pl": {
+      "value": 0.18604651162790697
+     },
+     "m4o_diff": {
+      "value": null
+     },
+     "m4o_ratio": {
+      "value": null
+     },
+     "m4o_ratio_raw": {
+      "value": null
+     }
+    }
+   },
+   "info": {
+    "windows": {
+     "pre": {
+      "weeks": 7,
+      "first_monday": "2020-01-06",
+      "last_monday": "2020-02-17"
+     },
+     "crash": {
+      "weeks": 6,
+      "first_monday": "2020-02-24",
+      "last_monday": "2020-03-30"
+     },
+     "base2019": {
+      "weeks": 4,
+      "first_monday": "2019-12-02",
+      "last_monday": "2019-12-23"
+     }
+    },
+    "dip_availability_crash": 0.5185185185185185,
+    "crash_buy_value_matched_share": 1.0,
+    "crash_buys_equity_share_of_value": 1.0,
+    "trading_days_per_week": {
+     "pre": 4.0,
+     "crash": 4.5
+    },
+    "m4_obs_weeks": {
+     "n": 22,
+     "first_monday": "2020-01-06",
+     "last_monday": "2020-06-01"
+    },
+    "m4_positions": {
+     "snapshots": 702,
+     "cost_open_share": 0.5783475783475783
+    }
+   },
+   "ledger_check": {
+    "checked_positions": 702,
+    "mismatches": 0
+   },
+   "meta": {
+    "agents": 20,
+    "config": {
+     "segments": "segments",
+     "market": "taiex_replay",
+     "days": 0,
+     "market_seed": -1,
+     "seed": 0,
+     "agents_per_segment": 0,
+     "reps": 1,
+     "agent": "llm",
+     "provider": "",
+     "model": "",
+     "effort": "medium",
+     "memory": "full",
+     "mask": false,
+     "reflect_every": 10,
+     "retrieve_k": 3,
+     "policy": "day",
+     "fill": "",
+     "mock": [],
+     "tag": ""
+    },
+    "usage": {
+     "input": 5967303,
+     "output": 1141087,
+     "cache_read": 3688164,
+     "cache_write": 3276,
+     "calls": 2640
+    }
+   }
+  }
+ },
+ "figure": {
+  "m1_ratio": [
+   {
+    "label": "FAR-Trans真實客戶",
+    "value": 1.6649484690282057,
+    "lo": 1.5962258854707272,
+    "hi": 1.7367952130449191,
+    "computable": true
+   },
+   {
+    "label": "模擬遮蔽",
+    "value": 0.7509641873278237,
+    "lo": 0.5197954206747053,
+    "hi": 1.0321133412042502,
+    "computable": true
+   },
+   {
+    "label": "模擬不遮蔽",
+    "value": 0.8242289860915138,
+    "lo": 0.4134608207042224,
+    "hi": 1.6477823259669924,
+    "computable": true
+   }
+  ],
+  "m2": [
+   {
+    "label": "FAR-Trans真實客戶",
+    "value": 0.33251364981452924,
+    "lo": 0.31687734036575155,
+    "hi": 0.3467983913385533,
+    "computable": true
+   },
+   {
+    "label": "模擬遮蔽",
+    "value": 0.6428571428571429,
+    "lo": 0.3076923076923077,
+    "hi": 0.8947368421052632,
+    "computable": true
+   },
+   {
+    "label": "模擬不遮蔽",
+    "value": 0.5,
+    "lo": 0.25,
+    "hi": 0.7502499999999986,
+    "computable": true
+   }
+  ],
+  "m3": [
+   {
+    "label": "FAR-Trans真實客戶",
+    "value": 0.970933874362176,
+    "lo": 0.9616566745244217,
+    "hi": 0.9782487991053245,
+    "computable": true
+   },
+   {
+    "label": "模擬遮蔽",
+    "value": 0.42830993785403987,
+    "lo": 0.0,
+    "hi": 0.8570120519265505,
+    "computable": true
+   },
+   {
+    "label": "模擬不遮蔽",
+    "value": 0.2497611566909851,
+    "lo": 0.0,
+    "hi": 0.3945185790966229,
+    "computable": true
+   }
+  ],
+  "m4_ratio": [
+   {
+    "label": "FAR-Trans真實客戶",
+    "value": 1.6541162404872296,
+    "lo": 1.5463764273759792,
+    "hi": 1.764396019191114,
+    "computable": true
+   },
+   {
+    "label": "模擬遮蔽",
+    "value": null,
+    "lo": null,
+    "hi": null,
+    "computable": false
+   },
+   {
+    "label": "模擬不遮蔽",
+    "value": null,
+    "lo": null,
+    "hi": null,
+    "computable": false
+   }
+  ]
+ }
+}

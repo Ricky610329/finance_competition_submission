@@ -1,0 +1,25 @@
+---
+version: 1
+description: 同 survey/subject，但不列教育程度（知識範圍實驗的 C 組：拿掉身分標籤）
+variables: [persona, narrative, card, group_label]
+---
+{% if group_label %}
+指定族群：{{ group_label }}
+{% else %}
+{% if persona %}
+受訪者資料：
+- {{ persona.sex }}性，{{ persona.age }} 歲，住在{{ persona.county }}
+- 婚姻狀況：{{ persona.marital }}
+- 勞動狀態：{{ persona.labor_status }}
+{% if narrative %}
+
+關於這個人：
+{{ narrative.narrative }}
+{% for label, text in card %}
+- {{ label }}：{{ text }}
+{% endfor %}
+{% endif %}
+{% endif %}
+{% endif %}
+
+請依序回答每一題。

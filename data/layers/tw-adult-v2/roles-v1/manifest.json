@@ -1,0 +1,34 @@
+{
+  "layer_id": "roles-v1",
+  "model": "claude-haiku-5-5",
+  "n": 1000,
+  "persona_set": "tw-adult-v2",
+  "prompt_versions": {
+    "memory/roles.system": 1,
+    "memory/roles.user": 1,
+    "shared/simulator_background.system": 2
+  },
+  "records_sha256": "7e3b8b7c12a0ec4076e66cf04c28542ceda17c6d9f8dcc395cffa5057bee5856",
+  "roles": [
+    "學生",
+    "受僱上班族",
+    "自營或家族事業",
+    "務農",
+    "退休",
+    "家管",
+    "求職中",
+    "家有未成年子女",
+    "照顧長輩或病人",
+    "有房貸",
+    "租屋",
+    "有投資股票或基金",
+    "有商業保險",
+    "有車或機車"
+  ],
+  "usage": {
+    "cache_read": 900564,
+    "calls": 1000,
+    "input": 1241734,
+    "output": 256635
+  }
+}

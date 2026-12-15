@@ -1,0 +1,125 @@
+{
+ "base": {
+  "memory_layer": ""
+ },
+ "variant": {
+  "lived": "lived-v1"
+ },
+ "n": 300,
+ "summary": {
+  "dev": {
+   "n": 1,
+   "base": 0.121,
+   "variant": 0.1237,
+   "better": 0,
+   "worse": 0
+  },
+  "heldout": {
+   "n": 2,
+   "base": 0.14255,
+   "variant": 0.14795,
+   "better": 0,
+   "worse": 1
+  },
+  "new": {
+   "n": 4,
+   "base": 0.152625,
+   "variant": 0.1573,
+   "better": 0,
+   "worse": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "cci_2026_04",
+   "role": "new",
+   "domain": "economy",
+   "base": 0.1599,
+   "variant": 0.1739,
+   "delta": 0.014054166666666673,
+   "lo": 0.011430833333333338,
+   "hi": 0.016487187499999972,
+   "same_prompt": false,
+   "base_run": "cci_2026_04_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high",
+   "variant_run": "cci_2026_04_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_X-lived-v1_e-high"
+  },
+  {
+   "id": "cci_2026_05",
+   "role": "new",
+   "domain": "economy",
+   "base": 0.1538,
+   "variant": 0.1557,
+   "delta": 0.0018750000000000433,
+   "lo": -0.0008526041666667115,
+   "hi": 0.004625208333333351,
+   "same_prompt": false,
+   "base_run": "cci_2026_05_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high",
+   "variant_run": "cci_2026_05_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_X-lived-v1_e-high"
+  },
+  {
+   "id": "cci_2026_06",
+   "role": "new",
+   "domain": "economy",
+   "base": 0.1477,
+   "variant": 0.1497,
+   "delta": 0.002045833333333358,
+   "lo": -0.0005795833333333541,
+   "hi": 0.004582187500000019,
+   "same_prompt": false,
+   "base_run": "cci_2026_06_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high",
+   "variant_run": "cci_2026_06_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_X-lived-v1_e-high"
+  },
+  {
+   "id": "cci_2026_07",
+   "role": "new",
+   "domain": "economy",
+   "base": 0.1491,
+   "variant": 0.1499,
+   "delta": 0.0008318181818182113,
+   "lo": -0.0013692140151515015,
+   "hi": 0.0035278124999999993,
+   "same_prompt": false,
+   "base_run": "cci_2026_07_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high",
+   "variant_run": "cci_2026_07_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_X-lived-v1_e-high"
+  },
+  {
+   "id": "cci_2026_08",
+   "role": "heldout",
+   "domain": "economy",
+   "base": 0.142,
+   "variant": 0.1441,
+   "delta": 0.002079166666666604,
+   "lo": -0.0007617708333333473,
+   "hi": 0.004453958333333323,
+   "same_prompt": false,
+   "base_run": "cci_2026_08_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high",
+   "variant_run": "cci_2026_08_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_X-lived-v1_e-high"
+  },
+  {
+   "id": "cci_2026_09",
+   "role": "heldout",
+   "domain": "economy",
+   "base": 0.1431,
+   "variant": 0.1518,
+   "delta": 0.00871844405594413,
+   "lo": 0.006282714889277383,
+   "hi": 0.01140021488927743,
+   "same_prompt": false,
+   "base_run": "cci_2026_09_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high",
+   "variant_run": "cci_2026_09_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_X-lived-v1_e-high"
+  },
+  {
+   "id": "cci_2026_10",
+   "role": "dev",
+   "domain": "economy",
+   "base": 0.121,
+   "variant": 0.1237,
+   "delta": 0.002666125541125511,
+   "lo": -7.710757992006704e-05,
+   "hi": 0.005200965909090919,
+   "same_prompt": false,
+   "base_run": "cci_2026_10_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high",
+   "variant_run": "cci_2026_10_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_X-lived-v1_e-high"
+  }
+ ]
+}

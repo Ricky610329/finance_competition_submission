@@ -1,0 +1,5510 @@
+{
+ "design": {
+  "doc": "docs/far-gate.md",
+  "window_weeks": 13,
+  "min_rows": 50,
+  "candidates": [
+   "P-learned",
+   "P-roll",
+   "P-const",
+   "P-mix"
+  ],
+  "references": [
+   "constant",
+   "rule",
+   "learned_seen"
+  ],
+  "safe_min": -0.005,
+  "baseline": "far_train 快取的 BASE（單一原始種子；常數閘）",
+  "eval": "非 DH（main）、有交易的列的條件聯合負對數似然；只換 S3 的閘項",
+  "reps": 2000,
+  "quick": false
+ },
+ "folds": [
+  "2020Q1",
+  "2020Q2",
+  "2020Q3",
+  "2020Q4",
+  "2021Q1",
+  "2021Q2",
+  "2021Q3",
+  "2021Q4"
+ ],
+ "per_fold": {
+  "2020Q1": {
+   "info": {
+    "gate_nll": {
+     "constant": 0.221955,
+     "rule": 0.150696,
+     "learned": 0.311999,
+     "learned_seen": 0.686417,
+     "p_const": 0.060431,
+     "p_roll": 0.060896,
+     "p_mix": 0.145437
+    },
+    "other_rate_actual": 0.003062,
+    "n_buy_rows": 6859,
+    "n_joint_rows": 9923,
+    "anchors": {
+     "constant_vs_base_maxdiff": 0.000191,
+     "constant_vs_G_cache_maxdiff": 0.0,
+     "rule_vs_G_cache_maxdiff": 0.0,
+     "learned_seen_vs_G_cache_maxdiff": 0.0,
+     "learned_vs_G_cache_model_maxabs_prob_gap": 0.395177
+    },
+    "learned_gbm_rounds": 73,
+    "learned_dropped": false,
+    "cal_nll_by_tier": {
+     "constant": 0.94029,
+     "rule": 0.73204,
+     "model": 1.03093
+    },
+    "window": {
+     "weeks_corrected": 12,
+     "weeks_total": 12,
+     "weeks_failed": 0,
+     "weeks_with_absent_class": 4,
+     "min_window_n": 1168,
+     "b_range": [
+      -7.15106,
+      0.77582
+     ]
+    },
+    "seconds": 5.8
+   },
+   "vs_constant": {
+    "rule": {
+     "rel": {
+      "value": 0.010374,
+      "lo": 0.009158,
+      "hi": 0.011582
+     },
+     "gain_nats": {
+      "value": 0.049255,
+      "lo": 0.043322,
+      "hi": 0.055181
+     },
+     "base_nll": 4.748027,
+     "arm_nll": 4.698772,
+     "n": 9923
+    },
+    "learned_seen": {
+     "rel": {
+      "value": -0.067617,
+      "lo": -0.071687,
+      "hi": -0.063885
+     },
+     "gain_nats": {
+      "value": -0.321048,
+      "lo": -0.339567,
+      "hi": -0.303705
+     },
+     "base_nll": 4.748027,
+     "arm_nll": 5.069075,
+     "n": 9923
+    },
+    "learned": {
+     "rel": {
+      "value": -0.013109,
+      "lo": -0.01533,
+      "hi": -0.011016
+     },
+     "gain_nats": {
+      "value": -0.062242,
+      "lo": -0.072416,
+      "hi": -0.052349
+     },
+     "base_nll": 4.748027,
+     "arm_nll": 4.810269,
+     "n": 9923
+    },
+    "p_roll": {
+     "rel": {
+      "value": 0.023447,
+      "lo": 0.022368,
+      "hi": 0.024472
+     },
+     "gain_nats": {
+      "value": 0.111326,
+      "lo": 0.105955,
+      "hi": 0.116245
+     },
+     "base_nll": 4.748027,
+     "arm_nll": 4.6367,
+     "n": 9923
+    },
+    "p_const": {
+     "rel": {
+      "value": 0.023515,
+      "lo": 0.022431,
+      "hi": 0.024436
+     },
+     "gain_nats": {
+      "value": 0.111648,
+      "lo": 0.106236,
+      "hi": 0.116071
+     },
+     "base_nll": 4.748027,
+     "arm_nll": 4.636379,
+     "n": 9923
+    },
+    "p_mix": {
+     "rel": {
+      "value": 0.011139,
+      "lo": 0.01035,
+      "hi": 0.011917
+     },
+     "gain_nats": {
+      "value": 0.05289,
+      "lo": 0.048954,
+      "hi": 0.056738
+     },
+     "base_nll": 4.748027,
+     "arm_nll": 4.695137,
+     "n": 9923
+    }
+   },
+   "vs_rule": {
+    "learned_seen": {
+     "rel": {
+      "value": -0.078808,
+      "lo": -0.082745,
+      "hi": -0.075102
+     },
+     "gain_nats": {
+      "value": -0.370303,
+      "lo": -0.388003,
+      "hi": -0.352954
+     },
+     "base_nll": 4.698772,
+     "arm_nll": 5.069075,
+     "n": 9923
+    },
+    "learned": {
+     "rel": {
+      "value": -0.023729,
+      "lo": -0.025954,
+      "hi": -0.021552
+     },
+     "gain_nats": {
+      "value": -0.111497,
+      "lo": -0.121745,
+      "hi": -0.101567
+     },
+     "base_nll": 4.698772,
+     "arm_nll": 4.810269,
+     "n": 9923
+    },
+    "p_roll": {
+     "rel": {
+      "value": 0.01321,
+      "lo": 0.011733,
+      "hi": 0.014759
+     },
+     "gain_nats": {
+      "value": 0.062072,
+      "lo": 0.055044,
+      "hi": 0.069101
+     },
+     "base_nll": 4.698772,
+     "arm_nll": 4.6367,
+     "n": 9923
+    },
+    "p_const": {
+     "rel": {
+      "value": 0.013279,
+      "lo": 0.011611,
+      "hi": 0.014872
+     },
+     "gain_nats": {
+      "value": 0.062393,
+      "lo": 0.054618,
+      "hi": 0.069469
+     },
+     "base_nll": 4.698772,
+     "arm_nll": 4.636379,
+     "n": 9923
+    },
+    "p_mix": {
+     "rel": {
+      "value": 0.000774,
+      "lo": -0.000436,
+      "hi": 0.001944
+     },
+     "gain_nats": {
+      "value": 0.003635,
+      "lo": -0.001995,
+      "hi": 0.009136
+     },
+     "base_nll": 4.698772,
+     "arm_nll": 4.695137,
+     "n": 9923
+    }
+   },
+   "correct_vs_seen": {
+    "rel": {
+     "value": 0.051056,
+     "lo": 0.0495,
+     "hi": 0.052752
+    },
+    "gain_nats": {
+     "value": 0.258806,
+     "lo": 0.250008,
+     "hi": 0.268006
+    },
+    "base_nll": 5.069075,
+    "arm_nll": 4.810269,
+    "n": 9923
+   }
+  },
+  "2020Q2": {
+   "info": {
+    "gate_nll": {
+     "constant": 0.045664,
+     "rule": 0.040244,
+     "learned": 0.043935,
+     "learned_seen": 0.043539,
+     "p_const": 0.046692,
+     "p_roll": 0.044744,
+     "p_mix": 0.045136
+    },
+    "other_rate_actual": 0.006336,
+    "n_buy_rows": 6155,
+    "n_joint_rows": 8720,
+    "anchors": {
+     "constant_vs_base_maxdiff": 0.000192,
+     "constant_vs_G_cache_maxdiff": 0.0,
+     "rule_vs_G_cache_maxdiff": 0.0,
+     "learned_seen_vs_G_cache_maxdiff": 0.0,
+     "learned_vs_G_cache_model_maxabs_prob_gap": 0.000296
+    },
+    "learned_gbm_rounds": 1,
+    "learned_dropped": false,
+    "cal_nll_by_tier": {
+     "constant": 0.02715,
+     "rule": 0.02549,
+     "model": 0.0332
+    },
+    "window": {
+     "weeks_corrected": 12,
+     "weeks_total": 12,
+     "weeks_failed": 0,
+     "weeks_with_absent_class": 0,
+     "min_window_n": 6984,
+     "b_range": [
+      -1.036361,
+      1.243568
+     ]
+    },
+    "seconds": 4.1
+   },
+   "vs_constant": {
+    "rule": {
+     "rel": {
+      "value": 0.000881,
+      "lo": 6.6e-05,
+      "hi": 0.001816
+     },
+     "gain_nats": {
+      "value": 0.003825,
+      "lo": 0.000286,
+      "hi": 0.007906
+     },
+     "base_nll": 4.342594,
+     "arm_nll": 4.33877,
+     "n": 8720
+    },
+    "learned_seen": {
+     "rel": {
+      "value": 0.000345,
+      "lo": 0.000182,
+      "hi": 0.000538
+     },
+     "gain_nats": {
+      "value": 0.001499,
+      "lo": 0.000798,
+      "hi": 0.002327
+     },
+     "base_nll": 4.342594,
+     "arm_nll": 4.341095,
+     "n": 8720
+    },
+    "learned": {
+     "rel": {
+      "value": 0.000281,
+      "lo": 0.000158,
+      "hi": 0.000425
+     },
+     "gain_nats": {
+      "value": 0.00122,
+      "lo": 0.000687,
+      "hi": 0.001847
+     },
+     "base_nll": 4.342594,
+     "arm_nll": 4.341375,
+     "n": 8720
+    },
+    "p_roll": {
+     "rel": {
+      "value": 0.000149,
+      "lo": -7e-05,
+      "hi": 0.000364
+     },
+     "gain_nats": {
+      "value": 0.000648,
+      "lo": -0.000311,
+      "hi": 0.001576
+     },
+     "base_nll": 4.342594,
+     "arm_nll": 4.341946,
+     "n": 8720
+    },
+    "p_const": {
+     "rel": {
+      "value": -0.000167,
+      "lo": -0.000368,
+      "hi": -2.2e-05
+     },
+     "gain_nats": {
+      "value": -0.000727,
+      "lo": -0.001607,
+      "hi": -9.4e-05
+     },
+     "base_nll": 4.342594,
+     "arm_nll": 4.343321,
+     "n": 8720
+    },
+    "p_mix": {
+     "rel": {
+      "value": 8.6e-05,
+      "lo": -1.7e-05,
+      "hi": 0.000188
+     },
+     "gain_nats": {
+      "value": 0.000371,
+      "lo": -7.3e-05,
+      "hi": 0.000813
+     },
+     "base_nll": 4.342594,
+     "arm_nll": 4.342223,
+     "n": 8720
+    }
+   },
+   "vs_rule": {
+    "learned_seen": {
+     "rel": {
+      "value": -0.000536,
+      "lo": -0.001381,
+      "hi": 0.000199
+     },
+     "gain_nats": {
+      "value": -0.002326,
+      "lo": -0.005938,
+      "hi": 0.000855
+     },
+     "base_nll": 4.33877,
+     "arm_nll": 4.341095,
+     "n": 8720
+    },
+    "learned": {
+     "rel": {
+      "value": -0.0006,
+      "lo": -0.001474,
+      "hi": 0.00016
+     },
+     "gain_nats": {
+      "value": -0.002605,
+      "lo": -0.006384,
+      "hi": 0.000692
+     },
+     "base_nll": 4.33877,
+     "arm_nll": 4.341375,
+     "n": 8720
+    },
+    "p_roll": {
+     "rel": {
+      "value": -0.000732,
+      "lo": -0.001687,
+      "hi": 8.9e-05
+     },
+     "gain_nats": {
+      "value": -0.003176,
+      "lo": -0.007374,
+      "hi": 0.000376
+     },
+     "base_nll": 4.33877,
+     "arm_nll": 4.341946,
+     "n": 8720
+    },
+    "p_const": {
+     "rel": {
+      "value": -0.001049,
+      "lo": -0.002097,
+      "hi": -0.000144
+     },
+     "gain_nats": {
+      "value": -0.004551,
+      "lo": -0.009077,
+      "hi": -0.000626
+     },
+     "base_nll": 4.33877,
+     "arm_nll": 4.343321,
+     "n": 8720
+    },
+    "p_mix": {
+     "rel": {
+      "value": -0.000796,
+      "lo": -0.001736,
+      "hi": 8e-06
+     },
+     "gain_nats": {
+      "value": -0.003453,
+      "lo": -0.007481,
+      "hi": 3.7e-05
+     },
+     "base_nll": 4.33877,
+     "arm_nll": 4.342223,
+     "n": 8720
+    }
+   },
+   "correct_vs_seen": {
+    "rel": {
+     "value": -6.4e-05,
+     "lo": -0.000113,
+     "hi": -2.2e-05
+    },
+    "gain_nats": {
+     "value": -0.000279,
+     "lo": -0.00049,
+     "hi": -9.5e-05
+    },
+    "base_nll": 4.341095,
+    "arm_nll": 4.341375,
+    "n": 8720
+   }
+  },
+  "2020Q3": {
+   "info": {
+    "gate_nll": {
+     "constant": 0.016347,
+     "rule": 0.018798,
+     "learned": 0.018521,
+     "learned_seen": 0.017695,
+     "p_const": 0.015282,
+     "p_roll": 0.015606,
+     "p_mix": 0.016754
+    },
+    "other_rate_actual": 0.001534,
+    "n_buy_rows": 3912,
+    "n_joint_rows": 5979,
+    "anchors": {
+     "constant_vs_base_maxdiff": 0.000181,
+     "constant_vs_G_cache_maxdiff": 0.0,
+     "rule_vs_G_cache_maxdiff": 0.0,
+     "learned_seen_vs_G_cache_maxdiff": 0.0,
+     "learned_vs_G_cache_model_maxabs_prob_gap": 0.042197
+    },
+    "learned_gbm_rounds": 81,
+    "learned_dropped": false,
+    "cal_nll_by_tier": {
+     "constant": 0.06413,
+     "rule": 0.05469,
+     "model": 0.08371
+    },
+    "window": {
+     "weeks_corrected": 12,
+     "weeks_total": 12,
+     "weeks_failed": 0,
+     "weeks_with_absent_class": 0,
+     "min_window_n": 4107,
+     "b_range": [
+      -2.252999,
+      0.978368
+     ]
+    },
+    "seconds": 4.4
+   },
+   "vs_constant": {
+    "rule": {
+     "rel": {
+      "value": -0.000401,
+      "lo": -0.000541,
+      "hi": -0.000277
+     },
+     "gain_nats": {
+      "value": -0.001606,
+      "lo": -0.002172,
+      "hi": -0.001099
+     },
+     "base_nll": 4.006867,
+     "arm_nll": 4.008473,
+     "n": 5979
+    },
+    "learned_seen": {
+     "rel": {
+      "value": -0.000221,
+      "lo": -0.000381,
+      "hi": -7.8e-05
+     },
+     "gain_nats": {
+      "value": -0.000884,
+      "lo": -0.00152,
+      "hi": -0.000317
+     },
+     "base_nll": 4.006867,
+     "arm_nll": 4.007752,
+     "n": 5979
+    },
+    "learned": {
+     "rel": {
+      "value": -0.000355,
+      "lo": -0.000527,
+      "hi": -0.000208
+     },
+     "gain_nats": {
+      "value": -0.001424,
+      "lo": -0.002112,
+      "hi": -0.000833
+     },
+     "base_nll": 4.006867,
+     "arm_nll": 4.008292,
+     "n": 5979
+    },
+    "p_roll": {
+     "rel": {
+      "value": 0.000121,
+      "lo": -3.7e-05,
+      "hi": 0.000274
+     },
+     "gain_nats": {
+      "value": 0.000483,
+      "lo": -0.000148,
+      "hi": 0.001102
+     },
+     "base_nll": 4.006867,
+     "arm_nll": 4.006384,
+     "n": 5979
+    },
+    "p_const": {
+     "rel": {
+      "value": 0.000173,
+      "lo": 0.0001,
+      "hi": 0.000275
+     },
+     "gain_nats": {
+      "value": 0.000695,
+      "lo": 0.000399,
+      "hi": 0.001105
+     },
+     "base_nll": 4.006867,
+     "arm_nll": 4.006172,
+     "n": 5979
+    },
+    "p_mix": {
+     "rel": {
+      "value": -6.7e-05,
+      "lo": -0.000151,
+      "hi": 1.8e-05
+     },
+     "gain_nats": {
+      "value": -0.000268,
+      "lo": -0.000605,
+      "hi": 7.2e-05
+     },
+     "base_nll": 4.006867,
+     "arm_nll": 4.007136,
+     "n": 5979
+    }
+   },
+   "vs_rule": {
+    "learned_seen": {
+     "rel": {
+      "value": 0.00018,
+      "lo": -1.9e-05,
+      "hi": 0.000365
+     },
+     "gain_nats": {
+      "value": 0.000722,
+      "lo": -7.5e-05,
+      "hi": 0.001467
+     },
+     "base_nll": 4.008473,
+     "arm_nll": 4.007752,
+     "n": 5979
+    },
+    "learned": {
+     "rel": {
+      "value": 4.5e-05,
+      "lo": -0.000137,
+      "hi": 0.000225
+     },
+     "gain_nats": {
+      "value": 0.000182,
+      "lo": -0.000544,
+      "hi": 0.000908
+     },
+     "base_nll": 4.008473,
+     "arm_nll": 4.008292,
+     "n": 5979
+    },
+    "p_roll": {
+     "rel": {
+      "value": 0.000521,
+      "lo": 0.000325,
+      "hi": 0.000718
+     },
+     "gain_nats": {
+      "value": 0.002089,
+      "lo": 0.001304,
+      "hi": 0.002886
+     },
+     "base_nll": 4.008473,
+     "arm_nll": 4.006384,
+     "n": 5979
+    },
+    "p_const": {
+     "rel": {
+      "value": 0.000574,
+      "lo": 0.000415,
+      "hi": 0.000752
+     },
+     "gain_nats": {
+      "value": 0.002301,
+      "lo": 0.001653,
+      "hi": 0.003024
+     },
+     "base_nll": 4.008473,
+     "arm_nll": 4.006172,
+     "n": 5979
+    },
+    "p_mix": {
+     "rel": {
+      "value": 0.000334,
+      "lo": 0.000186,
+      "hi": 0.000483
+     },
+     "gain_nats": {
+      "value": 0.001337,
+      "lo": 0.000749,
+      "hi": 0.001939
+     },
+     "base_nll": 4.008473,
+     "arm_nll": 4.007136,
+     "n": 5979
+    }
+   },
+   "correct_vs_seen": {
+    "rel": {
+     "value": -0.000135,
+     "lo": -0.000234,
+     "hi": -5.2e-05
+    },
+    "gain_nats": {
+     "value": -0.00054,
+     "lo": -0.000927,
+     "hi": -0.000207
+    },
+    "base_nll": 4.007752,
+    "arm_nll": 4.008292,
+    "n": 5979
+   }
+  },
+  "2020Q4": {
+   "info": {
+    "gate_nll": {
+     "constant": 0.135877,
+     "rule": 0.128876,
+     "learned": 0.107078,
+     "learned_seen": 0.089612,
+     "p_const": 0.256521,
+     "p_roll": 0.261941,
+     "p_mix": 0.162115
+    },
+    "other_rate_actual": 0.017921,
+    "n_buy_rows": 5859,
+    "n_joint_rows": 9354,
+    "anchors": {
+     "constant_vs_base_maxdiff": 0.000168,
+     "constant_vs_G_cache_maxdiff": 0.0,
+     "rule_vs_G_cache_maxdiff": 0.0,
+     "learned_seen_vs_G_cache_maxdiff": 0.0,
+     "learned_vs_G_cache_model_maxabs_prob_gap": 0.264067
+    },
+    "learned_gbm_rounds": 73,
+    "learned_dropped": false,
+    "cal_nll_by_tier": {
+     "constant": 0.01411,
+     "rule": 0.01746,
+     "model": 0.0171
+    },
+    "window": {
+     "weeks_corrected": 12,
+     "weeks_total": 12,
+     "weeks_failed": 0,
+     "weeks_with_absent_class": 2,
+     "min_window_n": 4627,
+     "b_range": [
+      -1.581072,
+      4.835954
+     ]
+    },
+    "seconds": 4.8
+   },
+   "vs_constant": {
+    "rule": {
+     "rel": {
+      "value": 0.001028,
+      "lo": 0.000248,
+      "hi": 0.001901
+     },
+     "gain_nats": {
+      "value": 0.004385,
+      "lo": 0.001057,
+      "hi": 0.00814
+     },
+     "base_nll": 4.264251,
+     "arm_nll": 4.259866,
+     "n": 9354
+    },
+    "learned_seen": {
+     "rel": {
+      "value": 0.006796,
+      "lo": 0.005034,
+      "hi": 0.008757
+     },
+     "gain_nats": {
+      "value": 0.028979,
+      "lo": 0.021487,
+      "hi": 0.037388
+     },
+     "base_nll": 4.264251,
+     "arm_nll": 4.235272,
+     "n": 9354
+    },
+    "learned": {
+     "rel": {
+      "value": 0.00423,
+      "lo": 0.003013,
+      "hi": 0.005621
+     },
+     "gain_nats": {
+      "value": 0.018039,
+      "lo": 0.0128,
+      "hi": 0.023994
+     },
+     "base_nll": 4.264251,
+     "arm_nll": 4.246212,
+     "n": 9354
+    },
+    "p_roll": {
+     "rel": {
+      "value": -0.018517,
+      "lo": -0.019585,
+      "hi": -0.017382
+     },
+     "gain_nats": {
+      "value": -0.078962,
+      "lo": -0.083698,
+      "hi": -0.074146
+     },
+     "base_nll": 4.264251,
+     "arm_nll": 4.343213,
+     "n": 9354
+    },
+    "p_const": {
+     "rel": {
+      "value": -0.017721,
+      "lo": -0.018771,
+      "hi": -0.016686
+     },
+     "gain_nats": {
+      "value": -0.075567,
+      "lo": -0.080224,
+      "hi": -0.070884
+     },
+     "base_nll": 4.264251,
+     "arm_nll": 4.339818,
+     "n": 9354
+    },
+    "p_mix": {
+     "rel": {
+      "value": -0.003854,
+      "lo": -0.00484,
+      "hi": -0.002678
+     },
+     "gain_nats": {
+      "value": -0.016434,
+      "lo": -0.020671,
+      "hi": -0.011391
+     },
+     "base_nll": 4.264251,
+     "arm_nll": 4.280685,
+     "n": 9354
+    }
+   },
+   "vs_rule": {
+    "learned_seen": {
+     "rel": {
+      "value": 0.005773,
+      "lo": 0.004198,
+      "hi": 0.007463
+     },
+     "gain_nats": {
+      "value": 0.024594,
+      "lo": 0.017961,
+      "hi": 0.031886
+     },
+     "base_nll": 4.259866,
+     "arm_nll": 4.235272,
+     "n": 9354
+    },
+    "learned": {
+     "rel": {
+      "value": 0.003205,
+      "lo": 0.002121,
+      "hi": 0.004379
+     },
+     "gain_nats": {
+      "value": 0.013654,
+      "lo": 0.008966,
+      "hi": 0.018691
+     },
+     "base_nll": 4.259866,
+     "arm_nll": 4.246212,
+     "n": 9354
+    },
+    "p_roll": {
+     "rel": {
+      "value": -0.019566,
+      "lo": -0.020751,
+      "hi": -0.018414
+     },
+     "gain_nats": {
+      "value": -0.083347,
+      "lo": -0.088607,
+      "hi": -0.078365
+     },
+     "base_nll": 4.259866,
+     "arm_nll": 4.343213,
+     "n": 9354
+    },
+    "p_const": {
+     "rel": {
+      "value": -0.018769,
+      "lo": -0.020367,
+      "hi": -0.017286
+     },
+     "gain_nats": {
+      "value": -0.079952,
+      "lo": -0.086774,
+      "hi": -0.073572
+     },
+     "base_nll": 4.259866,
+     "arm_nll": 4.339818,
+     "n": 9354
+    },
+    "p_mix": {
+     "rel": {
+      "value": -0.004887,
+      "lo": -0.005849,
+      "hi": -0.003841
+     },
+     "gain_nats": {
+      "value": -0.020819,
+      "lo": -0.024883,
+      "hi": -0.016327
+     },
+     "base_nll": 4.259866,
+     "arm_nll": 4.280685,
+     "n": 9354
+    }
+   },
+   "correct_vs_seen": {
+    "rel": {
+     "value": -0.002583,
+     "lo": -0.003291,
+     "hi": -0.00195
+    },
+    "gain_nats": {
+     "value": -0.01094,
+     "lo": -0.013979,
+     "hi": -0.008248
+    },
+    "base_nll": 4.235272,
+    "arm_nll": 4.246212,
+    "n": 9354
+   }
+  },
+  "2021Q1": {
+   "info": {
+    "gate_nll": {
+     "constant": 0.401437,
+     "rule": 0.385997,
+     "learned": 0.241869,
+     "learned_seen": 0.209512,
+     "p_const": 0.585042,
+     "p_roll": 0.418271,
+     "p_mix": 0.299173
+    },
+    "other_rate_actual": 0.094316,
+    "n_buy_rows": 6404,
+    "n_joint_rows": 9662,
+    "anchors": {
+     "constant_vs_base_maxdiff": 0.000182,
+     "constant_vs_G_cache_maxdiff": 0.0,
+     "rule_vs_G_cache_maxdiff": 0.0,
+     "learned_seen_vs_G_cache_maxdiff": 0.0,
+     "learned_vs_G_cache_model_maxabs_prob_gap": 0.166042
+    },
+    "learned_gbm_rounds": 42,
+    "learned_dropped": false,
+    "cal_nll_by_tier": {
+     "constant": 0.18292,
+     "rule": 0.16558,
+     "model": 0.26078
+    },
+    "window": {
+     "weeks_corrected": 12,
+     "weeks_total": 12,
+     "weeks_failed": 0,
+     "weeks_with_absent_class": 5,
+     "min_window_n": 5948,
+     "b_range": [
+      -3.979935,
+      3.598713
+     ]
+    },
+    "seconds": 4.6
+   },
+   "vs_constant": {
+    "rule": {
+     "rel": {
+      "value": 0.002323,
+      "lo": 0.001686,
+      "hi": 0.003055
+     },
+     "gain_nats": {
+      "value": 0.010243,
+      "lo": 0.007403,
+      "hi": 0.013428
+     },
+     "base_nll": 4.410315,
+     "arm_nll": 4.400072,
+     "n": 9662
+    },
+    "learned_seen": {
+     "rel": {
+      "value": 0.028846,
+      "lo": 0.025296,
+      "hi": 0.032686
+     },
+     "gain_nats": {
+      "value": 0.127218,
+      "lo": 0.111678,
+      "hi": 0.14373
+     },
+     "base_nll": 4.410315,
+     "arm_nll": 4.283097,
+     "n": 9662
+    },
+    "learned": {
+     "rel": {
+      "value": 0.023983,
+      "lo": 0.020797,
+      "hi": 0.027392
+     },
+     "gain_nats": {
+      "value": 0.105772,
+      "lo": 0.091868,
+      "hi": 0.12056
+     },
+     "base_nll": 4.410315,
+     "arm_nll": 4.304543,
+     "n": 9662
+    },
+    "p_roll": {
+     "rel": {
+      "value": -0.002528,
+      "lo": -0.005046,
+      "hi": 4.7e-05
+     },
+     "gain_nats": {
+      "value": -0.011148,
+      "lo": -0.022472,
+      "hi": 0.000206
+     },
+     "base_nll": 4.410315,
+     "arm_nll": 4.421463,
+     "n": 9662
+    },
+    "p_const": {
+     "rel": {
+      "value": -0.027591,
+      "lo": -0.030657,
+      "hi": -0.024725
+     },
+     "gain_nats": {
+      "value": -0.121684,
+      "lo": -0.134756,
+      "hi": -0.109238
+     },
+     "base_nll": 4.410315,
+     "arm_nll": 4.531999,
+     "n": 9662
+    },
+    "p_mix": {
+     "rel": {
+      "value": 0.015371,
+      "lo": 0.012826,
+      "hi": 0.018106
+     },
+     "gain_nats": {
+      "value": 0.067791,
+      "lo": 0.056672,
+      "hi": 0.079562
+     },
+     "base_nll": 4.410315,
+     "arm_nll": 4.342525,
+     "n": 9662
+    }
+   },
+   "vs_rule": {
+    "learned_seen": {
+     "rel": {
+      "value": 0.026585,
+      "lo": 0.023363,
+      "hi": 0.030121
+     },
+     "gain_nats": {
+      "value": 0.116975,
+      "lo": 0.103079,
+      "hi": 0.132579
+     },
+     "base_nll": 4.400072,
+     "arm_nll": 4.283097,
+     "n": 9662
+    },
+    "learned": {
+     "rel": {
+      "value": 0.021711,
+      "lo": 0.018804,
+      "hi": 0.02489
+     },
+     "gain_nats": {
+      "value": 0.095528,
+      "lo": 0.0831,
+      "hi": 0.109231
+     },
+     "base_nll": 4.400072,
+     "arm_nll": 4.304543,
+     "n": 9662
+    },
+    "p_roll": {
+     "rel": {
+      "value": -0.004862,
+      "lo": -0.007363,
+      "hi": -0.002298
+     },
+     "gain_nats": {
+      "value": -0.021391,
+      "lo": -0.032361,
+      "hi": -0.010137
+     },
+     "base_nll": 4.400072,
+     "arm_nll": 4.421463,
+     "n": 9662
+    },
+    "p_const": {
+     "rel": {
+      "value": -0.029983,
+      "lo": -0.033402,
+      "hi": -0.026639
+     },
+     "gain_nats": {
+      "value": -0.131927,
+      "lo": -0.146621,
+      "hi": -0.117557
+     },
+     "base_nll": 4.400072,
+     "arm_nll": 4.531999,
+     "n": 9662
+    },
+    "p_mix": {
+     "rel": {
+      "value": 0.013079,
+      "lo": 0.010768,
+      "hi": 0.015571
+     },
+     "gain_nats": {
+      "value": 0.057547,
+      "lo": 0.047426,
+      "hi": 0.06873
+     },
+     "base_nll": 4.400072,
+     "arm_nll": 4.342525,
+     "n": 9662
+    }
+   },
+   "correct_vs_seen": {
+    "rel": {
+     "value": -0.005007,
+     "lo": -0.005809,
+     "hi": -0.004253
+    },
+    "gain_nats": {
+     "value": -0.021446,
+     "lo": -0.024689,
+     "hi": -0.018247
+    },
+    "base_nll": 4.283097,
+    "arm_nll": 4.304543,
+    "n": 9662
+   }
+  },
+  "2021Q2": {
+   "info": {
+    "gate_nll": {
+     "constant": 0.171602,
+     "rule": 0.097823,
+     "learned": 0.088133,
+     "learned_seen": 0.066954,
+     "p_const": 0.167873,
+     "p_roll": 0.087779,
+     "p_mix": 0.113666
+    },
+    "other_rate_actual": 0.031119,
+    "n_buy_rows": 5945,
+    "n_joint_rows": 10451,
+    "anchors": {
+     "constant_vs_base_maxdiff": 0.000194,
+     "constant_vs_G_cache_maxdiff": 0.0,
+     "rule_vs_G_cache_maxdiff": 0.0,
+     "learned_seen_vs_G_cache_maxdiff": 0.0,
+     "learned_vs_G_cache_model_maxabs_prob_gap": 0.31148
+    },
+    "learned_gbm_rounds": 39,
+    "learned_dropped": false,
+    "cal_nll_by_tier": {
+     "constant": 0.77676,
+     "rule": 0.64538,
+     "model": 0.60611
+    },
+    "window": {
+     "weeks_corrected": 12,
+     "weeks_total": 12,
+     "weeks_failed": 0,
+     "weeks_with_absent_class": 0,
+     "min_window_n": 6730,
+     "b_range": [
+      -1.295565,
+      1.03399
+     ]
+    },
+    "seconds": 4.9
+   },
+   "vs_constant": {
+    "rule": {
+     "rel": {
+      "value": 0.009345,
+      "lo": 0.00854,
+      "hi": 0.010191
+     },
+     "gain_nats": {
+      "value": 0.041971,
+      "lo": 0.038457,
+      "hi": 0.045765
+     },
+     "base_nll": 4.491291,
+     "arm_nll": 4.449321,
+     "n": 10451
+    },
+    "learned_seen": {
+     "rel": {
+      "value": 0.013255,
+      "lo": 0.012354,
+      "hi": 0.014218
+     },
+     "gain_nats": {
+      "value": 0.05953,
+      "lo": 0.055475,
+      "hi": 0.063714
+     },
+     "base_nll": 4.491291,
+     "arm_nll": 4.431761,
+     "n": 10451
+    },
+    "learned": {
+     "rel": {
+      "value": 0.010572,
+      "lo": 0.009322,
+      "hi": 0.011946
+     },
+     "gain_nats": {
+      "value": 0.047482,
+      "lo": 0.041755,
+      "hi": 0.053476
+     },
+     "base_nll": 4.491291,
+     "arm_nll": 4.443809,
+     "n": 10451
+    },
+    "p_roll": {
+     "rel": {
+      "value": 0.010617,
+      "lo": 0.009343,
+      "hi": 0.012004
+     },
+     "gain_nats": {
+      "value": 0.047684,
+      "lo": 0.041913,
+      "hi": 0.053732
+     },
+     "base_nll": 4.491291,
+     "arm_nll": 4.443607,
+     "n": 10451
+    },
+    "p_const": {
+     "rel": {
+      "value": 0.000473,
+      "lo": 0.000341,
+      "hi": 0.000595
+     },
+     "gain_nats": {
+      "value": 0.002123,
+      "lo": 0.001523,
+      "hi": 0.002681
+     },
+     "base_nll": 4.491291,
+     "arm_nll": 4.489168,
+     "n": 10451
+    },
+    "p_mix": {
+     "rel": {
+      "value": 0.007338,
+      "lo": 0.006512,
+      "hi": 0.008253
+     },
+     "gain_nats": {
+      "value": 0.032959,
+      "lo": 0.029275,
+      "hi": 0.03709
+     },
+     "base_nll": 4.491291,
+     "arm_nll": 4.458333,
+     "n": 10451
+    }
+   },
+   "vs_rule": {
+    "learned_seen": {
+     "rel": {
+      "value": 0.003947,
+      "lo": 0.003051,
+      "hi": 0.004897
+     },
+     "gain_nats": {
+      "value": 0.01756,
+      "lo": 0.013597,
+      "hi": 0.021795
+     },
+     "base_nll": 4.449321,
+     "arm_nll": 4.431761,
+     "n": 10451
+    },
+    "learned": {
+     "rel": {
+      "value": 0.001239,
+      "lo": 0.000191,
+      "hi": 0.002374
+     },
+     "gain_nats": {
+      "value": 0.005512,
+      "lo": 0.000843,
+      "hi": 0.010538
+     },
+     "base_nll": 4.449321,
+     "arm_nll": 4.443809,
+     "n": 10451
+    },
+    "p_roll": {
+     "rel": {
+      "value": 0.001284,
+      "lo": 0.000216,
+      "hi": 0.002437
+     },
+     "gain_nats": {
+      "value": 0.005714,
+      "lo": 0.000978,
+      "hi": 0.01074
+     },
+     "base_nll": 4.449321,
+     "arm_nll": 4.443607,
+     "n": 10451
+    },
+    "p_const": {
+     "rel": {
+      "value": -0.008956,
+      "lo": -0.009897,
+      "hi": -0.008101
+     },
+     "gain_nats": {
+      "value": -0.039848,
+      "lo": -0.043887,
+      "hi": -0.036094
+     },
+     "base_nll": 4.449321,
+     "arm_nll": 4.489168,
+     "n": 10451
+    },
+    "p_mix": {
+     "rel": {
+      "value": -0.002025,
+      "lo": -0.002836,
+      "hi": -0.001199
+     },
+     "gain_nats": {
+      "value": -0.009012,
+      "lo": -0.012634,
+      "hi": -0.005301
+     },
+     "base_nll": 4.449321,
+     "arm_nll": 4.458333,
+     "n": 10451
+    }
+   },
+   "correct_vs_seen": {
+    "rel": {
+     "value": -0.002719,
+     "lo": -0.003339,
+     "hi": -0.002055
+    },
+    "gain_nats": {
+     "value": -0.012048,
+     "lo": -0.014894,
+     "hi": -0.009027
+    },
+    "base_nll": 4.431761,
+    "arm_nll": 4.443809,
+    "n": 10451
+   }
+  },
+  "2021Q3": {
+   "info": {
+    "gate_nll": {
+     "constant": 1.150595,
+     "rule": 1.009398,
+     "learned": 1.004079,
+     "learned_seen": 0.739291,
+     "p_const": 1.30571,
+     "p_roll": 1.09716,
+     "p_mix": 1.112551
+    },
+    "other_rate_actual": 0.259188,
+    "n_buy_rows": 5741,
+    "n_joint_rows": 9028,
+    "anchors": {
+     "constant_vs_base_maxdiff": 0.000192,
+     "constant_vs_G_cache_maxdiff": 0.0,
+     "rule_vs_G_cache_maxdiff": 0.0,
+     "learned_seen_vs_G_cache_maxdiff": 0.0,
+     "learned_vs_G_cache_model_maxabs_prob_gap": 0.407009
+    },
+    "learned_gbm_rounds": 65,
+    "learned_dropped": false,
+    "cal_nll_by_tier": {
+     "constant": 0.32876,
+     "rule": 0.22166,
+     "model": 0.44385
+    },
+    "window": {
+     "weeks_corrected": 12,
+     "weeks_total": 12,
+     "weeks_failed": 0,
+     "weeks_with_absent_class": 2,
+     "min_window_n": 5899,
+     "b_range": [
+      -1.21415,
+      5.744277
+     ]
+    },
+    "seconds": 5.8
+   },
+   "vs_constant": {
+    "rule": {
+     "rel": {
+      "value": 0.018581,
+      "lo": 0.013994,
+      "hi": 0.023407
+     },
+     "gain_nats": {
+      "value": 0.089819,
+      "lo": 0.067645,
+      "hi": 0.112775
+     },
+     "base_nll": 4.833991,
+     "arm_nll": 4.744172,
+     "n": 9028
+    },
+    "learned_seen": {
+     "rel": {
+      "value": 0.054113,
+      "lo": 0.049395,
+      "hi": 0.059159
+     },
+     "gain_nats": {
+      "value": 0.261583,
+      "lo": 0.240724,
+      "hi": 0.283558
+     },
+     "base_nll": 4.833991,
+     "arm_nll": 4.572408,
+     "n": 9028
+    },
+    "learned": {
+     "rel": {
+      "value": 0.01928,
+      "lo": 0.016976,
+      "hi": 0.021737
+     },
+     "gain_nats": {
+      "value": 0.093201,
+      "lo": 0.082107,
+      "hi": 0.104745
+     },
+     "base_nll": 4.833991,
+     "arm_nll": 4.74079,
+     "n": 9028
+    },
+    "p_roll": {
+     "rel": {
+      "value": 0.007036,
+      "lo": 0.004531,
+      "hi": 0.009545
+     },
+     "gain_nats": {
+      "value": 0.03401,
+      "lo": 0.022048,
+      "hi": 0.045731
+     },
+     "base_nll": 4.833991,
+     "arm_nll": 4.799981,
+     "n": 9028
+    },
+    "p_const": {
+     "rel": {
+      "value": -0.020399,
+      "lo": -0.020974,
+      "hi": -0.019775
+     },
+     "gain_nats": {
+      "value": -0.098609,
+      "lo": -0.102249,
+      "hi": -0.094791
+     },
+     "base_nll": 4.833991,
+     "arm_nll": 4.9326,
+     "n": 9028
+    },
+    "p_mix": {
+     "rel": {
+      "value": 0.005011,
+      "lo": 0.003445,
+      "hi": 0.006681
+     },
+     "gain_nats": {
+      "value": 0.024223,
+      "lo": 0.016717,
+      "hi": 0.032092
+     },
+     "base_nll": 4.833991,
+     "arm_nll": 4.809768,
+     "n": 9028
+    }
+   },
+   "vs_rule": {
+    "learned_seen": {
+     "rel": {
+      "value": 0.036205,
+      "lo": 0.031303,
+      "hi": 0.041387
+     },
+     "gain_nats": {
+      "value": 0.171764,
+      "lo": 0.148931,
+      "hi": 0.195769
+     },
+     "base_nll": 4.744172,
+     "arm_nll": 4.572408,
+     "n": 9028
+    },
+    "learned": {
+     "rel": {
+      "value": 0.000713,
+      "lo": -0.003327,
+      "hi": 0.004797
+     },
+     "gain_nats": {
+      "value": 0.003382,
+      "lo": -0.015581,
+      "hi": 0.022888
+     },
+     "base_nll": 4.744172,
+     "arm_nll": 4.74079,
+     "n": 9028
+    },
+    "p_roll": {
+     "rel": {
+      "value": -0.011764,
+      "lo": -0.01608,
+      "hi": -0.007496
+     },
+     "gain_nats": {
+      "value": -0.055809,
+      "lo": -0.075954,
+      "hi": -0.035753
+     },
+     "base_nll": 4.744172,
+     "arm_nll": 4.799981,
+     "n": 9028
+    },
+    "p_const": {
+     "rel": {
+      "value": -0.039718,
+      "lo": -0.044908,
+      "hi": -0.034938
+     },
+     "gain_nats": {
+      "value": -0.188428,
+      "lo": -0.210564,
+      "hi": -0.166954
+     },
+     "base_nll": 4.744172,
+     "arm_nll": 4.9326,
+     "n": 9028
+    },
+    "p_mix": {
+     "rel": {
+      "value": -0.013827,
+      "lo": -0.018111,
+      "hi": -0.009583
+     },
+     "gain_nats": {
+      "value": -0.065596,
+      "lo": -0.08512,
+      "hi": -0.045732
+     },
+     "base_nll": 4.744172,
+     "arm_nll": 4.809768,
+     "n": 9028
+    }
+   },
+   "correct_vs_seen": {
+    "rel": {
+     "value": -0.036826,
+     "lo": -0.040358,
+     "hi": -0.033701
+    },
+    "gain_nats": {
+     "value": -0.168382,
+     "lo": -0.182133,
+     "hi": -0.15536
+    },
+    "base_nll": 4.572408,
+    "arm_nll": 4.74079,
+    "n": 9028
+   }
+  },
+  "2021Q4": {
+   "info": {
+    "gate_nll": {
+     "constant": 0.539368,
+     "rule": 0.306397,
+     "learned": 0.320492,
+     "learned_seen": 0.395619,
+     "p_const": 1.870183,
+     "p_roll": 1.409738,
+     "p_mix": 0.389237
+    },
+    "other_rate_actual": 0.191315,
+    "n_buy_rows": 4767,
+    "n_joint_rows": 8032,
+    "anchors": {
+     "constant_vs_base_maxdiff": 0.000191,
+     "constant_vs_G_cache_maxdiff": 0.0,
+     "rule_vs_G_cache_maxdiff": 0.0,
+     "learned_seen_vs_G_cache_maxdiff": 0.0,
+     "learned_vs_G_cache_model_maxabs_prob_gap": 0.124126
+    },
+    "learned_gbm_rounds": 9,
+    "learned_dropped": false,
+    "cal_nll_by_tier": {
+     "constant": 2.34277,
+     "rule": 1.81505,
+     "model": 3.18513
+    },
+    "window": {
+     "weeks_corrected": 12,
+     "weeks_total": 12,
+     "weeks_failed": 0,
+     "weeks_with_absent_class": 10,
+     "min_window_n": 4530,
+     "b_range": [
+      -7.741644,
+      0.462004
+     ]
+    },
+    "seconds": 4.7
+   },
+   "vs_constant": {
+    "rule": {
+     "rel": {
+      "value": 0.033234,
+      "lo": 0.031226,
+      "hi": 0.035126
+     },
+     "gain_nats": {
+      "value": 0.138289,
+      "lo": 0.129895,
+      "hi": 0.146411
+     },
+     "base_nll": 4.161014,
+     "arm_nll": 4.022725,
+     "n": 8032
+    },
+    "learned_seen": {
+     "rel": {
+      "value": 0.020508,
+      "lo": 0.017425,
+      "hi": 0.023986
+     },
+     "gain_nats": {
+      "value": 0.085336,
+      "lo": 0.073001,
+      "hi": 0.098914
+     },
+     "base_nll": 4.161014,
+     "arm_nll": 4.075678,
+     "n": 8032
+    },
+    "learned": {
+     "rel": {
+      "value": 0.031224,
+      "lo": 0.028464,
+      "hi": 0.034215
+     },
+     "gain_nats": {
+      "value": 0.129923,
+      "lo": 0.119669,
+      "hi": 0.141612
+     },
+     "base_nll": 4.161014,
+     "arm_nll": 4.031091,
+     "n": 8032
+    },
+    "p_roll": {
+     "rel": {
+      "value": -0.124139,
+      "lo": -0.138272,
+      "hi": -0.110929
+     },
+     "gain_nats": {
+      "value": -0.516545,
+      "lo": -0.568067,
+      "hi": -0.465589
+     },
+     "base_nll": 4.161014,
+     "arm_nll": 4.677559,
+     "n": 8032
+    },
+    "p_const": {
+     "rel": {
+      "value": -0.189814,
+      "lo": -0.209812,
+      "hi": -0.171748
+     },
+     "gain_nats": {
+      "value": -0.789819,
+      "lo": -0.86229,
+      "hi": -0.720446
+     },
+     "base_nll": 4.161014,
+     "arm_nll": 4.950834,
+     "n": 8032
+    },
+    "p_mix": {
+     "rel": {
+      "value": 0.021419,
+      "lo": 0.02012,
+      "hi": 0.022806
+     },
+     "gain_nats": {
+      "value": 0.089123,
+      "lo": 0.084142,
+      "hi": 0.09436
+     },
+     "base_nll": 4.161014,
+     "arm_nll": 4.071891,
+     "n": 8032
+    }
+   },
+   "vs_rule": {
+    "learned_seen": {
+     "rel": {
+      "value": -0.013164,
+      "lo": -0.016189,
+      "hi": -0.00981
+     },
+     "gain_nats": {
+      "value": -0.052954,
+      "lo": -0.06579,
+      "hi": -0.039057
+     },
+     "base_nll": 4.022725,
+     "arm_nll": 4.075678,
+     "n": 8032
+    },
+    "learned": {
+     "rel": {
+      "value": -0.00208,
+      "lo": -0.004637,
+      "hi": 0.000712
+     },
+     "gain_nats": {
+      "value": -0.008366,
+      "lo": -0.018755,
+      "hi": 0.002896
+     },
+     "base_nll": 4.022725,
+     "arm_nll": 4.031091,
+     "n": 8032
+    },
+    "p_roll": {
+     "rel": {
+      "value": -0.162784,
+      "lo": -0.178568,
+      "hi": -0.148528
+     },
+     "gain_nats": {
+      "value": -0.654834,
+      "lo": -0.709063,
+      "hi": -0.603343
+     },
+     "base_nll": 4.022725,
+     "arm_nll": 4.677559,
+     "n": 8032
+    },
+    "p_const": {
+     "rel": {
+      "value": -0.230716,
+      "lo": -0.252746,
+      "hi": -0.211264
+     },
+     "gain_nats": {
+      "value": -0.928109,
+      "lo": -1.002738,
+      "hi": -0.859569
+     },
+     "base_nll": 4.022725,
+     "arm_nll": 4.950834,
+     "n": 8032
+    },
+    "p_mix": {
+     "rel": {
+      "value": -0.012222,
+      "lo": -0.013785,
+      "hi": -0.010516
+     },
+     "gain_nats": {
+      "value": -0.049166,
+      "lo": -0.055542,
+      "hi": -0.042393
+     },
+     "base_nll": 4.022725,
+     "arm_nll": 4.071891,
+     "n": 8032
+    }
+   },
+   "correct_vs_seen": {
+    "rel": {
+     "value": 0.01094,
+     "lo": 0.010351,
+     "hi": 0.011534
+    },
+    "gain_nats": {
+     "value": 0.044588,
+     "lo": 0.041612,
+     "hi": 0.047478
+    },
+    "base_nll": 4.075678,
+    "arm_nll": 4.031091,
+    "n": 8032
+   }
+  }
+ },
+ "pooled": {
+  "all": {
+   "folds": [
+    "2020Q1",
+    "2020Q2",
+    "2020Q3",
+    "2020Q4",
+    "2021Q1",
+    "2021Q2",
+    "2021Q3",
+    "2021Q4"
+   ],
+   "rows": 71149,
+   "base_nll": 4.433519,
+   "vs_constant": {
+    "rule": {
+     "rel": {
+      "value": 0.009551,
+      "lo": 0.008779,
+      "hi": 0.010371
+     },
+     "gain_nats": {
+      "value": 0.042344,
+      "lo": 0.038971,
+      "hi": 0.045894
+     },
+     "base_nll": 4.433519,
+     "arm_nll": 4.391175,
+     "n": 71149
+    },
+    "learned_seen": {
+     "rel": {
+      "value": 0.006313,
+      "lo": 0.004959,
+      "hi": 0.00778
+     },
+     "gain_nats": {
+      "value": 0.027989,
+      "lo": 0.021982,
+      "hi": 0.034295
+     },
+     "base_nll": 4.433519,
+     "arm_nll": 4.40553,
+     "n": 71149
+    },
+    "learned": {
+     "rel": {
+      "value": 0.009372,
+      "lo": 0.008388,
+      "hi": 0.010392
+     },
+     "gain_nats": {
+      "value": 0.041552,
+      "lo": 0.037162,
+      "hi": 0.045829
+     },
+     "base_nll": 4.433519,
+     "arm_nll": 4.391967,
+     "n": 71149
+    },
+    "p_roll": {
+     "rel": {
+      "value": -0.009753,
+      "lo": -0.011143,
+      "hi": -0.008404
+     },
+     "gain_nats": {
+      "value": -0.043241,
+      "lo": -0.049209,
+      "hi": -0.037354
+     },
+     "base_nll": 4.433519,
+     "arm_nll": 4.47676,
+     "n": 71149
+    },
+    "p_const": {
+     "rel": {
+      "value": -0.025326,
+      "lo": -0.027499,
+      "hi": -0.023237
+     },
+     "gain_nats": {
+      "value": -0.112282,
+      "lo": -0.121315,
+      "hi": -0.103336
+     },
+     "base_nll": 4.433519,
+     "arm_nll": 4.545801,
+     "n": 71149
+    },
+    "p_mix": {
+     "rel": {
+      "value": 0.007313,
+      "lo": 0.00666,
+      "hi": 0.007982
+     },
+     "gain_nats": {
+      "value": 0.032421,
+      "lo": 0.029633,
+      "hi": 0.035231
+     },
+     "base_nll": 4.433519,
+     "arm_nll": 4.401098,
+     "n": 71149
+    }
+   },
+   "vs_rule": {
+    "learned_seen": {
+     "rel": {
+      "value": -0.003269,
+      "lo": -0.004382,
+      "hi": -0.002098
+     },
+     "gain_nats": {
+      "value": -0.014355,
+      "lo": -0.019309,
+      "hi": -0.009198
+     },
+     "base_nll": 4.391175,
+     "arm_nll": 4.40553,
+     "n": 71149
+    },
+    "learned": {
+     "rel": {
+      "value": -0.00018,
+      "lo": -0.000968,
+      "hi": 0.000635
+     },
+     "gain_nats": {
+      "value": -0.000792,
+      "lo": -0.004247,
+      "hi": 0.002783
+     },
+     "base_nll": 4.391175,
+     "arm_nll": 4.391967,
+     "n": 71149
+    },
+    "p_roll": {
+     "rel": {
+      "value": -0.01949,
+      "lo": -0.021262,
+      "hi": -0.017827
+     },
+     "gain_nats": {
+      "value": -0.085586,
+      "lo": -0.092718,
+      "hi": -0.07861
+     },
+     "base_nll": 4.391175,
+     "arm_nll": 4.47676,
+     "n": 71149
+    },
+    "p_const": {
+     "rel": {
+      "value": -0.035213,
+      "lo": -0.037983,
+      "hi": -0.032673
+     },
+     "gain_nats": {
+      "value": -0.154626,
+      "lo": -0.165444,
+      "hi": -0.144158
+     },
+     "base_nll": 4.391175,
+     "arm_nll": 4.545801,
+     "n": 71149
+    },
+    "p_mix": {
+     "rel": {
+      "value": -0.00226,
+      "lo": -0.00294,
+      "hi": -0.001584
+     },
+     "gain_nats": {
+      "value": -0.009924,
+      "lo": -0.012868,
+      "hi": -0.006945
+     },
+     "base_nll": 4.391175,
+     "arm_nll": 4.401098,
+     "n": 71149
+    }
+   },
+   "correct_vs_seen": {
+    "rel": {
+     "value": 0.003079,
+     "lo": 0.002488,
+     "hi": 0.003634
+    },
+    "gain_nats": {
+     "value": 0.013563,
+     "lo": 0.010837,
+     "hi": 0.016106
+    },
+    "base_nll": 4.40553,
+    "arm_nll": 4.391967,
+    "n": 71149
+   }
+  },
+  "y2020": {
+   "folds": [
+    "2020Q1",
+    "2020Q2",
+    "2020Q3",
+    "2020Q4"
+   ],
+   "rows": 33976,
+   "base_nll": 4.380355,
+   "vs_constant": {
+    "rule": {
+     "rel": {
+      "value": 0.003719,
+      "lo": 0.003193,
+      "hi": 0.004264
+     },
+     "gain_nats": {
+      "value": 0.016292,
+      "lo": 0.013987,
+      "hi": 0.018705
+     },
+     "base_nll": 4.380355,
+     "arm_nll": 4.364064,
+     "n": 33976
+    },
+    "learned_seen": {
+     "rel": {
+      "value": -0.019532,
+      "lo": -0.020911,
+      "hi": -0.018139
+     },
+     "gain_nats": {
+      "value": -0.085558,
+      "lo": -0.091329,
+      "hi": -0.079746
+     },
+     "base_nll": 4.380355,
+     "arm_nll": 4.465913,
+     "n": 33976
+    },
+    "learned": {
+     "rel": {
+      "value": -0.003002,
+      "lo": -0.003742,
+      "hi": -0.002235
+     },
+     "gain_nats": {
+      "value": -0.01315,
+      "lo": -0.016435,
+      "hi": -0.009811
+     },
+     "base_nll": 4.380355,
+     "arm_nll": 4.393505,
+     "n": 33976
+    },
+    "p_roll": {
+     "rel": {
+      "value": 0.002517,
+      "lo": 0.002032,
+      "hi": 0.00301
+     },
+     "gain_nats": {
+      "value": 0.011026,
+      "lo": 0.008908,
+      "hi": 0.013147
+     },
+     "base_nll": 4.380355,
+     "arm_nll": 4.369329,
+     "n": 33976
+    },
+    "p_const": {
+     "rel": {
+      "value": 0.00268,
+      "lo": 0.002184,
+      "hi": 0.003166
+     },
+     "gain_nats": {
+      "value": 0.011739,
+      "lo": 0.009514,
+      "hi": 0.013844
+     },
+     "base_nll": 4.380355,
+     "arm_nll": 4.368616,
+     "n": 33976
+    },
+    "p_mix": {
+     "rel": {
+      "value": 0.002504,
+      "lo": 0.002111,
+      "hi": 0.002931
+     },
+     "gain_nats": {
+      "value": 0.01097,
+      "lo": 0.009225,
+      "hi": 0.012857
+     },
+     "base_nll": 4.380355,
+     "arm_nll": 4.369385,
+     "n": 33976
+    }
+   },
+   "vs_rule": {
+    "learned_seen": {
+     "rel": {
+      "value": -0.023338,
+      "lo": -0.024767,
+      "hi": -0.021927
+     },
+     "gain_nats": {
+      "value": -0.101849,
+      "lo": -0.107805,
+      "hi": -0.095788
+     },
+     "base_nll": 4.364064,
+     "arm_nll": 4.465913,
+     "n": 33976
+    },
+    "learned": {
+     "rel": {
+      "value": -0.006746,
+      "lo": -0.007532,
+      "hi": -0.005952
+     },
+     "gain_nats": {
+      "value": -0.029441,
+      "lo": -0.032766,
+      "hi": -0.026029
+     },
+     "base_nll": 4.364064,
+     "arm_nll": 4.393505,
+     "n": 33976
+    },
+    "p_roll": {
+     "rel": {
+      "value": -0.001207,
+      "lo": -0.001847,
+      "hi": -0.000589
+     },
+     "gain_nats": {
+      "value": -0.005265,
+      "lo": -0.008068,
+      "hi": -0.002564
+     },
+     "base_nll": 4.364064,
+     "arm_nll": 4.369329,
+     "n": 33976
+    },
+    "p_const": {
+     "rel": {
+      "value": -0.001043,
+      "lo": -0.001854,
+      "hi": -0.000312
+     },
+     "gain_nats": {
+      "value": -0.004552,
+      "lo": -0.008075,
+      "hi": -0.001365
+     },
+     "base_nll": 4.364064,
+     "arm_nll": 4.368616,
+     "n": 33976
+    },
+    "p_mix": {
+     "rel": {
+      "value": -0.001219,
+      "lo": -0.001719,
+      "hi": -0.000705
+     },
+     "gain_nats": {
+      "value": -0.005321,
+      "lo": -0.007495,
+      "hi": -0.003072
+     },
+     "base_nll": 4.364064,
+     "arm_nll": 4.369385,
+     "n": 33976
+    }
+   },
+   "correct_vs_seen": {
+    "rel": {
+     "value": 0.016213,
+     "lo": 0.015502,
+     "hi": 0.016925
+    },
+    "gain_nats": {
+     "value": 0.072408,
+     "lo": 0.069262,
+     "hi": 0.075543
+    },
+    "base_nll": 4.465913,
+    "arm_nll": 4.393505,
+    "n": 33976
+   }
+  },
+  "y2021": {
+   "folds": [
+    "2021Q1",
+    "2021Q2",
+    "2021Q3",
+    "2021Q4"
+   ],
+   "rows": 37173,
+   "base_nll": 4.48211,
+   "vs_constant": {
+    "rule": {
+     "rel": {
+      "value": 0.01476,
+      "lo": 0.013376,
+      "hi": 0.016256
+     },
+     "gain_nats": {
+      "value": 0.066156,
+      "lo": 0.060103,
+      "hi": 0.072726
+     },
+     "base_nll": 4.48211,
+     "arm_nll": 4.415954,
+     "n": 37173
+    },
+    "learned_seen": {
+     "rel": {
+      "value": 0.029399,
+      "lo": 0.027077,
+      "hi": 0.031892
+     },
+     "gain_nats": {
+      "value": 0.131771,
+      "lo": 0.121992,
+      "hi": 0.142183
+     },
+     "base_nll": 4.48211,
+     "arm_nll": 4.350339,
+     "n": 37173
+    },
+    "learned": {
+     "rel": {
+      "value": 0.020426,
+      "lo": 0.018677,
+      "hi": 0.022227
+     },
+     "gain_nats": {
+      "value": 0.09155,
+      "lo": 0.084266,
+      "hi": 0.099232
+     },
+     "base_nll": 4.48211,
+     "arm_nll": 4.390561,
+     "n": 37173
+    },
+    "p_roll": {
+     "rel": {
+      "value": -0.020714,
+      "lo": -0.023372,
+      "hi": -0.018042
+     },
+     "gain_nats": {
+      "value": -0.092842,
+      "lo": -0.103967,
+      "hi": -0.081216
+     },
+     "base_nll": 4.48211,
+     "arm_nll": 4.574952,
+     "n": 37173
+    },
+    "p_const": {
+     "rel": {
+      "value": -0.050342,
+      "lo": -0.054393,
+      "hi": -0.046423
+     },
+     "gain_nats": {
+      "value": -0.225637,
+      "lo": -0.242011,
+      "hi": -0.208921
+     },
+     "base_nll": 4.48211,
+     "arm_nll": 4.707747,
+     "n": 37173
+    },
+    "p_mix": {
+     "rel": {
+      "value": 0.011607,
+      "lo": 0.010456,
+      "hi": 0.012857
+     },
+     "gain_nats": {
+      "value": 0.052026,
+      "lo": 0.04703,
+      "hi": 0.057336
+     },
+     "base_nll": 4.48211,
+     "arm_nll": 4.430084,
+     "n": 37173
+    }
+   },
+   "vs_rule": {
+    "learned_seen": {
+     "rel": {
+      "value": 0.014859,
+      "lo": 0.012948,
+      "hi": 0.016832
+     },
+     "gain_nats": {
+      "value": 0.065615,
+      "lo": 0.057592,
+      "hi": 0.073732
+     },
+     "base_nll": 4.415954,
+     "arm_nll": 4.350339,
+     "n": 37173
+    },
+    "learned": {
+     "rel": {
+      "value": 0.00575,
+      "lo": 0.004411,
+      "hi": 0.007105
+     },
+     "gain_nats": {
+      "value": 0.025393,
+      "lo": 0.019467,
+      "hi": 0.031297
+     },
+     "base_nll": 4.415954,
+     "arm_nll": 4.390561,
+     "n": 37173
+    },
+    "p_roll": {
+     "rel": {
+      "value": -0.036005,
+      "lo": -0.039191,
+      "hi": -0.032975
+     },
+     "gain_nats": {
+      "value": -0.158998,
+      "lo": -0.171989,
+      "hi": -0.146393
+     },
+     "base_nll": 4.415954,
+     "arm_nll": 4.574952,
+     "n": 37173
+    },
+    "p_const": {
+     "rel": {
+      "value": -0.066077,
+      "lo": -0.071109,
+      "hi": -0.061487
+     },
+     "gain_nats": {
+      "value": -0.291793,
+      "lo": -0.311107,
+      "hi": -0.272951
+     },
+     "base_nll": 4.415954,
+     "arm_nll": 4.707747,
+     "n": 37173
+    },
+    "p_mix": {
+     "rel": {
+      "value": -0.0032,
+      "lo": -0.00441,
+      "hi": -0.002036
+     },
+     "gain_nats": {
+      "value": -0.01413,
+      "lo": -0.01951,
+      "hi": -0.009006
+     },
+     "base_nll": 4.415954,
+     "arm_nll": 4.430084,
+     "n": 37173
+    }
+   },
+   "correct_vs_seen": {
+    "rel": {
+     "value": -0.009246,
+     "lo": -0.01027,
+     "hi": -0.008285
+    },
+    "gain_nats": {
+     "value": -0.040221,
+     "lo": -0.044288,
+     "hi": -0.036371
+    },
+    "base_nll": 4.350339,
+    "arm_nll": 4.390561,
+    "n": 37173
+   }
+  }
+ },
+ "decision": {
+  "candidates": {
+   "P-learned": {
+    "worst_fold_rel": -0.013109,
+    "pooled_rel": 0.009372,
+    "vs_rule_lo": -0.000968,
+    "pooled_rel_ci": [
+     0.008388,
+     0.010392
+    ],
+    "vs_rule_rel": -0.00018,
+    "worst_fold": "2020Q1",
+    "safe": false,
+    "useful": false,
+    "pass_both": false
+   },
+   "P-roll": {
+    "worst_fold_rel": -0.124139,
+    "pooled_rel": -0.009753,
+    "vs_rule_lo": -0.021262,
+    "pooled_rel_ci": [
+     -0.011143,
+     -0.008404
+    ],
+    "vs_rule_rel": -0.01949,
+    "worst_fold": "2021Q4",
+    "safe": false,
+    "useful": false,
+    "pass_both": false
+   },
+   "P-const": {
+    "worst_fold_rel": -0.189814,
+    "pooled_rel": -0.025326,
+    "vs_rule_lo": -0.037983,
+    "pooled_rel_ci": [
+     -0.027499,
+     -0.023237
+    ],
+    "vs_rule_rel": -0.035213,
+    "worst_fold": "2021Q4",
+    "safe": false,
+    "useful": false,
+    "pass_both": false
+   },
+   "P-mix": {
+    "worst_fold_rel": -0.003854,
+    "pooled_rel": 0.007313,
+    "vs_rule_lo": -0.00294,
+    "pooled_rel_ci": [
+     0.00666,
+     0.007982
+    ],
+    "vs_rule_rel": -0.00226,
+    "worst_fold": "2020Q4",
+    "safe": true,
+    "useful": false,
+    "pass_both": false
+   }
+  },
+  "pass_both": [],
+  "recommended": "rule",
+  "reason": "沒有候選兩條都過；建議規則式閘",
+  "cap": "只看方向：八折是看過的折，不是盲測",
+  "safe_min": -0.005
+ },
+ "tracking": [
+  {
+   "fold": "2020Q1",
+   "week": 104,
+   "n": 348,
+   "actual": 0.008621,
+   "constant": 0.192584,
+   "rule": 0.178438,
+   "learned": 0.384335,
+   "learned_seen": 0.599709,
+   "p_const": 0.185203,
+   "p_roll": 0.288798,
+   "p_mix": 0.284769
+  },
+  {
+   "fold": "2020Q1",
+   "week": 105,
+   "n": 320,
+   "actual": 0.00625,
+   "constant": 0.192584,
+   "rule": 0.143545,
+   "learned": 0.29737,
+   "learned_seen": 0.492055,
+   "p_const": 0.122241,
+   "p_roll": 0.088105,
+   "p_mix": 0.209805
+  },
+  {
+   "fold": "2020Q1",
+   "week": 106,
+   "n": 245,
+   "actual": 0.004082,
+   "constant": 0.192584,
+   "rule": 0.166297,
+   "learned": 0.256593,
+   "learned_seen": 0.441649,
+   "p_const": 0.106379,
+   "p_roll": 0.059661,
+   "p_mix": 0.181486
+  },
+  {
+   "fold": "2020Q1",
+   "week": 107,
+   "n": 487,
+   "actual": 0.002053,
+   "constant": 0.192584,
+   "rule": 0.138735,
+   "learned": 0.248642,
+   "learned_seen": 0.427247,
+   "p_const": 0.095987,
+   "p_roll": 0.046551,
+   "p_mix": 0.172315
+  },
+  {
+   "fold": "2020Q1",
+   "week": 108,
+   "n": 451,
+   "actual": 0.019956,
+   "constant": 0.192584,
+   "rule": 0.151841,
+   "learned": 0.267296,
+   "learned_seen": 0.428658,
+   "p_const": 0.077899,
+   "p_roll": 0.066582,
+   "p_mix": 0.172597
+  },
+  {
+   "fold": "2020Q1",
+   "week": 109,
+   "n": 346,
+   "actual": 0.00578,
+   "constant": 0.192584,
+   "rule": 0.121359,
+   "learned": 0.212685,
+   "learned_seen": 0.392932,
+   "p_const": 0.02331,
+   "p_roll": 0.020226,
+   "p_mix": 0.117997
+  },
+  {
+   "fold": "2020Q1",
+   "week": 110,
+   "n": 427,
+   "actual": 0.0,
+   "constant": 0.192584,
+   "rule": 0.120953,
+   "learned": 0.233825,
+   "learned_seen": 0.407255,
+   "p_const": 0.021758,
+   "p_roll": 0.020893,
+   "p_mix": 0.127791
+  },
+  {
+   "fold": "2020Q1",
+   "week": 111,
+   "n": 921,
+   "actual": 0.002172,
+   "constant": 0.192584,
+   "rule": 0.120862,
+   "learned": 0.229708,
+   "learned_seen": 0.392507,
+   "p_const": 0.018934,
+   "p_roll": 0.01921,
+   "p_mix": 0.124321
+  },
+  {
+   "fold": "2020Q1",
+   "week": 112,
+   "n": 769,
+   "actual": 0.0,
+   "constant": 0.192584,
+   "rule": 0.108035,
+   "learned": 0.139713,
+   "learned_seen": 0.290087,
+   "p_const": 0.014374,
+   "p_roll": 0.004916,
+   "p_mix": 0.077044
+  },
+  {
+   "fold": "2020Q1",
+   "week": 113,
+   "n": 989,
+   "actual": 0.0,
+   "constant": 0.192584,
+   "rule": 0.108979,
+   "learned": 0.144284,
+   "learned_seen": 0.292554,
+   "p_const": 0.01231,
+   "p_roll": 0.00482,
+   "p_mix": 0.078297
+  },
+  {
+   "fold": "2020Q1",
+   "week": 114,
+   "n": 1035,
+   "actual": 0.0,
+   "constant": 0.192584,
+   "rule": 0.103137,
+   "learned": 0.107248,
+   "learned_seen": 0.244105,
+   "p_const": 0.008696,
+   "p_roll": 0.002001,
+   "p_mix": 0.057972
+  },
+  {
+   "fold": "2020Q1",
+   "week": 115,
+   "n": 521,
+   "actual": 0.001919,
+   "constant": 0.192584,
+   "rule": 0.093503,
+   "learned": 0.083978,
+   "learned_seen": 0.22018,
+   "p_const": 0.007405,
+   "p_roll": 0.001227,
+   "p_mix": 0.045691
+  },
+  {
+   "fold": "2020Q2",
+   "week": 117,
+   "n": 612,
+   "actual": 0.001634,
+   "constant": 0.003137,
+   "rule": 0.005606,
+   "learned": 0.00293,
+   "learned_seen": 0.003131,
+   "p_const": 0.002991,
+   "p_roll": 0.002875,
+   "p_mix": 0.00296
+  },
+  {
+   "fold": "2020Q2",
+   "week": 118,
+   "n": 439,
+   "actual": 0.025057,
+   "constant": 0.003137,
+   "rule": 0.006118,
+   "learned": 0.002935,
+   "learned_seen": 0.003137,
+   "p_const": 0.002633,
+   "p_roll": 0.002552,
+   "p_mix": 0.002784
+  },
+  {
+   "fold": "2020Q2",
+   "week": 119,
+   "n": 644,
+   "actual": 0.0,
+   "constant": 0.003137,
+   "rule": 0.005452,
+   "learned": 0.002912,
+   "learned_seen": 0.003112,
+   "p_const": 0.003731,
+   "p_roll": 0.003569,
+   "p_mix": 0.003321
+  },
+  {
+   "fold": "2020Q2",
+   "week": 120,
+   "n": 390,
+   "actual": 0.002564,
+   "constant": 0.003137,
+   "rule": 0.006336,
+   "learned": 0.002939,
+   "learned_seen": 0.003142,
+   "p_const": 0.003431,
+   "p_roll": 0.003336,
+   "p_mix": 0.003185
+  },
+  {
+   "fold": "2020Q2",
+   "week": 121,
+   "n": 527,
+   "actual": 0.0,
+   "constant": 0.003137,
+   "rule": 0.005102,
+   "learned": 0.002925,
+   "learned_seen": 0.003126,
+   "p_const": 0.003472,
+   "p_roll": 0.003365,
+   "p_mix": 0.003198
+  },
+  {
+   "fold": "2020Q2",
+   "week": 122,
+   "n": 730,
+   "actual": 0.00137,
+   "constant": 0.003137,
+   "rule": 0.004941,
+   "learned": 0.002908,
+   "learned_seen": 0.003108,
+   "p_const": 0.002355,
+   "p_roll": 0.002284,
+   "p_mix": 0.002631
+  },
+  {
+   "fold": "2020Q2",
+   "week": 123,
+   "n": 565,
+   "actual": 0.0,
+   "constant": 0.003137,
+   "rule": 0.005659,
+   "learned": 0.00291,
+   "learned_seen": 0.003112,
+   "p_const": 0.002135,
+   "p_roll": 0.002089,
+   "p_mix": 0.002523
+  },
+  {
+   "fold": "2020Q2",
+   "week": 124,
+   "n": 519,
+   "actual": 0.0,
+   "constant": 0.003137,
+   "rule": 0.005856,
+   "learned": 0.002929,
+   "learned_seen": 0.00313,
+   "p_const": 0.002102,
+   "p_roll": 0.00207,
+   "p_mix": 0.002515
+  },
+  {
+   "fold": "2020Q2",
+   "week": 125,
+   "n": 465,
+   "actual": 0.0,
+   "constant": 0.003137,
+   "rule": 0.005822,
+   "learned": 0.002928,
+   "learned_seen": 0.00313,
+   "p_const": 0.001964,
+   "p_roll": 0.001944,
+   "p_mix": 0.002446
+  },
+  {
+   "fold": "2020Q2",
+   "week": 126,
+   "n": 555,
+   "actual": 0.03964,
+   "constant": 0.003137,
+   "rule": 0.00572,
+   "learned": 0.002935,
+   "learned_seen": 0.003138,
+   "p_const": 0.002038,
+   "p_roll": 0.002033,
+   "p_mix": 0.002487
+  },
+  {
+   "fold": "2020Q2",
+   "week": 127,
+   "n": 346,
+   "actual": 0.0,
+   "constant": 0.003137,
+   "rule": 0.006528,
+   "learned": 0.002889,
+   "learned_seen": 0.003089,
+   "p_const": 0.00502,
+   "p_roll": 0.00496,
+   "p_mix": 0.003954
+  },
+  {
+   "fold": "2020Q2",
+   "week": 128,
+   "n": 363,
+   "actual": 0.008264,
+   "constant": 0.003137,
+   "rule": 0.006048,
+   "learned": 0.002922,
+   "learned_seen": 0.003123,
+   "p_const": 0.005515,
+   "p_roll": 0.005495,
+   "p_mix": 0.004218
+  },
+  {
+   "fold": "2020Q3",
+   "week": 130,
+   "n": 379,
+   "actual": 0.005277,
+   "constant": 0.006419,
+   "rule": 0.008546,
+   "learned": 0.004057,
+   "learned_seen": 0.004188,
+   "p_const": 0.006834,
+   "p_roll": 0.004432,
+   "p_mix": 0.005445
+  },
+  {
+   "fold": "2020Q3",
+   "week": 131,
+   "n": 342,
+   "actual": 0.0,
+   "constant": 0.006419,
+   "rule": 0.008602,
+   "learned": 0.004928,
+   "learned_seen": 0.004869,
+   "p_const": 0.007247,
+   "p_roll": 0.00558,
+   "p_mix": 0.006088
+  },
+  {
+   "fold": "2020Q3",
+   "week": 132,
+   "n": 386,
+   "actual": 0.002591,
+   "constant": 0.006419,
+   "rule": 0.007873,
+   "learned": 0.004843,
+   "learned_seen": 0.004945,
+   "p_const": 0.005582,
+   "p_roll": 0.004584,
+   "p_mix": 0.005212
+  },
+  {
+   "fold": "2020Q3",
+   "week": 133,
+   "n": 456,
+   "actual": 0.0,
+   "constant": 0.006419,
+   "rule": 0.00873,
+   "learned": 0.005635,
+   "learned_seen": 0.00555,
+   "p_const": 0.005994,
+   "p_roll": 0.005448,
+   "p_mix": 0.005814
+  },
+  {
+   "fold": "2020Q3",
+   "week": 134,
+   "n": 267,
+   "actual": 0.0,
+   "constant": 0.006419,
+   "rule": 0.009146,
+   "learned": 0.004265,
+   "learned_seen": 0.004303,
+   "p_const": 0.005761,
+   "p_roll": 0.004122,
+   "p_mix": 0.005013
+  },
+  {
+   "fold": "2020Q3",
+   "week": 135,
+   "n": 321,
+   "actual": 0.0,
+   "constant": 0.006419,
+   "rule": 0.008522,
+   "learned": 0.005217,
+   "learned_seen": 0.005308,
+   "p_const": 0.006022,
+   "p_roll": 0.005377,
+   "p_mix": 0.00562
+  },
+  {
+   "fold": "2020Q3",
+   "week": 136,
+   "n": 207,
+   "actual": 0.0,
+   "constant": 0.006419,
+   "rule": 0.009353,
+   "learned": 0.005044,
+   "learned_seen": 0.005122,
+   "p_const": 0.006296,
+   "p_roll": 0.005346,
+   "p_mix": 0.00567
+  },
+  {
+   "fold": "2020Q3",
+   "week": 137,
+   "n": 199,
+   "actual": 0.0,
+   "constant": 0.006419,
+   "rule": 0.008554,
+   "learned": 0.007364,
+   "learned_seen": 0.007278,
+   "p_const": 0.00675,
+   "p_roll": 0.008261,
+   "p_mix": 0.007057
+  },
+  {
+   "fold": "2020Q3",
+   "week": 138,
+   "n": 226,
+   "actual": 0.004425,
+   "constant": 0.006419,
+   "rule": 0.00928,
+   "learned": 0.008169,
+   "learned_seen": 0.00816,
+   "p_const": 0.007215,
+   "p_roll": 0.009665,
+   "p_mix": 0.007692
+  },
+  {
+   "fold": "2020Q3",
+   "week": 139,
+   "n": 286,
+   "actual": 0.003497,
+   "constant": 0.006419,
+   "rule": 0.008402,
+   "learned": 0.00587,
+   "learned_seen": 0.005951,
+   "p_const": 0.007833,
+   "p_roll": 0.007586,
+   "p_mix": 0.006852
+  },
+  {
+   "fold": "2020Q3",
+   "week": 140,
+   "n": 317,
+   "actual": 0.0,
+   "constant": 0.006419,
+   "rule": 0.0088,
+   "learned": 0.017155,
+   "learned_seen": 0.015376,
+   "p_const": 0.003266,
+   "p_roll": 0.005064,
+   "p_mix": 0.010211
+  },
+  {
+   "fold": "2020Q3",
+   "week": 141,
+   "n": 526,
+   "actual": 0.001901,
+   "constant": 0.006419,
+   "rule": 0.00857,
+   "learned": 0.016213,
+   "learned_seen": 0.014597,
+   "p_const": 0.003289,
+   "p_roll": 0.004612,
+   "p_mix": 0.009751
+  },
+  {
+   "fold": "2020Q4",
+   "week": 143,
+   "n": 320,
+   "actual": 0.0,
+   "constant": 0.001664,
+   "rule": 0.005872,
+   "learned": 0.001788,
+   "learned_seen": 0.002563,
+   "p_const": 0.088652,
+   "p_roll": 0.10805,
+   "p_mix": 0.04522
+  },
+  {
+   "fold": "2020Q4",
+   "week": 144,
+   "n": 398,
+   "actual": 0.0,
+   "constant": 0.001664,
+   "rule": 0.006557,
+   "learned": 0.002275,
+   "learned_seen": 0.003586,
+   "p_const": 0.08935,
+   "p_roll": 0.123497,
+   "p_mix": 0.045812
+  },
+  {
+   "fold": "2020Q4",
+   "week": 145,
+   "n": 488,
+   "actual": 0.211066,
+   "constant": 0.001664,
+   "rule": 0.006782,
+   "learned": 0.008842,
+   "learned_seen": 0.017493,
+   "p_const": 0.088282,
+   "p_roll": 0.121921,
+   "p_mix": 0.048562
+  },
+  {
+   "fold": "2020Q4",
+   "week": 146,
+   "n": 661,
+   "actual": 0.0,
+   "constant": 0.001664,
+   "rule": 0.006184,
+   "learned": 0.002729,
+   "learned_seen": 0.003039,
+   "p_const": 0.107713,
+   "p_roll": 0.174233,
+   "p_mix": 0.055221
+  },
+  {
+   "fold": "2020Q4",
+   "week": 147,
+   "n": 323,
+   "actual": 0.0,
+   "constant": 0.001664,
+   "rule": 0.005742,
+   "learned": 0.001699,
+   "learned_seen": 0.00218,
+   "p_const": 0.103289,
+   "p_roll": 0.100865,
+   "p_mix": 0.052494
+  },
+  {
+   "fold": "2020Q4",
+   "week": 148,
+   "n": 454,
+   "actual": 0.002203,
+   "constant": 0.001664,
+   "rule": 0.005688,
+   "learned": 0.001876,
+   "learned_seen": 0.00242,
+   "p_const": 0.102142,
+   "p_roll": 0.099483,
+   "p_mix": 0.052009
+  },
+  {
+   "fold": "2020Q4",
+   "week": 149,
+   "n": 456,
+   "actual": 0.0,
+   "constant": 0.001664,
+   "rule": 0.006208,
+   "learned": 0.003419,
+   "learned_seen": 0.004303,
+   "p_const": 0.099713,
+   "p_roll": 0.164827,
+   "p_mix": 0.051566
+  },
+  {
+   "fold": "2020Q4",
+   "week": 150,
+   "n": 465,
+   "actual": 0.0,
+   "constant": 0.001664,
+   "rule": 0.005274,
+   "learned": 0.002369,
+   "learned_seen": 0.00275,
+   "p_const": 0.09514,
+   "p_roll": 0.106605,
+   "p_mix": 0.048754
+  },
+  {
+   "fold": "2020Q4",
+   "week": 151,
+   "n": 597,
+   "actual": 0.0,
+   "constant": 0.001664,
+   "rule": 0.005721,
+   "learned": 0.003579,
+   "learned_seen": 0.003974,
+   "p_const": 0.090696,
+   "p_roll": 0.142248,
+   "p_mix": 0.047138
+  },
+  {
+   "fold": "2020Q4",
+   "week": 152,
+   "n": 654,
+   "actual": 0.0,
+   "constant": 0.001664,
+   "rule": 0.00507,
+   "learned": 0.002184,
+   "learned_seen": 0.002313,
+   "p_const": 0.084985,
+   "p_roll": 0.087155,
+   "p_mix": 0.043584
+  },
+  {
+   "fold": "2020Q4",
+   "week": 153,
+   "n": 569,
+   "actual": 0.0,
+   "constant": 0.001664,
+   "rule": 0.005438,
+   "learned": 0.002802,
+   "learned_seen": 0.003323,
+   "p_const": 0.079968,
+   "p_roll": 0.090149,
+   "p_mix": 0.041385
+  },
+  {
+   "fold": "2020Q4",
+   "week": 154,
+   "n": 474,
+   "actual": 0.00211,
+   "constant": 0.001664,
+   "rule": 0.005235,
+   "learned": 0.002781,
+   "learned_seen": 0.0034,
+   "p_const": 0.076955,
+   "p_roll": 0.083368,
+   "p_mix": 0.039868
+  },
+  {
+   "fold": "2021Q1",
+   "week": 156,
+   "n": 477,
+   "actual": 0.0,
+   "constant": 0.018006,
+   "rule": 0.018936,
+   "learned": 0.017392,
+   "learned_seen": 0.030473,
+   "p_const": 0.016797,
+   "p_roll": 0.016577,
+   "p_mix": 0.017094
+  },
+  {
+   "fold": "2021Q1",
+   "week": 157,
+   "n": 517,
+   "actual": 0.005803,
+   "constant": 0.018006,
+   "rule": 0.018581,
+   "learned": 0.011834,
+   "learned_seen": 0.021745,
+   "p_const": 0.016387,
+   "p_roll": 0.01078,
+   "p_mix": 0.014111
+  },
+  {
+   "fold": "2021Q1",
+   "week": 158,
+   "n": 431,
+   "actual": 0.0,
+   "constant": 0.018006,
+   "rule": 0.018596,
+   "learned": 0.013117,
+   "learned_seen": 0.023971,
+   "p_const": 0.016548,
+   "p_roll": 0.01248,
+   "p_mix": 0.014832
+  },
+  {
+   "fold": "2021Q1",
+   "week": 159,
+   "n": 677,
+   "actual": 0.0,
+   "constant": 0.018006,
+   "rule": 0.01799,
+   "learned": 0.021244,
+   "learned_seen": 0.036484,
+   "p_const": 0.000849,
+   "p_roll": 0.00092,
+   "p_mix": 0.011047
+  },
+  {
+   "fold": "2021Q1",
+   "week": 160,
+   "n": 322,
+   "actual": 0.043478,
+   "constant": 0.018006,
+   "rule": 0.019476,
+   "learned": 0.047324,
+   "learned_seen": 0.065647,
+   "p_const": 0.000847,
+   "p_roll": 0.003268,
+   "p_mix": 0.024086
+  },
+  {
+   "fold": "2021Q1",
+   "week": 161,
+   "n": 412,
+   "actual": 0.002427,
+   "constant": 0.018006,
+   "rule": 0.017121,
+   "learned": 0.013346,
+   "learned_seen": 0.024211,
+   "p_const": 0.002996,
+   "p_roll": 0.002117,
+   "p_mix": 0.008171
+  },
+  {
+   "fold": "2021Q1",
+   "week": 162,
+   "n": 445,
+   "actual": 0.0,
+   "constant": 0.018006,
+   "rule": 0.018444,
+   "learned": 0.014794,
+   "learned_seen": 0.02635,
+   "p_const": 0.003015,
+   "p_roll": 0.002291,
+   "p_mix": 0.008905
+  },
+  {
+   "fold": "2021Q1",
+   "week": 163,
+   "n": 377,
+   "actual": 0.0,
+   "constant": 0.018006,
+   "rule": 0.017292,
+   "learned": 0.01579,
+   "learned_seen": 0.02614,
+   "p_const": 0.00302,
+   "p_roll": 0.002999,
+   "p_mix": 0.009405
+  },
+  {
+   "fold": "2021Q1",
+   "week": 164,
+   "n": 394,
+   "actual": 0.002538,
+   "constant": 0.018006,
+   "rule": 0.017721,
+   "learned": 0.011242,
+   "learned_seen": 0.021266,
+   "p_const": 0.003062,
+   "p_roll": 0.001755,
+   "p_mix": 0.007152
+  },
+  {
+   "fold": "2021Q1",
+   "week": 165,
+   "n": 431,
+   "actual": 0.00232,
+   "constant": 0.018006,
+   "rule": 0.01752,
+   "learned": 0.012984,
+   "learned_seen": 0.022898,
+   "p_const": 0.003324,
+   "p_roll": 0.002319,
+   "p_mix": 0.008154
+  },
+  {
+   "fold": "2021Q1",
+   "week": 166,
+   "n": 1308,
+   "actual": 0.446483,
+   "constant": 0.018006,
+   "rule": 0.020277,
+   "learned": 0.11285,
+   "learned_seen": 0.150884,
+   "p_const": 0.003617,
+   "p_roll": 0.028884,
+   "p_mix": 0.058233
+  },
+  {
+   "fold": "2021Q1",
+   "week": 167,
+   "n": 613,
+   "actual": 0.0,
+   "constant": 0.018006,
+   "rule": 0.018079,
+   "learned": 0.021842,
+   "learned_seen": 0.036124,
+   "p_const": 0.090538,
+   "p_roll": 0.073496,
+   "p_mix": 0.05619
+  },
+  {
+   "fold": "2021Q2",
+   "week": 169,
+   "n": 572,
+   "actual": 0.001748,
+   "constant": 0.094382,
+   "rule": 0.041827,
+   "learned": 0.060083,
+   "learned_seen": 0.019893,
+   "p_const": 0.088375,
+   "p_roll": 0.057192,
+   "p_mix": 0.074229
+  },
+  {
+   "fold": "2021Q2",
+   "week": 170,
+   "n": 558,
+   "actual": 0.0,
+   "constant": 0.094382,
+   "rule": 0.04353,
+   "learned": 0.054904,
+   "learned_seen": 0.017291,
+   "p_const": 0.087312,
+   "p_roll": 0.051959,
+   "p_mix": 0.071108
+  },
+  {
+   "fold": "2021Q2",
+   "week": 171,
+   "n": 559,
+   "actual": 0.0,
+   "constant": 0.094382,
+   "rule": 0.038897,
+   "learned": 0.051255,
+   "learned_seen": 0.015845,
+   "p_const": 0.086372,
+   "p_roll": 0.047586,
+   "p_mix": 0.068814
+  },
+  {
+   "fold": "2021Q2",
+   "week": 172,
+   "n": 500,
+   "actual": 0.0,
+   "constant": 0.094382,
+   "rule": 0.036915,
+   "learned": 0.052351,
+   "learned_seen": 0.01665,
+   "p_const": 0.084821,
+   "p_roll": 0.047753,
+   "p_mix": 0.068586
+  },
+  {
+   "fold": "2021Q2",
+   "week": 173,
+   "n": 485,
+   "actual": 0.002062,
+   "constant": 0.094382,
+   "rule": 0.038396,
+   "learned": 0.050163,
+   "learned_seen": 0.015391,
+   "p_const": 0.086981,
+   "p_roll": 0.051981,
+   "p_mix": 0.068572
+  },
+  {
+   "fold": "2021Q2",
+   "week": 174,
+   "n": 607,
+   "actual": 0.0,
+   "constant": 0.094382,
+   "rule": 0.039133,
+   "learned": 0.057822,
+   "learned_seen": 0.019947,
+   "p_const": 0.08316,
+   "p_roll": 0.062204,
+   "p_mix": 0.070491
+  },
+  {
+   "fold": "2021Q2",
+   "week": 175,
+   "n": 881,
+   "actual": 0.207719,
+   "constant": 0.094382,
+   "rule": 0.082736,
+   "learned": 0.172081,
+   "learned_seen": 0.09012,
+   "p_const": 0.080805,
+   "p_roll": 0.176294,
+   "p_mix": 0.126443
+  },
+  {
+   "fold": "2021Q2",
+   "week": 176,
+   "n": 411,
+   "actual": 0.0,
+   "constant": 0.094382,
+   "rule": 0.040831,
+   "learned": 0.064424,
+   "learned_seen": 0.022613,
+   "p_const": 0.099886,
+   "p_roll": 0.073558,
+   "p_mix": 0.082155
+  },
+  {
+   "fold": "2021Q2",
+   "week": 177,
+   "n": 329,
+   "actual": 0.0,
+   "constant": 0.094382,
+   "rule": 0.033228,
+   "learned": 0.053087,
+   "learned_seen": 0.017373,
+   "p_const": 0.09945,
+   "p_roll": 0.06062,
+   "p_mix": 0.076268
+  },
+  {
+   "fold": "2021Q2",
+   "week": 178,
+   "n": 365,
+   "actual": 0.0,
+   "constant": 0.094382,
+   "rule": 0.046382,
+   "learned": 0.056136,
+   "learned_seen": 0.018456,
+   "p_const": 0.100158,
+   "p_roll": 0.063956,
+   "p_mix": 0.078147
+  },
+  {
+   "fold": "2021Q2",
+   "week": 179,
+   "n": 392,
+   "actual": 0.0,
+   "constant": 0.094382,
+   "rule": 0.041493,
+   "learned": 0.060306,
+   "learned_seen": 0.019352,
+   "p_const": 0.100892,
+   "p_roll": 0.068396,
+   "p_mix": 0.080599
+  },
+  {
+   "fold": "2021Q2",
+   "week": 180,
+   "n": 286,
+   "actual": 0.0,
+   "constant": 0.094382,
+   "rule": 0.037164,
+   "learned": 0.047932,
+   "learned_seen": 0.015599,
+   "p_const": 0.027859,
+   "p_roll": 0.015884,
+   "p_mix": 0.037895
+  },
+  {
+   "fold": "2021Q3",
+   "week": 182,
+   "n": 423,
+   "actual": 0.0,
+   "constant": 0.0312,
+   "rule": 0.025924,
+   "learned": 0.020938,
+   "learned_seen": 0.093769,
+   "p_const": 0.029192,
+   "p_roll": 0.019954,
+   "p_mix": 0.025065
+  },
+  {
+   "fold": "2021Q3",
+   "week": 183,
+   "n": 1549,
+   "actual": 0.787605,
+   "constant": 0.0312,
+   "rule": 0.148846,
+   "learned": 0.069229,
+   "learned_seen": 0.262924,
+   "p_const": 0.029732,
+   "p_roll": 0.065436,
+   "p_mix": 0.049481
+  },
+  {
+   "fold": "2021Q3",
+   "week": 184,
+   "n": 441,
+   "actual": 0.002268,
+   "constant": 0.0312,
+   "rule": 0.051407,
+   "learned": 0.010007,
+   "learned_seen": 0.047567,
+   "p_const": 0.195153,
+   "p_roll": 0.073136,
+   "p_mix": 0.10258
+  },
+  {
+   "fold": "2021Q3",
+   "week": 185,
+   "n": 259,
+   "actual": 0.0,
+   "constant": 0.0312,
+   "rule": 0.03362,
+   "learned": 0.005821,
+   "learned_seen": 0.029424,
+   "p_const": 0.198547,
+   "p_roll": 0.048239,
+   "p_mix": 0.102184
+  },
+  {
+   "fold": "2021Q3",
+   "week": 186,
+   "n": 288,
+   "actual": 0.003472,
+   "constant": 0.0312,
+   "rule": 0.031509,
+   "learned": 0.005786,
+   "learned_seen": 0.029379,
+   "p_const": 0.205545,
+   "p_roll": 0.050579,
+   "p_mix": 0.105665
+  },
+  {
+   "fold": "2021Q3",
+   "week": 187,
+   "n": 516,
+   "actual": 0.511628,
+   "constant": 0.0312,
+   "rule": 0.043486,
+   "learned": 0.007868,
+   "learned_seen": 0.040377,
+   "p_const": 0.211642,
+   "p_roll": 0.075659,
+   "p_mix": 0.109755
+  },
+  {
+   "fold": "2021Q3",
+   "week": 188,
+   "n": 322,
+   "actual": 0.0,
+   "constant": 0.0312,
+   "rule": 0.039377,
+   "learned": 0.006467,
+   "learned_seen": 0.03142,
+   "p_const": 0.254887,
+   "p_roll": 0.093763,
+   "p_mix": 0.130677
+  },
+  {
+   "fold": "2021Q3",
+   "week": 189,
+   "n": 320,
+   "actual": 0.0,
+   "constant": 0.0312,
+   "rule": 0.040601,
+   "learned": 0.008281,
+   "learned_seen": 0.041177,
+   "p_const": 0.248124,
+   "p_roll": 0.131253,
+   "p_mix": 0.128202
+  },
+  {
+   "fold": "2021Q3",
+   "week": 190,
+   "n": 355,
+   "actual": 0.005634,
+   "constant": 0.0312,
+   "rule": 0.035786,
+   "learned": 0.014185,
+   "learned_seen": 0.065731,
+   "p_const": 0.251951,
+   "p_roll": 0.190125,
+   "p_mix": 0.133068
+  },
+  {
+   "fold": "2021Q3",
+   "week": 191,
+   "n": 423,
+   "actual": 0.0,
+   "constant": 0.0312,
+   "rule": 0.041621,
+   "learned": 0.013804,
+   "learned_seen": 0.064931,
+   "p_const": 0.251183,
+   "p_roll": 0.187112,
+   "p_mix": 0.132493
+  },
+  {
+   "fold": "2021Q3",
+   "week": 192,
+   "n": 376,
+   "actual": 0.0,
+   "constant": 0.0312,
+   "rule": 0.040089,
+   "learned": 0.009798,
+   "learned_seen": 0.047949,
+   "p_const": 0.248749,
+   "p_roll": 0.147724,
+   "p_mix": 0.129273
+  },
+  {
+   "fold": "2021Q3",
+   "week": 193,
+   "n": 469,
+   "actual": 0.0,
+   "constant": 0.0312,
+   "rule": 0.032539,
+   "learned": 0.028524,
+   "learned_seen": 0.116799,
+   "p_const": 0.249416,
+   "p_roll": 0.282087,
+   "p_mix": 0.13897
+  },
+  {
+   "fold": "2021Q4",
+   "week": 195,
+   "n": 282,
+   "actual": 0.0,
+   "constant": 0.259232,
+   "rule": 0.086698,
+   "learned": 0.217964,
+   "learned_seen": 0.297075,
+   "p_const": 0.243186,
+   "p_roll": 0.204958,
+   "p_mix": 0.230575
+  },
+  {
+   "fold": "2021Q4",
+   "week": 196,
+   "n": 244,
+   "actual": 0.0,
+   "constant": 0.259232,
+   "rule": 0.074139,
+   "learned": 0.199932,
+   "learned_seen": 0.277538,
+   "p_const": 0.248916,
+   "p_roll": 0.193494,
+   "p_mix": 0.224424
+  },
+  {
+   "fold": "2021Q4",
+   "week": 197,
+   "n": 305,
+   "actual": 0.0,
+   "constant": 0.259232,
+   "rule": 0.07781,
+   "learned": 0.238742,
+   "learned_seen": 0.319665,
+   "p_const": 0.057601,
+   "p_roll": 0.067602,
+   "p_mix": 0.148171
+  },
+  {
+   "fold": "2021Q4",
+   "week": 198,
+   "n": 247,
+   "actual": 0.0,
+   "constant": 0.259232,
+   "rule": 0.095817,
+   "learned": 0.256666,
+   "learned_seen": 0.339663,
+   "p_const": 0.059105,
+   "p_roll": 0.071013,
+   "p_mix": 0.157885
+  },
+  {
+   "fold": "2021Q4",
+   "week": 199,
+   "n": 314,
+   "actual": 0.0,
+   "constant": 0.259232,
+   "rule": 0.092055,
+   "learned": 0.280202,
+   "learned_seen": 0.362618,
+   "p_const": 0.059261,
+   "p_roll": 0.071522,
+   "p_mix": 0.169732
+  },
+  {
+   "fold": "2021Q4",
+   "week": 200,
+   "n": 1279,
+   "actual": 0.712275,
+   "constant": 0.259232,
+   "rule": 0.296656,
+   "learned": 0.598558,
+   "learned_seen": 0.674224,
+   "p_const": 0.058704,
+   "p_roll": 0.145898,
+   "p_mix": 0.328631
+  },
+  {
+   "fold": "2021Q4",
+   "week": 201,
+   "n": 404,
+   "actual": 0.0,
+   "constant": 0.259232,
+   "rule": 0.079468,
+   "learned": 0.266811,
+   "learned_seen": 0.35113,
+   "p_const": 0.171901,
+   "p_roll": 0.119383,
+   "p_mix": 0.219356
+  },
+  {
+   "fold": "2021Q4",
+   "week": 202,
+   "n": 572,
+   "actual": 0.0,
+   "constant": 0.259232,
+   "rule": 0.076275,
+   "learned": 0.259184,
+   "learned_seen": 0.3435,
+   "p_const": 0.169291,
+   "p_roll": 0.111264,
+   "p_mix": 0.214238
+  },
+  {
+   "fold": "2021Q4",
+   "week": 203,
+   "n": 399,
+   "actual": 0.0,
+   "constant": 0.259232,
+   "rule": 0.073327,
+   "learned": 0.201293,
+   "learned_seen": 0.279844,
+   "p_const": 0.161746,
+   "p_roll": 0.067038,
+   "p_mix": 0.18152
+  },
+  {
+   "fold": "2021Q4",
+   "week": 204,
+   "n": 228,
+   "actual": 0.0,
+   "constant": 0.259232,
+   "rule": 0.094027,
+   "learned": 0.20957,
+   "learned_seen": 0.289278,
+   "p_const": 0.160146,
+   "p_roll": 0.071441,
+   "p_mix": 0.184858
+  },
+  {
+   "fold": "2021Q4",
+   "week": 205,
+   "n": 260,
+   "actual": 0.003846,
+   "constant": 0.259232,
+   "rule": 0.07895,
+   "learned": 0.204442,
+   "learned_seen": 0.282411,
+   "p_const": 0.165821,
+   "p_roll": 0.071548,
+   "p_mix": 0.185131
+  },
+  {
+   "fold": "2021Q4",
+   "week": 206,
+   "n": 233,
+   "actual": 0.0,
+   "constant": 0.259232,
+   "rule": 0.078463,
+   "learned": 0.202255,
+   "learned_seen": 0.27999,
+   "p_const": 0.169577,
+   "p_roll": 0.071515,
+   "p_mix": 0.185916
+  }
+ ],
+ "window_diag": {
+  "2020Q1": {
+   "weeks": [
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115
+   ],
+   "window_n": [
+    1168,
+    1402,
+    1630,
+    1817,
+    2252,
+    2509,
+    2780,
+    3142,
+    4000,
+    4671,
+    5578,
+    6551
+   ],
+   "window_counts": [
+    [
+     952,
+     165,
+     3,
+     48
+    ],
+    [
+     1231,
+     168,
+     3,
+     0
+    ],
+    [
+     1457,
+     170,
+     3,
+     0
+    ],
+    [
+     1643,
+     170,
+     4,
+     0
+    ],
+    [
+     2077,
+     171,
+     4,
+     0
+    ],
+    [
+     2451,
+     46,
+     3,
+     9
+    ],
+    [
+     2720,
+     47,
+     4,
+     9
+    ],
+    [
+     3083,
+     46,
+     4,
+     9
+    ],
+    [
+     3943,
+     44,
+     4,
+     9
+    ],
+    [
+     4614,
+     44,
+     4,
+     9
+    ],
+    [
+     5530,
+     35,
+     4,
+     9
+    ],
+    [
+     6503,
+     35,
+     4,
+     9
+    ]
+   ],
+   "absent_classes": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "corrected": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "failed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "b": [
+    [
+     0.0,
+     -0.735089,
+     0.77582,
+     -0.564788
+    ],
+    [
+     0.0,
+     -1.38888,
+     0.22374,
+     -5.850761
+    ],
+    [
+     0.0,
+     -1.576372,
+     0.021578,
+     -6.370977
+    ],
+    [
+     0.0,
+     -1.682934,
+     0.153,
+     -6.696644
+    ],
+    [
+     0.0,
+     -1.831944,
+     -0.065741,
+     -7.15106
+    ],
+    [
+     0.0,
+     -3.437918,
+     -0.476153,
+     -4.656679
+    ],
+    [
+     0.0,
+     -3.538973,
+     -0.383216,
+     -4.716491
+    ],
+    [
+     0.0,
+     -3.712129,
+     -0.584684,
+     -4.806242
+    ],
+    [
+     0.0,
+     -4.037618,
+     -0.932196,
+     -5.030004
+    ],
+    [
+     0.0,
+     -4.107079,
+     -0.992985,
+     -5.069708
+    ],
+    [
+     0.0,
+     -4.416989,
+     -1.068116,
+     -5.125715
+    ],
+    [
+     0.0,
+     -4.453251,
+     -1.123476,
+     -5.172399
+    ]
+   ]
+  },
+  "2020Q2": {
+   "weeks": [
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128
+   ],
+   "window_n": [
+    7530,
+    7794,
+    7913,
+    8312,
+    8215,
+    8291,
+    8675,
+    8813,
+    8411,
+    8107,
+    7673,
+    6984
+   ],
+   "window_counts": [
+    [
+     7508,
+     10,
+     3,
+     9
+    ],
+    [
+     7774,
+     8,
+     3,
+     9
+    ],
+    [
+     7884,
+     6,
+     3,
+     20
+    ],
+    [
+     8284,
+     6,
+     2,
+     20
+    ],
+    [
+     8187,
+     6,
+     2,
+     20
+    ],
+    [
+     8272,
+     6,
+     2,
+     11
+    ],
+    [
+     8657,
+     6,
+     1,
+     11
+    ],
+    [
+     8795,
+     6,
+     1,
+     11
+    ],
+    [
+     8395,
+     4,
+     1,
+     11
+    ],
+    [
+     8091,
+     4,
+     1,
+     11
+    ],
+    [
+     7635,
+     7,
+     1,
+     30
+    ],
+    [
+     6946,
+     7,
+     1,
+     30
+    ]
+   ],
+   "absent_classes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "corrected": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "failed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "b": [
+    [
+     0.0,
+     -0.086914,
+     0.449558,
+     -0.081031
+    ],
+    [
+     0.0,
+     -0.328892,
+     0.418064,
+     -0.11205
+    ],
+    [
+     0.0,
+     -0.594037,
+     0.420834,
+     0.663659
+    ],
+    [
+     0.0,
+     -0.642608,
+     0.035649,
+     0.618592
+    ],
+    [
+     0.0,
+     -0.628553,
+     0.049316,
+     0.634967
+    ],
+    [
+     0.0,
+     -0.65364,
+     0.025119,
+     0.036064
+    ],
+    [
+     0.0,
+     -0.699792,
+     -0.532027,
+     -0.006448
+    ],
+    [
+     0.0,
+     -0.712459,
+     -0.546204,
+     -0.017288
+    ],
+    [
+     0.0,
+     -1.036361,
+     -0.503574,
+     0.030648
+    ],
+    [
+     0.0,
+     -0.999524,
+     -0.465521,
+     0.071821
+    ],
+    [
+     0.0,
+     -0.397032,
+     -0.372627,
+     1.143978
+    ],
+    [
+     0.0,
+     -0.301803,
+     -0.276846,
+     1.243568
+    ]
+   ]
+  },
+  "2020Q3": {
+   "weeks": [
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ],
+   "window_n": [
+    6513,
+    6280,
+    6183,
+    5925,
+    5991,
+    5731,
+    5322,
+    4964,
+    4644,
+    4405,
+    4136,
+    4107
+   ],
+   "window_counts": [
+    [
+     6469,
+     8,
+     6,
+     30
+    ],
+    [
+     6235,
+     7,
+     6,
+     32
+    ],
+    [
+     6149,
+     7,
+     6,
+     21
+    ],
+    [
+     5890,
+     8,
+     6,
+     21
+    ],
+    [
+     5957,
+     7,
+     6,
+     21
+    ],
+    [
+     5697,
+     7,
+     6,
+     21
+    ],
+    [
+     5289,
+     6,
+     6,
+     21
+    ],
+    [
+     4931,
+     6,
+     6,
+     21
+    ],
+    [
+     4611,
+     6,
+     6,
+     21
+    ],
+    [
+     4371,
+     7,
+     6,
+     21
+    ],
+    [
+     4123,
+     5,
+     6,
+     2
+    ],
+    [
+     4094,
+     5,
+     6,
+     2
+    ]
+   ],
+   "absent_classes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "corrected": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "failed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "b": [
+    [
+     0.0,
+     0.282126,
+     0.680952,
+     -0.065038
+    ],
+    [
+     0.0,
+     0.174503,
+     0.711833,
+     0.04018
+    ],
+    [
+     0.0,
+     0.250349,
+     0.739165,
+     -0.334892
+    ],
+    [
+     0.0,
+     0.530283,
+     0.774174,
+     -0.290716
+    ],
+    [
+     0.0,
+     0.413005,
+     0.758956,
+     -0.307322
+    ],
+    [
+     0.0,
+     0.49685,
+     0.813374,
+     -0.263524
+    ],
+    [
+     0.0,
+     0.409672,
+     0.862829,
+     -0.186746
+    ],
+    [
+     0.0,
+     0.450277,
+     0.915058,
+     -0.105459
+    ],
+    [
+     0.0,
+     0.510725,
+     0.953974,
+     -0.06613
+    ],
+    [
+     0.0,
+     0.81122,
+     0.968242,
+     -0.031419
+    ],
+    [
+     0.0,
+     0.726608,
+     0.978368,
+     -2.092209
+    ],
+    [
+     0.0,
+     0.739311,
+     0.9619,
+     -2.252999
+    ]
+   ]
+  },
+  "2020Q4": {
+   "weeks": [
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154
+   ],
+   "window_n": [
+    4686,
+    4627,
+    4683,
+    4785,
+    4990,
+    5046,
+    5179,
+    5428,
+    5694,
+    6065,
+    6433,
+    6685
+   ],
+   "window_counts": [
+    [
+     4271,
+     412,
+     1,
+     2
+    ],
+    [
+     4214,
+     412,
+     1,
+     0
+    ],
+    [
+     4270,
+     412,
+     1,
+     0
+    ],
+    [
+     4270,
+     411,
+     1,
+     103
+    ],
+    [
+     4475,
+     411,
+     1,
+     103
+    ],
+    [
+     4531,
+     411,
+     1,
+     103
+    ],
+    [
+     4663,
+     412,
+     1,
+     103
+    ],
+    [
+     4912,
+     412,
+     1,
+     103
+    ],
+    [
+     5178,
+     412,
+     1,
+     103
+    ],
+    [
+     5550,
+     411,
+     1,
+     103
+    ],
+    [
+     5919,
+     410,
+     1,
+     103
+    ],
+    [
+     6171,
+     410,
+     1,
+     103
+    ]
+   ],
+   "absent_classes": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "corrected": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "failed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "b": [
+    [
+     0.0,
+     4.835954,
+     0.354406,
+     0.144938
+    ],
+    [
+     0.0,
+     4.833332,
+     0.352313,
+     -1.494649
+    ],
+    [
+     0.0,
+     4.766999,
+     0.319348,
+     -1.581072
+    ],
+    [
+     0.0,
+     4.72762,
+     0.19162,
+     3.67843
+    ],
+    [
+     0.0,
+     4.533167,
+     0.121323,
+     3.608503
+    ],
+    [
+     0.0,
+     4.493437,
+     0.101939,
+     3.578917
+    ],
+    [
+     0.0,
+     4.433085,
+     0.056782,
+     3.545949
+    ],
+    [
+     0.0,
+     4.286586,
+     -0.043424,
+     3.444916
+    ],
+    [
+     0.0,
+     4.194475,
+     -0.110181,
+     3.421145
+    ],
+    [
+     0.0,
+     4.023276,
+     -0.209717,
+     3.371618
+    ],
+    [
+     0.0,
+     3.915754,
+     -0.264756,
+     3.335017
+    ],
+    [
+     0.0,
+     3.830158,
+     -0.326914,
+     3.317277
+    ]
+   ]
+  },
+  "2021Q1": {
+   "weeks": [
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167
+   ],
+   "window_n": [
+    6281,
+    6438,
+    6557,
+    6500,
+    6516,
+    6515,
+    6473,
+    6462,
+    6374,
+    6171,
+    5948,
+    6687
+   ],
+   "window_counts": [
+    [
+     6176,
+     2,
+     0,
+     103
+    ],
+    [
+     6333,
+     2,
+     0,
+     103
+    ],
+    [
+     6449,
+     3,
+     0,
+     105
+    ],
+    [
+     6495,
+     3,
+     0,
+     2
+    ],
+    [
+     6511,
+     3,
+     0,
+     2
+    ],
+    [
+     6496,
+     3,
+     1,
+     15
+    ],
+    [
+     6454,
+     3,
+     1,
+     15
+    ],
+    [
+     6443,
+     3,
+     1,
+     15
+    ],
+    [
+     6355,
+     3,
+     1,
+     15
+    ],
+    [
+     6151,
+     4,
+     1,
+     15
+    ],
+    [
+     5927,
+     4,
+     2,
+     15
+    ],
+    [
+     6082,
+     4,
+     2,
+     599
+    ]
+   ],
+   "absent_classes": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "corrected": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "failed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "b": [
+    [
+     0.0,
+     0.126682,
+     2.056887,
+     -0.066894
+    ],
+    [
+     0.0,
+     0.061902,
+     2.006379,
+     -0.110526
+    ],
+    [
+     0.0,
+     0.355003,
+     1.987156,
+     -0.076517
+    ],
+    [
+     0.0,
+     0.154864,
+     1.82319,
+     -3.894932
+    ],
+    [
+     0.0,
+     0.199816,
+     1.798909,
+     -3.979935
+    ],
+    [
+     0.0,
+     0.323519,
+     3.008667,
+     -2.283946
+    ],
+    [
+     0.0,
+     0.344445,
+     2.975387,
+     -2.281986
+    ],
+    [
+     0.0,
+     0.401684,
+     2.98164,
+     -2.249431
+    ],
+    [
+     0.0,
+     0.44276,
+     3.005849,
+     -2.26931
+    ],
+    [
+     0.0,
+     0.769073,
+     3.060216,
+     -2.228148
+    ],
+    [
+     0.0,
+     0.853374,
+     3.598713,
+     -2.21164
+    ],
+    [
+     0.0,
+     0.928264,
+     3.511091,
+     1.573867
+    ]
+   ]
+  },
+  "2021Q2": {
+   "weeks": [
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180
+   ],
+   "window_n": [
+    6862,
+    6957,
+    6998,
+    7126,
+    6949,
+    7112,
+    7307,
+    7743,
+    7777,
+    7712,
+    7646,
+    6730
+   ],
+   "window_counts": [
+    [
+     6256,
+     3,
+     4,
+     599
+    ],
+    [
+     6350,
+     3,
+     5,
+     599
+    ],
+    [
+     6394,
+     2,
+     5,
+     597
+    ],
+    [
+     6522,
+     2,
+     5,
+     597
+    ],
+    [
+     6345,
+     2,
+     5,
+     597
+    ],
+    [
+     6521,
+     3,
+     4,
+     584
+    ],
+    [
+     6717,
+     2,
+     4,
+     584
+    ],
+    [
+     6970,
+     2,
+     4,
+     767
+    ],
+    [
+     7004,
+     2,
+     4,
+     767
+    ],
+    [
+     6940,
+     1,
+     4,
+     767
+    ],
+    [
+     6875,
+     1,
+     3,
+     767
+    ],
+    [
+     6543,
+     1,
+     3,
+     183
+    ]
+   ],
+   "absent_classes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "corrected": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "failed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "b": [
+    [
+     0.0,
+     0.086271,
+     0.737379,
+     -0.066862
+    ],
+    [
+     0.0,
+     0.082734,
+     0.938912,
+     -0.07252
+    ],
+    [
+     0.0,
+     -0.258275,
+     0.929771,
+     -0.091118
+    ],
+    [
+     0.0,
+     -0.272962,
+     0.915791,
+     -0.113609
+    ],
+    [
+     0.0,
+     -0.110332,
+     1.03399,
+     0.031703
+    ],
+    [
+     0.0,
+     0.342313,
+     0.852967,
+     0.082406
+    ],
+    [
+     0.0,
+     -0.030929,
+     0.83193,
+     0.052533
+    ],
+    [
+     0.0,
+     -0.083923,
+     0.775456,
+     0.168288
+    ],
+    [
+     0.0,
+     -0.092779,
+     0.769325,
+     0.154651
+    ],
+    [
+     0.0,
+     -0.591518,
+     0.777761,
+     0.157205
+    ],
+    [
+     0.0,
+     -0.596053,
+     0.529498,
+     0.151453
+    ],
+    [
+     0.0,
+     -0.582787,
+     0.613993,
+     -1.295565
+    ]
+   ]
+  },
+  "2021Q3": {
+   "weeks": [
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193
+   ],
+   "window_n": [
+    6354,
+    6205,
+    7196,
+    7078,
+    6837,
+    6640,
+    6549,
+    5990,
+    5899,
+    5925,
+    5983,
+    5967
+   ],
+   "window_counts": [
+    [
+     6169,
+     1,
+     1,
+     183
+    ],
+    [
+     6021,
+     1,
+     0,
+     183
+    ],
+    [
+     5792,
+     1,
+     0,
+     1403
+    ],
+    [
+     5673,
+     1,
+     1,
+     1403
+    ],
+    [
+     5432,
+     1,
+     1,
+     1403
+    ],
+    [
+     5235,
+     1,
+     1,
+     1403
+    ],
+    [
+     4880,
+     265,
+     1,
+     1403
+    ],
+    [
+     4504,
+     265,
+     1,
+     1220
+    ],
+    [
+     4413,
+     265,
+     1,
+     1220
+    ],
+    [
+     4437,
+     267,
+     1,
+     1220
+    ],
+    [
+     4495,
+     267,
+     1,
+     1220
+    ],
+    [
+     4479,
+     267,
+     1,
+     1220
+    ]
+   ],
+   "absent_classes": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "corrected": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "failed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "b": [
+    [
+     0.0,
+     0.325483,
+     0.325528,
+     -0.058581
+    ],
+    [
+     0.0,
+     0.345,
+     -0.725739,
+     -0.058679
+    ],
+    [
+     0.0,
+     0.244307,
+     -1.21415,
+     2.263694
+    ],
+    [
+     0.0,
+     0.260189,
+     -0.103638,
+     2.298141
+    ],
+    [
+     0.0,
+     0.300987,
+     -0.089158,
+     2.349071
+    ],
+    [
+     0.0,
+     0.341491,
+     -0.068021,
+     2.445265
+    ],
+    [
+     0.0,
+     5.615801,
+     0.068612,
+     2.635225
+    ],
+    [
+     0.0,
+     5.723664,
+     0.173185,
+     2.795272
+    ],
+    [
+     0.0,
+     5.744277,
+     0.189075,
+     2.832065
+    ],
+    [
+     0.0,
+     5.734689,
+     0.173764,
+     2.822002
+    ],
+    [
+     0.0,
+     5.720392,
+     0.135702,
+     2.821853
+    ],
+    [
+     0.0,
+     5.733375,
+     0.127163,
+     2.862088
+    ]
+   ]
+  },
+  "2021Q4": {
+   "weeks": [
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206
+   ],
+   "window_n": [
+    6124,
+    5983,
+    4678,
+    4542,
+    4530,
+    4556,
+    5319,
+    5401,
+    5653,
+    5697,
+    5502,
+    5386
+   ],
+   "window_counts": [
+    [
+     4635,
+     268,
+     1,
+     1220
+    ],
+    [
+     4494,
+     268,
+     1,
+     1220
+    ],
+    [
+     4409,
+     268,
+     1,
+     0
+    ],
+    [
+     4274,
+     268,
+     0,
+     0
+    ],
+    [
+     4262,
+     268,
+     0,
+     0
+    ],
+    [
+     4289,
+     267,
+     0,
+     0
+    ],
+    [
+     4405,
+     3,
+     0,
+     911
+    ],
+    [
+     4487,
+     3,
+     0,
+     911
+    ],
+    [
+     4739,
+     3,
+     0,
+     911
+    ],
+    [
+     4785,
+     1,
+     0,
+     911
+    ],
+    [
+     4590,
+     1,
+     0,
+     911
+    ],
+    [
+     4473,
+     2,
+     0,
+     911
+    ]
+   ],
+   "absent_classes": [
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "corrected": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "failed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "b": [
+    [
+     0.0,
+     -0.078654,
+     0.335139,
+     -0.084694
+    ],
+    [
+     0.0,
+     -0.043113,
+     0.365094,
+     -0.041922
+    ],
+    [
+     0.0,
+     0.049287,
+     0.462004,
+     -7.59319
+    ],
+    [
+     0.0,
+     0.06619,
+     -0.625524,
+     -7.598804
+    ],
+    [
+     0.0,
+     0.053102,
+     -0.643197,
+     -7.637482
+    ],
+    [
+     0.0,
+     0.022421,
+     -0.672164,
+     -7.741644
+    ],
+    [
+     0.0,
+     -4.519084,
+     -0.842352,
+     -0.888651
+    ],
+    [
+     0.0,
+     -4.560753,
+     -0.879735,
+     -0.935259
+    ],
+    [
+     0.0,
+     -4.629901,
+     -0.948617,
+     -1.007843
+    ],
+    [
+     0.0,
+     -5.488173,
+     -0.957931,
+     -1.011775
+    ],
+    [
+     0.0,
+     -5.454999,
+     -0.921392,
+     -0.98524
+    ],
+    [
+     0.0,
+     -4.92327,
+     -0.897116,
+     -0.968018
+    ]
+   ]
+  }
+ },
+ "runtime_seconds": 56,
+ "peak_memory_gb": 5.87
+}

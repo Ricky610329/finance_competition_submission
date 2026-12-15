@@ -1,0 +1,11 @@
+{
+ "relevant": [],
+ "rationale": "這份調查問的是對性別角色、性侵責任歸屬與同性婚姻的社會態度，屬於價值觀與公共議題的判斷。提供的生活事實（收入、房產、貸款、車輛、子女、照顧責任、投資、保險、儲蓄）都與這些態度沒有直接、實質的關係，任何連結都屬於間接推論，因此不選。",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "prompt_versions": {
+  "shared/simulator_background.system": 2,
+  "memory/life_relevance.system": 1,
+  "memory/life_relevance.user": 1
+ }
+}

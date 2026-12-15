@@ -1,0 +1,11 @@
+{
+ "relevant": [],
+ "rationale": "「最近三個月有沒有上網買東西」主要取決於個人的消費習慣、上網習慣與生活需求，和房貸、保險、投資等財務事實沒有直接關係。收入等因素只能間接推論，不符合「直接、實質影響」的標準，因此不選。",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "prompt_versions": {
+  "shared/simulator_background.system": 2,
+  "memory/life_relevance.system": 1,
+  "memory/life_relevance.user": 1
+ }
+}

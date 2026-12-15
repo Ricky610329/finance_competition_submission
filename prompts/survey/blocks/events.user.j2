@@ -1,0 +1,9 @@
+---
+version: 1
+description: 外部事件（真實事件注入）：沒有記憶池時單獨列出這個人注意到的社會上的事
+variables: [events]
+---
+最近幾個月，這個人注意到的社會上的事（依月份）：
+{% for m in events %}
+- {{ m.month }}：{{ m.text }}
+{% endfor %}

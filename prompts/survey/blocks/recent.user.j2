@@ -1,0 +1,10 @@
+---
+version: 1
+description: 短期近況區塊：受訪時點前幾天發生的事與當下狀態
+variables: [recent]
+---
+這個人最近這幾天：
+{% for e in recent.recent_events %}
+- {{ e }}
+{% endfor %}
+- 這幾天的狀態：{{ recent.mood }}

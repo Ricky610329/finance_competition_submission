@@ -1,0 +1,2294 @@
+{
+ "config": {
+  "quick": false,
+  "n_init": 14088,
+  "weeks": [
+   53,
+   207
+  ],
+  "n_weeks": 155,
+  "seed": 42,
+  "reps": 2000,
+  "noise_splits": 200,
+  "min_events": 200,
+  "weeks_2021": 51,
+  "groups": [
+   "control",
+   "population",
+   "taiwan_raw",
+   "taiwan_centered"
+  ],
+  "base_dir": "outputs\\persona_bias\\base",
+  "seconds": {
+   "anchor": 6.6,
+   "real": 0.6,
+   "sim_control": 21.3,
+   "sim_population": 46.7,
+   "sim_taiwan_raw": 15.6,
+   "sim_taiwan_centered": 28.3,
+   "stats": 9.5
+  },
+  "seconds_total": 133.8,
+  "peak_memory_mb": 1462.4
+ },
+ "anchor": {
+  "trade_share_none": 0.036366,
+  "reference_trade_share": 0.036366,
+  "reference_file": "docs\\experiments\\persona_bias.json",
+  "abs_diff": 0.0,
+  "passed": true,
+  "weeks": [
+   53,
+   207
+  ],
+  "traders_per_archetype": 100,
+  "reps": 3,
+  "enforced": true
+ },
+ "real_diagnostics": {
+  "init_positions_all": 26866,
+  "init_positions_unpriced_dropped": 6,
+  "init_positions_tracked": 26860,
+  "init_clients_with_any_position": 14088,
+  "init_clients": 14088,
+  "real_buy_rows_dropped_nonpositive": 0,
+  "sell_events": 64603,
+  "sell_untracked": 40,
+  "sell_untracked_same_week_buy": 0,
+  "sell_exceeds_held": 0,
+  "sell_exceeds_held_same_week_buy": 0,
+  "same_week_buy_then_sell": 4508,
+  "same_week_buy_then_sell_start_zero": 2663,
+  "same_week_buy_then_sell_within_1e-6": 0,
+  "sell_unpriced_week": 0,
+  "buy_events": 68739,
+  "buy_unpriced_week": 0,
+  "init_positions": 26860,
+  "real_events": 133342
+ },
+ "known_answer": {
+  "max_abs_diff": {
+   "weeks": 0.0,
+   "trade_weeks": 0.0,
+   "n_buys": 0.0,
+   "n_sells": 0.0,
+   "RG": 0.0,
+   "RL": 0.0,
+   "PG": 0.0,
+   "PL": 0.0,
+   "crash_weeks": 0.0,
+   "base_weeks": 0.0,
+   "crash_trades": 0.0,
+   "base_trades": 0.0,
+   "crash_sells": 0.0,
+   "crash_buys": 0.0,
+   "sum_nhold": 0.0,
+   "buys_r4_sum": 0.0,
+   "buys_r4_n": 0.0,
+   "buys_losing": 0.0,
+   "buys_held": 0.0,
+   "buys_famil": 0.0,
+   "buys_top5_real": 0.0,
+   "sells_near": 0.0
+  },
+  "tolerance_float_cols": 0.0,
+  "float_cols": [
+   "buys_r4_sum"
+  ],
+  "passed": true,
+  "n_traders": 14088,
+  "group": "control",
+  "extra_population": {
+   "max_abs_diff": {
+    "weeks": 0.0,
+    "trade_weeks": 0.0,
+    "n_buys": 0.0,
+    "n_sells": 0.0,
+    "RG": 0.0,
+    "RL": 0.0,
+    "PG": 0.0,
+    "PL": 0.0,
+    "crash_weeks": 0.0,
+    "base_weeks": 0.0,
+    "crash_trades": 0.0,
+    "base_trades": 0.0,
+    "crash_sells": 0.0,
+    "crash_buys": 0.0,
+    "sum_nhold": 0.0,
+    "buys_r4_sum": 0.0,
+    "buys_r4_n": 0.0,
+    "buys_losing": 0.0,
+    "buys_held": 0.0,
+    "buys_famil": 0.0,
+    "buys_top5_real": 0.0,
+    "sells_near": 0.0
+   },
+   "tolerance_float_cols": 0.0,
+   "float_cols": [
+    "buys_r4_sum"
+   ],
+   "passed": true,
+   "n_traders": 14088
+  }
+ },
+ "groups": {
+  "real": {
+   "trade_share": {
+    "value": 0.03154,
+    "denominator": null,
+    "readable": true
+   },
+   "share_never_traded": {
+    "value": 0.231545,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_gini": {
+    "value": 0.775252,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_top10_share": {
+    "value": 0.681041,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p50": {
+    "value": 1.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p75": {
+    "value": 3.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p90": {
+    "value": 13.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p99": {
+    "value": 63.0,
+    "denominator": null,
+    "readable": true
+   },
+   "pgr_minus_plr": {
+    "value": 0.092203,
+    "denominator": 73430.0,
+    "readable": true
+   },
+   "share_sells_near_cost": {
+    "value": 0.132409,
+    "denominator": 41051.0,
+    "readable": true
+   },
+   "sell_share_of_actions": {
+    "value": 0.493467,
+    "denominator": 83189.0,
+    "readable": true
+   },
+   "buy_concentration_top5_real": {
+    "value": 0.39866,
+    "denominator": 42138.0,
+    "readable": true
+   },
+   "buy_momentum_r4": {
+    "value": -0.008331,
+    "denominator": 40086.436905,
+    "readable": true
+   },
+   "share_buys_already_held": {
+    "value": 0.539494,
+    "denominator": 42138.0,
+    "readable": true
+   },
+   "share_buys_familiar": {
+    "value": 0.931415,
+    "denominator": 42138.0,
+    "readable": true
+   },
+   "share_buys_into_losers": {
+    "value": 0.259488,
+    "denominator": 42138.0,
+    "readable": true
+   },
+   "crash_amplification": {
+    "value": 1.661394,
+    "denominator": 4033.0,
+    "readable": true
+   },
+   "crash_sell_share": {
+    "value": 0.377486,
+    "denominator": 4033.0,
+    "readable": true
+   },
+   "mean_n_holdings": {
+    "value": 1.741512,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_share_2021": {
+    "value": 0.043132,
+    "denominator": null,
+    "readable": true
+   },
+   "share_never_traded_2021": {
+    "value": 0.493115,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_gini_2021": {
+    "value": 0.80744,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_top10_share_2021": {
+    "value": 0.694869,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p50_2021": {
+    "value": 1.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p75_2021": {
+    "value": 1.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p90_2021": {
+    "value": 6.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p99_2021": {
+    "value": 31.0,
+    "denominator": null,
+    "readable": true
+   }
+  },
+  "control": {
+   "trade_share": {
+    "value": 0.034283,
+    "denominator": null,
+    "readable": true
+   },
+   "share_never_traded": {
+    "value": 0.361655,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_gini": {
+    "value": 0.763909,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_top10_share": {
+    "value": 0.600972,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p50": {
+    "value": 1.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p75": {
+    "value": 5.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p90": {
+    "value": 17.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p99": {
+    "value": 50.0,
+    "denominator": null,
+    "readable": true
+   },
+   "pgr_minus_plr": {
+    "value": 0.04759,
+    "denominator": 57531.0,
+    "readable": true
+   },
+   "share_sells_near_cost": {
+    "value": 0.155093,
+    "denominator": 44122.0,
+    "readable": true
+   },
+   "sell_share_of_actions": {
+    "value": 0.490185,
+    "denominator": 90011.0,
+    "readable": true
+   },
+   "buy_concentration_top5_real": {
+    "value": 0.372072,
+    "denominator": 45889.0,
+    "readable": true
+   },
+   "buy_momentum_r4": {
+    "value": 0.005414,
+    "denominator": 45389.0,
+    "readable": true
+   },
+   "share_buys_already_held": {
+    "value": 0.497745,
+    "denominator": 45889.0,
+    "readable": true
+   },
+   "share_buys_familiar": {
+    "value": 0.917562,
+    "denominator": 45889.0,
+    "readable": true
+   },
+   "share_buys_into_losers": {
+    "value": 0.192116,
+    "denominator": 45889.0,
+    "readable": true
+   },
+   "crash_amplification": {
+    "value": 1.571877,
+    "denominator": 4146.0,
+    "readable": true
+   },
+   "crash_sell_share": {
+    "value": 0.453797,
+    "denominator": 4146.0,
+    "readable": true
+   },
+   "mean_n_holdings": {
+    "value": 1.775916,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_share_2021": {
+    "value": 0.043962,
+    "denominator": null,
+    "readable": true
+   },
+   "share_never_traded_2021": {
+    "value": 0.635576,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_gini_2021": {
+    "value": 0.847322,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_top10_share_2021": {
+    "value": 0.730039,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p50_2021": {
+    "value": 0.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p75_2021": {
+    "value": 1.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p90_2021": {
+    "value": 7.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p99_2021": {
+    "value": 29.0,
+    "denominator": null,
+    "readable": true
+   }
+  },
+  "population": {
+   "trade_share": {
+    "value": 0.127291,
+    "denominator": null,
+    "readable": true
+   },
+   "share_never_traded": {
+    "value": 0.366695,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_gini": {
+    "value": 0.793177,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_top10_share": {
+    "value": 0.576407,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p50": {
+    "value": 1.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p75": {
+    "value": 14.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p90": {
+    "value": 86.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p99": {
+    "value": 140.0,
+    "denominator": null,
+    "readable": true
+   },
+   "pgr_minus_plr": {
+    "value": 0.059556,
+    "denominator": 244366.0,
+    "readable": true
+   },
+   "share_sells_near_cost": {
+    "value": 0.409265,
+    "denominator": 187194.0,
+    "readable": true
+   },
+   "sell_share_of_actions": {
+    "value": 0.481503,
+    "denominator": 388770.0,
+    "readable": true
+   },
+   "buy_concentration_top5_real": {
+    "value": 0.369384,
+    "denominator": 201576.0,
+    "readable": true
+   },
+   "buy_momentum_r4": {
+    "value": 0.010367,
+    "denominator": 198386.0,
+    "readable": true
+   },
+   "share_buys_already_held": {
+    "value": 0.370193,
+    "denominator": 201576.0,
+    "readable": true
+   },
+   "share_buys_familiar": {
+    "value": 0.812205,
+    "denominator": 201576.0,
+    "readable": true
+   },
+   "share_buys_into_losers": {
+    "value": 0.166156,
+    "denominator": 201576.0,
+    "readable": true
+   },
+   "crash_amplification": {
+    "value": 1.292417,
+    "denominator": 10932.0,
+    "readable": true
+   },
+   "crash_sell_share": {
+    "value": 0.467696,
+    "denominator": 10932.0,
+    "readable": true
+   },
+   "mean_n_holdings": {
+    "value": 1.79268,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_share_2021": {
+    "value": 0.176542,
+    "denominator": null,
+    "readable": true
+   },
+   "share_never_traded_2021": {
+    "value": 0.596323,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_gini_2021": {
+    "value": 0.79465,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_top10_share_2021": {
+    "value": 0.533281,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p50_2021": {
+    "value": 0.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p75_2021": {
+    "value": 5.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p90_2021": {
+    "value": 44.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p99_2021": {
+    "value": 51.0,
+    "denominator": null,
+    "readable": true
+   }
+  },
+  "taiwan_raw": {
+   "trade_share": {
+    "value": 0.00634,
+    "denominator": null,
+    "readable": true
+   },
+   "share_never_traded": {
+    "value": 0.726931,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_gini": {
+    "value": 0.890743,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_top10_share": {
+    "value": 0.79818,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p50": {
+    "value": 0.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p75": {
+    "value": 1.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p90": {
+    "value": 2.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p99": {
+    "value": 19.0,
+    "denominator": null,
+    "readable": true
+   },
+   "pgr_minus_plr": {
+    "value": 0.063243,
+    "denominator": 8472.0,
+    "readable": true
+   },
+   "share_sells_near_cost": {
+    "value": 0.123513,
+    "denominator": 8323.0,
+    "readable": true
+   },
+   "sell_share_of_actions": {
+    "value": 0.519895,
+    "denominator": 16009.0,
+    "readable": true
+   },
+   "buy_concentration_top5_real": {
+    "value": 0.446526,
+    "denominator": 7686.0,
+    "readable": true
+   },
+   "buy_momentum_r4": {
+    "value": -0.003125,
+    "denominator": 7597.0,
+    "readable": true
+   },
+   "share_buys_already_held": {
+    "value": 0.494145,
+    "denominator": 7686.0,
+    "readable": true
+   },
+   "share_buys_familiar": {
+    "value": 0.908795,
+    "denominator": 7686.0,
+    "readable": true
+   },
+   "share_buys_into_losers": {
+    "value": 0.168358,
+    "denominator": 7686.0,
+    "readable": true
+   },
+   "crash_amplification": {
+    "value": 1.877519,
+    "denominator": 903.0,
+    "readable": true
+   },
+   "crash_sell_share": {
+    "value": 0.47909,
+    "denominator": 903.0,
+    "readable": true
+   },
+   "mean_n_holdings": {
+    "value": 1.863898,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_share_2021": {
+    "value": 0.006786,
+    "denominator": null,
+    "readable": true
+   },
+   "share_never_traded_2021": {
+    "value": 0.883518,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_gini_2021": {
+    "value": 0.947601,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_top10_share_2021": {
+    "value": 0.95242,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p50_2021": {
+    "value": 0.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p75_2021": {
+    "value": 0.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p90_2021": {
+    "value": 1.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p99_2021": {
+    "value": 8.0,
+    "denominator": null,
+    "readable": true
+   }
+  },
+  "taiwan_centered": {
+   "trade_share": {
+    "value": 0.063003,
+    "denominator": null,
+    "readable": true
+   },
+   "share_never_traded": {
+    "value": 0.463089,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_gini": {
+    "value": 0.860133,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_top10_share": {
+    "value": 0.798468,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p50": {
+    "value": 1.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p75": {
+    "value": 3.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p90": {
+    "value": 31.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p99": {
+    "value": 122.0,
+    "denominator": null,
+    "readable": true
+   },
+   "pgr_minus_plr": {
+    "value": 0.011197,
+    "denominator": 108737.0,
+    "readable": true
+   },
+   "share_sells_near_cost": {
+    "value": 0.358654,
+    "denominator": 89939.0,
+    "readable": true
+   },
+   "sell_share_of_actions": {
+    "value": 0.490275,
+    "denominator": 183446.0,
+    "readable": true
+   },
+   "buy_concentration_top5_real": {
+    "value": 0.431615,
+    "denominator": 93507.0,
+    "readable": true
+   },
+   "buy_momentum_r4": {
+    "value": 0.008825,
+    "denominator": 92003.0,
+    "readable": true
+   },
+   "share_buys_already_held": {
+    "value": 0.378357,
+    "denominator": 93507.0,
+    "readable": true
+   },
+   "share_buys_familiar": {
+    "value": 0.822783,
+    "denominator": 93507.0,
+    "readable": true
+   },
+   "share_buys_into_losers": {
+    "value": 0.148449,
+    "denominator": 93507.0,
+    "readable": true
+   },
+   "crash_amplification": {
+    "value": 1.255659,
+    "denominator": 5698.0,
+    "readable": true
+   },
+   "crash_sell_share": {
+    "value": 0.471149,
+    "denominator": 5698.0,
+    "readable": true
+   },
+   "mean_n_holdings": {
+    "value": 1.785258,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_share_2021": {
+    "value": 0.088718,
+    "denominator": null,
+    "readable": true
+   },
+   "share_never_traded_2021": {
+    "value": 0.693924,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_gini_2021": {
+    "value": 0.880006,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_top10_share_2021": {
+    "value": 0.845191,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p50_2021": {
+    "value": 0.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p75_2021": {
+    "value": 1.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p90_2021": {
+    "value": 17.0,
+    "denominator": null,
+    "readable": true
+   },
+   "trade_weeks_p99_2021": {
+    "value": 48.0,
+    "denominator": null,
+    "readable": true
+   }
+  }
+ },
+ "trade_weeks_distribution": {
+  "real": {
+   "n": 14088,
+   "mean": 4.888629,
+   "std": 11.95895,
+   "max": 154.0,
+   "share_zero": 0.231545,
+   "percentiles": {
+    "25": 1.0,
+    "50": 1.0,
+    "75": 3.0,
+    "90": 13.0,
+    "95": 25.0,
+    "99": 63.0
+   },
+   "histogram": {
+    "0": 3262,
+    "1": 6167,
+    "2": 1032,
+    "3-5": 1117,
+    "6-10": 851,
+    "11-20": 755,
+    "21-40": 536,
+    "41+": 368
+   }
+  },
+  "control": {
+   "n": 14088,
+   "mean": 5.313884,
+   "std": 10.434886,
+   "max": 96.0,
+   "share_zero": 0.361655,
+   "percentiles": {
+    "25": 0.0,
+    "50": 1.0,
+    "75": 5.0,
+    "90": 17.0,
+    "95": 28.65,
+    "99": 50.0
+   },
+   "histogram": {
+    "0": 5095,
+    "1": 2886,
+    "2": 1167,
+    "3-5": 1616,
+    "6-10": 1224,
+    "11-20": 1018,
+    "21-40": 765,
+    "41+": 317
+   }
+  },
+  "population": {
+   "n": 14088,
+   "mean": 19.730125,
+   "std": 36.924963,
+   "max": 153.0,
+   "share_zero": 0.366695,
+   "percentiles": {
+    "25": 0.0,
+    "50": 1.0,
+    "75": 14.0,
+    "90": 86.0,
+    "95": 112.0,
+    "99": 140.0
+   },
+   "histogram": {
+    "0": 5166,
+    "1": 2483,
+    "2": 904,
+    "3-5": 1138,
+    "6-10": 651,
+    "11-20": 509,
+    "21-40": 579,
+    "41+": 2658
+   }
+  },
+  "taiwan_raw": {
+   "n": 14088,
+   "mean": 0.98268,
+   "std": 4.016821,
+   "max": 74.0,
+   "share_zero": 0.726931,
+   "percentiles": {
+    "25": 0.0,
+    "50": 0.0,
+    "75": 1.0,
+    "90": 2.0,
+    "95": 4.0,
+    "99": 19.0
+   },
+   "histogram": {
+    "0": 10241,
+    "1": 2082,
+    "2": 667,
+    "3-5": 604,
+    "6-10": 232,
+    "11-20": 139,
+    "21-40": 87,
+    "41+": 36
+   }
+  },
+  "taiwan_centered": {
+   "n": 14088,
+   "mean": 9.765474,
+   "std": 25.06236,
+   "max": 146.0,
+   "share_zero": 0.463089,
+   "percentiles": {
+    "25": 0.0,
+    "50": 1.0,
+    "75": 3.0,
+    "90": 31.0,
+    "95": 76.65,
+    "99": 122.0
+   },
+   "histogram": {
+    "0": 6524,
+    "1": 2654,
+    "2": 959,
+    "3-5": 1108,
+    "6-10": 697,
+    "11-20": 488,
+    "21-40": 426,
+    "41+": 1232
+   }
+  }
+ },
+ "comparison": {
+  "trade_share": {
+   "real": 0.03154,
+   "noise_floor": 0.002347,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 0.034283,
+    "gap": 0.002744,
+    "gap_lo": 0.001383,
+    "gap_hi": 0.004259
+   },
+   "population": {
+    "value": 0.127291,
+    "gap": 0.095752,
+    "gap_lo": 0.091834,
+    "gap_hi": 0.099591,
+    "delta": 0.093008,
+    "delta_lo": 0.089194,
+    "delta_hi": 0.096664
+   },
+   "taiwan_raw": {
+    "value": 0.00634,
+    "gap": -0.0252,
+    "gap_lo": -0.026483,
+    "gap_hi": -0.023938,
+    "delta": 0.022456,
+    "delta_lo": 0.019817,
+    "delta_hi": 0.024986
+   },
+   "taiwan_centered": {
+    "value": 0.063003,
+    "gap": 0.031464,
+    "gap_lo": 0.028619,
+    "gap_hi": 0.034302,
+    "delta": 0.02872,
+    "delta_lo": 0.026142,
+    "delta_hi": 0.031228
+   },
+   "sim_self_deviation": true
+  },
+  "share_never_traded": {
+   "real": 0.231545,
+   "noise_floor": 0.012834,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 0.361655,
+    "gap": 0.130111,
+    "gap_lo": 0.11996,
+    "gap_hi": 0.139979
+   },
+   "population": {
+    "value": 0.366695,
+    "gap": 0.13515,
+    "gap_lo": 0.124858,
+    "gap_hi": 0.145301,
+    "delta": 0.00504,
+    "delta_lo": -0.0022,
+    "delta_hi": 0.01278
+   },
+   "taiwan_raw": {
+    "value": 0.726931,
+    "gap": 0.495386,
+    "gap_lo": 0.485518,
+    "gap_hi": 0.504614,
+    "delta": 0.365275,
+    "delta_lo": 0.357182,
+    "delta_hi": 0.373651
+   },
+   "taiwan_centered": {
+    "value": 0.463089,
+    "gap": 0.231545,
+    "gap_lo": 0.221394,
+    "gap_hi": 0.24177,
+    "delta": 0.101434,
+    "delta_lo": 0.094121,
+    "delta_hi": 0.108745
+   },
+   "sim_self_deviation": true
+  },
+  "trade_weeks_gini": {
+   "real": 0.775252,
+   "noise_floor": 0.009692,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 0.763909,
+    "gap": -0.011343,
+    "gap_lo": -0.017482,
+    "gap_hi": -0.004831
+   },
+   "population": {
+    "value": 0.793177,
+    "gap": 0.017925,
+    "gap_lo": 0.011339,
+    "gap_hi": 0.024968,
+    "delta": 0.006582,
+    "delta_lo": -0.005226,
+    "delta_hi": 0.019013
+   },
+   "taiwan_raw": {
+    "value": 0.890743,
+    "gap": 0.115491,
+    "gap_lo": 0.107783,
+    "gap_hi": 0.12257,
+    "delta": 0.104148,
+    "delta_lo": 0.091517,
+    "delta_hi": 0.116568
+   },
+   "taiwan_centered": {
+    "value": 0.860133,
+    "gap": 0.084881,
+    "gap_lo": 0.079022,
+    "gap_hi": 0.091104,
+    "delta": 0.073538,
+    "delta_lo": 0.062268,
+    "delta_hi": 0.085497
+   },
+   "sim_self_deviation": true
+  },
+  "trade_weeks_top10_share": {
+   "real": 0.681041,
+   "noise_floor": 0.019877,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 0.600972,
+    "gap": -0.080069,
+    "gap_lo": -0.091741,
+    "gap_hi": -0.067491
+   },
+   "population": {
+    "value": 0.576407,
+    "gap": -0.104634,
+    "gap_lo": -0.119108,
+    "gap_hi": -0.089116,
+    "delta": 0.024565,
+    "delta_lo": 0.010793,
+    "delta_hi": 0.03798
+   },
+   "taiwan_raw": {
+    "value": 0.79818,
+    "gap": 0.117138,
+    "gap_lo": 0.100668,
+    "gap_hi": 0.132111,
+    "delta": 0.037069,
+    "delta_lo": 0.012681,
+    "delta_hi": 0.06104
+   },
+   "taiwan_centered": {
+    "value": 0.798468,
+    "gap": 0.117426,
+    "gap_lo": 0.104446,
+    "gap_hi": 0.13104,
+    "delta": 0.037357,
+    "delta_lo": 0.015125,
+    "delta_hi": 0.060565
+   },
+   "sim_self_deviation": true
+  },
+  "trade_weeks_p50": {
+   "real": 1.0,
+   "noise_floor": 0.0,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 1.0,
+    "gap": 0.0,
+    "gap_lo": 0.0,
+    "gap_hi": 0.0
+   },
+   "population": {
+    "value": 1.0,
+    "gap": 0.0,
+    "gap_lo": 0.0,
+    "gap_hi": 0.0,
+    "delta": 0.0,
+    "delta_lo": 0.0,
+    "delta_hi": 0.0
+   },
+   "taiwan_raw": {
+    "value": 0.0,
+    "gap": -1.0,
+    "gap_lo": -1.0,
+    "gap_hi": -1.0,
+    "delta": 1.0,
+    "delta_lo": 1.0,
+    "delta_hi": 1.0
+   },
+   "taiwan_centered": {
+    "value": 1.0,
+    "gap": 0.0,
+    "gap_lo": 0.0,
+    "gap_hi": 0.0,
+    "delta": 0.0,
+    "delta_lo": 0.0,
+    "delta_hi": 0.0
+   },
+   "sim_self_deviation": false
+  },
+  "trade_weeks_p75": {
+   "real": 3.0,
+   "noise_floor": 0.0,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 5.0,
+    "gap": 2.0,
+    "gap_lo": 2.0,
+    "gap_hi": 2.0
+   },
+   "population": {
+    "value": 14.0,
+    "gap": 11.0,
+    "gap_lo": 9.0,
+    "gap_hi": 13.0,
+    "delta": 9.0,
+    "delta_lo": 7.0,
+    "delta_hi": 11.0
+   },
+   "taiwan_raw": {
+    "value": 1.0,
+    "gap": -2.0,
+    "gap_lo": -2.0,
+    "gap_hi": -2.0,
+    "delta": 0.0,
+    "delta_lo": 0.0,
+    "delta_hi": 0.0
+   },
+   "taiwan_centered": {
+    "value": 3.0,
+    "gap": 0.0,
+    "gap_lo": 0.0,
+    "gap_hi": 1.0,
+    "delta": -2.0,
+    "delta_lo": -2.0,
+    "delta_hi": -1.0
+   },
+   "sim_self_deviation": true
+  },
+  "trade_weeks_p90": {
+   "real": 13.0,
+   "noise_floor": 1.0,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 17.0,
+    "gap": 4.0,
+    "gap_lo": 3.0,
+    "gap_hi": 5.0
+   },
+   "population": {
+    "value": 86.0,
+    "gap": 73.0,
+    "gap_lo": 71.0,
+    "gap_hi": 75.0,
+    "delta": 69.0,
+    "delta_lo": 67.0,
+    "delta_hi": 71.0
+   },
+   "taiwan_raw": {
+    "value": 2.0,
+    "gap": -11.0,
+    "gap_lo": -11.0,
+    "gap_hi": -10.0,
+    "delta": 7.0,
+    "delta_lo": 5.0,
+    "delta_hi": 8.0
+   },
+   "taiwan_centered": {
+    "value": 31.0,
+    "gap": 18.0,
+    "gap_lo": 15.0,
+    "gap_hi": 22.0,
+    "delta": 14.0,
+    "delta_lo": 11.0,
+    "delta_hi": 18.0
+   },
+   "sim_self_deviation": true
+  },
+  "trade_weeks_p99": {
+   "real": 63.0,
+   "noise_floor": 7.0,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 50.0,
+    "gap": -13.0,
+    "gap_lo": -17.0,
+    "gap_hi": -9.0
+   },
+   "population": {
+    "value": 140.0,
+    "gap": 77.0,
+    "gap_lo": 73.0,
+    "gap_hi": 80.0,
+    "delta": 64.0,
+    "delta_lo": 56.0,
+    "delta_hi": 71.0
+   },
+   "taiwan_raw": {
+    "value": 19.0,
+    "gap": -44.0,
+    "gap_lo": -49.0,
+    "gap_hi": -41.0,
+    "delta": 31.0,
+    "delta_lo": 29.0,
+    "delta_hi": 35.0
+   },
+   "taiwan_centered": {
+    "value": 122.0,
+    "gap": 59.0,
+    "gap_lo": 54.0,
+    "gap_hi": 63.0,
+    "delta": 46.0,
+    "delta_lo": 38.0,
+    "delta_hi": 53.0
+   },
+   "sim_self_deviation": true
+  },
+  "pgr_minus_plr": {
+   "real": 0.092203,
+   "noise_floor": 0.024335,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 0.04759,
+    "gap": -0.044613,
+    "gap_lo": -0.058226,
+    "gap_hi": -0.031038
+   },
+   "population": {
+    "value": 0.059556,
+    "gap": -0.032647,
+    "gap_lo": -0.046399,
+    "gap_hi": -0.019308,
+    "delta": -0.011966,
+    "delta_lo": -0.019278,
+    "delta_hi": -0.004592
+   },
+   "taiwan_raw": {
+    "value": 0.063243,
+    "gap": -0.02896,
+    "gap_lo": -0.047891,
+    "gap_hi": -0.008673,
+    "delta": -0.015653,
+    "delta_lo": -0.031651,
+    "delta_hi": -6.1e-05
+   },
+   "taiwan_centered": {
+    "value": 0.011197,
+    "gap": -0.081006,
+    "gap_lo": -0.095908,
+    "gap_hi": -0.066205,
+    "delta": 0.036392,
+    "delta_lo": 0.029033,
+    "delta_hi": 0.044099
+   },
+   "sim_self_deviation": true
+  },
+  "share_sells_near_cost": {
+   "real": 0.132409,
+   "noise_floor": 0.013038,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 0.155093,
+    "gap": 0.022683,
+    "gap_lo": 0.015089,
+    "gap_hi": 0.030047
+   },
+   "population": {
+    "value": 0.409265,
+    "gap": 0.276856,
+    "gap_lo": 0.268437,
+    "gap_hi": 0.284631,
+    "delta": 0.254173,
+    "delta_lo": 0.247256,
+    "delta_hi": 0.260772
+   },
+   "taiwan_raw": {
+    "value": 0.123513,
+    "gap": -0.008896,
+    "gap_lo": -0.02,
+    "gap_hi": 0.002269,
+    "delta": -0.013787,
+    "delta_lo": -0.026929,
+    "delta_hi": 0.002884
+   },
+   "taiwan_centered": {
+    "value": 0.358654,
+    "gap": 0.226245,
+    "gap_lo": 0.216791,
+    "gap_hi": 0.235544,
+    "delta": 0.203562,
+    "delta_lo": 0.195692,
+    "delta_hi": 0.211246
+   },
+   "sim_self_deviation": true
+  },
+  "sell_share_of_actions": {
+   "real": 0.493467,
+   "noise_floor": 0.010677,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 0.490185,
+    "gap": -0.003282,
+    "gap_lo": -0.009149,
+    "gap_hi": 0.002859
+   },
+   "population": {
+    "value": 0.481503,
+    "gap": -0.011963,
+    "gap_lo": -0.017308,
+    "gap_hi": -0.00662,
+    "delta": 0.008681,
+    "delta_lo": 0.003939,
+    "delta_hi": 0.011429
+   },
+   "taiwan_raw": {
+    "value": 0.519895,
+    "gap": 0.026428,
+    "gap_lo": 0.016824,
+    "gap_hi": 0.036661,
+    "delta": 0.023146,
+    "delta_lo": 0.008793,
+    "delta_hi": 0.035042
+   },
+   "taiwan_centered": {
+    "value": 0.490275,
+    "gap": -0.003192,
+    "gap_lo": -0.00869,
+    "gap_hi": 0.002334,
+    "delta": -9.1e-05,
+    "delta_lo": -0.002898,
+    "delta_hi": 0.002676
+   },
+   "sim_self_deviation": false
+  },
+  "buy_concentration_top5_real": {
+   "real": 0.39866,
+   "noise_floor": 0.028897,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 0.372072,
+    "gap": -0.026588,
+    "gap_lo": -0.041676,
+    "gap_hi": -0.012472
+   },
+   "population": {
+    "value": 0.369384,
+    "gap": -0.029276,
+    "gap_lo": -0.043729,
+    "gap_hi": -0.01559,
+    "delta": 0.002687,
+    "delta_lo": -0.004518,
+    "delta_hi": 0.009632
+   },
+   "taiwan_raw": {
+    "value": 0.446526,
+    "gap": 0.047866,
+    "gap_lo": 0.026907,
+    "gap_hi": 0.068268,
+    "delta": 0.021278,
+    "delta_lo": -0.011693,
+    "delta_hi": 0.051569
+   },
+   "taiwan_centered": {
+    "value": 0.431615,
+    "gap": 0.032955,
+    "gap_lo": 0.018567,
+    "gap_hi": 0.047057,
+    "delta": 0.006366,
+    "delta_lo": -0.02265,
+    "delta_hi": 0.033334
+   },
+   "sim_self_deviation": false
+  },
+  "buy_momentum_r4": {
+   "real": -0.008331,
+   "noise_floor": 0.006866,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 0.005414,
+    "gap": 0.013745,
+    "gap_lo": 0.009656,
+    "gap_hi": 0.017853
+   },
+   "population": {
+    "value": 0.010367,
+    "gap": 0.018698,
+    "gap_lo": 0.014843,
+    "gap_hi": 0.022493,
+    "delta": 0.004953,
+    "delta_lo": 0.002408,
+    "delta_hi": 0.007449
+   },
+   "taiwan_raw": {
+    "value": -0.003125,
+    "gap": 0.005206,
+    "gap_lo": -0.00193,
+    "gap_hi": 0.012219,
+    "delta": -0.008539,
+    "delta_lo": -0.013064,
+    "delta_hi": -0.003051
+   },
+   "taiwan_centered": {
+    "value": 0.008825,
+    "gap": 0.017156,
+    "gap_lo": 0.013323,
+    "gap_hi": 0.021088,
+    "delta": 0.003411,
+    "delta_lo": 0.001007,
+    "delta_hi": 0.005735
+   },
+   "sim_self_deviation": true
+  },
+  "share_buys_already_held": {
+   "real": 0.539494,
+   "noise_floor": 0.022847,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 0.497745,
+    "gap": -0.041749,
+    "gap_lo": -0.053763,
+    "gap_hi": -0.028988
+   },
+   "population": {
+    "value": 0.370193,
+    "gap": -0.169301,
+    "gap_lo": -0.181037,
+    "gap_hi": -0.156815,
+    "delta": 0.127552,
+    "delta_lo": 0.120672,
+    "delta_hi": 0.134396
+   },
+   "taiwan_raw": {
+    "value": 0.494145,
+    "gap": -0.045349,
+    "gap_lo": -0.063417,
+    "gap_hi": -0.028101,
+    "delta": 0.003599,
+    "delta_lo": -0.009066,
+    "delta_hi": 0.017433
+   },
+   "taiwan_centered": {
+    "value": 0.378357,
+    "gap": -0.161137,
+    "gap_lo": -0.173895,
+    "gap_hi": -0.148598,
+    "delta": 0.119388,
+    "delta_lo": 0.112542,
+    "delta_hi": 0.126586
+   },
+   "sim_self_deviation": true
+  },
+  "share_buys_familiar": {
+   "real": 0.931415,
+   "noise_floor": 0.01162,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 0.917562,
+    "gap": -0.013853,
+    "gap_lo": -0.020175,
+    "gap_hi": -0.007077
+   },
+   "population": {
+    "value": 0.812205,
+    "gap": -0.11921,
+    "gap_lo": -0.126448,
+    "gap_hi": -0.111578,
+    "delta": 0.105357,
+    "delta_lo": 0.099549,
+    "delta_hi": 0.111481
+   },
+   "taiwan_raw": {
+    "value": 0.908795,
+    "gap": -0.02262,
+    "gap_lo": -0.033925,
+    "gap_hi": -0.011982,
+    "delta": 0.008767,
+    "delta_lo": 0.000333,
+    "delta_hi": 0.018298
+   },
+   "taiwan_centered": {
+    "value": 0.822783,
+    "gap": -0.108632,
+    "gap_lo": -0.116891,
+    "gap_hi": -0.099819,
+    "delta": 0.094779,
+    "delta_lo": 0.08792,
+    "delta_hi": 0.101884
+   },
+   "sim_self_deviation": true
+  },
+  "share_buys_into_losers": {
+   "real": 0.259488,
+   "noise_floor": 0.015392,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 0.192116,
+    "gap": -0.067372,
+    "gap_lo": -0.075648,
+    "gap_hi": -0.058966
+   },
+   "population": {
+    "value": 0.166156,
+    "gap": -0.093332,
+    "gap_lo": -0.100679,
+    "gap_hi": -0.085415,
+    "delta": 0.02596,
+    "delta_lo": 0.020703,
+    "delta_hi": 0.030895
+   },
+   "taiwan_raw": {
+    "value": 0.168358,
+    "gap": -0.091129,
+    "gap_lo": -0.104384,
+    "gap_hi": -0.078071,
+    "delta": 0.023758,
+    "delta_lo": 0.013223,
+    "delta_hi": 0.034206
+   },
+   "taiwan_centered": {
+    "value": 0.148449,
+    "gap": -0.111039,
+    "gap_lo": -0.119004,
+    "gap_hi": -0.103169,
+    "delta": 0.043667,
+    "delta_lo": 0.038454,
+    "delta_hi": 0.048837
+   },
+   "sim_self_deviation": true
+  },
+  "crash_amplification": {
+   "real": 1.661394,
+   "noise_floor": 0.150616,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 1.571877,
+    "gap": -0.089517,
+    "gap_lo": -0.183121,
+    "gap_hi": 0.012036
+   },
+   "population": {
+    "value": 1.292417,
+    "gap": -0.368977,
+    "gap_lo": -0.446815,
+    "gap_hi": -0.29204,
+    "delta": 0.27946,
+    "delta_lo": 0.219364,
+    "delta_hi": 0.339432
+   },
+   "taiwan_raw": {
+    "value": 1.877519,
+    "gap": 0.216126,
+    "gap_lo": 0.047811,
+    "gap_hi": 0.406328,
+    "delta": 0.126609,
+    "delta_lo": -0.111778,
+    "delta_hi": 0.37091
+   },
+   "taiwan_centered": {
+    "value": 1.255659,
+    "gap": -0.405735,
+    "gap_lo": -0.48843,
+    "gap_hi": -0.323522,
+    "delta": 0.316218,
+    "delta_lo": 0.260803,
+    "delta_hi": 0.372582
+   },
+   "sim_self_deviation": false
+  },
+  "crash_sell_share": {
+   "real": 0.377486,
+   "noise_floor": 0.025194,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 0.453797,
+    "gap": 0.076311,
+    "gap_lo": 0.059343,
+    "gap_hi": 0.092162
+   },
+   "population": {
+    "value": 0.467696,
+    "gap": 0.09021,
+    "gap_lo": 0.078011,
+    "gap_hi": 0.103788,
+    "delta": 0.013899,
+    "delta_lo": 0.002723,
+    "delta_hi": 0.0248
+   },
+   "taiwan_raw": {
+    "value": 0.47909,
+    "gap": 0.101605,
+    "gap_lo": 0.074443,
+    "gap_hi": 0.129362,
+    "delta": 0.025293,
+    "delta_lo": 0.003314,
+    "delta_hi": 0.047178
+   },
+   "taiwan_centered": {
+    "value": 0.471149,
+    "gap": 0.093663,
+    "gap_lo": 0.079771,
+    "gap_hi": 0.108455,
+    "delta": 0.017352,
+    "delta_lo": 0.006527,
+    "delta_hi": 0.027515
+   },
+   "sim_self_deviation": true
+  },
+  "mean_n_holdings": {
+   "real": 1.741512,
+   "noise_floor": 0.067209,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 1.775916,
+    "gap": 0.034404,
+    "gap_lo": 0.013211,
+    "gap_hi": 0.056889
+   },
+   "population": {
+    "value": 1.79268,
+    "gap": 0.051167,
+    "gap_lo": 0.02725,
+    "gap_hi": 0.074989,
+    "delta": 0.016763,
+    "delta_lo": 0.002465,
+    "delta_hi": 0.03071
+   },
+   "taiwan_raw": {
+    "value": 1.863898,
+    "gap": 0.122386,
+    "gap_lo": 0.102889,
+    "gap_hi": 0.14211,
+    "delta": 0.087982,
+    "delta_lo": 0.076073,
+    "delta_hi": 0.099093
+   },
+   "taiwan_centered": {
+    "value": 1.785258,
+    "gap": 0.043746,
+    "gap_lo": 0.022139,
+    "gap_hi": 0.064732,
+    "delta": 0.009342,
+    "delta_lo": -0.00332,
+    "delta_hi": 0.021557
+   },
+   "sim_self_deviation": false
+  },
+  "trade_share_2021": {
+   "real": 0.043132,
+   "noise_floor": 0.003176,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 0.043962,
+    "gap": 0.00083,
+    "gap_lo": -0.001434,
+    "gap_hi": 0.003245
+   },
+   "population": {
+    "value": 0.176542,
+    "gap": 0.133409,
+    "gap_lo": 0.127943,
+    "gap_hi": 0.138863,
+    "delta": 0.13258,
+    "delta_lo": 0.126833,
+    "delta_hi": 0.137612
+   },
+   "taiwan_raw": {
+    "value": 0.006786,
+    "gap": -0.036346,
+    "gap_lo": -0.038185,
+    "gap_hi": -0.034443,
+    "delta": 0.035516,
+    "delta_lo": 0.031676,
+    "delta_hi": 0.037599
+   },
+   "taiwan_centered": {
+    "value": 0.088718,
+    "gap": 0.045586,
+    "gap_lo": 0.041501,
+    "gap_hi": 0.049752,
+    "delta": 0.044756,
+    "delta_lo": 0.040452,
+    "delta_hi": 0.048282
+   },
+   "sim_self_deviation": false
+  },
+  "share_never_traded_2021": {
+   "real": 0.493115,
+   "noise_floor": 0.014708,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 0.635576,
+    "gap": 0.142462,
+    "gap_lo": 0.131956,
+    "gap_hi": 0.153606
+   },
+   "population": {
+    "value": 0.596323,
+    "gap": 0.103208,
+    "gap_lo": 0.092133,
+    "gap_hi": 0.11407,
+    "delta": -0.039253,
+    "delta_lo": -0.047347,
+    "delta_hi": -0.031018
+   },
+   "taiwan_raw": {
+    "value": 0.883518,
+    "gap": 0.390403,
+    "gap_lo": 0.380608,
+    "gap_hi": 0.400057,
+    "delta": 0.247942,
+    "delta_lo": 0.240203,
+    "delta_hi": 0.255466
+   },
+   "taiwan_centered": {
+    "value": 0.693924,
+    "gap": 0.200809,
+    "gap_lo": 0.189878,
+    "gap_hi": 0.211742,
+    "delta": 0.058348,
+    "delta_lo": 0.051036,
+    "delta_hi": 0.065873
+   },
+   "sim_self_deviation": true
+  },
+  "trade_weeks_gini_2021": {
+   "real": 0.80744,
+   "noise_floor": 0.010407,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 0.847322,
+    "gap": 0.039883,
+    "gap_lo": 0.033999,
+    "gap_hi": 0.046085
+   },
+   "population": {
+    "value": 0.79465,
+    "gap": -0.01279,
+    "gap_lo": -0.020081,
+    "gap_hi": -0.005182,
+    "delta": -0.027093,
+    "delta_lo": -0.039656,
+    "delta_hi": -0.015325
+   },
+   "taiwan_raw": {
+    "value": 0.947601,
+    "gap": 0.140161,
+    "gap_lo": 0.133835,
+    "gap_hi": 0.146024,
+    "delta": 0.100279,
+    "delta_lo": 0.09549,
+    "delta_hi": 0.104867
+   },
+   "taiwan_centered": {
+    "value": 0.880006,
+    "gap": 0.072567,
+    "gap_lo": 0.066505,
+    "gap_hi": 0.078922,
+    "delta": 0.032684,
+    "delta_lo": 0.027984,
+    "delta_hi": 0.037371
+   },
+   "sim_self_deviation": true
+  },
+  "trade_weeks_top10_share_2021": {
+   "real": 0.694869,
+   "noise_floor": 0.020502,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 0.730039,
+    "gap": 0.035169,
+    "gap_lo": 0.022121,
+    "gap_hi": 0.04802
+   },
+   "population": {
+    "value": 0.533281,
+    "gap": -0.161588,
+    "gap_lo": -0.178882,
+    "gap_hi": -0.143326,
+    "delta": 0.126419,
+    "delta_lo": 0.099737,
+    "delta_hi": 0.152038
+   },
+   "taiwan_raw": {
+    "value": 0.95242,
+    "gap": 0.257551,
+    "gap_lo": 0.240328,
+    "gap_hi": 0.27377,
+    "delta": 0.222381,
+    "delta_lo": 0.208522,
+    "delta_hi": 0.237371
+   },
+   "taiwan_centered": {
+    "value": 0.845191,
+    "gap": 0.150322,
+    "gap_lo": 0.1342,
+    "gap_hi": 0.166441,
+    "delta": 0.115152,
+    "delta_lo": 0.100235,
+    "delta_hi": 0.129761
+   },
+   "sim_self_deviation": true
+  },
+  "trade_weeks_p50_2021": {
+   "real": 1.0,
+   "noise_floor": 1.0,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 0.0,
+    "gap": -1.0,
+    "gap_lo": -1.0,
+    "gap_hi": 0.0
+   },
+   "population": {
+    "value": 0.0,
+    "gap": -1.0,
+    "gap_lo": -1.0,
+    "gap_hi": 0.0,
+    "delta": 0.0,
+    "delta_lo": 0.0,
+    "delta_hi": 0.0
+   },
+   "taiwan_raw": {
+    "value": 0.0,
+    "gap": -1.0,
+    "gap_lo": -1.0,
+    "gap_hi": 0.0,
+    "delta": 0.0,
+    "delta_lo": 0.0,
+    "delta_hi": 0.0
+   },
+   "taiwan_centered": {
+    "value": 0.0,
+    "gap": -1.0,
+    "gap_lo": -1.0,
+    "gap_hi": 0.0,
+    "delta": 0.0,
+    "delta_lo": 0.0,
+    "delta_hi": 0.0
+   },
+   "sim_self_deviation": false
+  },
+  "trade_weeks_p75_2021": {
+   "real": 1.0,
+   "noise_floor": 0.0,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 1.0,
+    "gap": 0.0,
+    "gap_lo": 0.0,
+    "gap_hi": 1.0
+   },
+   "population": {
+    "value": 5.0,
+    "gap": 4.0,
+    "gap_lo": 3.0,
+    "gap_hi": 5.0,
+    "delta": 4.0,
+    "delta_lo": 3.0,
+    "delta_hi": 5.0
+   },
+   "taiwan_raw": {
+    "value": 0.0,
+    "gap": -1.0,
+    "gap_lo": -1.0,
+    "gap_hi": -1.0,
+    "delta": 1.0,
+    "delta_lo": 0.0,
+    "delta_hi": 1.0
+   },
+   "taiwan_centered": {
+    "value": 1.0,
+    "gap": 0.0,
+    "gap_lo": 0.0,
+    "gap_hi": 0.0,
+    "delta": 0.0,
+    "delta_lo": -1.0,
+    "delta_hi": 0.0
+   },
+   "sim_self_deviation": false
+  },
+  "trade_weeks_p90_2021": {
+   "real": 6.0,
+   "noise_floor": 0.0,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 7.0,
+    "gap": 1.0,
+    "gap_lo": 0.0,
+    "gap_hi": 1.0
+   },
+   "population": {
+    "value": 44.0,
+    "gap": 38.0,
+    "gap_lo": 37.0,
+    "gap_hi": 38.0,
+    "delta": 37.0,
+    "delta_lo": 36.0,
+    "delta_hi": 38.0
+   },
+   "taiwan_raw": {
+    "value": 1.0,
+    "gap": -5.0,
+    "gap_lo": -5.0,
+    "gap_hi": -5.0,
+    "delta": 4.0,
+    "delta_lo": 4.0,
+    "delta_hi": 5.0
+   },
+   "taiwan_centered": {
+    "value": 17.0,
+    "gap": 11.0,
+    "gap_lo": 9.0,
+    "gap_hi": 14.0,
+    "delta": 10.0,
+    "delta_lo": 8.0,
+    "delta_hi": 13.0
+   },
+   "sim_self_deviation": false
+  },
+  "trade_weeks_p99_2021": {
+   "real": 31.0,
+   "noise_floor": 3.5915,
+   "readable": {
+    "real": true,
+    "control": true,
+    "population": true,
+    "taiwan_raw": true,
+    "taiwan_centered": true
+   },
+   "control": {
+    "value": 29.0,
+    "gap": -2.0,
+    "gap_lo": -4.13,
+    "gap_hi": 0.0
+   },
+   "population": {
+    "value": 51.0,
+    "gap": 20.0,
+    "gap_lo": 18.0,
+    "gap_hi": 22.0,
+    "delta": 18.0,
+    "delta_lo": 13.13,
+    "delta_hi": 21.13
+   },
+   "taiwan_raw": {
+    "value": 8.0,
+    "gap": -23.0,
+    "gap_lo": -26.0,
+    "gap_hi": -21.0,
+    "delta": 21.0,
+    "delta_lo": 20.0,
+    "delta_hi": 23.0
+   },
+   "taiwan_centered": {
+    "value": 48.0,
+    "gap": 17.0,
+    "gap_lo": 15.0,
+    "gap_hi": 19.0,
+    "delta": 15.0,
+    "delta_lo": 10.74,
+    "delta_hi": 18.74
+   },
+   "sim_self_deviation": false
+  }
+ },
+ "verdicts": {
+  "population": {
+   "H1": {
+    "verdict": "無法判定",
+    "metric": "trade_weeks_gini",
+    "delta": 0.006582,
+    "lo": -0.005226,
+    "hi": 0.019013,
+    "class": "unclear",
+    "auxiliary": {
+     "share_never_traded": {
+      "verdict": "無法判定",
+      "metric": "share_never_traded",
+      "delta": 0.00504,
+      "lo": -0.0022,
+      "hi": 0.01278,
+      "class": "unclear"
+     },
+     "trade_weeks_top10_share": {
+      "verdict": "較差",
+      "metric": "trade_weeks_top10_share",
+      "delta": 0.024565,
+      "lo": 0.010793,
+      "hi": 0.03798,
+      "class": "farther"
+     }
+    },
+    "delta_signs": {
+     "trade_weeks_gini": 1,
+     "share_never_traded": 1,
+     "trade_weeks_top10_share": 1
+    },
+    "directions_agree": true,
+    "classes_agree": false
+   },
+   "H2": {
+    "verdict": "較差",
+    "metric": "trade_share",
+    "delta": 0.093008,
+    "lo": 0.089194,
+    "hi": 0.096664,
+    "class": "farther"
+   },
+   "H3": {
+    "verdict": "較差",
+    "n_readable": 10,
+    "n_closer": 1,
+    "n_farther": 8,
+    "readable_metrics": [
+     "pgr_minus_plr",
+     "share_sells_near_cost",
+     "sell_share_of_actions",
+     "buy_concentration_top5_real",
+     "buy_momentum_r4",
+     "share_buys_already_held",
+     "share_buys_familiar",
+     "share_buys_into_losers",
+     "crash_amplification",
+     "crash_sell_share"
+    ],
+    "classes": {
+     "pgr_minus_plr": "closer",
+     "share_sells_near_cost": "farther",
+     "sell_share_of_actions": "farther",
+     "buy_concentration_top5_real": "unclear",
+     "buy_momentum_r4": "farther",
+     "share_buys_already_held": "farther",
+     "share_buys_familiar": "farther",
+     "share_buys_into_losers": "farther",
+     "crash_amplification": "farther",
+     "crash_sell_share": "farther"
+    },
+    "deltas": {
+     "pgr_minus_plr": {
+      "delta": -0.011966,
+      "lo": -0.019278,
+      "hi": -0.004592
+     },
+     "share_sells_near_cost": {
+      "delta": 0.254173,
+      "lo": 0.247256,
+      "hi": 0.260772
+     },
+     "sell_share_of_actions": {
+      "delta": 0.008681,
+      "lo": 0.003939,
+      "hi": 0.011429
+     },
+     "buy_concentration_top5_real": {
+      "delta": 0.002687,
+      "lo": -0.004518,
+      "hi": 0.009632
+     },
+     "buy_momentum_r4": {
+      "delta": 0.004953,
+      "lo": 0.002408,
+      "hi": 0.007449
+     },
+     "share_buys_already_held": {
+      "delta": 0.127552,
+      "lo": 0.120672,
+      "hi": 0.134396
+     },
+     "share_buys_familiar": {
+      "delta": 0.105357,
+      "lo": 0.099549,
+      "hi": 0.111481
+     },
+     "share_buys_into_losers": {
+      "delta": 0.02596,
+      "lo": 0.020703,
+      "hi": 0.030895
+     },
+     "crash_amplification": {
+      "delta": 0.27946,
+      "lo": 0.219364,
+      "hi": 0.339432
+     },
+     "crash_sell_share": {
+      "delta": 0.013899,
+      "lo": 0.002723,
+      "hi": 0.0248
+     }
+    },
+    "unreadable_metrics": []
+   }
+  },
+  "note": "只對群體抽樣下判定；台灣兩組只報表。區間含 0 或缺值 = 含 0。"
+ }
+}

@@ -1,0 +1,493 @@
+topic:
+  id: dose-response
+  title: 劑量反應：年金給付 7 級 × 隨機指派說明
+  order: 97
+  docs: []
+claims:
+- id: dose-response-haiku-shape
+  status: 描述
+  statement: Haiku（medium）在年金給付 1,500 到 12,000 元（8 倍）之間，選年金的比例只增加 3.1 個百分點（沒有說明）與 6.6 個百分點（有隨機指派說明）；兩組的全距都低於事先登錄的 10 個百分點，依規則都分類為持平。斜率的區間不含
+    0，也就是有一點方向，只是幅度很小。形狀標籤只是描述曲線。
+  values:
+  - label: 沒有說明：選年金的比例最低給付（1,500 元）
+    show: '18.3'
+    unit: '%'
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.arms.plain.share_pct.0
+  - label: 沒有說明：選年金的比例最高給付（12,000 元）
+    show: '21.4'
+    unit: '%'
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.arms.plain.share_pct.6
+  - label: 沒有說明：各水準比例的全距
+    show: '3.1'
+    unit: 個百分點
+    key: true
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.arms.plain.range_pp
+  - label: 沒有說明：斜率（每加倍給付）
+    show: '0.93'
+    unit: 個百分點
+    ci:
+    - '0.67'
+    - '1.20'
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.arms.plain.slope_pp_per_doubling
+      ci_path:
+      - haiku.arms.plain.slope_ci.0
+      - haiku.arms.plain.slope_ci.1
+  - label: 沒有說明：最高減最低給付的總變化
+    show: '+3.1'
+    unit: 個百分點
+    ci:
+    - '+2.2'
+    - '+4.1'
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.arms.plain.delta_pp
+      ci_path:
+      - haiku.arms.plain.delta_ci.0
+      - haiku.arms.plain.delta_ci.1
+  - label: 有說明：選年金的比例最低給付（1,500 元）
+    show: '20.8'
+    unit: '%'
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.arms.random.share_pct.0
+  - label: 有說明：選年金的比例最高給付（12,000 元）
+    show: '27.4'
+    unit: '%'
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.arms.random.share_pct.6
+  - label: 有說明：各水準比例的全距
+    show: '6.6'
+    unit: 個百分點
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.arms.random.range_pp
+  - label: 有說明：斜率（每加倍給付）
+    show: '2.33'
+    unit: 個百分點
+    ci:
+    - '2.02'
+    - '2.67'
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.arms.random.slope_pp_per_doubling
+      ci_path:
+      - haiku.arms.random.slope_ci.0
+      - haiku.arms.random.slope_ci.1
+  - label: 有說明：4,200 元到 6,000 元的相鄰跳升
+    show: '+5.0'
+    unit: 個百分點
+    ci:
+    - '+3.8'
+    - '+6.2'
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.arms.random.adjacent_pp.3
+      ci_path:
+      - haiku.arms.random.adjacent_ci.3.0
+      - haiku.arms.random.adjacent_ci.3.1
+  source_doc: docs/dose-response.md
+  date: '2026-12-03'
+  note: 主要形狀結果（Haiku、7 級、235 人）。登錄的規則：全距 < 10 個百分點算持平，先於其他條件。有說明那組的最大跳升占總變化 76%，若門檻是 5 個百分點則會分類為階梯（敏感度表，不是登錄的結果）；登錄的分類不改。沒有真人目標值，描述的是模型對數字的敏感度，不是準確度。
+- id: dose-response-haiku-disclosure
+  status: 現行
+  verdict: 未達門檻
+  statement: Haiku（medium）在題目最前面加一句「年金給付是研究人員隨機指派的」之後，選年金的總變化多了 3.4 個百分點，區間不含 0，但沒有到事先登錄的 5 個百分點門檻，判定未達門檻
+  values:
+  - label: 有說明減沒有說明：最高減最低給付的總變化差（配對，235 人）
+    show: '+3.4'
+    unit: 個百分點
+    ci:
+    - '+1.9'
+    - '+5.1'
+    key: true
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.disclosure_effect.delta.diff
+      ci_path:
+      - haiku.disclosure_effect.delta.ci.0
+      - haiku.disclosure_effect.delta.ci.1
+  - label: 有說明減沒有說明：斜率差（每加倍給付）
+    show: '+1.40'
+    unit: 個百分點
+    ci:
+    - '+0.99'
+    - '+1.81'
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.disclosure_effect.slope.diff
+      ci_path:
+      - haiku.disclosure_effect.slope.ci.0
+      - haiku.disclosure_effect.slope.ci.1
+  source_doc: docs/dose-response.md
+  date: '2026-12-03'
+  note: 主要判定（成功需要斜率差區間下界 > 0，且總變化差 ≥ 5 個百分點、區間下界 > 0）。斜率差的區間不含 0，總變化差的點估計 3.4 低於 5，所以是未達門檻，不是無法判定。沒有長度對照句，效果可能含有「多了一句話」的成分。
+- id: dose-response-sonnet-shape
+  status: 描述
+  statement: Sonnet（medium，118 人，4 個水準）沒有說明時從 1,500 到 6,000 元上升約 11.8 個百分點的全距，之後在 6,000 到 12,000 元持平；有說明時全距 24.1 個百分點。兩組都分類為上升（水準太少，不分階梯與單調）。
+  values:
+  - label: 沒有說明：選年金的比例 1,500 元
+    show: '15.2'
+    unit: '%'
+    source:
+      file: docs/experiments/dose_response.json
+      path: sonnet.arms.plain.share_pct.0
+  - label: 沒有說明：選年金的比例 6,000 元
+    show: '27.0'
+    unit: '%'
+    source:
+      file: docs/experiments/dose_response.json
+      path: sonnet.arms.plain.share_pct.2
+  - label: 沒有說明：選年金的比例 12,000 元
+    show: '26.4'
+    unit: '%'
+    source:
+      file: docs/experiments/dose_response.json
+      path: sonnet.arms.plain.share_pct.3
+  - label: 沒有說明：各水準比例的全距
+    show: '11.8'
+    unit: 個百分點
+    key: true
+    source:
+      file: docs/experiments/dose_response.json
+      path: sonnet.arms.plain.range_pp
+  - label: 沒有說明：斜率（每加倍給付）
+    show: '3.92'
+    unit: 個百分點
+    ci:
+    - '3.59'
+    - '4.27'
+    source:
+      file: docs/experiments/dose_response.json
+      path: sonnet.arms.plain.slope_pp_per_doubling
+      ci_path:
+      - sonnet.arms.plain.slope_ci.0
+      - sonnet.arms.plain.slope_ci.1
+  - label: 沒有說明：6,000 元到 12,000 元的相鄰差
+    show: '-0.6'
+    unit: 個百分點
+    ci:
+    - '-1.4'
+    - '+0.2'
+    source:
+      file: docs/experiments/dose_response.json
+      path: sonnet.arms.plain.adjacent_pp.2
+      ci_path:
+      - sonnet.arms.plain.adjacent_ci.2.0
+      - sonnet.arms.plain.adjacent_ci.2.1
+  - label: 有說明：各水準比例的全距
+    show: '24.1'
+    unit: 個百分點
+    source:
+      file: docs/experiments/dose_response.json
+      path: sonnet.arms.random.range_pp
+  - label: 有說明：斜率（每加倍給付）
+    show: '8.49'
+    unit: 個百分點
+    ci:
+    - '8.06'
+    - '8.92'
+    source:
+      file: docs/experiments/dose_response.json
+      path: sonnet.arms.random.slope_pp_per_doubling
+      ci_path:
+      - sonnet.arms.random.slope_ci.0
+      - sonnet.arms.random.slope_ci.1
+  source_doc: docs/dose-response.md
+  date: '2026-12-03'
+  note: 事先登錄的跨模型檢查（次要結果，沒有多重比較校正）。Sonnet 的 run.json 顯示每次呼叫輸出只有約 71 個 tokens，推理幾乎沒有展開，和 Haiku medium 的約 423 不同；模型與推理量混在一起。
+- id: dose-response-sonnet-disclosure
+  status: 現行
+  verdict: 成功
+  statement: Sonnet 在題目加上隨機指派說明之後，選年金的總變化多了 12.9 個百分點（事先登錄門檻 5 個百分點），判定成功
+  values:
+  - label: 有說明減沒有說明：總變化差（配對，118 人）
+    show: '+12.9'
+    unit: 個百分點
+    ci:
+    - '+11.4'
+    - '+14.4'
+    key: true
+    source:
+      file: docs/experiments/dose_response.json
+      path: sonnet.disclosure_effect.delta.diff
+      ci_path:
+      - sonnet.disclosure_effect.delta.ci.0
+      - sonnet.disclosure_effect.delta.ci.1
+  - label: 有說明減沒有說明：斜率差（每加倍給付）
+    show: '+4.57'
+    unit: 個百分點
+    ci:
+    - '+4.06'
+    - '+5.08'
+    source:
+      file: docs/experiments/dose_response.json
+      path: sonnet.disclosure_effect.slope.diff
+      ci_path:
+      - sonnet.disclosure_effect.slope.ci.0
+      - sonnet.disclosure_effect.slope.ci.1
+  source_doc: docs/dose-response.md
+  date: '2026-12-03'
+  note: 跨模型檢查，次要結果。同一批 118 人，Haiku 的同一個比較是未達門檻（見 dose-response-cross-model）。沒有長度對照句。
+- id: dose-response-haiku-high-shape
+  status: 描述
+  statement: Haiku（high，118 人，4 個水準）沒有說明時全距 3.4 個百分點，有說明時 9.9 個百分點，都低於 10 個百分點的門檻，分類為持平；有說明那組只差 0.1 個百分點就會分類為上升
+  values:
+  - label: 沒有說明：各水準比例的全距
+    show: '3.4'
+    unit: 個百分點
+    key: true
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku_high.arms.plain.range_pp
+  - label: 沒有說明：斜率（每加倍給付）
+    show: '1.07'
+    unit: 個百分點
+    ci:
+    - '0.62'
+    - '1.53'
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku_high.arms.plain.slope_pp_per_doubling
+      ci_path:
+      - haiku_high.arms.plain.slope_ci.0
+      - haiku_high.arms.plain.slope_ci.1
+  - label: 有說明：各水準比例的全距
+    show: '9.9'
+    unit: 個百分點
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku_high.arms.random.range_pp
+  - label: 有說明：斜率（每加倍給付）
+    show: '3.25'
+    unit: 個百分點
+    ci:
+    - '2.67'
+    - '3.84'
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku_high.arms.random.slope_pp_per_doubling
+      ci_path:
+      - haiku_high.arms.random.slope_ci.0
+      - haiku_high.arms.random.slope_ci.1
+  source_doc: docs/dose-response.md
+  date: '2026-12-03'
+  note: 次要結果。「只差 0.1」是事實描述，不改登錄的分類。門檻 X = 5 時有說明那組是上升（敏感度表）。
+- id: dose-response-haiku-high-disclosure
+  status: 現行
+  verdict: 成功
+  statement: Haiku（high）加上隨機指派說明之後，選年金的總變化多了 6.4 個百分點，判定成功；同模型 medium 檔位是未達門檻（3.4 個百分點）
+  values:
+  - label: 有說明減沒有說明：總變化差（配對，118 人）
+    show: '+6.4'
+    unit: 個百分點
+    ci:
+    - '+4.2'
+    - '+8.8'
+    key: true
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku_high.disclosure_effect.delta.diff
+      ci_path:
+      - haiku_high.disclosure_effect.delta.ci.0
+      - haiku_high.disclosure_effect.delta.ci.1
+  - label: 有說明減沒有說明：斜率差（每加倍給付）
+    show: '+2.18'
+    unit: 個百分點
+    ci:
+    - '+1.44'
+    - '+2.91'
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku_high.disclosure_effect.slope.diff
+      ci_path:
+      - haiku_high.disclosure_effect.slope.ci.0
+      - haiku_high.disclosure_effect.slope.ci.1
+  source_doc: docs/dose-response.md
+  date: '2026-12-03'
+  note: 次要結果，沒有多重比較校正；水準是 4 個、人數 118。檔位 high 與 medium 的差異沒有直接做配對檢定，只並排比較兩個區間（medium 同一批 118 人是 +3.4 [+1.1, +5.7]，見 dose-response-cross-model）。
+- id: dose-response-cross-model
+  status: 描述
+  statement: 同一批 118 人、同樣 4 個水準，Sonnet 的總變化比 Haiku（medium）大：沒有說明多 7.2 個百分點，有說明多 16.7 個百分點；Haiku 在這批 118 人上的隨機指派說明效果仍是未達門檻
+  values:
+  - label: Sonnet 減 Haiku：沒有說明的總變化差
+    show: '+7.2'
+    unit: 個百分點
+    ci:
+    - '+5.6'
+    - '+8.9'
+    key: true
+    source:
+      file: docs/experiments/dose_response.json
+      path: sonnet.sonnet_minus_haiku.plain.delta.diff
+      ci_path:
+      - sonnet.sonnet_minus_haiku.plain.delta.ci.0
+      - sonnet.sonnet_minus_haiku.plain.delta.ci.1
+  - label: Sonnet 減 Haiku：有說明的總變化差
+    show: '+16.7'
+    unit: 個百分點
+    ci:
+    - '+14.4'
+    - '+18.9'
+    source:
+      file: docs/experiments/dose_response.json
+      path: sonnet.sonnet_minus_haiku.random.delta.diff
+      ci_path:
+      - sonnet.sonnet_minus_haiku.random.delta.ci.0
+      - sonnet.sonnet_minus_haiku.random.delta.ci.1
+  - label: Haiku（同 118 人）：有說明減沒有說明的總變化差
+    show: '+3.4'
+    unit: 個百分點
+    ci:
+    - '+1.1'
+    - '+5.7'
+    source:
+      file: docs/experiments/dose_response.json
+      path: sonnet.haiku_same_subset.disclosure_effect.delta.diff
+      ci_path:
+      - sonnet.haiku_same_subset.disclosure_effect.delta.ci.0
+      - sonnet.haiku_same_subset.disclosure_effect.delta.ci.1
+  source_doc: docs/dose-response.md
+  date: '2026-12-03'
+  note: 描述，沒有事先判定。Haiku 同一批 118 人的說明效果判定（同一個 JSON 的 sonnet.haiku_same_subset.disclosure_effect.verdict）是未達門檻。Sonnet 與 Haiku
+    的推理量不同（Sonnet 每次輸出約 71 個 tokens，Haiku medium 約 423），差異不能全歸因於模型本身。
+- id: dose-response-replication
+  status: 描述
+  statement: 重現檢查：沒有說明那組在 3,000 與 6,000 元的選年金比例，和舊情境 retire_income_product（ETF 5%）同一批 235 人、同樣題目的結果差不到 1 個百分點，約為重答一次的雜訊大小
+  values:
+  - label: 3,000 元：舊情境
+    show: '20.5'
+    unit: '%'
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.replication_old_scenario.3000.old_pct
+  - label: 3,000 元：新情境（沒有說明）
+    show: '21.1'
+    unit: '%'
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.replication_old_scenario.3000.new_pct
+  - label: 3,000 元：新減舊（配對）
+    show: '+0.6'
+    unit: 個百分點
+    key: true
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.replication_old_scenario.3000.paired_diff_pp
+  - label: 6,000 元：舊情境
+    show: '21.3'
+    unit: '%'
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.replication_old_scenario.6000.old_pct
+  - label: 6,000 元：新情境（沒有說明）
+    show: '20.9'
+    unit: '%'
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.replication_old_scenario.6000.new_pct
+  - label: 6,000 元：新減舊（配對）
+    show: '-0.4'
+    unit: 個百分點
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.replication_old_scenario.6000.paired_diff_pp
+  source_doc: docs/dose-response.md
+  date: '2026-12-03'
+  note: 描述，沒有判定，也沒有區間（只有兩個點）。只用來估「同樣提示再答一次」的雜訊，不能推廣成一般的重測信度。
+- id: dose-response-plateau
+  status: 描述
+  statement: 給付超過 6,000 元之後，選年金的比例不再上升：Haiku 有說明那組 6,000 到 12,000 元幾乎完全持平，Sonnet 沒有說明那組在 6,000 到 12,000 元也沒有增加；12,000 元不到
+    7 年領回本金，模型的反應仍沒有繼續增加
+  values:
+  - label: Haiku 有說明：6,000 元到 8,500 元的相鄰差
+    show: '+0.03'
+    unit: 個百分點
+    ci:
+    - '-1.21'
+    - '+1.34'
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.arms.random.adjacent_pp.4
+      ci_path:
+      - haiku.arms.random.adjacent_ci.4.0
+      - haiku.arms.random.adjacent_ci.4.1
+  - label: Haiku 有說明：8,500 元到 12,000 元的相鄰差
+    show: '+0.04'
+    unit: 個百分點
+    ci:
+    - '-1.23'
+    - '+1.35'
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.arms.random.adjacent_pp.5
+      ci_path:
+      - haiku.arms.random.adjacent_ci.5.0
+      - haiku.arms.random.adjacent_ci.5.1
+  - label: Sonnet 沒有說明：6,000 元到 12,000 元的相鄰差
+    show: '-0.6'
+    unit: 個百分點
+    ci:
+    - '-1.4'
+    - '+0.2'
+    source:
+      file: docs/experiments/dose_response.json
+      path: sonnet.arms.plain.adjacent_pp.2
+      ci_path:
+      - sonnet.arms.plain.adjacent_ci.2.0
+      - sonnet.arms.plain.adjacent_ci.2.1
+  source_doc: docs/dose-response.md
+  date: '2026-12-03'
+  note: 描述。「12,000 元不到 7 年領回本金」是 100 萬 ÷ 12,000 = 83.3 個月的算術。這是模型行為的描述；沒有真人資料，不能說這樣合不合理。
+- id: dose-response-substitution
+  status: 描述
+  statement: 選年金增加的部分主要來自定期存款：Haiku 沒有說明那組定存從 1,500 元的 55.9% 降到 12,000 元的 53.0%，月配息 ETF 約 11% 不變；Sonnet 有說明那組定存從 43.4% 降到
+    29.0%，ETF 也由 18.8% 降到 14.1%
+  values:
+  - label: Haiku 沒有說明：定期存款 1,500 元
+    show: '55.9'
+    unit: '%'
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.arms.plain.options_pct.定期存款.0
+  - label: Haiku 沒有說明：定期存款 12,000 元
+    show: '53.0'
+    unit: '%'
+    source:
+      file: docs/experiments/dose_response.json
+      path: haiku.arms.plain.options_pct.定期存款.6
+  - label: Sonnet 有說明：定期存款 1,500 元
+    show: '43.4'
+    unit: '%'
+    source:
+      file: docs/experiments/dose_response.json
+      path: sonnet.arms.random.options_pct.定期存款.0
+  - label: Sonnet 有說明：定期存款 12,000 元
+    show: '29.0'
+    unit: '%'
+    source:
+      file: docs/experiments/dose_response.json
+      path: sonnet.arms.random.options_pct.定期存款.3
+  - label: Sonnet 有說明：月配息 ETF 1,500 元
+    show: '18.8'
+    unit: '%'
+    source:
+      file: docs/experiments/dose_response.json
+      path: sonnet.arms.random.options_pct.月配息 ETF.0
+  - label: Sonnet 有說明：月配息 ETF 12,000 元
+    show: '14.1'
+    unit: '%'
+    source:
+      file: docs/experiments/dose_response.json
+      path: sonnet.arms.random.options_pct.月配息 ETF.3
+  source_doc: docs/dose-response.md
+  date: '2026-12-03'
+  note: 描述四個選項的分布。Haiku 的月配息 ETF 在各水準約 10.5% 到 11.4%（沒有說明那組）。

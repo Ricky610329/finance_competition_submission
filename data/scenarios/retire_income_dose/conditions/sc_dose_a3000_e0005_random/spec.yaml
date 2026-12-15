@@ -1,0 +1,39 @@
+id: sc_dose_a3000_e0005_random
+title: 退休每月固定收入商品的三選一（劑量反應）（annuity_monthly=3000、etf_yield=5、assignment=random）
+domain: savings
+source:
+  organization: 情境模擬（沒有真實目標值）
+survey:
+  mode: web
+  population: 25 到 70 歲台灣民眾
+  age_min: 25
+  age_max: 70
+  period: 2026-11
+questions:
+- key: existing
+  text: 請問您目前有沒有投資 ETF（包含定期定額買進）？
+  options:
+  - 有
+  - 沒有
+  - 不確定
+- key: choice
+  text: （研究說明：下面「年金保險每月領的金額」是研究人員為這份問卷隨機指派的，每位受訪者看到的數字可能不同，並不是依您的個人情況或市場行情決定的。）假設您有一筆 100 萬元的閒置資金，打算用來讓自己退休後每個月多一筆固定收入。您考慮下面三種做法。（1）「定期存款」：存一年期定存，年利率 1.7%（固定），本金不會虧損，每月可領利息約 1,400 元。（2）「月配息 ETF」：買進追蹤高股息股票的 ETF，預估年配息率約 5%，平均每月約配息 4,200 元；配息金額每月不同、沒有保證，ETF 價格也會漲跌，本金可能虧損。（3）「年金保險」：一次繳 100 萬元，從 65 歲起每月領 3,000 元，領到過世為止（已滿 65 歲者從現在開始領）；中途解約可能拿回比 100 萬元少的錢。請問您會選哪一種？
+  options:
+  - 定期存款
+  - 月配息 ETF
+  - 年金保險
+  - 三種都不選
+scenario:
+  id: retire_income_dose
+  factors:
+    annuity_monthly: 3000
+    etf_yield: 5
+    assignment: random
+  prompts:
+    random_note:
+      id: survey/scenario/random_assignment_note
+      variables:
+        item: 年金保險每月領的金額
+      versions:
+        survey/scenario/random_assignment_note.user: 1
+      hash: 48b84d1601399f507962b3e1a60841e4d35a7e0fa4d6d9634fe9b4cc26d1518a

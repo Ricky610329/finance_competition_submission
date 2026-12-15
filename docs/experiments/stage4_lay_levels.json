@@ -1,0 +1,68 @@
+{
+ "base": {
+  "events": "recent_events_2026"
+ },
+ "variant": {
+  "guidance": [
+   "lay_expectations"
+  ]
+ },
+ "n": 300,
+ "summary": {
+  "dev": {
+   "n": 1,
+   "base": 0.1377,
+   "variant": 0.1322,
+   "better": 1,
+   "worse": 0
+  },
+  "heldout": {
+   "n": 2,
+   "base": 0.15435,
+   "variant": 0.1526,
+   "better": 1,
+   "worse": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "cci_2026_08",
+   "role": "heldout",
+   "domain": "economy",
+   "base": 0.1579,
+   "variant": 0.1551,
+   "delta": -0.002774999999999972,
+   "lo": -0.005441354166666636,
+   "hi": -0.0002077083333333388,
+   "same_prompt": false,
+   "base_run": "cci_2026_08_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_M-bank-v2-6m-r1.5_E-recent_events_2026-3m_e-high",
+   "variant_run": "cci_2026_08_tw-adult-v2_narrative_distribution_lay_expectations_n300_f-roleplay_L-life-v2_M-bank-v2-6m-r1.5_E-recent_events_2026-3m_e-high"
+  },
+  {
+   "id": "cci_2026_09",
+   "role": "heldout",
+   "domain": "economy",
+   "base": 0.1508,
+   "variant": 0.1501,
+   "delta": -0.0006879370629370996,
+   "lo": -0.0032095204795204745,
+   "hi": 0.001499672202797156,
+   "same_prompt": false,
+   "base_run": "cci_2026_09_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_M-bank-v2-6m-r1.5_E-recent_events_2026-3m_e-high",
+   "variant_run": "cci_2026_09_tw-adult-v2_narrative_distribution_lay_expectations_n300_f-roleplay_L-life-v2_M-bank-v2-6m-r1.5_E-recent_events_2026-3m_e-high"
+  },
+  {
+   "id": "cci_2026_10",
+   "role": "dev",
+   "domain": "economy",
+   "base": 0.1377,
+   "variant": 0.1322,
+   "delta": -0.005334814959814943,
+   "lo": -0.008403754993598756,
+   "hi": -0.001875566649004153,
+   "same_prompt": false,
+   "base_run": "cci_2026_10_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_M-bank-v2-6m-r1.5_E-recent_events_2026-3m_e-high",
+   "variant_run": "cci_2026_10_tw-adult-v2_narrative_distribution_lay_expectations_n300_f-roleplay_L-life-v2_M-bank-v2-6m-r1.5_E-recent_events_2026-3m_e-high"
+  }
+ ]
+}

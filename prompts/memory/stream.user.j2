@@ -1,0 +1,20 @@
+---
+version: 1
+description: 單一人格的記憶生成輸入：人格卡、特質、月份清單、金融記憶的件數、真實事件錨點
+variables: [persona, narrative, traits, months, financial_count, anchors]
+---
+這位居民：
+- {{ persona.sex }}性，{{ persona.age }} 歲（以最後一個月份計），住在{{ persona.county }}
+- 婚姻狀況：{{ persona.marital }}；教育程度：{{ persona.education }}；勞動狀態：{{ persona.labor_status }}
+- {{ narrative.narrative }}
+- 對金錢與經濟的在意程度：在台灣成年人中約為第 {{ traits.financial_attention }} 百分位
+
+要寫的月份（共 {{ months | length }} 個月）：{{ months | join("、") }}
+其中 financial 類的記憶要剛好 {{ financial_count }} 件，其餘為 general，由你決定放在哪些月份。
+{% if anchors %}
+
+這段期間經查證的真實事件（可以參考，不一定要用）：
+{% for a in anchors %}
+- {{ a.date }}｜{{ a.title }}：{{ a.facts }}
+{% endfor %}
+{% endif %}

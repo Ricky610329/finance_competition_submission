@@ -1,0 +1,13 @@
+---
+version: 2
+description: 長期記憶區塊：該時點之前、依月份排列的記憶（每月件數不固定），可選擇附上長期偏好摘要
+variables: [memories, long_term]
+---
+這個人最近這段時間記得的事（依月份）：
+{% for m in memories %}
+- {{ m.month }}：{{ m.text }}
+{% endfor %}
+{% if long_term %}
+
+這些經歷對他長期看法的影響：{{ long_term }}
+{% endif %}

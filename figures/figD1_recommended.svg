@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="465.12pt" height="231.12pt" viewBox="0 0 465.12 231.12" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 231.12 
+L 465.12 231.12 
+L 465.12 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 454.32 175.68 
+Q 454.32 180 454.32 183.257868 
+" clip-path="url(#pc5e6522292)" style="fill: none; stroke: #a6631b; stroke-width: 0.95; stroke-linecap: round"/>
+    <path d="M 455.78 180.337868 
+L 454.32 183.257868 
+L 452.86 180.337868 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #a6631b; stroke: #a6631b; stroke-width: 0.95; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 415.92 142.56 
+Q 415.92 163.44 415.92 183.257868 
+" clip-path="url(#pc5e6522292)" style="fill: none; stroke: #a6631b; stroke-width: 0.95; stroke-linecap: round"/>
+    <path d="M 417.38 180.337868 
+L 415.92 183.257868 
+L 414.46 180.337868 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #a6631b; stroke: #a6631b; stroke-width: 0.95; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 42.792 224.64 
+L 54.168 224.64 
+L 52.584 216 
+L 41.208 216 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #fbf6ee; stroke: #2a6f68; stroke-width: 1.35; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 118.968 224.64 
+L 128.472 224.64 
+Q 130.2 224.64 130.2 222.912 
+L 130.2 217.728 
+Q 130.2 216 128.472 216 
+L 118.968 216 
+Q 117.24 216 117.24 217.728 
+L 117.24 222.912 
+Q 117.24 224.64 118.968 224.64 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #ebf1f6; stroke: #1b365d; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 195 224.64 
+L 204.504 224.64 
+Q 206.232 224.64 206.232 222.912 
+L 206.232 217.728 
+Q 206.232 216 204.504 216 
+L 195 216 
+Q 193.272 216 193.272 217.728 
+L 193.272 222.912 
+Q 193.272 224.64 195 224.64 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #f8fafc; stroke: #5a6577; stroke-width: 0.95; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 278.784 224.64 
+L 288.288 224.64 
+Q 290.016 224.64 290.016 222.912 
+L 290.016 217.728 
+Q 290.016 216 288.288 216 
+L 278.784 216 
+Q 277.056 216 277.056 217.728 
+L 277.056 222.912 
+Q 277.056 224.64 278.784 224.64 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #f8fafc; stroke-dasharray: 2.85,1.71; stroke-dashoffset: 0; stroke: #5a6577; stroke-width: 0.95; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 378.072 224.64 
+L 387.576 224.64 
+Q 389.304 224.64 389.304 222.912 
+L 389.304 217.728 
+Q 389.304 216 387.576 216 
+L 378.072 216 
+Q 376.344 216 376.344 217.728 
+L 376.344 222.912 
+Q 376.344 224.64 378.072 224.64 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #faf2e6; stroke: #a6631b; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 7.2 21.6 
+L 7.2 10.8 
+" clip-path="url(#pc5e6522292)" style="fill: none; stroke: #1b365d; stroke-width: 2.4"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 9.792 65.52 
+L 81.312 65.52 
+L 77.28 37.44 
+L 5.76 37.44 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #fbf6ee; stroke: #2a6f68; stroke-width: 1.35; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 79.296 51.48 
+Q 97.992 51.48 115.70413 51.48 
+" clip-path="url(#pc5e6522292)" style="fill: none; stroke: #5a6577; stroke-width: 0.88; stroke-linecap: round"/>
+    <path d="M 112.90413 50.08 
+L 115.70413 51.48 
+L 112.90413 52.88 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #5a6577; stroke: #5a6577; stroke-width: 0.88; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 120.288 65.52 
+L 176.448 65.52 
+Q 180.048 65.52 180.048 61.92 
+L 180.048 41.04 
+Q 180.048 37.44 176.448 37.44 
+L 120.288 37.44 
+Q 116.688 37.44 116.688 41.04 
+L 116.688 61.92 
+Q 116.688 65.52 120.288 65.52 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #f8fafc; stroke: #5a6577; stroke-width: 0.95; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 180.048 51.48 
+Q 198.744 51.48 216.45613 51.48 
+" clip-path="url(#pc5e6522292)" style="fill: none; stroke: #5a6577; stroke-width: 0.88; stroke-linecap: round"/>
+    <path d="M 213.65613 50.08 
+L 216.45613 51.48 
+L 213.65613 52.88 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #5a6577; stroke: #5a6577; stroke-width: 0.88; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 219.456 65.52 
+L 266.496 65.52 
+L 262.464 37.44 
+L 215.424 37.44 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #ffffff; stroke: #94a3b8; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 264.48 51.48 
+Q 283.176 51.48 300.88813 51.48 
+" clip-path="url(#pc5e6522292)" style="fill: none; stroke: #5a6577; stroke-width: 0.88; stroke-linecap: round"/>
+    <path d="M 298.08813 50.08 
+L 300.88813 51.48 
+L 298.08813 52.88 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #5a6577; stroke: #5a6577; stroke-width: 0.88; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 305.472 65.52 
+L 345.312 65.52 
+Q 348.912 65.52 348.912 61.92 
+L 348.912 41.04 
+Q 348.912 37.44 345.312 37.44 
+L 305.472 37.44 
+Q 301.872 37.44 301.872 41.04 
+L 301.872 61.92 
+Q 301.872 65.52 305.472 65.52 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #ebf1f6; stroke: #1b365d; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 348.912 51.48 
+Q 367.608 51.48 385.32013 51.48 
+" clip-path="url(#pc5e6522292)" style="fill: none; stroke: #5a6577; stroke-width: 0.88; stroke-linecap: round"/>
+    <path d="M 382.52013 50.08 
+L 385.32013 51.48 
+L 382.52013 52.88 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #5a6577; stroke: #5a6577; stroke-width: 0.88; stroke-linecap: round"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 388.32 65.52 
+L 443.52 65.52 
+L 439.488 37.44 
+L 384.288 37.44 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #ffffff; stroke: #94a3b8; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 7.2 98.64 
+L 7.2 87.84 
+" clip-path="url(#pc5e6522292)" style="fill: none; stroke: #1b365d; stroke-width: 2.4"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 9.792 142.56 
+L 73.152 142.56 
+L 69.12 114.48 
+L 5.76 114.48 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #ffffff; stroke: #94a3b8; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 71.136 128.52 
+Q 91.356 128.52 110.59213 128.52 
+" clip-path="url(#pc5e6522292)" style="fill: none; stroke: #5a6577; stroke-width: 0.88; stroke-linecap: round"/>
+    <path d="M 107.79213 127.12 
+L 110.59213 128.52 
+L 107.79213 129.92 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #5a6577; stroke: #5a6577; stroke-width: 0.88; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 115.176 142.56 
+L 171.336 142.56 
+Q 174.936 142.56 174.936 138.96 
+L 174.936 118.08 
+Q 174.936 114.48 171.336 114.48 
+L 115.176 114.48 
+Q 111.576 114.48 111.576 118.08 
+L 111.576 138.96 
+Q 111.576 142.56 115.176 142.56 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #ebf1f6; stroke: #1b365d; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 174.936 128.52 
+Q 194.148 128.52 212.37613 128.52 
+" clip-path="url(#pc5e6522292)" style="fill: none; stroke: #5a6577; stroke-width: 0.88; stroke-linecap: round"/>
+    <path d="M 209.57613 127.12 
+L 212.37613 128.52 
+L 209.57613 129.92 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #5a6577; stroke: #5a6577; stroke-width: 0.88; stroke-linecap: round"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 216.96 142.56 
+L 256.8 142.56 
+Q 260.4 142.56 260.4 138.96 
+L 260.4 118.08 
+Q 260.4 114.48 256.8 114.48 
+L 216.96 114.48 
+Q 213.36 114.48 213.36 118.08 
+L 213.36 138.96 
+Q 213.36 142.56 216.96 142.56 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #f8fafc; stroke-dasharray: 3.61,2.09; stroke-dashoffset: 0; stroke: #5a6577; stroke-width: 0.95; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 260.4 128.52 
+Q 280.62 128.52 299.85613 128.52 
+" clip-path="url(#pc5e6522292)" style="fill: none; stroke: #5a6577; stroke-width: 0.88; stroke-linecap: round"/>
+    <path d="M 297.05613 127.12 
+L 299.85613 128.52 
+L 297.05613 129.92 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #5a6577; stroke: #5a6577; stroke-width: 0.88; stroke-linecap: round"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 302.856 142.56 
+L 349.896 142.56 
+L 345.864 114.48 
+L 298.824 114.48 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #ffffff; stroke: #94a3b8; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 347.88 128.52 
+Q 368.1 128.52 387.33613 128.52 
+" clip-path="url(#pc5e6522292)" style="fill: none; stroke: #5a6577; stroke-width: 0.88; stroke-linecap: round"/>
+    <path d="M 384.53613 127.12 
+L 387.33613 128.52 
+L 384.53613 129.92 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #5a6577; stroke: #5a6577; stroke-width: 0.88; stroke-linecap: round"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 391.92 142.56 
+L 439.92 142.56 
+Q 443.52 142.56 443.52 138.96 
+L 443.52 118.08 
+Q 443.52 114.48 439.92 114.48 
+L 391.92 114.48 
+Q 388.32 114.48 388.32 118.08 
+L 388.32 138.96 
+Q 388.32 142.56 391.92 142.56 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #f8fafc; stroke: #5a6577; stroke-width: 0.95; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 111.096 174.24 
+L 175.416 174.24 
+Q 179.016 174.24 179.016 170.64 
+L 179.016 157.68 
+Q 179.016 154.08 175.416 154.08 
+L 111.096 154.08 
+Q 107.496 154.08 107.496 157.68 
+L 107.496 170.64 
+Q 107.496 174.24 111.096 174.24 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #f8fafc; stroke-dasharray: 3.61,2.09; stroke-dashoffset: 0; stroke: #5a6577; stroke-width: 0.95; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 143.256 154.08 
+L 143.256 142.56 
+" clip-path="url(#pc5e6522292)" style="fill: none; stroke-dasharray: 2.975,1.87; stroke-dashoffset: 0; stroke: #5a6577; stroke-width: 0.85"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 9.36 206.64 
+L 455.76 206.64 
+Q 459.36 206.64 459.36 203.04 
+L 459.36 187.92 
+Q 459.36 184.32 455.76 184.32 
+L 9.36 184.32 
+Q 5.76 184.32 5.76 187.92 
+L 5.76 203.04 
+Q 5.76 206.64 9.36 206.64 
+z
+" clip-path="url(#pc5e6522292)" style="fill: #faf2e6; stroke: #a6631b; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 441.504 51.48 
+L 454.32 51.48 
+L 454.32 177.12 
+" clip-path="url(#pc5e6522292)" style="fill: none; stroke: #a6631b; stroke-width: 0.95"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; text-anchor: start; fill: #1b365d" x="12.96" y="19.657617" transform="rotate(-0 12.96 19.657617)">路徑一：預測下週活躍與交易名單（主體先行導入）</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; fill: #1e293b" transform="translate(15.536 50.501172)">每日持股、下單</text>
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; fill: #1e293b" transform="translate(23.536 58.099453)">與同期行情</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; fill: #1e293b" transform="translate(132.368 49.360547)">統計模型</text>
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; fill: #1e293b" transform="translate(124.368 59.115078)">每季重新校準</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; fill: #1e293b" transform="translate(224.96 49.563672)">下週買賣</text>
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; fill: #1e293b" transform="translate(224.96 58.052578)">預測機率</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; fill: #1b365d" transform="translate(309.392 49.604102)">語言模型</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; fill: #1b365d" transform="translate(309.392 57.976523)">有界微調</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; fill: #1e293b" transform="translate(393.904 49.481172)">高潛力交易</text>
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; fill: #1e293b" transform="translate(397.904 58.058203)">客戶名單</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 7.1px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; text-anchor: middle; fill: #5a6577" x="43.536" y="33.027676" transform="rotate(-0 43.536 33.027676)">步驟 1</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7.1px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; text-anchor: middle; fill: #5a6577" x="148.368" y="33.027676" transform="rotate(-0 148.368 33.027676)">步驟 2</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 7.1px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; text-anchor: middle; fill: #5a6577" x="325.392" y="33.027676" transform="rotate(-0 325.392 33.027676)">步驟 3（非盲測）</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; text-anchor: start; fill: #1b365d" x="12.96" y="96.697617" transform="rotate(-0 12.96 96.697617)">路徑二：新方案與文案方向初篩（輔助小規模試跑）</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; fill: #1e293b" transform="translate(15.456 126.603672)">新方案與文案</text>
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; fill: #1e293b" transform="translate(27.456 135.186328)">態度題</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; fill: #1b365d" transform="translate(119.256 126.601602)">語言模型比較</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; fill: #1b365d" transform="translate(127.256 135.110273)">方案方向</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; fill: #1e293b" transform="translate(220.88 126.634922)">少量真人</text>
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; fill: #1e293b" transform="translate(220.88 135.139453)">樣本校正</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; fill: #1e293b" transform="translate(308.36 126.603672)">方案方向</text>
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; fill: #1e293b" transform="translate(308.36 135.123828)">初步排序</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; fill: #1e293b" transform="translate(395.92 126.634922)">真人小樣本</text>
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; fill: #1e293b" transform="translate(399.92 135.170078)">最終驗證</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7.1px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; text-anchor: middle; fill: #5a6577" x="143.256" y="110.067676" transform="rotate(-0 143.256 110.067676)">步驟 4</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7.1px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; text-anchor: middle; fill: #5a6577" x="236.88" y="110.067676" transform="rotate(-0 236.88 110.067676)">步驟 5（未實測）</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; text-anchor: middle; fill: #1e293b" x="143.256" y="166.37875" transform="rotate(-0 143.256 166.37875)">按客群類型詢問</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7.1px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; text-anchor: start; fill: #5a6577" x="184.776" y="166.097939" transform="rotate(-0 184.776 166.097939)">步驟 6（文獻做法，未實測）</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; text-anchor: middle; fill: #1e293b" x="232.56" y="197.776875" transform="rotate(-0 232.56 197.776875)">步驟 7　上線與更換模型前把關：通過 4.3 節檢核與表 D-2 門檻；未過即退回調整</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7.6px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; text-anchor: start; fill: #475569" x="57.768" y="222.394414" transform="rotate(-0 57.768 222.394414)">真實行內資料</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7.6px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; text-anchor: start; fill: #475569" x="133.8" y="222.231133" transform="rotate(-0 133.8 222.231133)">語言模型步驟</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7.6px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; text-anchor: start; fill: #475569" x="209.832" y="222.216289" transform="rotate(-0 209.832 222.216289)">統計或檢核步驟</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 7.6px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; text-anchor: start; fill: #475569" x="293.616" y="222.394414" transform="rotate(-0 293.616 222.394414)">文獻強化（未實測）</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 7.6px; font-family: 'Times New Roman', 'DFKai-SB', 'DejaVu Serif', 'Bitstream Vera Serif', 'Computer Modern Roman', 'New Century Schoolbook', 'Century Schoolbook L', 'Utopia', 'ITC Bookman', 'Bookman', 'Nimbus Roman No9 L', 'Times', 'Palatino', 'Charter', serif; text-anchor: start; fill: #475569" x="392.904" y="222.275664" transform="rotate(-0 392.904 222.275664)">上線把關</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc5e6522292">
+   <rect x="5.76" y="5.76" width="453.6" height="219.6"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,30 @@
+---
+version: 1
+description: Twin-2K-500 個人層級機率分布預測：一位受訪者的已知資料，加上他在第 4 波要回答的選擇題（含他所屬的實驗條件）
+variables: [source, profile, groups]
+---
+# What is known about the participant
+
+Source of information: {{ source }}.
+
+{{ profile }}
+
+# Questions to estimate
+
+For every item below, give the probability (0 to 100) that this participant chose each option.
+{% for g in groups %}
+
+## Question {{ loop.index }}
+{{ g.stem }}
+Options, in order ({{ g.options | length }} options, so give exactly {{ g.options | length }} numbers per item, adding up to 100):
+{% for option in g.options %}
+{{ loop.index }} = {{ option }}
+{% endfor %}
+Items:
+{% for e in g.entries %}
+- id: {{ e.id }}{% if e.label %} | {{ e.label }}{% endif %}
+
+{% endfor %}
+{% endfor %}
+
+Return one "probs" list for each id listed above.

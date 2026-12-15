@@ -1,0 +1,157 @@
+# 消融用客群設定：討論區與社群頻道開給全部 5 群（docs/sim-knobs.md）。和 segments.yaml 只有 agent.channels 不同：
+# mid_dividend、pre_retire、salary_dca 各加上 social（原本只有 young_growth、social_short 看得到）。篩選、種子、資金、持股逐字相同，
+# 所以挑到同一批 20 位人格。注意：人格卡的 info_sources 文字沒改（pre_retire 的卡片仍寫「電視新聞、親友、銀行理專」）。
+# 多日投資模擬的投資客群（src/invest/segments.py 讀這份；設計理由見 docs/invest-sim.md）
+#
+# 每群三塊：
+# - design：官方要求的六個面向（年齡與收入穩定性、金融知識、資產與目標、風險承受度、資訊來源）＋設計依據。
+#   只寫在設定與文件，不放進 prompt。
+# - design_biases：設計假設「這群人可能有的偏誤」。只用來事先寫好要檢驗什麼，絕不放進 prompt。
+# - agent：代理人看得到的投資設定（白話描述，不含任何偏誤名稱）。
+# - mock：規則式假代理人（MockAgent）的參數，只在 --agent mock 時使用。
+#
+# 代理人挑選：從人格集依 filter 篩選（人格欄位＋生活知識層），固定種子抽 agents_per_segment 位；
+# 依清單順序挑，前面挑過的人不會再被後面的客群挑到。
+version: 1
+persona_set: tw-adult-v2
+life_layer: life-v2
+agents_per_segment: 4
+select_seed: 20261109
+
+segments:
+  - id: young_growth
+    name: 年輕積極的成長股投資人
+    filter:
+      age: [25, 39]
+      labor_status: [就業]
+      investing: true
+      income: ["3 到 5 萬元", "5 到 8 萬元", "8 萬元以上"]
+    design:
+      age_income: 25 到 39 歲、有工作，收入穩定且還在成長
+      knowledge: 中等；懂基本名詞，會看財經影片，沒有系統學過評價方法
+      assets_goals: 存款不多，投資占可動用資金的比例高；目標是十年以上累積資產
+      risk: 高；可以接受短期大幅虧損
+      info: 手機新聞 App、財經 YouTube、股票討論區
+      basis: 近年新開戶以年輕族群為主、偏好科技股與 ETF（合理假設，待核對集保結算所開戶統計）
+    design_biases: [交易頻繁且自信偏高, 追逐近期上漲的標的, 持股集中在單一成長股]
+    agent:
+      capital: 500000
+      start_holdings: {A: 0.2, B: 0.3}
+      experience: 投資大約 3 年，主要買科技股和大盤型 ETF
+      knowledge: 懂基本的股票名詞，常看財經影片，但沒有系統學過
+      risk: 可以接受短期虧損 20% 以上，想要比較高的報酬
+      goal: 長期累積資產，希望 40 歲前存到第一桶金
+      info_sources: 手機新聞 App、財經 YouTube、股票討論區
+      tendency: 你喜歡最近漲得多、有話題的股票，對自己的判斷有信心，想到就會進出。  # 只有 --tendencies 時放進 prompt（可控性測試，2026-11-15）
+      channels: [news, social, macro]
+      inflow: {amount: 0, every: 20}
+    mock: {trade_prob: 0.35, disposition: 0.5, risk_appetite: 0.8, dca: 0}
+
+  - id: mid_dividend
+    name: 中年穩健的配息族
+    filter:
+      age: [40, 54]
+      labor_status: [就業]
+      investing: true
+      income: ["5 到 8 萬元", "8 萬元以上"]
+    design:
+      age_income: 40 到 54 歲、有工作，收入穩定，家庭支出大
+      knowledge: 中等偏高；會看財報新聞與配息資訊
+      assets_goals: 有一定存款，想要穩定的現金流補貼家用
+      risk: 中等偏低；在意本金與配息是否穩定
+      info: 電視財經新聞、報紙、券商通知
+      basis: 台灣投資人偏好高股息 ETF 與配息股（合理假設，待核對投信投顧公會受益人數）
+    design_biases: [以買進成本當參考點, 捨不得賣出帳面虧損的持股, 偏好配息而忽略總報酬]
+    agent:
+      capital: 1200000
+      start_holdings: {A: 0.15, C: 0.4}
+      experience: 投資超過 10 年，以配息穩定的大型股和 ETF 為主
+      knowledge: 會看財報新聞與配息資訊，了解殖利率的意思
+      risk: 不喜歡大起大落，可以接受小幅虧損，但希望配息穩定
+      goal: 每年領穩定的配息，補貼家用和孩子的教育費
+      info_sources: 電視財經新聞、報紙、券商的通知
+      tendency: 你很在意自己買進的價格：賺錢的股票會想先落袋為安；賠錢的股票會想等回本再說，不太想認賠。  # 只有 --tendencies 時放進 prompt（可控性測試，2026-11-15）
+      channels: [news, macro, social]
+      inflow: {amount: 0, every: 20}
+    mock: {trade_prob: 0.12, disposition: 0.6, risk_appetite: 0.35, dca: 0}
+
+  - id: pre_retire
+    name: 接近退休的保守族
+    filter:
+      age: [55, 69]
+      investing: true
+    design:
+      age_income: 55 到 69 歲，接近或已經退休，收入減少或改靠退休金
+      knowledge: 中等；經驗多，但新資訊多半來自親友與理專
+      assets_goals: 累積的資產較多，目標是保本、退休生活費
+      risk: 低；最怕本金縮水
+      info: 電視新聞、親友、銀行理專
+      basis: 高齡投資人資產多、以存款與保守型商品為主（合理假設，待核對金融研訓院或主計總處家庭收支調查）
+    design_biases: [不願意實現虧損, 習慣維持現狀而很少交易, 依賴親友與理專的意見]
+    agent:
+      capital: 2000000
+      start_holdings: {A: 0.15, C: 0.15}
+      experience: 投資二十多年，經歷過幾次大跌，現在以存款為主
+      knowledge: 經驗多，但很少自己研究，多半聽理專或親友的建議
+      risk: 很怕本金虧損，寧可少賺也不想賠
+      goal: 保住退休金，每個月有穩定的生活費
+      info_sources: 電視新聞、親友、銀行理專
+      tendency: 你很怕把虧損變成真的賠掉，賠錢的股票寧可放著等；也不太喜歡改變原本的安排，常想先問理專或家人。  # 只有 --tendencies 時放進 prompt（可控性測試，2026-11-15）
+      channels: [news, social]
+      inflow: {amount: 0, every: 20}
+    mock: {trade_prob: 0.06, disposition: 0.7, risk_appetite: 0.15, dca: 0}
+
+  - id: salary_dca
+    name: 薪資族定期定額
+    filter:
+      age: [25, 49]
+      labor_status: [就業]
+      investing: true
+      income: ["3 到 5 萬元", "5 到 8 萬元"]
+    design:
+      age_income: 25 到 49 歲的受薪族，每月固定有一筆錢可以投資
+      knowledge: 中等偏低；知道定期定額與 ETF，不常研究個股
+      assets_goals: 每月撥一筆薪水投資，目標是買房頭期款或退休
+      risk: 中等
+      info: 新聞 App、LINE 理財群組
+      basis: 定期定額 ETF 的帳戶數近年快速成長（合理假設，待核對證交所定期定額統計）
+    design_biases: [行情急跌時停扣或贖回, 薪水入帳後才考慮投資（心理帳戶）, 長期不調整配置]
+    agent:
+      capital: 200000
+      start_holdings: {A: 0.5}
+      experience: 投資大約 5 年，每個月固定撥一筆薪水買大盤型 ETF
+      knowledge: 知道定期定額和 ETF，很少研究個別公司
+      risk: 可以接受一般的漲跌，但不想天天看盤
+      goal: 存買房頭期款和退休金
+      info_sources: 手機新聞 App、LINE 理財群組
+      tendency: 行情急跌時你會想先停下來、等穩了再說；平常很少調整配置，薪水進來才會想到要投資。  # 只有 --tendencies 時放進 prompt（可控性測試，2026-11-15）
+      channels: [news, macro, social]
+      inflow: {amount: 10000, every: 20}
+    mock: {trade_prob: 0.05, disposition: 0.3, risk_appetite: 0.45, dca: 1}
+
+  - id: social_short
+    name: 依賴社群資訊的短線族
+    filter:
+      age: [20, 44]
+      investing: true
+      info_keywords: [PTT, Dcard, YouTube, Threads, Instagram, 論壇]
+    design:
+      age_income: 20 到 44 歲，收入不一定穩定
+      knowledge: 偏低到中等；資訊多來自網路社群，少看原始資料
+      assets_goals: 資金不多，想靠短線價差快速增加收入
+      risk: 高；願意賭一把
+      info: 股票討論區、YouTube、Threads、朋友推薦
+      basis: 人格的資訊來源欄位提到網路社群或影音平台（篩選條件）；短線散戶的交易量占比高（合理假設，待核對證交所投資人結構統計）
+    design_biases: [跟著社群情緒進出, 追漲殺跌, 頻繁交易, 過度看重最近幾天的走勢]
+    agent:
+      capital: 300000
+      start_holdings: {B: 0.3}
+      experience: 投資大約 2 年，常做短線，看到題材就進場
+      knowledge: 主要從網路討論區和影片學，很少看財報
+      risk: 可以接受大起大落，想要短期賺到價差
+      goal: 短期內賺到價差，增加收入
+      info_sources: 股票討論區、YouTube、Threads、朋友推薦
+      tendency: 你常跟著群組和討論區的氣氛進出，漲的時候想追，跌的時候想先跑，很在意最近幾天的走勢。  # 只有 --tendencies 時放進 prompt（可控性測試，2026-11-15）
+      channels: [social, news]
+      inflow: {amount: 0, every: 20}
+    mock: {trade_prob: 0.5, disposition: 0.5, risk_appetite: 0.9, dca: 0}

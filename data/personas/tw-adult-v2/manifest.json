@@ -1,0 +1,26 @@
+{
+  "git_commit": "a4d9032c60388b1f616eb1420cc2de89770bc656",
+  "n": 1000,
+  "narrative_effort": "low",
+  "narrative_model": "claude-haiku-5-5",
+  "narrative_prompt_versions": {
+    "persona/narrative.system": 3,
+    "persona/narrative.user": 1,
+    "shared/simulator_background.system": 2
+  },
+  "narrative_usage": {
+    "cache_read": 0,
+    "cache_write": 0,
+    "calls": 0,
+    "input": 0,
+    "output": 0
+  },
+  "personas_sha256": "531e84655d1a94dd17f254b710af15d664cd7d8b2119349b156b088cb438c7fb",
+  "sampler": {
+    "min_age": 20,
+    "n": 1000,
+    "seed": 20261107
+  },
+  "set_id": "tw-adult-v2",
+  "sources_lock_sha256": "d66e5d6d3ef8686741498f3af6a648c755536405fd0a64cff6c95d0254cbd72a"
+}

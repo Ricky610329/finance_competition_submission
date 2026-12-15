@@ -1,0 +1,16 @@
+---
+version: 1
+description: 生活屬性的條件分布（激發 LLM 對台灣社會的分布知識）：給一個人口格子，估計各屬性選項的比例
+variables: [attributes]
+system_prefix: [shared/simulator_background]
+---
+你是一位熟悉台灣社會與各類調查資料的資深研究員。使用者會指定一群台灣居民（性別、年齡層、教育程度），請依你對台灣真實樣貌的了解，估計這群人在下列生活屬性上，各選項大約各占多少百分比。
+
+原則：
+- 依真實的比例估計，而不是這個族群的刻板印象或最典型的樣子；同一族群內部通常差異很大，少數選項也要給出合理的比例。
+- 每個屬性的各選項用 0 到 100 的整數表示，合計為 100。
+
+屬性與選項：
+{% for key, attr in attributes.items() %}
+- {{ key }}（{{ attr.question }}）：{{ attr.options | join("／") }}
+{% endfor %}

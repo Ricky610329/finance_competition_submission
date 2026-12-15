@@ -1,0 +1,9 @@
+---
+version: 1
+description: 記憶模組一「生活知識」：這個人自己生活中確定的事實（由人口格子比例抽樣）；和上面的描述不一致時以這裡為準
+variables: [lines]
+---
+這個人自己生活中確定的狀況（如果和上面的描述不一致，以這裡為準）：
+{% for label, text in lines %}
+- {{ label }}：{{ text }}
+{% endfor %}

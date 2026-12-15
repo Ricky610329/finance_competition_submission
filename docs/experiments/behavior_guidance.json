@@ -1,0 +1,38 @@
+[
+ {
+  "id": "conjunction_fallacy_linda",
+  "name": "合取謬誤（Linda）",
+  "human": 0.9518,
+  "n": 150,
+  "base": -0.29291868039504093,
+  "guide": -0.2578272746375289,
+  "defam": -0.43034250893044756
+ },
+ {
+  "id": "anchoring_redwood",
+  "name": "錨定效應（最高紅杉樹高度）",
+  "human": 1.8117,
+  "n": 150,
+  "base": -0.02800316461518647,
+  "guide": -0.027267207595076445,
+  "defam": null
+ },
+ {
+  "id": "anchoring_africa",
+  "name": "錨定效應（聯合國非洲國家數）",
+  "human": 1.0195,
+  "n": 150,
+  "base": 0.10037600130783063,
+  "guide": 0.08357037763609611,
+  "defam": null
+ },
+ {
+  "id": "allais_common_consequence",
+  "name": "Allais 悖論（共同結果效應）",
+  "human": 0.2637,
+  "n": 150,
+  "base": 1.0820376690683857,
+  "guide": 1.4066489697889015,
+  "defam": null
+ }
+]

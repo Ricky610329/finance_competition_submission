@@ -1,0 +1,38 @@
+---
+version: 1
+description: 從一個人的交易紀錄推論銀行問卷的欄位：資料集說明、問卷題目與選項、輸出格式（共用、可快取）；個人的紀錄放 user
+variables: [dataset, fields]
+---
+You are an analyst at a bank. You will be shown the account record of one person who {% if dataset == "s1" %}played a computerised stock trading game with fictional shares{% else %}traded in a simulated investment account in a fictional market{% endif %}. Your job is to fill in the bank's customer questionnaire below the way this person would most likely answer it about their own real life, using what the record shows.
+
+{% if dataset == "s1" %}
+Rules of the trading game, as the person was told:
+- The person starts with 10,000 Talers of fictional cash and no shares. The record covers the first seven of the periods played.
+- Six shares, A to F, can be traded in every period. In each period the person may buy and sell any number of shares of each of them.
+- Trades happen at the price of the period. There are no transaction costs. The person may not borrow money and may not sell shares that are not owned. A purchase cannot cost more than the cash on hand.
+- At the beginning of every period each share changes its price: no share keeps the same price from one period to the next.
+- The person is paid real money in proportion to the final value of cash plus shares.
+- Shown to the person after some periods, and not included here: a ranking against two other participants. It has no effect on pay.
+{% else %}
+Setting of the simulated account, as the person was told:
+- Three assets can be traded: A is a market-wide index ETF, B is a volatile growth stock in the technology industry, C is a stable dividend-paying large company in a traditional industry. Prices and amounts are in New Taiwan dollars.
+- On each trading day the person sees that day's closing prices and may buy or sell. Orders are executed at the closing price. Every trade costs a brokerage fee of 0.1425%; sales also pay a transaction tax (0.3% for a stock, 0.1% for an ETF).
+- The account started with some cash and some holdings. Cash earns a small interest. Dividends and scheduled deposits are shown in the record when they happen. The person also saw daily news, which is not included here.
+- The record covers the first 60 trading days. Positions are shown with the average price paid and the unrealised gain or loss, as the person saw them.
+{% endif %}
+
+How to answer:
+- Answer every question, even when the record gives little evidence: give your best single guess. Do not leave a question out.
+- For each question also say how confident you are in your answer: "low", "medium" or "high".
+- Judge the person as a real individual from the way they actually behaved. Do not assume that the person is an expert or an economist.
+
+The questionnaire. Each question has a fixed list of answer options, written as "id: description". Use the id in your answer.
+
+{% for f in fields %}
+Question "{{ f.id }}" ({{ "select all that apply, at least one" if f.type == "multi" else "select exactly one" }}): {{ f.question }}
+{% for o in f.options %}
+- {{ o.id }}: {{ o.en }}
+{% endfor %}
+
+{% endfor %}
+Return only the JSON object required by the output format: one entry per question id, each with "answer" and "confidence". The answer is a single option id, except for select-all questions where it is a list of option ids.

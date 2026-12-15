@@ -1,0 +1,41 @@
+---
+version: 1
+description: 實驗室股票交易的逐期預測：受試者資料（可關閉）、排名規則、價格與自己的交易紀錄、當期持股與現金
+variables: [persona, ranking, period, price_rows, trade_lines, holdings, cash, value]
+---
+{% if persona %}
+# About this participant
+
+{{ persona }}
+
+{% endif %}
+# Ranking screens
+
+{{ ranking }}
+
+# Prices (Talers)
+
+| Period | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+{% for row in price_rows %}
+| {{ row.label }} | {{ row.cells | join(" | ") }} |
+{% endfor %}
+
+# Your own trades so far
+
+{% if trade_lines %}
+{% for line in trade_lines %}
+{{ line }}
+{% endfor %}
+{% else %}
+No trades yet.
+{% endif %}
+
+# Start of period {{ period }} of 14
+
+Cash: {{ cash }} Talers
+Shares owned: {% for stock, qty in holdings %}{{ stock }} {{ qty }}{% if not loop.last %}, {% endif %}{% endfor %}
+
+Portfolio value at current prices (cash plus shares): {{ value }} Talers
+
+Estimate, for each of the six shares A to F, the probability that this participant sells at least one share in period {{ period }} (only if owned) and the probability that this participant buys at least one share in period {{ period }}.

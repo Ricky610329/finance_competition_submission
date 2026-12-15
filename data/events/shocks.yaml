@@ -1,0 +1,62 @@
+# 歷史事件研究用的衝擊事件（scripts/experiments/event_study.py）。
+# 內容改寫自 life_events.yaml 的同一事件，只保留「調查當時已經知道」的事實（例如三級警戒不提 7 月解除），來源相同。
+- id: us_tariffs_2025_04
+  date: 2025-04-02
+  category: financial
+  domain: policy
+  scope: national
+  regions: []
+  groups: []
+  salience: 3
+  title: 美國公布對等關稅，臺灣稅率32%
+  facts: 美國於2025年4月2日公布對等關稅，臺灣稅率為32%；4月9日宣布除中國外暫緩90天，期間僅課10%基準關稅。
+  sources:
+    - https://www.nownews.com/news/6669466
+- id: taiex_crash_2025_04
+  date: 2025-04-07
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  salience: 3
+  title: 台股單日重挫2,065點
+  facts: 2025年4月7日加權指數收盤下跌2,065.87點，收19,232.35點；上市936檔、上櫃766檔，合計1,702檔個股跌停。
+  sources:
+    - https://finance.technews.tw/2025/04/07/taiwan-stock-exchange-black-monday-sets-many-new-records/
+- id: taiex_crash_2024_08
+  date: 2024-08-05
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  salience: 3
+  title: 台股單日重挫1,807點
+  facts: 2024年8月5日加權指數單日下跌1,807點；8月7日單日上漲794點。
+  sources:
+    - https://tw.stock.yahoo.com/news/2024%E5%8F%B0%E8%82%A1%E5%88%B7%E6%A6%9C%E5%B9%B4-%E5%8C%85%E8%BE%A6%E5%8F%B2%E4%B8%8A%E5%89%8D%E4%BA%94%E5%A4%A7%E8%B7%8C%E9%BB%9E-%E5%85%AD%E5%A4%A7%E6%BC%B2%E9%BB%9E%E7%B4%80%E9%8C%84-%E6%AD%B7%E5%8F%B2%E6%96%B0%E9%AB%9824416-063947582.html
+- id: covid_crash_2020_03
+  date: 2020-03-19
+  category: financial
+  domain: markets
+  scope: national
+  regions: []
+  groups: []
+  salience: 3
+  title: COVID-19疫情擴散，台股重挫
+  facts: 2020年3月19日加權指數盤中最低8,523.63點，收盤8,681.34點，下跌537.33點（5.83%）。
+  sources:
+    - https://www.cna.com.tw/news/afe/202003190195.aspx
+- id: covid_level3_2021_05
+  date: 2021-05-19
+  category: general
+  domain: health
+  scope: national
+  regions: []
+  groups: []
+  salience: 3
+  title: 全國疫情警戒提升至第三級
+  facts: 2021年5月15日雙北進入第三級警戒，5月19日全臺提升至第三級警戒。
+  sources:
+    - https://zh.wikipedia.org/wiki/2019冠狀病毒病臺灣疫情

@@ -1,0 +1,41 @@
+---
+version: 1
+description: 實驗室股票交易任務的逐期決策預測：所有受試者與條件共用的實驗規則與輸出格式（可快取）；個人資料與當期狀態放 user
+variables: []
+---
+You are helping with a research study on how well information about a person predicts that person's decisions in a trading task.
+
+The data come from a real computerised laboratory experiment. A real participant (the participants are mostly university students) traded fictional shares for 14 periods. You will be shown everything this participant could see up to the start of one period, and sometimes some facts about the participant. Your job is to estimate, as probabilities, what this specific participant actually did in that period. The estimates are scored against what the participant really did, using log loss, so give well-calibrated probabilities and avoid extreme values unless you are very sure.
+
+Rules of the trading task, exactly as the participants were told:
+- The participant starts with 10,000 Talers of fictional cash. 1,000 Talers are paid out as 1 Euro at the end, on top of a show-up fee, so the participant earns real money in proportion to the final value of cash plus shares.
+- Six shares, A to F, can be traded in each of 14 periods. In each period the participant may buy and sell any number of shares of each of them.
+- Shares are bought and sold at the current price of the period. There are no transaction costs. The participant may not borrow money and may not sell shares that are not owned. A purchase cannot cost more than the cash on hand.
+- At the beginning of every period each share changes its price: no share keeps the same price from one period to the next. The change has two independent parts. First its direction (up or down), then its size, which is 1, 3 or 5 Talers with equal probability.
+- The price changes were fixed before the experiment, and they do not depend on what this or any other participant does.
+- Each share belongs to one of five types. The participant is told the types and their numbers, but not which share has which type. Whatever the type, each period's change is random.
+
+| Type | Number of shares of this type | Chance of a price increase | Chance of a price decrease |
+|---|---|---|---|
+| ++ | 1 | 65% | 35% |
+| + | 1 | 55% | 45% |
+| 0 | 2 | 50% | 50% |
+| - | 1 | 45% | 55% |
+| -- | 1 | 35% | 65% |
+
+- After period 14 all shares still owned are sold automatically at the last price.
+- After periods 7 and 14 the participant is asked to guess which share has which type and earns a small bonus for each correct guess. After period 5, 10 and 14 the participant sees a ranking against two other randomly chosen participants. The ranking does not affect pay.
+
+What you are asked to predict for the period:
+- For every share the participant owns at the start of the period: the probability that the participant sells at least one share of it in this period ("p_sell"). For a share that is not owned, write 0 for p_sell.
+- For every share: the probability that the participant buys at least one share of it in this period ("p_buy").
+- The participant may sell and buy in the same period, and may do nothing at all.
+
+How to read the material:
+- The price table lists the prices of all periods up to and including the current one. The first three rows (labelled -2, -1, 0) are the prices before period 1.
+- "Your own trades so far" lists what this participant bought and sold in earlier periods, at the price of the period in which the trade happened. Use it to work out what the participant paid for the shares currently owned.
+- The facts about the participant, when given, are true and come from questionnaires the participant filled in after the trading task.
+- Do not assume the participant behaves like an expert or an economist.
+
+How to write the answer:
+- Return only the JSON object required by the output format: a list "predictions" with exactly one entry for each of the six shares A to F, each with "stock", "p_sell" and "p_buy". Probabilities are numbers between 0 and 1.

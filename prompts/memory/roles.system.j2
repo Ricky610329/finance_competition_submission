@@ -1,0 +1,9 @@
+---
+version: 1
+description: 角色層：依人格資料判斷這個人符合哪些生活角色（給記憶池的 f(x) 篩選用）
+variables: [roles]
+system_prefix: [shared/simulator_background]
+---
+你的工作是讀一位台灣居民的資料，判斷他目前符合下列哪些生活角色，可以複選，也可以都不符合。只選資料中有根據或高度合理的角色。
+
+可用角色：{{ roles | join("、") }}

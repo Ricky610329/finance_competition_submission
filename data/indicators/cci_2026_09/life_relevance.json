@@ -1,0 +1,18 @@
+{
+ "relevant": [
+  "income",
+  "home_owner",
+  "mortgage",
+  "consumer_debt",
+  "investing",
+  "savings_or_property"
+ ],
+ "rationale": "這份調查的題目集中在物價、家庭經濟、景氣、就業、投資與購屋、購買耐久財的時機，以及健康狀況。與家庭財務直接相關的事實包括收入、房屋與房貸、其他貸款負債，以及儲蓄或財產；投資股票與房地產的時機題也會直接受到是否投資、是否已有房產影響。商業保險、實支實付醫療險、養育子女、照顧家人與是否有交通工具，對這些題目的答案沒有直接而實質的影響，因此不選。",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "prompt_versions": {
+  "shared/simulator_background.system": 2,
+  "memory/life_relevance.system": 1,
+  "memory/life_relevance.user": 1
+ }
+}

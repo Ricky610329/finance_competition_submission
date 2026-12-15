@@ -1,0 +1,2742 @@
+{
+ "registration": "docs/survey-baselines.md",
+ "seed": 20261203,
+ "persona_set": "tw-adult-v2",
+ "n": 300,
+ "settings": {
+  "B_FAMILY": 5000,
+  "B_PERSONA": 1000,
+  "B_PREV": 5000,
+  "B_PREV_MONTH": 1000,
+  "MC_REPS": 4000,
+  "N_RANGE": [
+   1,
+   1000000
+  ],
+  "N_THRESHOLD": 300,
+  "BIAS_RATIO": 0.25,
+  "BIAS_MIN_SHARE": 21
+ },
+ "gate": {
+  "items": 26,
+  "options": 239,
+  "sim_mae_pp": 6.3793307565854915,
+  "uniform_mae_pp": 15.512674694455567,
+  "expected": {
+   "items": 26,
+   "options": 239,
+   "sim_mae_pp": 6.4,
+   "uniform_mae_pp": 15.5
+  }
+ },
+ "items": [
+  {
+   "id": "cci_2026_08",
+   "domain": "economy",
+   "group": "金融",
+   "role": "保留集（驗證過）",
+   "family": "cci",
+   "run_id": "cci_2026_08_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_M-bank-v2-6m-r1.5_e-high",
+   "personas": 300,
+   "n_questions": 8,
+   "n_options": 40,
+   "entropy": 0.7539678991104345,
+   "entropy_sim": 0.8357406545090328,
+   "tvd_sim": 0.1345253819128819,
+   "tvd_uniform": 0.39454741404741406,
+   "tvd_sim_to_uniform": 0.30802916666666663,
+   "abs_err_sum_pp": 215.24061106061103,
+   "uniform_abs_err_sum_pp": 631.2758624758625,
+   "skill": 0.6590387438283513,
+   "questions": [
+    {
+     "key": "price",
+     "k": 5,
+     "entropy_real": 0.6291033994012044,
+     "entropy_sim": 0.8198679828186901,
+     "tvd_sim": 0.18146666666666667,
+     "tvd_uniform": 0.509,
+     "tvd_sim_to_uniform": 0.32753333333333334,
+     "abs_err_sum_pp": 36.29333333333334,
+     "uniform_abs_err_sum_pp": 101.8
+    },
+    {
+     "key": "family",
+     "k": 5,
+     "entropy_real": 0.6683709226106697,
+     "entropy_sim": 0.8198227795930362,
+     "tvd_sim": 0.14853333333333332,
+     "tvd_uniform": 0.47900000000000004,
+     "tvd_sim_to_uniform": 0.3304666666666667,
+     "abs_err_sum_pp": 29.70666666666666,
+     "uniform_abs_err_sum_pp": 95.8
+    },
+    {
+     "key": "economy",
+     "k": 5,
+     "entropy_real": 0.7047554577740772,
+     "entropy_sim": 0.8541757610194216,
+     "tvd_sim": 0.15544584584584584,
+     "tvd_uniform": 0.4458458458458458,
+     "tvd_sim_to_uniform": 0.2904,
+     "abs_err_sum_pp": 31.08916916916916,
+     "uniform_abs_err_sum_pp": 89.16916916916918
+    },
+    {
+     "key": "employment",
+     "k": 5,
+     "entropy_real": 0.7137456925002393,
+     "entropy_sim": 0.8133538033592271,
+     "tvd_sim": 0.12869999999999998,
+     "tvd_uniform": 0.44399999999999995,
+     "tvd_sim_to_uniform": 0.33723333333333333,
+     "abs_err_sum_pp": 25.739999999999995,
+     "uniform_abs_err_sum_pp": 88.80000000000001
+    },
+    {
+     "key": "durable",
+     "k": 5,
+     "entropy_real": 0.8628973654989134,
+     "entropy_sim": 0.878640598028105,
+     "tvd_sim": 0.09773333333333332,
+     "tvd_uniform": 0.279,
+     "tvd_sim_to_uniform": 0.26216666666666666,
+     "abs_err_sum_pp": 19.546666666666663,
+     "uniform_abs_err_sum_pp": 55.79999999999999
+    },
+    {
+     "key": "housing",
+     "k": 5,
+     "entropy_real": 0.8621279209186142,
+     "entropy_sim": 0.8862898485426102,
+     "tvd_sim": 0.09971548451548451,
+     "tvd_uniform": 0.27532467532467536,
+     "tvd_sim_to_uniform": 0.2520333333333334,
+     "abs_err_sum_pp": 19.9430969030969,
+     "uniform_abs_err_sum_pp": 55.064935064935064
+    },
+    {
+     "key": "health",
+     "k": 5,
+     "entropy_real": 0.8209639641850799,
+     "entropy_sim": 0.8558776263777339,
+     "tvd_sim": 0.17870000000000005,
+     "tvd_uniform": 0.333,
+     "tvd_sim_to_uniform": 0.29219999999999996,
+     "abs_err_sum_pp": 35.739999999999995,
+     "uniform_abs_err_sum_pp": 66.60000000000001
+    },
+    {
+     "key": "health_change",
+     "k": 5,
+     "entropy_real": 0.7697784699946778,
+     "entropy_sim": 0.7578968363334379,
+     "tvd_sim": 0.08590839160839167,
+     "tvd_uniform": 0.39120879120879126,
+     "tvd_sim_to_uniform": 0.37220000000000003,
+     "abs_err_sum_pp": 17.181678321678323,
+     "uniform_abs_err_sum_pp": 78.24175824175825
+    }
+   ],
+   "stratum": "mid"
+  },
+  {
+   "id": "cci_2026_09",
+   "domain": "economy",
+   "group": "金融",
+   "role": "保留集（驗證過）",
+   "family": "cci",
+   "run_id": "cci_2026_09_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_M-bank-v2-6m-r1.5_e-high",
+   "personas": 300,
+   "n_questions": 8,
+   "n_options": 40,
+   "entropy": 0.7479387244520594,
+   "entropy_sim": 0.8345381907900198,
+   "tvd_sim": 0.13444510894510897,
+   "tvd_uniform": 0.39468627443627446,
+   "tvd_sim_to_uniform": 0.30905,
+   "abs_err_sum_pp": 215.11217431217432,
+   "uniform_abs_err_sum_pp": 631.498039098039,
+   "skill": 0.6593620866670997,
+   "questions": [
+    {
+     "key": "price",
+     "k": 5,
+     "entropy_real": 0.6147262956084695,
+     "entropy_sim": 0.8167704125134349,
+     "tvd_sim": 0.1810535797535798,
+     "tvd_uniform": 0.5130869130869131,
+     "tvd_sim_to_uniform": 0.33203333333333335,
+     "abs_err_sum_pp": 36.21071595071595,
+     "uniform_abs_err_sum_pp": 102.6173826173826
+    },
+    {
+     "key": "family",
+     "k": 5,
+     "entropy_real": 0.6455657843528649,
+     "entropy_sim": 0.820624894331297,
+     "tvd_sim": 0.15633333333333338,
+     "tvd_uniform": 0.48600000000000004,
+     "tvd_sim_to_uniform": 0.32966666666666666,
+     "abs_err_sum_pp": 31.26666666666668,
+     "uniform_abs_err_sum_pp": 97.2
+    },
+    {
+     "key": "economy",
+     "k": 5,
+     "entropy_real": 0.6823275996899594,
+     "entropy_sim": 0.8515278390229293,
+     "tvd_sim": 0.1910828828828829,
+     "tvd_uniform": 0.44284284284284287,
+     "tvd_sim_to_uniform": 0.2918333333333334,
+     "abs_err_sum_pp": 38.21657657657658,
+     "uniform_abs_err_sum_pp": 88.56856856856857
+    },
+    {
+     "key": "employment",
+     "k": 5,
+     "entropy_real": 0.7189745779642637,
+     "entropy_sim": 0.8137824622287573,
+     "tvd_sim": 0.10417306027306027,
+     "tvd_uniform": 0.44115884115884113,
+     "tvd_sim_to_uniform": 0.3370333333333333,
+     "abs_err_sum_pp": 20.83461205461205,
+     "uniform_abs_err_sum_pp": 88.23176823176823
+    },
+    {
+     "key": "durable",
+     "k": 5,
+     "entropy_real": 0.8718943628377366,
+     "entropy_sim": 0.8784366561558755,
+     "tvd_sim": 0.09775754245754245,
+     "tvd_uniform": 0.27212787212787215,
+     "tvd_sim_to_uniform": 0.2619666666666667,
+     "abs_err_sum_pp": 19.551508491508486,
+     "uniform_abs_err_sum_pp": 54.425574425574425
+    },
+    {
+     "key": "housing",
+     "k": 5,
+     "entropy_real": 0.8727355714567387,
+     "entropy_sim": 0.8805541801332482,
+     "tvd_sim": 0.12476666666666672,
+     "tvd_uniform": 0.275,
+     "tvd_sim_to_uniform": 0.2601333333333333,
+     "abs_err_sum_pp": 24.953333333333333,
+     "uniform_abs_err_sum_pp": 55.0
+    },
+    {
+     "key": "health",
+     "k": 5,
+     "entropy_real": 0.8195448197321723,
+     "entropy_sim": 0.8545262349812808,
+     "tvd_sim": 0.15419380619380618,
+     "tvd_uniform": 0.3262737262737263,
+     "tvd_sim_to_uniform": 0.2915333333333333,
+     "abs_err_sum_pp": 30.83876123876124,
+     "uniform_abs_err_sum_pp": 65.25474525474525
+    },
+    {
+     "key": "health_change",
+     "k": 5,
+     "entropy_real": 0.7577407839742706,
+     "entropy_sim": 0.7600828469533352,
+     "tvd_sim": 0.06619999999999998,
+     "tvd_uniform": 0.40099999999999997,
+     "tvd_sim_to_uniform": 0.36819999999999997,
+     "abs_err_sum_pp": 13.239999999999993,
+     "uniform_abs_err_sum_pp": 80.19999999999999
+    }
+   ],
+   "stratum": "mid"
+  },
+  {
+   "id": "cci_2026_10",
+   "domain": "economy",
+   "group": "金融",
+   "role": "開發集（調參用）",
+   "family": "cci",
+   "run_id": "cci_2026_10_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_M-bank-v2-6m-r1.5_e-high",
+   "personas": 300,
+   "n_questions": 8,
+   "n_options": 40,
+   "entropy": 0.7641134046732083,
+   "entropy_sim": 0.8345959605262123,
+   "tvd_sim": 0.11105020322520323,
+   "tvd_uniform": 0.3873111405611406,
+   "tvd_sim_to_uniform": 0.30998333333333333,
+   "abs_err_sum_pp": 177.68032516032514,
+   "uniform_abs_err_sum_pp": 619.697824897825,
+   "skill": 0.7132790885789846,
+   "questions": [
+    {
+     "key": "price",
+     "k": 5,
+     "entropy_real": 0.6658215700948061,
+     "entropy_sim": 0.8221529136600965,
+     "tvd_sim": 0.1890333333333334,
+     "tvd_uniform": 0.482,
+     "tvd_sim_to_uniform": 0.3317,
+     "abs_err_sum_pp": 37.806666666666665,
+     "uniform_abs_err_sum_pp": 96.39999999999999
+    },
+    {
+     "key": "family",
+     "k": 5,
+     "entropy_real": 0.6996182437489116,
+     "entropy_sim": 0.8217427238276465,
+     "tvd_sim": 0.12393333333333334,
+     "tvd_uniform": 0.453,
+     "tvd_sim_to_uniform": 0.3290666666666667,
+     "abs_err_sum_pp": 24.78666666666666,
+     "uniform_abs_err_sum_pp": 90.6
+    },
+    {
+     "key": "economy",
+     "k": 5,
+     "entropy_real": 0.7376909380505698,
+     "entropy_sim": 0.8524870353907079,
+     "tvd_sim": 0.12195148185148182,
+     "tvd_uniform": 0.4151848151848152,
+     "tvd_sim_to_uniform": 0.29323333333333335,
+     "abs_err_sum_pp": 24.39029637029636,
+     "uniform_abs_err_sum_pp": 83.03696303696304
+    },
+    {
+     "key": "employment",
+     "k": 5,
+     "entropy_real": 0.7549631888212432,
+     "entropy_sim": 0.813138066878735,
+     "tvd_sim": 0.0988137137137137,
+     "tvd_uniform": 0.4068068068068068,
+     "tvd_sim_to_uniform": 0.33859999999999996,
+     "abs_err_sum_pp": 19.762742742742752,
+     "uniform_abs_err_sum_pp": 81.36136136136138
+    },
+    {
+     "key": "durable",
+     "k": 5,
+     "entropy_real": 0.8412782113746459,
+     "entropy_sim": 0.8783764738673174,
+     "tvd_sim": 0.05781305361305359,
+     "tvd_uniform": 0.3202797202797203,
+     "tvd_sim_to_uniform": 0.2624666666666667,
+     "abs_err_sum_pp": 11.562610722610717,
+     "uniform_abs_err_sum_pp": 64.05594405594405
+    },
+    {
+     "key": "housing",
+     "k": 5,
+     "entropy_real": 0.8539290094640748,
+     "entropy_sim": 0.878708492439495,
+     "tvd_sim": 0.0681,
+     "tvd_uniform": 0.28300000000000003,
+     "tvd_sim_to_uniform": 0.2612,
+     "abs_err_sum_pp": 13.619999999999997,
+     "uniform_abs_err_sum_pp": 56.6
+    },
+    {
+     "key": "health",
+     "k": 5,
+     "entropy_real": 0.7913070008915571,
+     "entropy_sim": 0.8557288378468826,
+     "tvd_sim": 0.18536666666666665,
+     "tvd_uniform": 0.356,
+     "tvd_sim_to_uniform": 0.28833333333333333,
+     "abs_err_sum_pp": 37.07333333333333,
+     "uniform_abs_err_sum_pp": 71.19999999999999
+    },
+    {
+     "key": "health_change",
+     "k": 5,
+     "entropy_real": 0.7682990749398583,
+     "entropy_sim": 0.7544331402988171,
+     "tvd_sim": 0.043390043290043326,
+     "tvd_uniform": 0.38221778221778224,
+     "tvd_sim_to_uniform": 0.37526666666666664,
+     "abs_err_sum_pp": 8.678008658008665,
+     "uniform_abs_err_sum_pp": 76.44355644355646
+    }
+   ],
+   "stratum": "mid"
+  },
+  {
+   "id": "digital_internet_2025",
+   "domain": "digital",
+   "group": "生活與社會",
+   "role": "開發集（調參用）",
+   "family": "digital_internet_2025",
+   "run_id": "digital_internet_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "personas": 300,
+   "n_questions": 1,
+   "n_options": 2,
+   "entropy": 0.45941303270472067,
+   "entropy_sim": 0.5719747018139193,
+   "tvd_sim": 0.03836666666666667,
+   "tvd_uniform": 0.403,
+   "tvd_sim_to_uniform": 0.36463333333333336,
+   "abs_err_sum_pp": 7.673333333333334,
+   "uniform_abs_err_sum_pp": 80.60000000000001,
+   "skill": 0.90479735318445,
+   "questions": [
+    {
+     "key": "internet_use",
+     "k": 2,
+     "entropy_real": 0.45941303270472067,
+     "entropy_sim": 0.5719747018139193,
+     "tvd_sim": 0.03836666666666667,
+     "tvd_uniform": 0.403,
+     "tvd_sim_to_uniform": 0.36463333333333336,
+     "abs_err_sum_pp": 7.673333333333334,
+     "uniform_abs_err_sum_pp": 80.60000000000001
+    }
+   ],
+   "stratum": "low"
+  },
+  {
+   "id": "gender_attitudes_2026",
+   "domain": "life",
+   "group": "生活與社會",
+   "role": "全新（未調參）",
+   "family": "gender_attitudes_2026",
+   "run_id": "gender_attitudes_2026_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "personas": 300,
+   "n_questions": 5,
+   "n_options": 20,
+   "entropy": 0.8694508563308693,
+   "entropy_sim": 0.9169906723234729,
+   "tvd_sim": 0.2571865291786709,
+   "tvd_uniform": 0.24037819250532425,
+   "tvd_sim_to_uniform": 0.18586666666666668,
+   "abs_err_sum_pp": 257.1865291786709,
+   "uniform_abs_err_sum_pp": 240.37819250532425,
+   "skill": -0.06992454888757993,
+   "questions": [
+    {
+     "key": "male_breadwinner",
+     "k": 4,
+     "entropy_real": 0.8247518947513144,
+     "entropy_sim": 0.9430014486692082,
+     "tvd_sim": 0.42971925777332,
+     "tvd_uniform": 0.30641925777332,
+     "tvd_sim_to_uniform": 0.1482333333333333,
+     "abs_err_sum_pp": 85.943851554664,
+     "uniform_abs_err_sum_pp": 61.283851554664
+    },
+    {
+     "key": "women_stem",
+     "k": 4,
+     "entropy_real": 0.6512705550267479,
+     "entropy_sim": 0.8263280421968344,
+     "tvd_sim": 0.12254194194194187,
+     "tvd_uniform": 0.44194194194194186,
+     "tvd_sim_to_uniform": 0.3194,
+     "abs_err_sum_pp": 24.508388388388376,
+     "uniform_abs_err_sum_pp": 88.38838838838838
+    },
+    {
+     "key": "men_hide_distress",
+     "k": 4,
+     "entropy_real": 0.9736944180715772,
+     "entropy_sim": 0.8561099728871786,
+     "tvd_sim": 0.28779345357381425,
+     "tvd_uniform": 0.10921843687374748,
+     "tvd_sim_to_uniform": 0.25773333333333326,
+     "abs_err_sum_pp": 57.55869071476286,
+     "uniform_abs_err_sum_pp": 21.843687374749493
+    },
+    {
+     "key": "victim_responsibility",
+     "k": 4,
+     "entropy_real": 0.9343193620116158,
+     "entropy_sim": 0.9730845209130955,
+     "tvd_sim": 0.24758201270478103,
+     "tvd_uniform": 0.20511534603811432,
+     "tvd_sim_to_uniform": 0.12546666666666667,
+     "abs_err_sum_pp": 49.51640254095621,
+     "uniform_abs_err_sum_pp": 41.02306920762287
+    },
+    {
+     "key": "same_sex_marriage",
+     "k": 4,
+     "entropy_real": 0.9632180517930908,
+     "entropy_sim": 0.9864293769510476,
+     "tvd_sim": 0.19829597989949752,
+     "tvd_uniform": 0.1391959798994975,
+     "tvd_sim_to_uniform": 0.07850000000000001,
+     "abs_err_sum_pp": 39.6591959798995,
+     "uniform_abs_err_sum_pp": 27.839195979899504
+    }
+   ],
+   "stratum": "high"
+  },
+  {
+   "id": "labor_job_satisfaction_2025",
+   "domain": "work",
+   "group": "生活與社會",
+   "role": "開發集（調參用）",
+   "family": "labor_job_satisfaction_2025",
+   "run_id": "labor_job_satisfaction_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "personas": 168,
+   "n_questions": 1,
+   "n_options": 5,
+   "entropy": 0.7298651988170064,
+   "entropy_sim": 0.8724314976416764,
+   "tvd_sim": 0.22896428571428568,
+   "tvd_uniform": 0.369,
+   "tvd_sim_to_uniform": 0.29714285714285715,
+   "abs_err_sum_pp": 45.792857142857144,
+   "uniform_abs_err_sum_pp": 73.8,
+   "skill": 0.37950058072009296,
+   "questions": [
+    {
+     "key": "job_satisfaction",
+     "k": 5,
+     "entropy_real": 0.7298651988170064,
+     "entropy_sim": 0.8724314976416764,
+     "tvd_sim": 0.22896428571428568,
+     "tvd_uniform": 0.369,
+     "tvd_sim_to_uniform": 0.29714285714285715,
+     "abs_err_sum_pp": 45.792857142857144,
+     "uniform_abs_err_sum_pp": 73.8
+    }
+   ],
+   "stratum": "mid"
+  },
+  {
+   "id": "labor_retirement_age_2025",
+   "domain": "savings",
+   "group": "金融",
+   "role": "保留集（驗證過）",
+   "family": "labor_retirement_age_2025",
+   "run_id": "labor_retirement_age_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_H-holdings-v1_e-high",
+   "personas": 168,
+   "n_questions": 1,
+   "n_options": 3,
+   "entropy": 0.5084804722521405,
+   "entropy_sim": 0.6514579016719654,
+   "tvd_sim": 0.17971428571428566,
+   "tvd_uniform": 0.48666666666666664,
+   "tvd_sim_to_uniform": 0.3225,
+   "abs_err_sum_pp": 35.942857142857136,
+   "uniform_abs_err_sum_pp": 97.33333333333333,
+   "skill": 0.6307240704500979,
+   "questions": [
+    {
+     "key": "retirement_age_plan",
+     "k": 3,
+     "entropy_real": 0.5084804722521405,
+     "entropy_sim": 0.6514579016719654,
+     "tvd_sim": 0.17971428571428566,
+     "tvd_uniform": 0.48666666666666664,
+     "tvd_sim_to_uniform": 0.3225,
+     "abs_err_sum_pp": 35.942857142857136,
+     "uniform_abs_err_sum_pp": 97.33333333333333
+    }
+   ],
+   "stratum": "low"
+  },
+  {
+   "id": "labor_retirement_plan_2025",
+   "domain": "savings",
+   "group": "金融",
+   "role": "保留集（驗證過）",
+   "family": "labor_retirement_plan_2025",
+   "run_id": "labor_retirement_plan_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_H-holdings-v1_e-high_spec-v2",
+   "personas": 168,
+   "n_questions": 1,
+   "n_options": 2,
+   "entropy": 0.8687212463394046,
+   "entropy_sim": 0.9998453279951562,
+   "tvd_sim": 0.20267857142857143,
+   "tvd_uniform": 0.21,
+   "tvd_sim_to_uniform": 0.007321428571428562,
+   "abs_err_sum_pp": 40.53571428571429,
+   "uniform_abs_err_sum_pp": 42.0,
+   "skill": 0.03486394557823125,
+   "questions": [
+    {
+     "key": "retirement_income_plan",
+     "k": 2,
+     "entropy_real": 0.8687212463394046,
+     "entropy_sim": 0.9998453279951562,
+     "tvd_sim": 0.20267857142857143,
+     "tvd_uniform": 0.21,
+     "tvd_sim_to_uniform": 0.007321428571428562,
+     "abs_err_sum_pp": 40.53571428571429,
+     "uniform_abs_err_sum_pp": 42.0
+    }
+   ],
+   "stratum": "high"
+  },
+  {
+   "id": "mohw_elderly_family_support_2022",
+   "domain": "economy",
+   "group": "金融",
+   "role": "保留集（驗證過）",
+   "family": "mohw_elderly_family_support_2022",
+   "run_id": "mohw_elderly_family_support_2022_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high",
+   "personas": 139,
+   "n_questions": 1,
+   "n_options": 2,
+   "entropy": 0.5852854177377663,
+   "entropy_sim": 0.6480698973907235,
+   "tvd_sim": 0.025427338129496435,
+   "tvd_uniform": 0.35960000000000003,
+   "tvd_sim_to_uniform": 0.33417266187050354,
+   "abs_err_sum_pp": 5.085467625899279,
+   "uniform_abs_err_sum_pp": 71.91999999999999,
+   "skill": 0.9292899384607997,
+   "questions": [
+    {
+     "key": "family_financial_support",
+     "k": 2,
+     "entropy_real": 0.5852854177377663,
+     "entropy_sim": 0.6480698973907235,
+     "tvd_sim": 0.025427338129496435,
+     "tvd_uniform": 0.35960000000000003,
+     "tvd_sim_to_uniform": 0.33417266187050354,
+     "abs_err_sum_pp": 5.085467625899279,
+     "uniform_abs_err_sum_pp": 71.91999999999999
+    }
+   ],
+   "stratum": "low"
+  },
+  {
+   "id": "mohw_elderly_income_source_2022",
+   "domain": "savings",
+   "group": "金融",
+   "role": "保留集（驗證過）",
+   "family": "mohw_elderly_income_source_2022",
+   "run_id": "mohw_elderly_income_source_2022_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_H-holdings-v1_e-high",
+   "personas": 139,
+   "n_questions": 1,
+   "n_options": 9,
+   "entropy": 0.8508141940363464,
+   "entropy_sim": 0.794615833746591,
+   "tvd_sim": 0.3161797207778332,
+   "tvd_uniform": 0.29094444444444445,
+   "tvd_sim_to_uniform": 0.4003478405394496,
+   "abs_err_sum_pp": 63.23594415556663,
+   "uniform_abs_err_sum_pp": 58.1888888888889,
+   "skill": -0.0867357215965241,
+   "questions": [
+    {
+     "key": "main_income_source",
+     "k": 9,
+     "entropy_real": 0.8508141940363464,
+     "entropy_sim": 0.794615833746591,
+     "tvd_sim": 0.3161797207778332,
+     "tvd_uniform": 0.29094444444444445,
+     "tvd_sim_to_uniform": 0.4003478405394496,
+     "abs_err_sum_pp": 63.23594415556663,
+     "uniform_abs_err_sum_pp": 58.1888888888889
+    }
+   ],
+   "stratum": "high"
+  },
+  {
+   "id": "mohw_elderly_insurance_2022",
+   "domain": "insurance",
+   "group": "金融",
+   "role": "開發集（調參用）",
+   "family": "mohw_elderly_insurance_2022",
+   "run_id": "mohw_elderly_insurance_2022_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_H-holdings-v1_e-medium",
+   "personas": 139,
+   "n_questions": 1,
+   "n_options": 2,
+   "entropy": 0.9900348750006309,
+   "entropy_sim": 0.9997030776046619,
+   "tvd_sim": 0.048556115107913606,
+   "tvd_uniform": 0.058699999999999974,
+   "tvd_sim_to_uniform": 0.010143884892086369,
+   "abs_err_sum_pp": 9.711223021582722,
+   "uniform_abs_err_sum_pp": 11.739999999999995,
+   "skill": 0.1728089419435498,
+   "questions": [
+    {
+     "key": "commercial_insurance",
+     "k": 2,
+     "entropy_real": 0.9900348750006309,
+     "entropy_sim": 0.9997030776046619,
+     "tvd_sim": 0.048556115107913606,
+     "tvd_uniform": 0.058699999999999974,
+     "tvd_sim_to_uniform": 0.010143884892086369,
+     "abs_err_sum_pp": 9.711223021582722,
+     "uniform_abs_err_sum_pp": 11.739999999999995
+    }
+   ],
+   "stratum": "high"
+  },
+  {
+   "id": "mohw_elderly_living_cost_2022",
+   "domain": "economy",
+   "group": "金融",
+   "role": "保留集（驗證過）",
+   "family": "mohw_elderly_living_cost_2022",
+   "run_id": "mohw_elderly_living_cost_2022_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_e-high",
+   "personas": 139,
+   "n_questions": 1,
+   "n_options": 4,
+   "entropy": 0.7092787318813242,
+   "entropy_sim": 0.8427423560244647,
+   "tvd_sim": 0.11051459758898866,
+   "tvd_uniform": 0.387636899747262,
+   "tvd_sim_to_uniform": 0.2771223021582734,
+   "abs_err_sum_pp": 22.102919517797734,
+   "uniform_abs_err_sum_pp": 77.52737994945241,
+   "skill": 0.7149017607429948,
+   "questions": [
+    {
+     "key": "living_cost_adequacy",
+     "k": 4,
+     "entropy_real": 0.7092787318813242,
+     "entropy_sim": 0.8427423560244647,
+     "tvd_sim": 0.11051459758898866,
+     "tvd_uniform": 0.387636899747262,
+     "tvd_sim_to_uniform": 0.2771223021582734,
+     "abs_err_sum_pp": 22.102919517797734,
+     "uniform_abs_err_sum_pp": 77.52737994945241
+    }
+   ],
+   "stratum": "low"
+  },
+  {
+   "id": "mohw_elderly_savings_2022",
+   "domain": "savings",
+   "group": "金融",
+   "role": "保留集（驗證過）",
+   "family": "mohw_elderly_savings_2022",
+   "run_id": "mohw_elderly_savings_2022_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_H-holdings-v1_e-high",
+   "personas": 139,
+   "n_questions": 1,
+   "n_options": 2,
+   "entropy": 0.7743349656553502,
+   "entropy_sim": 0.4314067867920697,
+   "tvd_sim": 0.1394121744096004,
+   "tvd_uniform": 0.2720986169573061,
+   "tvd_sim_to_uniform": 0.4115107913669065,
+   "abs_err_sum_pp": 27.882434881920084,
+   "uniform_abs_err_sum_pp": 54.41972339146122,
+   "skill": 0.48764100321952386,
+   "questions": [
+    {
+     "key": "savings_or_property",
+     "k": 2,
+     "entropy_real": 0.7743349656553502,
+     "entropy_sim": 0.4314067867920697,
+     "tvd_sim": 0.1394121744096004,
+     "tvd_uniform": 0.2720986169573061,
+     "tvd_sim_to_uniform": 0.4115107913669065,
+     "abs_err_sum_pp": 27.882434881920084,
+     "uniform_abs_err_sum_pp": 54.41972339146122
+    }
+   ],
+   "stratum": "mid"
+  },
+  {
+   "id": "nhis_health_2021",
+   "domain": "health",
+   "group": "生活與社會",
+   "role": "開發集（調參用）",
+   "family": "nhis_health_2021",
+   "run_id": "nhis_health_2021_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "personas": 300,
+   "n_questions": 1,
+   "n_options": 5,
+   "entropy": 0.7931509833580617,
+   "entropy_sim": 0.8810940889890626,
+   "tvd_sim": 0.15850000000000003,
+   "tvd_uniform": 0.33790000000000003,
+   "tvd_sim_to_uniform": 0.27323333333333333,
+   "abs_err_sum_pp": 31.7,
+   "uniform_abs_err_sum_pp": 67.58000000000001,
+   "skill": 0.5309263095590411,
+   "questions": [
+    {
+     "key": "self_rated_health",
+     "k": 5,
+     "entropy_real": 0.7931509833580617,
+     "entropy_sim": 0.8810940889890626,
+     "tvd_sim": 0.15850000000000003,
+     "tvd_uniform": 0.33790000000000003,
+     "tvd_sim_to_uniform": 0.27323333333333333,
+     "abs_err_sum_pp": 31.7,
+     "uniform_abs_err_sum_pp": 67.58000000000001
+    }
+   ],
+   "stratum": "mid"
+  },
+  {
+   "id": "party_id_2025",
+   "domain": "politics",
+   "group": "政治",
+   "role": "保留集（驗證過）",
+   "family": "party_id_2025",
+   "run_id": "party_id_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-medium_t-claude-sonnet-5-5-k6",
+   "personas": 294,
+   "n_questions": 1,
+   "n_options": 6,
+   "entropy": 0.7470582231994026,
+   "entropy_sim": 0.8201938056933956,
+   "tvd_sim": 0.12319047619047616,
+   "tvd_uniform": 0.383,
+   "tvd_sim_to_uniform": 0.32666666666666666,
+   "abs_err_sum_pp": 24.638095238095232,
+   "uniform_abs_err_sum_pp": 76.6,
+   "skill": 0.6783538480666419,
+   "questions": [
+    {
+     "key": "party",
+     "k": 6,
+     "entropy_real": 0.7470582231994026,
+     "entropy_sim": 0.8201938056933956,
+     "tvd_sim": 0.12319047619047616,
+     "tvd_uniform": 0.383,
+     "tvd_sim_to_uniform": 0.32666666666666666,
+     "abs_err_sum_pp": 24.638095238095232,
+     "uniform_abs_err_sum_pp": 76.6
+    }
+   ],
+   "stratum": "mid"
+  },
+  {
+   "id": "sports_exercise_freq_2024",
+   "domain": "health",
+   "group": "生活與社會",
+   "role": "全新（未調參）",
+   "family": "sports_exercise_freq_2024",
+   "run_id": "sports_exercise_freq_2024_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "personas": 300,
+   "n_questions": 1,
+   "n_options": 9,
+   "entropy": 0.9437114902103749,
+   "entropy_sim": 0.9718473489492955,
+   "tvd_sim": 0.17658808375243767,
+   "tvd_uniform": 0.21017938805068026,
+   "tvd_sim_to_uniform": 0.1265,
+   "abs_err_sum_pp": 35.31761675048754,
+   "uniform_abs_err_sum_pp": 42.03587761013605,
+   "skill": 0.15982206728160597,
+   "questions": [
+    {
+     "key": "exercise_per_week",
+     "k": 9,
+     "entropy_real": 0.9437114902103749,
+     "entropy_sim": 0.9718473489492955,
+     "tvd_sim": 0.17658808375243767,
+     "tvd_uniform": 0.21017938805068026,
+     "tvd_sim_to_uniform": 0.1265,
+     "abs_err_sum_pp": 35.31761675048754,
+     "uniform_abs_err_sum_pp": 42.03587761013605
+    }
+   ],
+   "stratum": "high"
+  },
+  {
+   "id": "sports_life_happiness_2024",
+   "domain": "life",
+   "group": "生活與社會",
+   "role": "全新（未調參）",
+   "family": "sports_life_happiness_2024",
+   "run_id": "sports_life_happiness_2024_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "personas": 300,
+   "n_questions": 1,
+   "n_options": 5,
+   "entropy": 0.6766324987532881,
+   "entropy_sim": 0.8357996682292317,
+   "tvd_sim": 0.2615794916470226,
+   "tvd_uniform": 0.42590960336168904,
+   "tvd_sim_to_uniform": 0.3376,
+   "abs_err_sum_pp": 52.31589832940452,
+   "uniform_abs_err_sum_pp": 85.18192067233781,
+   "skill": 0.3858333092694197,
+   "questions": [
+    {
+     "key": "life_happiness",
+     "k": 5,
+     "entropy_real": 0.6766324987532881,
+     "entropy_sim": 0.8357996682292317,
+     "tvd_sim": 0.2615794916470226,
+     "tvd_uniform": 0.42590960336168904,
+     "tvd_sim_to_uniform": 0.3376,
+     "abs_err_sum_pp": 52.31589832940452,
+     "uniform_abs_err_sum_pp": 85.18192067233781
+    }
+   ],
+   "stratum": "low"
+  },
+  {
+   "id": "tfls_financial_literacy_2024",
+   "domain": "investing",
+   "group": "金融",
+   "role": "全新（未調參）",
+   "family": "tfls_financial_literacy_2024",
+   "run_id": "tfls_financial_literacy_2024_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "personas": 300,
+   "n_questions": 2,
+   "n_options": 8,
+   "entropy": 0.831378753051503,
+   "entropy_sim": 0.9190211773521189,
+   "tvd_sim": 0.1253133762551059,
+   "tvd_uniform": 0.2511171777334586,
+   "tvd_sim_to_uniform": 0.2134333333333333,
+   "abs_err_sum_pp": 50.12535050204235,
+   "uniform_abs_err_sum_pp": 100.44687109338344,
+   "skill": 0.5009764868092125,
+   "questions": [
+    {
+     "key": "fin_understanding",
+     "k": 4,
+     "entropy_real": 0.8254530220044514,
+     "entropy_sim": 0.9092236261956957,
+     "tvd_sim": 0.1549020429009193,
+     "tvd_uniform": 0.26200204290091933,
+     "tvd_sim_to_uniform": 0.21359999999999998,
+     "abs_err_sum_pp": 30.980408580183862,
+     "uniform_abs_err_sum_pp": 52.400408580183864
+    },
+    {
+     "key": "fin_confidence",
+     "k": 4,
+     "entropy_real": 0.8373044840985546,
+     "entropy_sim": 0.928818728508542,
+     "tvd_sim": 0.09572470960929254,
+     "tvd_uniform": 0.24023231256599786,
+     "tvd_sim_to_uniform": 0.21326666666666666,
+     "abs_err_sum_pp": 19.144941921858486,
+     "uniform_abs_err_sum_pp": 48.046462513199565
+    }
+   ],
+   "stratum": "high"
+  },
+  {
+   "id": "tfls_insurance_2024",
+   "domain": "insurance",
+   "group": "金融",
+   "role": "保留集（驗證過）",
+   "family": "tfls_insurance_2024",
+   "run_id": "tfls_insurance_2024_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_H-holdings-v1_e-medium",
+   "personas": 300,
+   "n_questions": 1,
+   "n_options": 5,
+   "entropy": 0.7725737794141259,
+   "entropy_sim": 0.9182973684562383,
+   "tvd_sim": 0.2345632065775951,
+   "tvd_uniform": 0.3461459403905447,
+   "tvd_sim_to_uniform": 0.18796666666666667,
+   "abs_err_sum_pp": 46.91264131551901,
+   "uniform_abs_err_sum_pp": 69.22918807810893,
+   "skill": 0.32235748218527305,
+   "questions": [
+    {
+     "key": "extra_insurance",
+     "k": 5,
+     "entropy_real": 0.7725737794141259,
+     "entropy_sim": 0.9182973684562383,
+     "tvd_sim": 0.2345632065775951,
+     "tvd_uniform": 0.3461459403905447,
+     "tvd_sim_to_uniform": 0.18796666666666667,
+     "abs_err_sum_pp": 46.91264131551901,
+     "uniform_abs_err_sum_pp": 69.22918807810893
+    }
+   ],
+   "stratum": "mid"
+  },
+  {
+   "id": "tfls_savings_2024",
+   "domain": "savings",
+   "group": "金融",
+   "role": "保留集（驗證過）",
+   "family": "tfls_savings_2024",
+   "run_id": "tfls_savings_2024_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_H-holdings-v1_e-high",
+   "personas": 300,
+   "n_questions": 2,
+   "n_options": 5,
+   "entropy": 0.598928193877776,
+   "entropy_sim": 0.8650658292035616,
+   "tvd_sim": 0.16063847736625514,
+   "tvd_uniform": 0.39958847736625513,
+   "tvd_sim_to_uniform": 0.23895,
+   "abs_err_sum_pp": 64.25539094650208,
+   "uniform_abs_err_sum_pp": 159.83539094650206,
+   "skill": 0.5979902162718846,
+   "questions": [
+    {
+     "key": "emergency_100k",
+     "k": 2,
+     "entropy_real": 0.6873150928309272,
+     "entropy_sim": 0.8896409107750828,
+     "tvd_sim": 0.1236333333333334,
+     "tvd_uniform": 0.3166666666666667,
+     "tvd_sim_to_uniform": 0.1930333333333333,
+     "abs_err_sum_pp": 24.72666666666668,
+     "uniform_abs_err_sum_pp": 63.33333333333334
+    },
+    {
+     "key": "living_cost_ease",
+     "k": 3,
+     "entropy_real": 0.5105412949246249,
+     "entropy_sim": 0.8404907476320403,
+     "tvd_sim": 0.1976436213991769,
+     "tvd_uniform": 0.4825102880658436,
+     "tvd_sim_to_uniform": 0.2848666666666667,
+     "abs_err_sum_pp": 39.52872427983539,
+     "uniform_abs_err_sum_pp": 96.50205761316872
+    }
+   ],
+   "stratum": "low"
+  },
+  {
+   "id": "tongdu_2025",
+   "domain": "politics",
+   "group": "政治",
+   "role": "保留集（驗證過）",
+   "family": "tongdu_2025",
+   "run_id": "tongdu_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-medium_t-claude-sonnet-5-5-k6",
+   "personas": 294,
+   "n_questions": 1,
+   "n_options": 7,
+   "entropy": 0.8159971948490835,
+   "entropy_sim": 0.8197790517193877,
+   "tvd_sim": 0.13101836530407965,
+   "tvd_uniform": 0.38924638924638916,
+   "tvd_sim_to_uniform": 0.36612244897959184,
+   "abs_err_sum_pp": 26.203673060815923,
+   "uniform_abs_err_sum_pp": 77.84927784927784,
+   "skill": 0.6634050593051326,
+   "questions": [
+    {
+     "key": "tongdu",
+     "k": 7,
+     "entropy_real": 0.8159971948490835,
+     "entropy_sim": 0.8197790517193877,
+     "tvd_sim": 0.13101836530407965,
+     "tvd_uniform": 0.38924638924638916,
+     "tvd_sim_to_uniform": 0.36612244897959184,
+     "abs_err_sum_pp": 26.203673060815923,
+     "uniform_abs_err_sum_pp": 77.84927784927784
+    }
+   ],
+   "stratum": "mid"
+  },
+  {
+   "id": "transport_commute_mode_2024",
+   "domain": "transport",
+   "group": "生活與社會",
+   "role": "全新（未調參）",
+   "family": "transport_commute_mode_2024",
+   "run_id": "transport_commute_mode_2024_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "personas": 168,
+   "n_questions": 1,
+   "n_options": 10,
+   "entropy": 0.57976221201914,
+   "entropy_sim": 0.6815234050226716,
+   "tvd_sim": 0.1828783026421137,
+   "tvd_uniform": 0.6217574059247397,
+   "tvd_sim_to_uniform": 0.49470238095238095,
+   "abs_err_sum_pp": 36.57566052842274,
+   "uniform_abs_err_sum_pp": 124.35148118494796,
+   "skill": 0.7058687184109712,
+   "questions": [
+    {
+     "key": "commute_main_mode",
+     "k": 10,
+     "entropy_real": 0.57976221201914,
+     "entropy_sim": 0.6815234050226716,
+     "tvd_sim": 0.1828783026421137,
+     "tvd_uniform": 0.6217574059247397,
+     "tvd_sim_to_uniform": 0.49470238095238095,
+     "abs_err_sum_pp": 36.57566052842274,
+     "uniform_abs_err_sum_pp": 124.35148118494796
+    }
+   ],
+   "stratum": "low"
+  },
+  {
+   "id": "twnic_crypto_holding_2025",
+   "domain": "investing",
+   "group": "金融",
+   "role": "保留集（驗證過）",
+   "family": "twnic_crypto_holding_2025",
+   "run_id": "twnic_crypto_holding_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "personas": 300,
+   "n_questions": 1,
+   "n_options": 2,
+   "entropy": 0.1943918578315762,
+   "entropy_sim": 0.2925948816904079,
+   "tvd_sim": 0.02146666666666665,
+   "tvd_uniform": 0.47,
+   "tvd_sim_to_uniform": 0.44853333333333334,
+   "abs_err_sum_pp": 4.29333333333333,
+   "uniform_abs_err_sum_pp": 94.0,
+   "skill": 0.9543262411347518,
+   "questions": [
+    {
+     "key": "crypto_holding",
+     "k": 2,
+     "entropy_real": 0.1943918578315762,
+     "entropy_sim": 0.2925948816904079,
+     "tvd_sim": 0.02146666666666665,
+     "tvd_uniform": 0.47,
+     "tvd_sim_to_uniform": 0.44853333333333334,
+     "abs_err_sum_pp": 4.29333333333333,
+     "uniform_abs_err_sum_pp": 94.0
+    }
+   ],
+   "stratum": "low"
+  },
+  {
+   "id": "twnic_mobile_payment_2025",
+   "domain": "digital",
+   "group": "生活與社會",
+   "role": "全新（未調參）",
+   "family": "twnic_mobile_payment_2025",
+   "run_id": "twnic_mobile_payment_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "personas": 300,
+   "n_questions": 1,
+   "n_options": 2,
+   "entropy": 0.9727917240659573,
+   "entropy_sim": 0.9907803220707602,
+   "tvd_sim": 0.04033333333333333,
+   "tvd_uniform": 0.0968,
+   "tvd_sim_to_uniform": 0.056466666666666665,
+   "abs_err_sum_pp": 8.066666666666666,
+   "uniform_abs_err_sum_pp": 19.36,
+   "skill": 0.5833333333333333,
+   "questions": [
+    {
+     "key": "mobile_payment",
+     "k": 2,
+     "entropy_real": 0.9727917240659573,
+     "entropy_sim": 0.9907803220707602,
+     "tvd_sim": 0.04033333333333333,
+     "tvd_uniform": 0.0968,
+     "tvd_sim_to_uniform": 0.056466666666666665,
+     "abs_err_sum_pp": 8.066666666666666,
+     "uniform_abs_err_sum_pp": 19.36
+    }
+   ],
+   "stratum": "high"
+  },
+  {
+   "id": "twnic_online_shopping_2025",
+   "domain": "digital",
+   "group": "生活與社會",
+   "role": "全新（未調參）",
+   "family": "twnic_online_shopping_2025",
+   "run_id": "twnic_online_shopping_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "personas": 300,
+   "n_questions": 1,
+   "n_options": 2,
+   "entropy": 0.9968935516651368,
+   "entropy_sim": 0.9997228693912062,
+   "tvd_sim": 0.04259999999999997,
+   "tvd_uniform": 0.032800000000000024,
+   "tvd_sim_to_uniform": 0.009799999999999948,
+   "abs_err_sum_pp": 8.519999999999994,
+   "uniform_abs_err_sum_pp": 6.560000000000004,
+   "skill": -0.2987804878048763,
+   "questions": [
+    {
+     "key": "online_shopping",
+     "k": 2,
+     "entropy_real": 0.9968935516651368,
+     "entropy_sim": 0.9997228693912062,
+     "tvd_sim": 0.04259999999999997,
+     "tvd_uniform": 0.032800000000000024,
+     "tvd_sim_to_uniform": 0.009799999999999948,
+     "abs_err_sum_pp": 8.519999999999994,
+     "uniform_abs_err_sum_pp": 6.560000000000004
+    }
+   ],
+   "stratum": "high"
+  },
+  {
+   "id": "twnic_scam_victim_2025",
+   "domain": "other",
+   "group": "金融",
+   "role": "保留集（驗證過）",
+   "family": "twnic_scam_victim_2025",
+   "run_id": "twnic_scam_victim_2025_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_e-high",
+   "personas": 300,
+   "n_questions": 1,
+   "n_options": 2,
+   "entropy": 0.1913739055031297,
+   "entropy_sim": 0.4436608162641281,
+   "tvd_sim": 0.06276666666666665,
+   "tvd_uniform": 0.4706,
+   "tvd_sim_to_uniform": 0.4078333333333334,
+   "abs_err_sum_pp": 12.553333333333331,
+   "uniform_abs_err_sum_pp": 94.12,
+   "skill": 0.8666241677291402,
+   "questions": [
+    {
+     "key": "scam_victim",
+     "k": 2,
+     "entropy_real": 0.1913739055031297,
+     "entropy_sim": 0.4436608162641281,
+     "tvd_sim": 0.06276666666666665,
+     "tvd_uniform": 0.4706,
+     "tvd_sim_to_uniform": 0.4078333333333334,
+     "abs_err_sum_pp": 12.553333333333331,
+     "uniform_abs_err_sum_pp": 94.12
+    }
+   ],
+   "stratum": "low"
+  }
+ ],
+ "g3": {
+  "strata": {
+   "low": {
+    "item_sets": 9,
+    "options": 35,
+    "mae_sim_pp": 6.87994840259667,
+    "mae_uniform_pp": 25.281985888187815,
+    "skill_mae": 0.7278715195466072,
+    "tvd_sim": 0.11592805478757356,
+    "tvd_uniform": 0.44719545034073477,
+    "skill_ratio": 0.7407664709038437,
+    "skill_item_mean": 0.7433728639616122,
+    "entropy_real": 0.5003940358400958,
+    "entropy_sim": 0.6480988285901192,
+    "tvd_real_to_uniform": 0.44719545034073477,
+    "tvd_sim_to_uniform": 0.35844970499790646,
+    "ids": [
+     "digital_internet_2025",
+     "labor_retirement_age_2025",
+     "mohw_elderly_family_support_2022",
+     "mohw_elderly_living_cost_2022",
+     "sports_life_happiness_2024",
+     "tfls_savings_2024",
+     "transport_commute_mode_2024",
+     "twnic_crypto_holding_2025",
+     "twnic_scam_victim_2025"
+    ],
+    "entropy_range": [
+     0.1913739055031297,
+     0.7092787318813242
+    ]
+   },
+   "mid": {
+    "item_sets": 9,
+    "options": 150,
+    "mae_sim_pp": 5.407752081148786,
+    "mae_uniform_pp": 15.346332771937162,
+    "skill_mae": 0.6476192611281315,
+    "tvd_sim": 0.15507435580880347,
+    "tvd_uniform": 0.3637706417376744,
+    "skill_ratio": 0.5737029380160038,
+    "skill_item_mean": 0.5659849113477935,
+    "entropy_real": 0.7665555970587481,
+    "entropy_sim": 0.8053419339018995,
+    "tvd_real_to_uniform": 0.3637706417376744,
+    "tvd_sim_to_uniform": 0.30996725157289134,
+    "ids": [
+     "cci_2026_08",
+     "cci_2026_09",
+     "cci_2026_10",
+     "labor_job_satisfaction_2025",
+     "mohw_elderly_savings_2022",
+     "nhis_health_2021",
+     "party_id_2025",
+     "tfls_insurance_2024",
+     "tongdu_2025"
+    ],
+    "entropy_range": [
+     0.7298651988170064,
+     0.8159971948490835
+    ]
+   },
+   "high": {
+    "item_sets": 8,
+    "options": 54,
+    "mae_sim_pp": 8.753686010383909,
+    "mae_uniform_pp": 9.642774631439492,
+    "skill_mae": 0.09220257187768144,
+    "tvd_sim": 0.15117946622923326,
+    "tvd_uniform": 0.17386490034173846,
+    "skill_ratio": 0.13047736528716303,
+    "skill_item_mean": 0.12454550208211905,
+    "entropy_real": 0.9154745863375279,
+    "entropy_sim": 0.9490658286791578,
+    "tvd_real_to_uniform": 0.17386490034173846,
+    "tvd_sim_to_uniform": 0.1262349775837039,
+    "ids": [
+     "gender_attitudes_2026",
+     "labor_retirement_plan_2025",
+     "mohw_elderly_income_source_2022",
+     "mohw_elderly_insurance_2022",
+     "sports_exercise_freq_2024",
+     "tfls_financial_literacy_2024",
+     "twnic_mobile_payment_2025",
+     "twnic_online_shopping_2025"
+    ],
+    "entropy_range": [
+     0.831378753051503,
+     0.9968935516651368
+    ]
+   }
+  },
+  "overall": {
+   "item_sets": 26,
+   "options": 239,
+   "mae_sim_pp": 6.3793307565854915,
+   "mae_uniform_pp": 15.512674694455567,
+   "skill_mae": 0.5887665485007851,
+   "tvd_sim": 0.14032528558466384,
+   "tvd_uniform": 0.33421592428613806,
+   "skill_ratio": 0.580135848151494,
+   "skill_item_mean": 0.4915609228631386,
+   "entropy_real": 0.7202439764149932,
+   "entropy_sim": 0.7951343650715934,
+   "tvd_real_to_uniform": 0.33421592428613806,
+   "tvd_sim_to_uniform": 0.2702166319156466
+  },
+  "skill_gap_low_minus_high": {
+   "point": 0.6102891056166807,
+   "lo": 0.35388594071686214,
+   "hi": 0.8205567218519119,
+   "valid_draws": 4998,
+   "reps": 5000
+  },
+  "tvd_gap_high_minus_low": {
+   "point": 0.03525141144165969,
+   "lo": -0.0543221622821602,
+   "hi": 0.12573446446505035,
+   "valid_draws": 4999,
+   "reps": 5000
+  },
+  "spearman_entropy_skill_item": {
+   "point": -0.768205128205128,
+   "lo": -0.8917036927703398,
+   "hi": -0.495741113394037,
+   "valid_draws": 5000,
+   "reps": 5000,
+   "items_used": 26
+  },
+  "verdict": {
+   "code": "S1b",
+   "judgement": "描述",
+   "sentence": "技巧隨熵下降，但模擬 TVD 沒有顯著上升：下降主要來自均勻基準隨熵縮小（機械效應），不能說模擬在爭議題上變差"
+  }
+ },
+ "prev_wave": {
+  "item_sets": [
+   "cci_2026_08",
+   "cci_2026_09",
+   "cci_2026_10"
+  ],
+  "pairs": [
+   {
+    "item": "cci_2026_08",
+    "prev": "cci_2026_07",
+    "question": "price",
+    "tvd_sim": 0.18146666666666667,
+    "tvd_prev": 0.007083916083916102,
+    "tvd_climatology": 0.024596070596070566,
+    "abs_err_sim_pp": 36.29333333333334,
+    "abs_err_prev_pp": 1.4167832167832206,
+    "abs_err_climatology_pp": 4.919214119214113,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_08",
+    "prev": "cci_2026_07",
+    "question": "family",
+    "tvd_sim": 0.14853333333333332,
+    "tvd_prev": 0.009609390609390613,
+    "tvd_climatology": 0.006985695485695555,
+    "abs_err_sim_pp": 29.70666666666666,
+    "abs_err_prev_pp": 1.9218781218781227,
+    "abs_err_climatology_pp": 1.3971390971391109,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_08",
+    "prev": "cci_2026_07",
+    "question": "economy",
+    "tvd_sim": 0.1554458458458458,
+    "tvd_prev": 0.008423252912230873,
+    "tvd_climatology": 0.008409796986951268,
+    "abs_err_sim_pp": 31.08916916916916,
+    "abs_err_prev_pp": 1.6846505824461748,
+    "abs_err_climatology_pp": 1.6819593973902536,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_08",
+    "prev": "cci_2026_07",
+    "question": "employment",
+    "tvd_sim": 0.12869999999999998,
+    "tvd_prev": 0.014000000000000016,
+    "tvd_climatology": 0.0035780839114172265,
+    "abs_err_sim_pp": 25.739999999999995,
+    "abs_err_prev_pp": 2.8000000000000034,
+    "abs_err_climatology_pp": 0.7156167822834453,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_08",
+    "prev": "cci_2026_07",
+    "question": "durable",
+    "tvd_sim": 0.09773333333333331,
+    "tvd_prev": 0.012000000000000028,
+    "tvd_climatology": 0.015144522144522131,
+    "abs_err_sim_pp": 19.546666666666663,
+    "abs_err_prev_pp": 2.4000000000000057,
+    "abs_err_climatology_pp": 3.0289044289044265,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_08",
+    "prev": "cci_2026_07",
+    "question": "housing",
+    "tvd_sim": 0.09971548451548451,
+    "tvd_prev": 0.012613386613386651,
+    "tvd_climatology": 0.012603396603396592,
+    "abs_err_sim_pp": 19.9430969030969,
+    "abs_err_prev_pp": 2.5226773226773305,
+    "abs_err_climatology_pp": 2.520679320679318,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_08",
+    "prev": "cci_2026_07",
+    "question": "health",
+    "tvd_sim": 0.17870000000000003,
+    "tvd_prev": 0.009554554554554551,
+    "tvd_climatology": 0.008271026490587391,
+    "abs_err_sim_pp": 35.739999999999995,
+    "abs_err_prev_pp": 1.9109109109109101,
+    "abs_err_climatology_pp": 1.6542052981174782,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_08",
+    "prev": "cci_2026_07",
+    "question": "health_change",
+    "tvd_sim": 0.08590839160839163,
+    "tvd_prev": 0.007843007843007831,
+    "tvd_climatology": 0.009091771758438396,
+    "abs_err_sim_pp": 17.181678321678323,
+    "abs_err_prev_pp": 1.5686015686015662,
+    "abs_err_climatology_pp": 1.818354351687679,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_09",
+    "prev": "cci_2026_08",
+    "question": "price",
+    "tvd_sim": 0.18105357975357975,
+    "tvd_prev": 0.02302497502497501,
+    "tvd_climatology": 0.047610223110223074,
+    "abs_err_sim_pp": 36.21071595071595,
+    "abs_err_prev_pp": 4.604995004995002,
+    "abs_err_climatology_pp": 9.522044622044614,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_09",
+    "prev": "cci_2026_08",
+    "question": "family",
+    "tvd_sim": 0.15633333333333338,
+    "tvd_prev": 0.053,
+    "tvd_climatology": 0.054847637847637826,
+    "abs_err_sim_pp": 31.26666666666668,
+    "abs_err_prev_pp": 10.6,
+    "abs_err_climatology_pp": 10.969527569527564,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_09",
+    "prev": "cci_2026_08",
+    "question": "economy",
+    "tvd_sim": 0.1910828828828829,
+    "tvd_prev": 0.07207207207207206,
+    "tvd_climatology": 0.07567428709713273,
+    "abs_err_sim_pp": 38.21657657657658,
+    "abs_err_prev_pp": 14.414414414414411,
+    "abs_err_climatology_pp": 15.134857419426544,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_09",
+    "prev": "cci_2026_08",
+    "question": "employment",
+    "tvd_sim": 0.10417306027306027,
+    "tvd_prev": 0.0354825174825175,
+    "tvd_climatology": 0.037818186484853224,
+    "abs_err_sim_pp": 20.83461205461205,
+    "abs_err_prev_pp": 7.096503496503502,
+    "abs_err_climatology_pp": 7.563637296970645,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_09",
+    "prev": "cci_2026_08",
+    "question": "durable",
+    "tvd_sim": 0.09775754245754242,
+    "tvd_prev": 0.00965034965034962,
+    "tvd_climatology": 0.021804029304029297,
+    "abs_err_sim_pp": 19.551508491508486,
+    "abs_err_prev_pp": 1.930069930069924,
+    "abs_err_climatology_pp": 4.3608058608058595,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_09",
+    "prev": "cci_2026_08",
+    "question": "housing",
+    "tvd_sim": 0.12476666666666669,
+    "tvd_prev": 0.07623376623376621,
+    "tvd_climatology": 0.07741008991008995,
+    "abs_err_sim_pp": 24.953333333333333,
+    "abs_err_prev_pp": 15.246753246753244,
+    "abs_err_climatology_pp": 15.482017982017988,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_09",
+    "prev": "cci_2026_08",
+    "question": "health",
+    "tvd_sim": 0.15419380619380618,
+    "tvd_prev": 0.029342657342657348,
+    "tvd_climatology": 0.031214037504456615,
+    "abs_err_sim_pp": 30.83876123876124,
+    "abs_err_prev_pp": 5.868531468531469,
+    "abs_err_climatology_pp": 6.242807500891323,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_09",
+    "prev": "cci_2026_08",
+    "question": "health_change",
+    "tvd_sim": 0.06619999999999998,
+    "tvd_prev": 0.026608391608391617,
+    "tvd_climatology": 0.029110023110023114,
+    "abs_err_sim_pp": 13.239999999999993,
+    "abs_err_prev_pp": 5.3216783216783226,
+    "abs_err_climatology_pp": 5.822004622004622,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_10",
+    "prev": "cci_2026_09",
+    "question": "price",
+    "tvd_sim": 0.18903333333333336,
+    "tvd_prev": 0.07350349650349648,
+    "tvd_climatology": 0.06707309357309357,
+    "abs_err_sim_pp": 37.806666666666665,
+    "abs_err_prev_pp": 14.700699300699293,
+    "abs_err_climatology_pp": 13.414618714618713,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_10",
+    "prev": "cci_2026_09",
+    "question": "family",
+    "tvd_sim": 0.12393333333333334,
+    "tvd_prev": 0.04599999999999999,
+    "tvd_climatology": 0.03735146918480258,
+    "abs_err_sim_pp": 24.78666666666666,
+    "abs_err_prev_pp": 9.2,
+    "abs_err_climatology_pp": 7.470293836960517,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_10",
+    "prev": "cci_2026_09",
+    "question": "economy",
+    "tvd_sim": 0.12195148185148182,
+    "tvd_prev": 0.07224107224107221,
+    "tvd_climatology": 0.037910122746462056,
+    "abs_err_sim_pp": 24.39029637029636,
+    "abs_err_prev_pp": 14.44821444821444,
+    "abs_err_climatology_pp": 7.582024549292411,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_10",
+    "prev": "cci_2026_09",
+    "question": "employment",
+    "tvd_sim": 0.09881371371371375,
+    "tvd_prev": 0.03435203435203432,
+    "tvd_climatology": 0.049109750109750085,
+    "abs_err_sim_pp": 19.762742742742752,
+    "abs_err_prev_pp": 6.870406870406866,
+    "abs_err_climatology_pp": 9.821950021950016,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_10",
+    "prev": "cci_2026_09",
+    "question": "durable",
+    "tvd_sim": 0.05781305361305359,
+    "tvd_prev": 0.10589410589410594,
+    "tvd_climatology": 0.10173909423909429,
+    "abs_err_sim_pp": 11.562610722610717,
+    "abs_err_prev_pp": 21.178821178821185,
+    "abs_err_climatology_pp": 20.347818847818857,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_10",
+    "prev": "cci_2026_09",
+    "question": "housing",
+    "tvd_sim": 0.0681,
+    "tvd_prev": 0.09000000000000001,
+    "tvd_climatology": 0.05732667332667332,
+    "abs_err_sim_pp": 13.619999999999997,
+    "abs_err_prev_pp": 18.0,
+    "abs_err_climatology_pp": 11.465334665334664,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_10",
+    "prev": "cci_2026_09",
+    "question": "health",
+    "tvd_sim": 0.18536666666666665,
+    "tvd_prev": 0.05054345654345657,
+    "tvd_climatology": 0.05841093755564809,
+    "abs_err_sim_pp": 37.07333333333333,
+    "abs_err_prev_pp": 10.108691308691315,
+    "abs_err_climatology_pp": 11.68218751112962,
+    "k": 5
+   },
+   {
+    "item": "cci_2026_10",
+    "prev": "cci_2026_09",
+    "question": "health_change",
+    "tvd_sim": 0.043390043290043326,
+    "tvd_prev": 0.023287712287712307,
+    "tvd_climatology": 0.04934895084895083,
+    "abs_err_sim_pp": 8.678008658008665,
+    "abs_err_prev_pp": 4.657542457542462,
+    "abs_err_climatology_pp": 9.869790169790164,
+    "k": 5
+   }
+  ],
+  "delta_definition": "TVD_模擬 − TVD_上一波；負值表示模擬較準",
+  "pooled": {
+   "tvd_sim": 0.12667356469439803,
+   "tvd_prev": 0.03759850482721224,
+   "tvd_climatology": 0.03843495708041666,
+   "mae_sim_pp": 5.066942587775921,
+   "mae_prev_pp": 1.5039401930884897,
+   "mae_climatology_pp": 1.5373982832166664,
+   "options": 120,
+   "delta_persona_paired": {
+    "point": 0.08907505986718577,
+    "lo": 0.08613185061116402,
+    "hi": 0.0922709233786743,
+    "reps": 5000,
+    "personas": 300
+   },
+   "delta_question_cluster": {
+    "point": 0.08907505986718578,
+    "lo": 0.06042818244901579,
+    "hi": 0.11845664801589985,
+    "valid_draws": 5000,
+    "reps": 5000
+   },
+   "delta_vs_climatology_question_cluster": {
+    "point": 0.08823860761398138,
+    "lo": 0.06009671182986607,
+    "hi": 0.11588571033040335,
+    "valid_draws": 5000,
+    "reps": 5000
+   }
+  },
+  "monthly_paired_bootstrap": {
+   "cci_2026_08": {
+    "delta": 0.12438444333582113,
+    "lo": 0.12106298500248766,
+    "hi": 0.12781402666915442,
+    "tvd_sim": 0.1345253819128819,
+    "tvd_prev": 0.010140938577060834,
+    "tvd_climatology": 0.01108504549713489
+   },
+   "cci_2026_09": {
+    "delta": 0.09376826776826767,
+    "lo": 0.09125962193493435,
+    "hi": 0.09679576121232362,
+    "tvd_sim": 0.13444510894510894,
+    "tvd_prev": 0.04067684117684117,
+    "tvd_climatology": 0.04693606429605573
+   },
+   "cci_2026_10": {
+    "delta": 0.04907246849746855,
+    "lo": 0.044942260164135134,
+    "hi": 0.05344382266413512,
+    "tvd_sim": 0.11105020322520323,
+    "tvd_prev": 0.06197773472773473,
+    "tvd_climatology": 0.057283761448059356
+   }
+  },
+  "verdict": {
+   "judgement": "較差",
+   "sentence": "模擬比「沿用上一波」更差（兩個配對區間都在 0 以上）"
+  }
+ },
+ "x3": {
+  "per_item": {
+   "cci_2026_08": {
+    "n_star": 25,
+    "censored": null,
+    "expected_tvd_at_n": 0.13245202078233329,
+    "tvd_sim": 0.1345253819128819,
+    "expected_tvd_exact_at_n_star": 0.13253765919615534
+   },
+   "cci_2026_09": {
+    "n_star": 24,
+    "censored": null,
+    "expected_tvd_at_n": 0.13413538714213713,
+    "tvd_sim": 0.13444510894510897,
+    "expected_tvd_exact_at_n_star": 0.1337387742338794
+   },
+   "cci_2026_10": {
+    "n_star": 37,
+    "censored": null,
+    "expected_tvd_at_n": 0.11001146299436924,
+    "tvd_sim": 0.11105020322520323,
+    "expected_tvd_exact_at_n_star": 0.11028691650970054
+   },
+   "digital_internet_2025": {
+    "n_star": 39,
+    "censored": null,
+    "expected_tvd_at_n": 0.03765387179487179,
+    "tvd_sim": 0.03836666666666667,
+    "expected_tvd_exact_at_n_star": 0.037932591586728515
+   },
+   "gender_attitudes_2026": {
+    "n_star": 7,
+    "censored": null,
+    "expected_tvd_at_n": 0.23815876987336973,
+    "tvd_sim": 0.2571865291786709,
+    "expected_tvd_exact_at_n_star": 0.23795366670403925
+   },
+   "labor_job_satisfaction_2025": {
+    "n_star": 8,
+    "censored": null,
+    "expected_tvd_at_n": 0.22152274999999996,
+    "tvd_sim": 0.22896428571428568,
+    "expected_tvd_exact_at_n_star": 0.22121651931005076
+   },
+   "labor_retirement_age_2025": {
+    "n_star": 5,
+    "censored": null,
+    "expected_tvd_at_n": 0.16182350000000004,
+    "tvd_sim": 0.17971428571428566,
+    "expected_tvd_exact_at_n_star": 0.16165272155271307
+   },
+   "labor_retirement_plan_2025": {
+    "n_star": 4,
+    "censored": null,
+    "expected_tvd_at_n": 0.18207500000000001,
+    "tvd_sim": 0.20267857142857143,
+    "expected_tvd_exact_at_n_star": 0.18060189059999998
+   },
+   "mohw_elderly_family_support_2022": {
+    "n_star": 120,
+    "censored": null,
+    "expected_tvd_at_n": 0.02528426666666667,
+    "tvd_sim": 0.025427338129496435,
+    "expected_tvd_exact_at_n_star": 0.02528877077115009
+   },
+   "mohw_elderly_income_source_2022": {
+    "n_star": 10,
+    "censored": null,
+    "expected_tvd_at_n": 0.30774165000000003,
+    "tvd_sim": 0.3161797207778332,
+    "expected_tvd_exact_at_n_star": 0.3089194215929597
+   },
+   "mohw_elderly_insurance_2022": {
+    "n_star": 65,
+    "censored": null,
+    "expected_tvd_at_n": 0.048480130769230766,
+    "tvd_sim": 0.048556115107913606,
+    "expected_tvd_exact_at_n_star": 0.049279427961602056
+   },
+   "mohw_elderly_living_cost_2022": {
+    "n_star": 25,
+    "censored": null,
+    "expected_tvd_at_n": 0.11031293807919124,
+    "tvd_sim": 0.11051459758898866,
+    "expected_tvd_exact_at_n_star": 0.11085997851941523
+   },
+   "mohw_elderly_savings_2022": {
+    "n_star": 7,
+    "censored": null,
+    "expected_tvd_at_n": 0.13388259170174382,
+    "tvd_sim": 0.1394121744096004,
+    "expected_tvd_exact_at_n_star": 0.13204191510963853
+   },
+   "nhis_health_2021": {
+    "n_star": 19,
+    "censored": null,
+    "expected_tvd_at_n": 0.15529685789473682,
+    "tvd_sim": 0.15850000000000003,
+    "expected_tvd_exact_at_n_star": 0.15641682624009057
+   },
+   "party_id_2025": {
+    "n_star": 34,
+    "censored": null,
+    "expected_tvd_at_n": 0.12183905882352941,
+    "tvd_sim": 0.12319047619047616,
+    "expected_tvd_exact_at_n_star": 0.12096971314846545
+   },
+   "sports_exercise_freq_2024": {
+    "n_star": 38,
+    "censored": null,
+    "expected_tvd_at_n": 0.17620983958793623,
+    "tvd_sim": 0.17658808375243767,
+    "expected_tvd_exact_at_n_star": 0.1759012262279589
+   },
+   "sports_life_happiness_2024": {
+    "n_star": 6,
+    "censored": null,
+    "expected_tvd_at_n": 0.24676347750333094,
+    "tvd_sim": 0.2615794916470226,
+    "expected_tvd_exact_at_n_star": 0.2481553271208995
+   },
+   "tfls_financial_literacy_2024": {
+    "n_star": 25,
+    "censored": null,
+    "expected_tvd_at_n": 0.12452657920339807,
+    "tvd_sim": 0.1253133762551059,
+    "expected_tvd_exact_at_n_star": 0.12346293488097551
+   },
+   "tfls_insurance_2024": {
+    "n_star": 9,
+    "censored": null,
+    "expected_tvd_at_n": 0.23147827452323855,
+    "tvd_sim": 0.2345632065775951,
+    "expected_tvd_exact_at_n_star": 0.22994053182542842
+   },
+   "tfls_savings_2024": {
+    "n_star": 5,
+    "censored": null,
+    "expected_tvd_at_n": 0.14729537037037033,
+    "tvd_sim": 0.16063847736625514,
+    "expected_tvd_exact_at_n_star": 0.1464271954962611
+   },
+   "tongdu_2025": {
+    "n_star": 43,
+    "censored": null,
+    "expected_tvd_at_n": 0.12992905114416742,
+    "tvd_sim": 0.13101836530407965,
+    "expected_tvd_exact_at_n_star": 0.13016556784208683
+   },
+   "transport_commute_mode_2024": {
+    "n_star": 20,
+    "censored": null,
+    "expected_tvd_at_n": 0.18245776120896717,
+    "tvd_sim": 0.1828783026421137,
+    "expected_tvd_exact_at_n_star": 0.18195508305181846
+   },
+   "twnic_crypto_holding_2025": {
+    "n_star": 40,
+    "censored": null,
+    "expected_tvd_at_n": 0.021401250000000004,
+    "tvd_sim": 0.02146666666666665,
+    "expected_tvd_exact_at_n_star": 0.021401033582906365
+   },
+   "twnic_mobile_payment_2025": {
+    "n_star": 93,
+    "censored": null,
+    "expected_tvd_at_n": 0.04012096774193548,
+    "tvd_sim": 0.04033333333333333,
+    "expected_tvd_exact_at_n_star": 0.04069779891885078
+   },
+   "twnic_online_shopping_2025": {
+    "n_star": 90,
+    "censored": null,
+    "expected_tvd_at_n": 0.04216526666666665,
+    "tvd_sim": 0.04259999999999997,
+    "expected_tvd_exact_at_n_star": 0.04188724071177953
+   },
+   "twnic_scam_victim_2025": {
+    "n_star": 1,
+    "censored": "lower",
+    "expected_tvd_at_n": 0.0522241,
+    "tvd_sim": 0.06276666666666665,
+    "expected_tvd_exact_at_n_star": 0.05707127999999997
+   }
+  },
+  "overall": {
+   "median_ci": {
+    "point": 24.5,
+    "lo": 8.5,
+    "hi": 37.5,
+    "valid_draws": 5000,
+    "reps": 5000
+   },
+   "min": 1.0,
+   "max": 120.0,
+   "censored_lower": [
+    "twnic_scam_victim_2025"
+   ],
+   "censored_upper": [],
+   "share_below": {
+    "100": 0.9615384615384616,
+    "300": 1.0,
+    "1000": 1.0
+   }
+  },
+  "by_domain_group": {
+   "政治": {
+    "item_sets": 2,
+    "median": 38.5,
+    "min": 34.0,
+    "max": 43.0,
+    "ids": [
+     "party_id_2025",
+     "tongdu_2025"
+    ]
+   },
+   "生活與社會": {
+    "item_sets": 9,
+    "median": 20.0,
+    "min": 6.0,
+    "max": 93.0,
+    "ids": [
+     "digital_internet_2025",
+     "gender_attitudes_2026",
+     "labor_job_satisfaction_2025",
+     "nhis_health_2021",
+     "sports_exercise_freq_2024",
+     "sports_life_happiness_2024",
+     "transport_commute_mode_2024",
+     "twnic_mobile_payment_2025",
+     "twnic_online_shopping_2025"
+    ]
+   },
+   "金融": {
+    "item_sets": 15,
+    "median": 24.0,
+    "min": 1.0,
+    "max": 120.0,
+    "ids": [
+     "cci_2026_08",
+     "cci_2026_09",
+     "cci_2026_10",
+     "labor_retirement_age_2025",
+     "labor_retirement_plan_2025",
+     "mohw_elderly_family_support_2022",
+     "mohw_elderly_income_source_2022",
+     "mohw_elderly_insurance_2022",
+     "mohw_elderly_living_cost_2022",
+     "mohw_elderly_savings_2022",
+     "tfls_financial_literacy_2024",
+     "tfls_insurance_2024",
+     "tfls_savings_2024",
+     "twnic_crypto_holding_2025",
+     "twnic_scam_victim_2025"
+    ]
+   }
+  },
+  "by_entropy_stratum": {
+   "low": {
+    "item_sets": 9,
+    "median": 20.0,
+    "min": 1.0,
+    "max": 120.0,
+    "ids": [
+     "digital_internet_2025",
+     "labor_retirement_age_2025",
+     "mohw_elderly_family_support_2022",
+     "mohw_elderly_living_cost_2022",
+     "sports_life_happiness_2024",
+     "tfls_savings_2024",
+     "transport_commute_mode_2024",
+     "twnic_crypto_holding_2025",
+     "twnic_scam_victim_2025"
+    ]
+   },
+   "mid": {
+    "item_sets": 9,
+    "median": 24.0,
+    "min": 7.0,
+    "max": 43.0,
+    "ids": [
+     "cci_2026_08",
+     "cci_2026_09",
+     "cci_2026_10",
+     "labor_job_satisfaction_2025",
+     "mohw_elderly_savings_2022",
+     "nhis_health_2021",
+     "party_id_2025",
+     "tfls_insurance_2024",
+     "tongdu_2025"
+    ]
+   },
+   "high": {
+    "item_sets": 8,
+    "median": 31.5,
+    "min": 4.0,
+    "max": 93.0,
+    "ids": [
+     "gender_attitudes_2026",
+     "labor_retirement_plan_2025",
+     "mohw_elderly_income_source_2022",
+     "mohw_elderly_insurance_2022",
+     "sports_exercise_freq_2024",
+     "tfls_financial_literacy_2024",
+     "twnic_mobile_payment_2025",
+     "twnic_online_shopping_2025"
+    ]
+   }
+  },
+  "threshold": 300,
+  "references": [
+   100,
+   300,
+   1000
+  ],
+  "verdict": {
+   "judgement": "描述",
+   "side": "below",
+   "sentence": "模擬的誤差相當於不到 300 位真人的簡單隨機抽樣（中位數區間上界 38）"
+  }
+ },
+ "persona_noise": {
+  "per_item": {
+   "cci_2026_08": {
+    "personas": 300,
+    "tvd_sim": 0.1345253819128821,
+    "boot_mean": 0.13464887866612868,
+    "boot_sd": 0.001785987962467585,
+    "boot_lo": 0.13120027774621526,
+    "boot_hi": 0.13794725691288193,
+    "floor": 0.005187416666666672,
+    "floor_ratio": 0.038560876712663894,
+    "curve": {
+     "0.125": {
+      "personas": 38,
+      "tvd_mean": 0.13442705100411242
+     },
+     "0.25": {
+      "personas": 75,
+      "tvd_mean": 0.1345227769345269
+     },
+     "0.5": {
+      "personas": 150,
+      "tvd_mean": 0.13456454857954853
+     },
+     "1": {
+      "personas": 300,
+      "tvd_mean": 0.1345253819128821
+     }
+    }
+   },
+   "cci_2026_09": {
+    "personas": 300,
+    "tvd_sim": 0.134445108945109,
+    "boot_mean": 0.13470031055183557,
+    "boot_sd": 0.0014562035241859807,
+    "boot_lo": 0.13187139682389679,
+    "boot_hi": 0.1375526468238968,
+    "floor": 0.004921195833333338,
+    "floor_ratio": 0.03660375503390424,
+    "curve": {
+     "0.125": {
+      "personas": 38,
+      "tvd_mean": 0.13502924948177145
+     },
+     "0.25": {
+      "personas": 75,
+      "tvd_mean": 0.13450264549781216
+     },
+     "0.5": {
+      "personas": 150,
+      "tvd_mean": 0.13469310847335844
+     },
+     "1": {
+      "personas": 300,
+      "tvd_mean": 0.134445108945109
+     }
+    }
+   },
+   "cci_2026_10": {
+    "personas": 300,
+    "tvd_sim": 0.11105020322520318,
+    "boot_mean": 0.11099975516076765,
+    "boot_sd": 0.002171195279624691,
+    "boot_lo": 0.1067193698918699,
+    "boot_hi": 0.11523884905853657,
+    "floor": 0.005073749999999997,
+    "floor_ratio": 0.045688795271366905,
+    "curve": {
+     "0.125": {
+      "personas": 38,
+      "tvd_mean": 0.11093741003267321
+     },
+     "0.25": {
+      "personas": 75,
+      "tvd_mean": 0.11131275438475437
+     },
+     "0.5": {
+      "personas": 150,
+      "tvd_mean": 0.11118310049460046
+     },
+     "1": {
+      "personas": 300,
+      "tvd_mean": 0.11105020322520318
+     }
+    }
+   },
+   "digital_internet_2025": {
+    "personas": 300,
+    "tvd_sim": 0.03836666666666707,
+    "boot_mean": 0.038391633333333446,
+    "boot_sd": 0.013190809498734293,
+    "boot_lo": 0.012815000000000083,
+    "boot_hi": 0.06371333333333341,
+    "floor": 0.010567766666666681,
+    "floor_ratio": 0.2754413553431773,
+    "curve": {
+     "0.125": {
+      "personas": 38,
+      "tvd_mean": 0.04210877192982461
+     },
+     "0.25": {
+      "personas": 75,
+      "tvd_mean": 0.035132000000000045
+     },
+     "0.5": {
+      "personas": 150,
+      "tvd_mean": 0.03800622222222225
+     },
+     "1": {
+      "personas": 300,
+      "tvd_mean": 0.03836666666666707
+     }
+    }
+   },
+   "gender_attitudes_2026": {
+    "personas": 300,
+    "tvd_sim": 0.2571865291786711,
+    "boot_mean": 0.2573134425120043,
+    "boot_sd": 0.0034913767685233023,
+    "boot_lo": 0.2503713625120043,
+    "boot_hi": 0.26412686251200423,
+    "floor": 0.00873621333333334,
+    "floor_ratio": 0.033968393917179734,
+    "curve": {
+     "0.125": {
+      "personas": 38,
+      "tvd_mean": 0.2564733684406396
+     },
+     "0.25": {
+      "personas": 75,
+      "tvd_mean": 0.25681595140089314
+     },
+     "0.5": {
+      "personas": 150,
+      "tvd_mean": 0.25719732917867094
+     },
+     "1": {
+      "personas": 300,
+      "tvd_mean": 0.2571865291786711
+     }
+    }
+   },
+   "labor_job_satisfaction_2025": {
+    "personas": 168,
+    "tvd_sim": 0.2289642857142854,
+    "boot_mean": 0.2283825595238095,
+    "boot_sd": 0.009772864038227995,
+    "boot_lo": 0.2100922619047619,
+    "boot_hi": 0.24748065476190478,
+    "floor": 0.008409642857142838,
+    "floor_ratio": 0.03672905942910619,
+    "curve": {
+     "0.125": {
+      "personas": 21,
+      "tvd_mean": 0.2260984126984127
+     },
+     "0.25": {
+      "personas": 42,
+      "tvd_mean": 0.22813174603174607
+     },
+     "0.5": {
+      "personas": 84,
+      "tvd_mean": 0.22960793650793648
+     },
+     "1": {
+      "personas": 168,
+      "tvd_mean": 0.2289642857142854
+     }
+    }
+   },
+   "labor_retirement_age_2025": {
+    "personas": 168,
+    "tvd_sim": 0.17971428571428585,
+    "boot_mean": 0.17967351190476194,
+    "boot_sd": 0.011616647066137985,
+    "boot_lo": 0.1577395833333333,
+    "boot_hi": 0.2020997023809525,
+    "floor": 0.01037910714285714,
+    "floor_ratio": 0.057753378378378316,
+    "curve": {
+     "0.125": {
+      "personas": 21,
+      "tvd_mean": 0.17958666666666664
+     },
+     "0.25": {
+      "personas": 42,
+      "tvd_mean": 0.1784073015873016
+     },
+     "0.5": {
+      "personas": 84,
+      "tvd_mean": 0.17907936507936506
+     },
+     "1": {
+      "personas": 168,
+      "tvd_mean": 0.17971428571428585
+     }
+    }
+   },
+   "labor_retirement_plan_2025": {
+    "personas": 168,
+    "tvd_sim": 0.2026785714285709,
+    "boot_mean": 0.20269172619047612,
+    "boot_sd": 0.012590563862350494,
+    "boot_lo": 0.17838988095238095,
+    "boot_hi": 0.22779910714285723,
+    "floor": 0.010087440476190472,
+    "floor_ratio": 0.04977063142437602,
+    "curve": {
+     "0.125": {
+      "personas": 21,
+      "tvd_mean": 0.20463492063492064
+     },
+     "0.25": {
+      "personas": 42,
+      "tvd_mean": 0.20021904761904769
+     },
+     "0.5": {
+      "personas": 84,
+      "tvd_mean": 0.2019730158730159
+     },
+     "1": {
+      "personas": 168,
+      "tvd_mean": 0.2026785714285709
+     }
+    }
+   },
+   "mohw_elderly_family_support_2022": {
+    "personas": 139,
+    "tvd_sim": 0.025427338129496657,
+    "boot_mean": 0.025511392805755328,
+    "boot_sd": 0.010432947275138108,
+    "boot_lo": 0.005785251798561073,
+    "boot_hi": 0.04730503597122282,
+    "floor": 0.008218345323741008,
+    "floor_ratio": 0.32320903123585015,
+    "curve": {
+     "0.125": {
+      "personas": 17,
+      "tvd_mean": 0.030681882352941135
+     },
+     "0.25": {
+      "personas": 35,
+      "tvd_mean": 0.02701161904761894
+     },
+     "0.5": {
+      "personas": 70,
+      "tvd_mean": 0.024849238095237952
+     },
+     "1": {
+      "personas": 139,
+      "tvd_mean": 0.025427338129496657
+     }
+    }
+   },
+   "mohw_elderly_income_source_2022": {
+    "personas": 139,
+    "tvd_sim": 0.31617972077783313,
+    "boot_mean": 0.31666052832822844,
+    "boot_sd": 0.024668520162448197,
+    "boot_lo": 0.27012156136476956,
+    "boot_hi": 0.3652373459648123,
+    "floor": 0.03749015599401666,
+    "floor_ratio": 0.11857229774821483,
+    "curve": {
+     "0.125": {
+      "personas": 17,
+      "tvd_mean": 0.3313250623179965
+     },
+     "0.25": {
+      "personas": 35,
+      "tvd_mean": 0.32168031777463457
+     },
+     "0.5": {
+      "personas": 70,
+      "tvd_mean": 0.3127458340405469
+     },
+     "1": {
+      "personas": 139,
+      "tvd_mean": 0.31617972077783313
+     }
+    }
+   },
+   "mohw_elderly_insurance_2022": {
+    "personas": 139,
+    "tvd_sim": 0.04855611510791383,
+    "boot_mean": 0.05306656978417267,
+    "boot_sd": 0.03223504954603658,
+    "boot_lo": 0.0026534892086331066,
+    "boot_hi": 0.12259388489208639,
+    "floor": 0.029638345323741,
+    "floor_ratio": 0.6103936704547117,
+    "curve": {
+     "0.125": {
+      "personas": 17,
+      "tvd_mean": 0.08693015686274509
+     },
+     "0.25": {
+      "personas": 35,
+      "tvd_mean": 0.07050285714285713
+     },
+     "0.5": {
+      "personas": 70,
+      "tvd_mean": 0.05144000000000001
+     },
+     "1": {
+      "personas": 139,
+      "tvd_mean": 0.04855611510791383
+     }
+    }
+   },
+   "mohw_elderly_living_cost_2022": {
+    "personas": 139,
+    "tvd_sim": 0.11051459758898878,
+    "boot_mean": 0.11036471595764667,
+    "boot_sd": 0.006439769342522941,
+    "boot_lo": 0.09806675586236993,
+    "boot_hi": 0.12368725945949217,
+    "floor": 0.011667194244604322,
+    "floor_ratio": 0.10557152176398815,
+    "curve": {
+     "0.125": {
+      "personas": 17,
+      "tvd_mean": 0.11053373639261942
+     },
+     "0.25": {
+      "personas": 35,
+      "tvd_mean": 0.11078280138002966
+     },
+     "0.5": {
+      "personas": 70,
+      "tvd_mean": 0.11061928069964291
+     },
+     "1": {
+      "personas": 139,
+      "tvd_mean": 0.11051459758898878
+     }
+    }
+   },
+   "mohw_elderly_savings_2022": {
+    "personas": 139,
+    "tvd_sim": 0.13941217440960046,
+    "boot_mean": 0.1393128218916147,
+    "boot_sd": 0.02001050381982481,
+    "boot_lo": 0.09443555570456443,
+    "boot_hi": 0.1786927499491685,
+    "floor": 0.015806546762589916,
+    "floor_ratio": 0.11337996003239596,
+    "curve": {
+     "0.125": {
+      "personas": 17,
+      "tvd_mean": 0.1389870232157806
+     },
+     "0.25": {
+      "personas": 35,
+      "tvd_mean": 0.1390899544712653
+     },
+     "0.5": {
+      "personas": 70,
+      "tvd_mean": 0.14049995447126526
+     },
+     "1": {
+      "personas": 139,
+      "tvd_mean": 0.13941217440960046
+     }
+    }
+   },
+   "nhis_health_2021": {
+    "personas": 300,
+    "tvd_sim": 0.15849999999999925,
+    "boot_mean": 0.15965793333333328,
+    "boot_sd": 0.008537178719149842,
+    "boot_lo": 0.1440308333333333,
+    "boot_hi": 0.1770358333333333,
+    "floor": 0.009148333333333331,
+    "floor_ratio": 0.05771819137749763,
+    "curve": {
+     "0.125": {
+      "personas": 38,
+      "tvd_mean": 0.16137301754385963
+     },
+     "0.25": {
+      "personas": 75,
+      "tvd_mean": 0.16001511111111108
+     },
+     "0.5": {
+      "personas": 150,
+      "tvd_mean": 0.15963511111111106
+     },
+     "1": {
+      "personas": 300,
+      "tvd_mean": 0.15849999999999925
+     }
+    }
+   },
+   "party_id_2025": {
+    "personas": 294,
+    "tvd_sim": 0.12319047619047624,
+    "boot_mean": 0.12338965986394561,
+    "boot_sd": 0.0038701848420539357,
+    "boot_lo": 0.11577040816326539,
+    "boot_hi": 0.13108248299319744,
+    "floor": 0.005946224489795915,
+    "floor_ratio": 0.04826854050472136,
+    "curve": {
+     "0.125": {
+      "personas": 37,
+      "tvd_mean": 0.12306711711711711
+     },
+     "0.25": {
+      "personas": 74,
+      "tvd_mean": 0.12322297297297297
+     },
+     "0.5": {
+      "personas": 147,
+      "tvd_mean": 0.12310929705215422
+     },
+     "1": {
+      "personas": 294,
+      "tvd_mean": 0.12319047619047624
+     }
+    }
+   },
+   "sports_exercise_freq_2024": {
+    "personas": 300,
+    "tvd_sim": 0.17658808375243792,
+    "boot_mean": 0.17711723520134118,
+    "boot_sd": 0.011179187642025284,
+    "boot_lo": 0.155581417085771,
+    "boot_hi": 0.19844260272332262,
+    "floor": 0.021487366666666664,
+    "floor_ratio": 0.12168072845045534,
+    "curve": {
+     "0.125": {
+      "personas": 38,
+      "tvd_mean": 0.18324205916618494
+     },
+     "0.25": {
+      "personas": 75,
+      "tvd_mean": 0.1787407853843785
+     },
+     "0.5": {
+      "personas": 150,
+      "tvd_mean": 0.17648055205446644
+     },
+     "1": {
+      "personas": 300,
+      "tvd_mean": 0.17658808375243792
+     }
+    }
+   },
+   "sports_life_happiness_2024": {
+    "personas": 300,
+    "tvd_sim": 0.26157949164702166,
+    "boot_mean": 0.2617979916470226,
+    "boot_sd": 0.006713025084797645,
+    "boot_lo": 0.24907865831368925,
+    "boot_hi": 0.27568032498035583,
+    "floor": 0.005671300000000006,
+    "floor_ratio": 0.02168098104438907,
+    "curve": {
+     "0.125": {
+      "personas": 38,
+      "tvd_mean": 0.26135580743649633
+     },
+     "0.25": {
+      "personas": 75,
+      "tvd_mean": 0.2614332694248005
+     },
+     "0.5": {
+      "personas": 150,
+      "tvd_mean": 0.26201882498035595
+     },
+     "1": {
+      "personas": 300,
+      "tvd_mean": 0.26157949164702166
+     }
+    }
+   },
+   "tfls_financial_literacy_2024": {
+    "personas": 300,
+    "tvd_sim": 0.12531337625510594,
+    "boot_mean": 0.12582165912082274,
+    "boot_sd": 0.006422272635493948,
+    "boot_lo": 0.1135079191097346,
+    "boot_hi": 0.1382975429217726,
+    "floor": 0.00998728333333333,
+    "floor_ratio": 0.07969846182263718,
+    "curve": {
+     "0.125": {
+      "personas": 38,
+      "tvd_mean": 0.12870066455685367
+     },
+     "0.25": {
+      "personas": 75,
+      "tvd_mean": 0.1265039983842315
+     },
+     "0.5": {
+      "personas": 150,
+      "tvd_mean": 0.12557976279758298
+     },
+     "1": {
+      "personas": 300,
+      "tvd_mean": 0.12531337625510594
+     }
+    }
+   },
+   "tfls_insurance_2024": {
+    "personas": 300,
+    "tvd_sim": 0.23456320657759502,
+    "boot_mean": 0.23539757660157584,
+    "boot_sd": 0.018661188106671653,
+    "boot_lo": 0.2018998406988694,
+    "boot_hi": 0.2749315399109284,
+    "floor": 0.02252663333333333,
+    "floor_ratio": 0.09603651681782997,
+    "curve": {
+     "0.125": {
+      "personas": 38,
+      "tvd_mean": 0.24523424298155458
+     },
+     "0.25": {
+      "personas": 75,
+      "tvd_mean": 0.23711763480644052
+     },
+     "0.5": {
+      "personas": 150,
+      "tvd_mean": 0.23517142103460087
+     },
+     "1": {
+      "personas": 300,
+      "tvd_mean": 0.23456320657759502
+     }
+    }
+   },
+   "tfls_savings_2024": {
+    "personas": 300,
+    "tvd_sim": 0.16063847736625514,
+    "boot_mean": 0.1608749316872428,
+    "boot_sd": 0.008215218174276307,
+    "boot_lo": 0.14503722736625513,
+    "boot_hi": 0.17718665123456792,
+    "floor": 0.00842951666666667,
+    "floor_ratio": 0.052475078230774075,
+    "curve": {
+     "0.125": {
+      "personas": 38,
+      "tvd_mean": 0.16309787199480183
+     },
+     "0.25": {
+      "personas": 75,
+      "tvd_mean": 0.16010513854595335
+     },
+     "0.5": {
+      "personas": 150,
+      "tvd_mean": 0.16082984636488337
+     },
+     "1": {
+      "personas": 300,
+      "tvd_mean": 0.16063847736625514
+     }
+    }
+   },
+   "tongdu_2025": {
+    "personas": 294,
+    "tvd_sim": 0.1310183653040794,
+    "boot_mean": 0.1312394197258484,
+    "boot_sd": 0.0021593915830049686,
+    "boot_lo": 0.12683469183469193,
+    "boot_hi": 0.13540697074625666,
+    "floor": 0.0040884693877551006,
+    "floor_ratio": 0.031205315211086684,
+    "curve": {
+     "0.125": {
+      "personas": 37,
+      "tvd_mean": 0.13001925258591931
+     },
+     "0.25": {
+      "personas": 74,
+      "tvd_mean": 0.13100515515515526
+     },
+     "0.5": {
+      "personas": 147,
+      "tvd_mean": 0.1311344650773223
+     },
+     "1": {
+      "personas": 294,
+      "tvd_mean": 0.1310183653040794
+     }
+    }
+   },
+   "transport_commute_mode_2024": {
+    "personas": 168,
+    "tvd_sim": 0.1828783026421136,
+    "boot_mean": 0.18539075627168397,
+    "boot_sd": 0.022562758944216485,
+    "boot_lo": 0.14536342168973268,
+    "boot_hi": 0.23365211216592321,
+    "floor": 0.035720476190476184,
+    "floor_ratio": 0.19532375177595507,
+    "curve": {
+     "0.125": {
+      "personas": 21,
+      "tvd_mean": 0.20607367481286615
+     },
+     "0.25": {
+      "personas": 42,
+      "tvd_mean": 0.1941504524254324
+     },
+     "0.5": {
+      "personas": 84,
+      "tvd_mean": 0.18589983542389465
+     },
+     "1": {
+      "personas": 168,
+      "tvd_mean": 0.1828783026421136
+     }
+    }
+   },
+   "twnic_crypto_holding_2025": {
+    "personas": 300,
+    "tvd_sim": 0.021466666666666964,
+    "boot_mean": 0.021464800000000096,
+    "boot_sd": 0.002650512226712573,
+    "boot_lo": 0.016232500000000087,
+    "boot_hi": 0.026833333333333393,
+    "floor": 0.0020829333333333452,
+    "floor_ratio": 0.09703105590062033,
+    "curve": {
+     "0.125": {
+      "personas": 38,
+      "tvd_mean": 0.021342105263157878
+     },
+     "0.25": {
+      "personas": 75,
+      "tvd_mean": 0.021653333333333337
+     },
+     "0.5": {
+      "personas": 150,
+      "tvd_mean": 0.021525111111111186
+     },
+     "1": {
+      "personas": 300,
+      "tvd_mean": 0.021466666666666964
+     }
+    }
+   },
+   "twnic_mobile_payment_2025": {
+    "personas": 300,
+    "tvd_sim": 0.04033333333333319,
+    "boot_mean": 0.03948019999999996,
+    "boot_sd": 0.015997967392718238,
+    "boot_lo": 0.00812666666666652,
+    "boot_hi": 0.0719016666666666,
+    "floor": 0.013097533333333316,
+    "floor_ratio": 0.3247322314049594,
+    "curve": {
+     "0.125": {
+      "personas": 38,
+      "tvd_mean": 0.04778578947368421
+     },
+     "0.25": {
+      "personas": 75,
+      "tvd_mean": 0.04471377777777778
+     },
+     "0.5": {
+      "personas": 150,
+      "tvd_mean": 0.04136666666666659
+     },
+     "1": {
+      "personas": 300,
+      "tvd_mean": 0.04033333333333319
+     }
+    }
+   },
+   "twnic_online_shopping_2025": {
+    "personas": 300,
+    "tvd_sim": 0.04260000000000003,
+    "boot_mean": 0.0428481,
+    "boot_sd": 0.017353020593363962,
+    "boot_lo": 0.008495833333333397,
+    "boot_hi": 0.0752449999999999,
+    "floor": 0.013960233333333337,
+    "floor_ratio": 0.327705007824726,
+    "curve": {
+     "0.125": {
+      "personas": 38,
+      "tvd_mean": 0.05238785964912282
+     },
+     "0.25": {
+      "personas": 75,
+      "tvd_mean": 0.04498044444444445
+     },
+     "0.5": {
+      "personas": 150,
+      "tvd_mean": 0.04066399999999993
+     },
+     "1": {
+      "personas": 300,
+      "tvd_mean": 0.04260000000000003
+     }
+    }
+   },
+   "twnic_scam_victim_2025": {
+    "personas": 300,
+    "tvd_sim": 0.06276666666666754,
+    "boot_mean": 0.06279913333333344,
+    "boot_sd": 0.0017011217729479319,
+    "boot_lo": 0.05943249999999989,
+    "boot_hi": 0.0660691666666666,
+    "floor": 0.001353666666666669,
+    "floor_ratio": 0.02156664896441822,
+    "curve": {
+     "0.125": {
+      "personas": 38,
+      "tvd_mean": 0.06237192982456135
+     },
+     "0.25": {
+      "personas": 75,
+      "tvd_mean": 0.0625484444444443
+     },
+     "0.5": {
+      "personas": 150,
+      "tvd_mean": 0.06297688888888887
+     },
+     "1": {
+      "personas": 300,
+      "tvd_mean": 0.06276666666666754
+     }
+    }
+   }
+  },
+  "verdict": {
+   "judgement": "描述",
+   "bias_dominated": true,
+   "count": 21,
+   "sentence": "21／26 個題組的人格雜訊不到模擬誤差的 25%：誤差主要是偏誤，不是人格抽樣的變異"
+  }
+ },
+ "note": "n* 以真實分布為母體、簡單隨機抽樣；真實調查另有設計效應與非抽樣誤差，所以 n* 是對模擬樂觀的尺度"
+}

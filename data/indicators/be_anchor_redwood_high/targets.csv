@@ -1,0 +1,8 @@
+question,group_type,group,option,pct
+anchor_compare,total,總計,高於,35.18
+anchor_compare,total,總計,低於,64.82
+estimate,total,總計,120英呎以下,5.25
+estimate,total,總計,121–250英呎,8.03
+estimate,total,總計,251–400英呎,29.53
+estimate,total,總計,401–750英呎,17.94
+estimate,total,總計,751英呎以上,39.25

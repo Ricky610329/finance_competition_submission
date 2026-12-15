@@ -1,0 +1,66 @@
+{
+ "base": {
+  "events": "recent_events_2026"
+ },
+ "variant": {
+  "events_perception": "perceived-v1"
+ },
+ "n": 300,
+ "summary": {
+  "dev": {
+   "n": 1,
+   "base": 0.1377,
+   "variant": 0.1278,
+   "better": 1,
+   "worse": 0
+  },
+  "heldout": {
+   "n": 2,
+   "base": 0.15435,
+   "variant": 0.1508,
+   "better": 1,
+   "worse": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "cci_2026_08",
+   "role": "heldout",
+   "domain": "economy",
+   "base": 0.1579,
+   "variant": 0.1525,
+   "delta": -0.005306122448979628,
+   "lo": -0.008184417517006815,
+   "hi": -0.002495216836734696,
+   "same_prompt": false,
+   "base_run": "cci_2026_08_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_M-bank-v2-6m-r1.5_E-recent_events_2026-3m_e-high",
+   "variant_run": "cci_2026_08_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_M-bank-v2-6m-r1.5_E-recent_events_2026-3m-Pperceived-v1_e-high"
+  },
+  {
+   "id": "cci_2026_09",
+   "role": "heldout",
+   "domain": "economy",
+   "base": 0.1508,
+   "variant": 0.1491,
+   "delta": -0.0016750000000000653,
+   "lo": -0.00446823426573423,
+   "hi": 0.000723660922410919,
+   "same_prompt": false,
+   "base_run": "cci_2026_09_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_M-bank-v2-6m-r1.5_E-recent_events_2026-3m_e-high",
+   "variant_run": "cci_2026_09_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_M-bank-v2-6m-r1.5_E-recent_events_2026-3m-Pperceived-v1_e-high"
+  },
+  {
+   "id": "cci_2026_10",
+   "role": "dev",
+   "domain": "economy",
+   "base": 0.1377,
+   "variant": 0.1278,
+   "delta": -0.009854166666666664,
+   "lo": -0.013610974099099078,
+   "hi": -0.0066127590118215136,
+   "same_prompt": false,
+   "base_run": "cci_2026_10_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_M-bank-v2-6m-r1.5_E-recent_events_2026-3m_e-high",
+   "variant_run": "cci_2026_10_tw-adult-v2_narrative_distribution_base_n300_f-roleplay_L-life-v2_M-bank-v2-6m-r1.5_E-recent_events_2026-3m-Pperceived-v1_e-high"
+  }
+ ]
+}

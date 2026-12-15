@@ -1,0 +1,11 @@
+---
+version: 1
+description: 單一指標的題目（判斷生活事實相關性的輸入）
+variables: [title, questions]
+---
+調查：{{ title }}
+
+題目：
+{% for q in questions %}
+- {{ q }}
+{% endfor %}

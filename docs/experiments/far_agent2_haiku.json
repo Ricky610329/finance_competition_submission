@@ -1,0 +1,666 @@
+{
+ "n_rows": 1000,
+ "cond_nll": {
+  "M_full": 3.649162,
+  "AE": 3.611287,
+  "AE_shrunk": 3.613062,
+  "AM_raw": 3.732414,
+  "AM_cal": 3.714233
+ },
+ "per_stage_nll": {
+  "M_full": {
+   "S2": 0.688518,
+   "S3": 2.698515,
+   "S4": 1.194238,
+   "S5": 0.841181,
+   "S6": 0.611824
+  },
+  "AE": {
+   "S2": 0.689538,
+   "S3": 2.614347,
+   "S4": 1.19782,
+   "S5": 0.844902,
+   "S6": 0.616294
+  }
+ },
+ "comparisons": {
+  "HE1_AE_vs_Mfull": {
+   "cond": {
+    "n": 1000,
+    "sd_diff": 0.214583,
+    "ref_mean": 3.649162,
+    "new_mean": 3.611287,
+    "diff": 0.037874,
+    "diff_ci": [
+     0.023617,
+     0.050328
+    ],
+    "rel": 0.010379,
+    "rel_ci": [
+     0.006455,
+     0.013762
+    ]
+   },
+   "S2": {
+    "n": 1000,
+    "sd_diff": 0.106225,
+    "ref_mean": 0.688518,
+    "new_mean": 0.689538,
+    "diff": -0.00102,
+    "diff_ci": [
+     -0.007823,
+     0.005273
+    ],
+    "rel": -0.001481,
+    "rel_ci": [
+     -0.011406,
+     0.007643
+    ]
+   },
+   "S3": {
+    "n": 542,
+    "sd_diff": 0.084614,
+    "ref_mean": 2.698515,
+    "new_mean": 2.614347,
+    "diff": 0.084168,
+    "diff_ci": [
+     0.076809,
+     0.09107
+    ],
+    "rel": 0.03119,
+    "rel_ci": [
+     0.02786,
+     0.034595
+    ]
+   },
+   "S4": {
+    "n": 542,
+    "sd_diff": 0.156404,
+    "ref_mean": 1.194238,
+    "new_mean": 1.19782,
+    "diff": -0.003583,
+    "diff_ci": [
+     -0.016334,
+     0.009373
+    ],
+    "rel": -0.003,
+    "rel_ci": [
+     -0.013777,
+     0.007803
+    ]
+   },
+   "S5": {
+    "n": 591,
+    "sd_diff": 0.08354,
+    "ref_mean": 0.841181,
+    "new_mean": 0.844902,
+    "diff": -0.003721,
+    "diff_ci": [
+     -0.011333,
+     0.002453
+    ],
+    "rel": -0.004424,
+    "rel_ci": [
+     -0.01346,
+     0.002971
+    ]
+   },
+   "S6": {
+    "n": 578,
+    "sd_diff": 0.117129,
+    "ref_mean": 0.611824,
+    "new_mean": 0.616294,
+    "diff": -0.00447,
+    "diff_ci": [
+     -0.015053,
+     0.004759
+    ],
+    "rel": -0.007306,
+    "rel_ci": [
+     -0.024604,
+     0.007677
+    ]
+   },
+   "verdict": {
+    "verdict": "成功",
+    "label": "better"
+   },
+   "interpretation": {
+    "verdict": "成功",
+    "material": false,
+    "text": "代理人的修改帶來可辨認、但小於 2% 的增益"
+   }
+  }
+ },
+ "secondary": {
+  "AEshrunk_vs_Mfull": {
+   "cond": {
+    "n": 1000,
+    "sd_diff": 0.163854,
+    "ref_mean": 3.649162,
+    "new_mean": 3.613062,
+    "diff": 0.0361,
+    "diff_ci": [
+     0.025309,
+     0.045669
+    ],
+    "rel": 0.009893,
+    "rel_ci": [
+     0.006952,
+     0.012503
+    ]
+   },
+   "S2": {
+    "n": 1000,
+    "sd_diff": 0.079809,
+    "ref_mean": 0.688518,
+    "new_mean": 0.687925,
+    "diff": 0.000593,
+    "diff_ci": [
+     -0.004525,
+     0.005368
+    ],
+    "rel": 0.000861,
+    "rel_ci": [
+     -0.006611,
+     0.007719
+    ]
+   },
+   "S3": {
+    "n": 542,
+    "sd_diff": 0.069473,
+    "ref_mean": 2.698515,
+    "new_mean": 2.627738,
+    "diff": 0.070777,
+    "diff_ci": [
+     0.064775,
+     0.076464
+    ],
+    "rel": 0.026228,
+    "rel_ci": [
+     0.023445,
+     0.029006
+    ]
+   },
+   "S4": {
+    "n": 542,
+    "sd_diff": 0.116629,
+    "ref_mean": 1.194238,
+    "new_mean": 1.194382,
+    "diff": -0.000145,
+    "diff_ci": [
+     -0.009722,
+     0.009623
+    ],
+    "rel": -0.000121,
+    "rel_ci": [
+     -0.008126,
+     0.007949
+    ]
+   },
+   "S5": {
+    "n": 591,
+    "sd_diff": 0.062174,
+    "ref_mean": 0.841181,
+    "new_mean": 0.843567,
+    "diff": -0.002386,
+    "diff_ci": [
+     -0.007993,
+     0.00221
+    ],
+    "rel": -0.002836,
+    "rel_ci": [
+     -0.009528,
+     0.002675
+    ]
+   },
+   "S6": {
+    "n": 578,
+    "sd_diff": 0.086921,
+    "ref_mean": 0.611824,
+    "new_mean": 0.614187,
+    "diff": -0.002363,
+    "diff_ci": [
+     -0.010107,
+     0.004501
+    ],
+    "rel": -0.003862,
+    "rel_ci": [
+     -0.016785,
+     0.007335
+    ]
+   },
+   "verdict": {
+    "verdict": "成功",
+    "label": "better"
+   }
+  },
+  "AE_vs_AMraw": {
+   "cond": {
+    "n": 1000,
+    "sd_diff": 0.57238,
+    "ref_mean": 3.732414,
+    "new_mean": 3.611287,
+    "diff": 0.121127,
+    "diff_ci": [
+     0.085606,
+     0.156905
+    ],
+    "rel": 0.032453,
+    "rel_ci": [
+     0.023118,
+     0.04188
+    ]
+   },
+   "S2": {
+    "n": 1000,
+    "sd_diff": 0.160697,
+    "ref_mean": 0.710331,
+    "new_mean": 0.689538,
+    "diff": 0.020794,
+    "diff_ci": [
+     0.01141,
+     0.030397
+    ],
+    "rel": 0.029273,
+    "rel_ci": [
+     0.015781,
+     0.04342
+    ]
+   },
+   "S3": {
+    "n": 542,
+    "sd_diff": 0.714892,
+    "ref_mean": 2.819172,
+    "new_mean": 2.614347,
+    "diff": 0.204826,
+    "diff_ci": [
+     0.146121,
+     0.265428
+    ],
+    "rel": 0.072655,
+    "rel_ci": [
+     0.052729,
+     0.092637
+    ]
+   },
+   "S4": {
+    "n": 542,
+    "sd_diff": 0.142197,
+    "ref_mean": 1.186832,
+    "new_mean": 1.19782,
+    "diff": -0.010989,
+    "diff_ci": [
+     -0.022754,
+     0.000295
+    ],
+    "rel": -0.009259,
+    "rel_ci": [
+     -0.019113,
+     0.000247
+    ]
+   },
+   "S5": {
+    "n": 591,
+    "sd_diff": 0.114165,
+    "ref_mean": 0.845451,
+    "new_mean": 0.844902,
+    "diff": 0.000549,
+    "diff_ci": [
+     -0.00891,
+     0.009522
+    ],
+    "rel": 0.000649,
+    "rel_ci": [
+     -0.010167,
+     0.011219
+    ]
+   },
+   "S6": {
+    "n": 578,
+    "sd_diff": 0.110957,
+    "ref_mean": 0.607555,
+    "new_mean": 0.616294,
+    "diff": -0.008739,
+    "diff_ci": [
+     -0.018424,
+     0.000217
+    ],
+    "rel": -0.014383,
+    "rel_ci": [
+     -0.030064,
+     0.000341
+    ]
+   },
+   "verdict": {
+    "verdict": "成功",
+    "label": "better"
+   }
+  },
+  "AE_vs_AMcal": {
+   "cond": {
+    "n": 1000,
+    "sd_diff": 0.575373,
+    "ref_mean": 3.714233,
+    "new_mean": 3.611287,
+    "diff": 0.102946,
+    "diff_ci": [
+     0.066746,
+     0.140029
+    ],
+    "rel": 0.027717,
+    "rel_ci": [
+     0.01818,
+     0.037387
+    ]
+   },
+   "S2": {
+    "n": 1000,
+    "sd_diff": 0.180998,
+    "ref_mean": 0.690666,
+    "new_mean": 0.689538,
+    "diff": 0.001128,
+    "diff_ci": [
+     -0.010305,
+     0.011873
+    ],
+    "rel": 0.001634,
+    "rel_ci": [
+     -0.015265,
+     0.016728
+    ]
+   },
+   "S3": {
+    "n": 542,
+    "sd_diff": 0.701921,
+    "ref_mean": 2.822833,
+    "new_mean": 2.614347,
+    "diff": 0.208487,
+    "diff_ci": [
+     0.150278,
+     0.26828
+    ],
+    "rel": 0.073857,
+    "rel_ci": [
+     0.053669,
+     0.093827
+    ]
+   },
+   "S4": {
+    "n": 542,
+    "sd_diff": 0.15837,
+    "ref_mean": 1.195527,
+    "new_mean": 1.19782,
+    "diff": -0.002294,
+    "diff_ci": [
+     -0.016077,
+     0.010398
+    ],
+    "rel": -0.001919,
+    "rel_ci": [
+     -0.013192,
+     0.008903
+    ]
+   },
+   "S5": {
+    "n": 591,
+    "sd_diff": 0.122494,
+    "ref_mean": 0.836631,
+    "new_mean": 0.844902,
+    "diff": -0.008271,
+    "diff_ci": [
+     -0.018157,
+     0.001479
+    ],
+    "rel": -0.009886,
+    "rel_ci": [
+     -0.022651,
+     0.001735
+    ]
+   },
+   "S6": {
+    "n": 578,
+    "sd_diff": 0.110957,
+    "ref_mean": 0.607555,
+    "new_mean": 0.616294,
+    "diff": -0.008739,
+    "diff_ci": [
+     -0.018424,
+     0.000217
+    ],
+    "rel": -0.014383,
+    "rel_ci": [
+     -0.030064,
+     0.000341
+    ]
+   },
+   "verdict": {
+    "verdict": "成功",
+    "label": "better"
+   }
+  },
+  "AMraw_vs_Mfull": {
+   "cond": {
+    "n": 1000,
+    "sd_diff": 0.566305,
+    "ref_mean": 3.649162,
+    "new_mean": 3.732414,
+    "diff": -0.083253,
+    "diff_ci": [
+     -0.119494,
+     -0.049123
+    ],
+    "rel": -0.022814,
+    "rel_ci": [
+     -0.033179,
+     -0.013599
+    ]
+   },
+   "S2": {
+    "n": 1000,
+    "sd_diff": 0.17362,
+    "ref_mean": 0.688518,
+    "new_mean": 0.710331,
+    "diff": -0.021814,
+    "diff_ci": [
+     -0.032427,
+     -0.010945
+    ],
+    "rel": -0.031682,
+    "rel_ci": [
+     -0.04842,
+     -0.015384
+    ]
+   },
+   "S3": {
+    "n": 542,
+    "sd_diff": 0.715578,
+    "ref_mean": 2.698515,
+    "new_mean": 2.819172,
+    "diff": -0.120658,
+    "diff_ci": [
+     -0.181584,
+     -0.061592
+    ],
+    "rel": -0.044713,
+    "rel_ci": [
+     -0.067565,
+     -0.022883
+    ]
+   },
+   "S4": {
+    "n": 542,
+    "sd_diff": 0.137913,
+    "ref_mean": 1.194238,
+    "new_mean": 1.186832,
+    "diff": 0.007406,
+    "diff_ci": [
+     -0.003617,
+     0.019358
+    ],
+    "rel": 0.006201,
+    "rel_ci": [
+     -0.003093,
+     0.016113
+    ]
+   },
+   "S5": {
+    "n": 591,
+    "sd_diff": 0.088346,
+    "ref_mean": 0.841181,
+    "new_mean": 0.845451,
+    "diff": -0.00427,
+    "diff_ci": [
+     -0.01096,
+     0.003069
+    ],
+    "rel": -0.005077,
+    "rel_ci": [
+     -0.013656,
+     0.003526
+    ]
+   },
+   "S6": {
+    "n": 578,
+    "sd_diff": 0.104557,
+    "ref_mean": 0.611824,
+    "new_mean": 0.607555,
+    "diff": 0.004269,
+    "diff_ci": [
+     -0.003706,
+     0.012852
+    ],
+    "rel": 0.006977,
+    "rel_ci": [
+     -0.006229,
+     0.020613
+    ]
+   },
+   "verdict": {
+    "verdict": "無法判定",
+    "label": "inconclusive"
+   }
+  }
+ },
+ "edit_stats": {
+  "S2": {
+   "rows": 1000,
+   "rows_with_edit": 280,
+   "edit_rate": 0.28,
+   "edits_total": 284,
+   "mean_edits_per_edited_row": 1.014286,
+   "share_up": 0.605634,
+   "share_down": 0.394366,
+   "edited_rows_scored": 280,
+   "mean_logp_change_on_edited_rows": -0.003643,
+   "share_edited_rows_improved": 0.475
+  },
+  "S3": {
+   "rows": 1000,
+   "rows_with_edit": 531,
+   "edit_rate": 0.531,
+   "edits_total": 550,
+   "mean_edits_per_edited_row": 1.035782,
+   "share_up": 0.036364,
+   "share_down": 0.963636,
+   "edited_rows_scored": 337,
+   "mean_logp_change_on_edited_rows": 0.135368,
+   "share_edited_rows_improved": 0.991098
+  },
+  "S4": {
+   "rows": 1000,
+   "rows_with_edit": 297,
+   "edit_rate": 0.297,
+   "edits_total": 364,
+   "mean_edits_per_edited_row": 1.225589,
+   "share_up": 0.659341,
+   "share_down": 0.340659,
+   "edited_rows_scored": 194,
+   "mean_logp_change_on_edited_rows": -0.01001,
+   "share_edited_rows_improved": 0.458763
+  },
+  "S5": {
+   "rows": 959,
+   "rows_with_edit": 59,
+   "edit_rate": 0.061522,
+   "edits_total": 73,
+   "mean_edits_per_edited_row": 1.237288,
+   "share_up": 0.219178,
+   "share_down": 0.780822,
+   "edited_rows_scored": 39,
+   "mean_logp_change_on_edited_rows": -0.056394,
+   "share_edited_rows_improved": 0.666667
+  },
+  "S6": {
+   "rows": 959,
+   "rows_with_edit": 144,
+   "edit_rate": 0.150156,
+   "edits_total": 178,
+   "mean_edits_per_edited_row": 1.236111,
+   "share_up": 0.494382,
+   "share_down": 0.505618,
+   "edited_rows_scored": 88,
+   "mean_logp_change_on_edited_rows": -0.02936,
+   "share_edited_rows_improved": 0.409091
+  },
+  "any_stage": {
+   "rows_with_any_edit": 701,
+   "rate": 0.701
+  },
+  "kl_from_Mfull": {
+   "S2": {
+    "mean": 0.007239,
+    "n": 1000
+   },
+   "S3": {
+    "mean": 0.042181,
+    "n": 1000
+   },
+   "S4": {
+    "mean": 0.01061,
+    "n": 1000
+   },
+   "S5": {
+    "mean": 0.002407,
+    "n": 959
+   },
+   "S6": {
+    "mean": 0.004147,
+    "n": 959
+   }
+  }
+ },
+ "invalid": {
+  "n": 1000,
+  "row_invalid_rate": 0.0,
+  "retried_rate": 0.0,
+  "stage_invalid_counts": {
+   "S2": 0,
+   "S3": 0,
+   "S4": 0,
+   "S5": 0,
+   "S6": 0
+  },
+  "unknown_items_total": 0,
+  "duplicate_items_total": 0,
+  "bad_factor_total": 0,
+  "bad_share_total": 0,
+  "malformed_total": 0,
+  "excess_edits_total": 0,
+  "ignored_no_holdings_total": 0,
+  "fenced_rows": 0,
+  "max_tokens_stops": 0
+ },
+ "shrink_lambda_used": 0.75,
+ "cost": {
+  "calls": 999,
+  "cost_total": 0.905502,
+  "cost_per_call": 0.000906,
+  "input_tokens_mean": 6241.722723,
+  "output_tokens_mean": 1040.571572,
+  "seconds_mean": 5.707227,
+  "seconds_p90": 8.446,
+  "retries": 0
+ },
+ "stage": "test"
+}

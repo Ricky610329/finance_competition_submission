@@ -1,0 +1,33 @@
+id: sc_mortgage_h0150_no_penalty
+title: 升息後房貸戶的處理方式（hike_bp=150、penalty=no_penalty）
+domain: economy
+source:
+  organization: 情境模擬（沒有真實目標值）
+survey:
+  mode: web
+  population: 20 到 70 歲、本人或配偶目前有房貸的台灣民眾
+  age_min: 20
+  age_max: 70
+  period: 2026-11
+  life_filter:
+    mortgage: true
+questions:
+- key: existing
+  text: 請問您或配偶目前有沒有還在繳的房屋貸款？
+  options:
+  - 有
+  - 沒有
+- key: response
+  text: 假設中央銀行升息，銀行通知您：您的房貸年利率將由目前約 2.3% 調升 1.5 個百分點，變成約 3.8%。以貸款餘額 600 萬元、剩餘 20 年、本息平均攤還為例，每月應繳的金額會增加約 4,500 元（請依您自己的房貸情況來想）。市場上其他銀行的房貸利率也跟著調升，但各家幅度不同。您的房貸已經過了綁約期，提前還款不需要支付違約金。如果您手上有一筆可以動用的閒置資金，面對這次調升，您最可能怎麼處理？
+  options:
+  - 維持原狀繼續照繳
+  - 提前還一部分本金
+  - 提前還清貸款
+  - 轉貸到其他銀行
+  - 向原銀行協商（例如延長年限或換方案）
+  - 其他
+scenario:
+  id: mortgage_rate_hike
+  factors:
+    hike_bp: 150
+    penalty: no_penalty

@@ -1,0 +1,512 @@
+topic:
+  id: survey-ablation
+  title: 問卷式人群模擬：開關對照與留下的設定
+  order: 20
+  docs: []
+claims:
+- id: survey-ablation-answer-format
+  status: 描述
+  statement: 消費者信心 2026 年 10 月題，從「選一個答案」改成「對每個選項給可能性、再平均」後，分布差距從 0.311 降到 0.148；之後的人格敘事、推理強度、記憶陸續降到 0.111
+  values:
+  - label: 第一版（每位人格選一個答案）的分布差距，消費者信心 2026-10
+    show: '0.311'
+    source:
+      file: docs/experiments/history.yaml
+      path: cci_progress.0.tvd
+  - label: 改成各選項可能性之後的分布差距，同一題
+    show: '0.148'
+    key: true
+    source:
+      file: docs/experiments/history.yaml
+      path: cci_progress.1.tvd
+  source_doc: docs/stage3-layers.md
+  note: 只有一個指標（消費者信心 2026-10），也是用來選設定的開發集。報告 5.4 的說法是「單選時同一類人全部答一樣」。
+- id: survey-ablation-effort-medium
+  status: 描述
+  statement: 推理強度從 low 提高到 medium：開發集 4 題的平均分布差距從 0.171 降到 0.149；上網題 65 歲以上的差距從 21 個百分點縮到 5，長輩不上網的刻板印象明顯減少
+  values:
+  - label: 開發集 4 題平均分布差距，推理強度 low
+    show: '0.171'
+    source:
+      doc: docs/stage3-layers.md
+  - label: 同上，推理強度 medium
+    show: '0.149'
+    key: true
+    source:
+      doc: docs/stage3-layers.md
+  - label: 上網題 65 歲以上，真實「最近三個月有上網」比例（人格集 v2、推理強度 low 時模擬為 42%）
+    show: '63'
+    unit: '%'
+    source:
+      doc: docs/stage3-layers.md
+  - label: 同上，推理強度 low 的模擬比例
+    show: '42'
+    unit: '%'
+    source:
+      doc: docs/stage3-layers.md
+  - label: 同上，推理強度 medium 的模擬比例
+    show: '58'
+    unit: '%'
+    source:
+      doc: docs/stage3-layers.md
+  - label: 65 歲以上上網比例與真實的差距，low 到 medium
+    show: '21'
+    unit: 個百分點
+    source:
+      doc: docs/stage3-layers.md
+  source_doc: docs/stage3-layers.md
+  note: 沒有結果檔（實驗 2 與 4 是 scripts/sweep.py 等的早期輸出，history.yaml 只收實驗 6 的 medium／high／xhigh）。「21 縮到 5」是文件由 63 對 42、63 對 58 算出的差距；5
+    是 63 - 58。stage2-v2-findings.md 對同一組 4 題、推理強度 low 的 Haiku 平均是 0.173，和這裡的 0.171 是不同的兩次施測。
+- id: survey-ablation-effort-high
+  status: 描述
+  statement: 推理強度再往上：high 的平均分布差距最低（medium 0.151、high 0.145），再升到 xhigh 沒有更好（0.146），輸出 tokens 卻是 medium 的兩倍；政治題反而越想越偏（政黨 medium
+    0.153、xhigh 0.168）
+  values:
+  - label: 開發集 4 題加政黨、統獨（6 題）平均分布差距，推理強度 medium
+    show: '0.151'
+    source:
+      file: docs/experiments/history.yaml
+      path: effort.effort=medium.tvd
+  - label: 同上，推理強度 high
+    show: '0.145'
+    key: true
+    source:
+      file: docs/experiments/history.yaml
+      path: effort.effort=high.tvd
+  - label: 同上，推理強度 xhigh
+    show: '0.146'
+    source:
+      file: docs/experiments/history.yaml
+      path: effort.effort=xhigh.tvd
+  - label: 政黨偏好題，推理強度 medium
+    show: '0.153'
+    source:
+      file: docs/experiments/history.yaml
+      path: distill.name=政黨.base
+  - label: 政黨偏好題，推理強度 xhigh（相對 medium 顯著變差）
+    show: '0.168'
+    source:
+      doc: docs/stage3-layers.md
+  source_doc: docs/stage3-layers.md
+  note: history.yaml 的 distill 區塊是實驗 5 的「不蒸餾」基準（Haiku medium），政黨 0.153 與實驗 6 的 medium 是同一個數字。保留集上 high 在消費者信心兩個月都顯著較好，政治與保險沒有顯著差異（略差），所以路由是政治、保險用
+    medium。
+- id: survey-ablation-traits
+  status: 描述
+  statement: 把特質（相對台灣成年人的百分等級）直接寫進提示，消費者信心三個月平均分布差距從 0.141 微升到 0.144，三個月都顯著變差，所以不留
+  values:
+  - label: 三個月平均分布差距，不加任何資料層
+    show: '0.141'
+    source:
+      doc: docs/stage3-layers.md
+  - label: 同上，加特質
+    show: '0.144'
+    key: true
+    source:
+      doc: docs/stage3-layers.md
+  source_doc: docs/stage3-layers.md
+  note: 實驗 1，開發子樣本 300 人，Haiku、推理強度 low；文件的 ✓／✗ 是配對 bootstrap 的 95% 區間。特質比較適合當權重（例如決定記憶的金融比例）。
+- id: survey-ablation-personal-memory
+  status: 描述
+  statement: 每人 26 個月（24 個月以上）的逐人記憶寫進提示，消費者信心三個月平均分布差距從 0.141 變成 0.145，2026 年 10 月與 9 月顯著變差，所以不留
+  values:
+  - label: 三個月平均分布差距，不加任何資料層
+    show: '0.141'
+    source:
+      doc: docs/stage3-layers.md
+  - label: 同上，加逐人長期記憶
+    show: '0.145'
+    key: true
+    source:
+      doc: docs/stage3-layers.md
+  source_doc: docs/stage3-layers.md
+  note: 同實驗 1。文件的解釋是記憶內容厚重、長期摘要常收斂成「保守」等主題，可能蓋過人格原本的差異；這是推測，沒有另外檢驗。
+- id: survey-ablation-recent
+  status: 描述
+  statement: 把訪問前幾天的近況寫進提示，消費者信心三個月平均分布差距 0.141 變成 0.140，幾乎沒有差別，所以不留
+  values:
+  - label: 三個月平均分布差距，不加任何資料層
+    show: '0.141'
+    source:
+      doc: docs/stage3-layers.md
+  - label: 同上，加近況
+    show: '0.140'
+    key: true
+    source:
+      doc: docs/stage3-layers.md
+  source_doc: docs/stage3-layers.md
+  note: 同實驗 1。近況只在 2026 年 10 月顯著較好（0.126 到 0.124）；之後實驗 7 在開發集補測，兩者沒有顯著差異，依「旋鈕越少越好」不留。
+- id: survey-ablation-memory-pool
+  status: 現行
+  verdict: 成功
+  statement: 每月一個的公共與個人記憶池（只帶最近 6 個月）讓消費者信心的分布差距從 0.1263 降到 0.1224（配對比較顯著），而且保留的兩個月份都顯著變好
+  values:
+  - label: 消費者信心 2026-10，不加記憶的分布差距（推理強度 medium、加近況）
+    show: '0.1263'
+    source:
+      doc: docs/stage3-layers.md
+  - label: 同上，加記憶池 bank-v2
+    show: '0.1224'
+    key: true
+    source:
+      doc: docs/stage3-layers.md
+  - label: 消費者信心 2026-08，不加記憶（推理強度 high）
+    show: '0.144'
+    source:
+      file: docs/experiments/config_transfer.json
+      path: tvd.cci_2026_08.base
+  - label: 同上，加記憶池
+    show: '0.136'
+    source:
+      file: docs/experiments/config_transfer.json
+      path: tvd.cci_2026_08.memory
+  - label: 消費者信心 2026-09，不加記憶
+    show: '0.150'
+    source:
+      file: docs/experiments/config_transfer.json
+      path: tvd.cci_2026_09.base
+  - label: 同上，加記憶池
+    show: '0.141'
+    source:
+      file: docs/experiments/config_transfer.json
+      path: tvd.cci_2026_09.memory
+  - label: 消費者信心 2026-10，不加記憶
+    show: '0.123'
+    source:
+      file: docs/experiments/config_transfer.json
+      path: tvd.cci_2026_10.base
+  - label: 同上，加記憶池
+    show: '0.117'
+    source:
+      file: docs/experiments/config_transfer.json
+      path: tvd.cci_2026_10.memory
+  source_doc: docs/stage3-layers.md
+  note: 判定依據是實驗 7 的「事先指定的預設在兩個保留月份都顯著改善，通過驗證」。前兩個數字是實驗 3（推理強度 medium、300 人）；其餘 6 個是實驗 7 的「不加」與「記憶池」兩列，用 config_transfer.json
+    的 base 與 memory 對（同為 Haiku、推理強度 high、300 人、第一人稱扮演、沒有其他資料層，與實驗 7 的設定相同；數字與文件逐格相同）。事先指定的預設原本含「近況」，保留集上只開記憶池更好，開發集補測後預設改成不加近況，文件已如實記錄這點。記憶池只涵蓋
+    2026-02 之後，所以只適用按月的指標（消費者信心三個月）。
+- id: survey-ablation-holdings
+  status: 現行
+  verdict: 成功
+  statement: 保險與儲蓄改用「依人口格子抽樣的持有狀態」後，55 歲以上有商業保險這題的分布差距從 0.196 降到 0.049，有儲蓄或財產這題從 0.195 降到 0.139，都顯著變好
+  values:
+  - label: 老人狀況調查「55 歲以上有商業保險」，不加持有狀態的分布差距
+    show: '0.196'
+    source:
+      file: docs/experiments/holdings_v1.json
+      path: rows.id=mohw_elderly_insurance_2022.base
+  - label: 同上，加持有狀態
+    show: '0.049'
+    key: true
+    source:
+      file: docs/experiments/holdings_v1.json
+      path: rows.id=mohw_elderly_insurance_2022.variant
+  - label: 老人狀況調查「55 歲以上有儲蓄或財產」，不加持有狀態
+    show: '0.195'
+    source:
+      file: docs/experiments/holdings_v1.json
+      path: rows.id=mohw_elderly_savings_2022.base
+  - label: 同上，加持有狀態
+    show: '0.139'
+    source:
+      file: docs/experiments/holdings_v1.json
+      path: rows.id=mohw_elderly_savings_2022.variant
+  source_doc: docs/stage3-layers.md
+  date: '2026-11-08'
+  note: 採用規則在施測前寫好（老人商保改善，且金融生活調查的保險、儲蓄兩題沒有顯著變差），結果通過，只加進保險、儲蓄領域的路由；對消費者信心沒有顯著差異（0.117 到 0.115），所以不放進全域預設。儲蓄的結果在第一版已看過，改列保留集。
+- id: survey-ablation-holdings-segments
+  status: 描述
+  statement: 加了持有狀態之後，長輩商業保險題各年齡組之間的差距變得較不準（誤差從 0.055 升到 0.077），但仍好於「各組都用全體分布」的基準 0.124
+  values:
+  - label: 組間位移誤差，加持有狀態前（老人商業保險）
+    show: '0.055'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 同上，加持有狀態後
+    show: '0.077'
+    key: true
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 「各組都用全體分布」基準的組間位移誤差
+    show: '0.124'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  source_doc: docs/real-vs-sim/findings.md
+  date: '2026-11-08'
+  note: 沒有結果檔。這是事實表「各客群之間的差距變得較不準」的依據，只有這一題。
+- id: survey-ablation-life-all
+  status: 現行
+  verdict: 未達門檻
+  statement: 把生活知識（收入、住房、貸款、子女等）加到全部題目，驗證組有 2 題顯著變差，超過事先規則容許的最多 1 題，所以不設成全域預設
+  values:
+  - label: 驗證組（8 題）中，加生活知識後分布差距顯著變差的題數
+    show: '2'
+    unit: 題
+    key: true
+    source:
+      file: docs/experiments/life_v2.json
+      path: summary.heldout.worse
+  - label: 開發集 5 題平均分布差距，不加
+    show: '0.118'
+    source:
+      file: docs/experiments/life_v2.json
+      path: summary.dev.base
+  - label: 同上，加生活知識
+    show: '0.112'
+    source:
+      file: docs/experiments/life_v2.json
+      path: summary.dev.variant
+  - label: 驗證組 8 題平均分布差距，不加
+    show: '0.158'
+    source:
+      file: docs/experiments/life_v2.json
+      path: summary.heldout.base
+  - label: 同上，加生活知識
+    show: '0.153'
+    source:
+      file: docs/experiments/life_v2.json
+      path: summary.heldout.variant
+  - label: 全新組 6 題平均分布差距，不加
+    show: '0.160'
+    source:
+      file: docs/experiments/life_v2.json
+      path: summary.new.base
+  - label: 同上，加生活知識
+    show: '0.168'
+    source:
+      file: docs/experiments/life_v2.json
+      path: summary.new.variant
+  source_doc: docs/stage3-layers.md
+  note: 規則「保留集顯著變差不超過 1 題」在施測前寫好（實驗 10）；變差的是老人儲蓄與政黨。文件的解釋是無關的事實會引發過度推論（例如收入、投資讓模型把 40 到 49 歲想得更常用行動支付：真實 48%，模擬 60% 升到 69%）。
+- id: survey-ablation-life-economy
+  status: 描述
+  statement: 生活知識只留在經濟題：消費者信心 2026 年 10 月分布差距從 0.117 降到 0.111，9 月從 0.141 降到 0.134，8 月沒有顯著差異
+  values:
+  - label: 消費者信心 2026-10，不加生活知識的分布差距
+    show: '0.117'
+    source:
+      file: docs/experiments/life_v2.json
+      path: rows.id=cci_2026_10.base
+  - label: 同上，加生活知識
+    show: '0.111'
+    key: true
+    source:
+      file: docs/experiments/life_v2.json
+      path: rows.id=cci_2026_10.variant
+  - label: 消費者信心 2026-09，不加
+    show: '0.141'
+    source:
+      file: docs/experiments/life_v2.json
+      path: rows.id=cci_2026_09.base
+  - label: 同上，加生活知識
+    show: '0.134'
+    source:
+      file: docs/experiments/life_v2.json
+      path: rows.id=cci_2026_09.variant
+  source_doc: docs/stage3-layers.md
+  note: 這是事後只留在經濟領域的決定，沒有為它單獨寫事先標準。life_v2.json 的基準是現行設定去掉生活知識（消費者信心的基準已含記憶池，2026-10 的 0.1168 與 config_transfer.json 的記憶池設定相同）。2026-08
+    沒有顯著差異（0.1357 到 0.1345）。
+- id: survey-ablation-teacher-demo
+  status: 描述
+  statement: 把強模型（Sonnet）對 6 位人格的作答放進提示當示範：政黨偏好 0.153 降到 0.123、統獨 0.161 降到 0.131；但保險、健康、消費者信心反而變差，所以只留在政治題
+  values:
+  - label: 政黨偏好，不加示範的分布差距
+    show: '0.153'
+    source:
+      file: docs/experiments/history.yaml
+      path: distill.name=政黨.base
+  - label: 同上，加 Sonnet 示範
+    show: '0.123'
+    key: true
+    source:
+      file: docs/experiments/history.yaml
+      path: distill.name=政黨.teacher
+  - label: 統獨，不加示範
+    show: '0.161'
+    source:
+      file: docs/experiments/history.yaml
+      path: distill.name=統獨.base
+  - label: 同上，加 Sonnet 示範
+    show: '0.131'
+    source:
+      file: docs/experiments/history.yaml
+      path: distill.name=統獨.teacher
+  - label: 保險，不加示範
+    show: '0.252'
+    source:
+      file: docs/experiments/history.yaml
+      path: distill.name=保險.base
+  - label: 同上，加 Sonnet 示範（顯著變差）
+    show: '0.323'
+    source:
+      file: docs/experiments/history.yaml
+      path: distill.name=保險.teacher
+  - label: 健康，不加示範
+    show: '0.166'
+    source:
+      file: docs/experiments/history.yaml
+      path: distill.name=健康.base
+  - label: 同上，加 Sonnet 示範（顯著變差）
+    show: '0.206'
+    source:
+      file: docs/experiments/history.yaml
+      path: distill.name=健康.teacher
+  - label: 消費者信心 2026-10，不加示範
+    show: '0.127'
+    source:
+      file: docs/experiments/history.yaml
+      path: distill.name=CCI 2026-10.base
+  - label: 同上，加 Sonnet 示範（顯著變差）
+    show: '0.141'
+    source:
+      file: docs/experiments/history.yaml
+      path: distill.name=CCI 2026-10.teacher
+  source_doc: docs/stage3-layers.md
+  note: 實驗 5，Haiku 推理強度 medium，300 人，評估時排除示範的 6 位。儲蓄題也顯著變好（0.206 到 0.178），工作滿意度顯著變差（0.235 到 0.264），事實表沒有列；文件的結論是「蒸餾會把老師的長處與短處一起帶過來」，儲蓄與保險方向相反、需要更多指標才能決定。
+- id: survey-ablation-model-choice
+  status: 描述
+  statement: 換成更強的模型沒有全面更好：開發集 4 題的平均分布差距 Haiku 0.173、Sonnet 0.181、Opus 0.156；消費者信心題 Haiku 最好（0.126，Sonnet 0.158、Opus 0.177），所以用
+    Haiku
+  values:
+  - label: 4 題平均分布差距，Haiku
+    show: '0.173'
+    key: true
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 同上，Sonnet
+    show: '0.181'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 同上，Opus
+    show: '0.156'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 消費者信心 2026-10 分布差距，Haiku
+    show: '0.126'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 同上，Sonnet（顯著變差）
+    show: '0.158'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 同上，Opus（顯著變差）
+    show: '0.177'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 4 題平均組間位移誤差，Haiku
+    show: '0.076'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 同上，Sonnet
+    show: '0.064'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 同上，Opus
+    show: '0.059'
+    source:
+      doc: docs/stage2-v2-findings.md
+  source_doc: docs/stage2-v2-findings.md
+  note: 沒有結果檔。同一份人格與提示（第一人稱、推理強度 low），只換模型，Sonnet 與 Opus 走 batch。這是客群差距（組間位移）的一個證據：較強的模型在 4 題中的 3 題顯著較好，所以客群結構誤差有一部分來自模型能力。4
+    題是 CCI 2026-10、工作滿意度、健康、上網。stage3-layers.md 實驗 2 的 Haiku low 平均是 0.171，和這裡的 0.173 是兩次不同的施測。
+- id: survey-ablation-frames
+  status: 描述
+  statement: 換扮演方式（5 種）、加提醒語（4 種）等作答設定，消費者信心的客群差距誤差都落在 0.060 到 0.063，幾乎沒動；全體分布基準是 0.051，雜訊底線 0.029
+  values:
+  - label: 組間結構誤差的下界（各種扮演方式與提醒語）
+    show: '0.060'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 同上，上界
+    show: '0.063'
+    key: true
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 「各組都用全體分布」基準的組間位移誤差
+    show: '0.051'
+    source:
+      doc: docs/stage2-v2-findings.md
+  - label: 雜訊底線
+    show: '0.029'
+    source:
+      doc: docs/stage2-v2-findings.md
+  source_doc: docs/stage2-v2-findings.md
+  note: 沒有結果檔（階段 2 的診斷表）。診斷表的調整項目是「作答框架 ×5、自我定位、提醒語 ×4、作答與彙總方式、溫度」，只針對消費者信心；事實表寫「客群差距的誤差都在 0.060-0.063」，這裡補上是消費者信心。
+- id: survey-ablation-question-format
+  status: 描述
+  statement: 退休規劃題改成列出原問卷的收入來源選項後，模擬「有規劃」的比例從 35% 升到 49%（真實 71%），再加持有狀態到 51%；分布差距 0.225 降到 0.203，只修正了一部分
+  values:
+  - label: 第一版題幹（「您目前有沒有規劃」），模擬的「有規劃」比例
+    show: '35'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 第二版（列出原問卷來源選項），模擬的比例
+    show: '49'
+    unit: '%'
+    key: true
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 第二版加持有狀態（現行設定），模擬的比例
+    show: '51'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 真實的「有規劃」比例
+    show: '71'
+    unit: '%'
+    source:
+      doc: docs/real-vs-sim/findings.md
+  - label: 第二版的分布差距
+    show: '0.225'
+    source:
+      file: docs/experiments/config_transfer.json
+      path: tvd.labor_retirement_plan_2025.base
+  - label: 第二版加持有狀態的分布差距
+    show: '0.203'
+    source:
+      file: docs/experiments/config_transfer.json
+      path: route_tvd.labor_retirement_plan_2025
+  source_doc: docs/real-vs-sim/findings.md
+  date: '2026-11-08'
+  note: findings.md 標「部分修正」，沒有事先寫好的門檻，所以不下判定。分布差距的兩個數字取自 config_transfer.json（該檔的 base 是第二版題幹、不加資料層，route 是現行路由），與文件表格相同。
+- id: survey-ablation-config-transfer
+  status: 現行
+  verdict: 未達門檻
+  statement: 用「相似題目」挑設定、再套到目標題目，沒有任何一條規則通過事先標準：多數規則的平均分布差距比現行的各領域一組設定高，只有「看了答案才挑」的事後最佳比較低
+  values:
+  - label: 規則「同領域」相對現行設定的平均分布差距變化（正值 = 較差）
+    show: '+0.0070'
+    ci:
+    - '+0.0008'
+    - '+0.0139'
+    key: true
+    source:
+      file: docs/experiments/config_transfer.json
+      path: rules.domain.mean_delta
+      ci_path:
+      - rules.domain.lo
+      - rules.domain.hi
+  - label: 規則「全部其他題組」（不挑相似）的平均變化
+    show: '+0.0026'
+    ci:
+    - '-0.0027'
+    - '+0.0086'
+    source:
+      file: docs/experiments/config_transfer.json
+      path: rules.all.mean_delta
+      ci_path:
+      - rules.all.lo
+      - rules.all.hi
+  - label: 事後最佳（看目標自己的答案挑）的平均變化（負值 = 較好）
+    show: '-0.0069'
+    ci:
+    - '-0.0134'
+    - '-0.0007'
+    source:
+      file: docs/experiments/config_transfer.json
+      path: rules.oracle.mean_delta
+      ci_path:
+      - rules.oracle.lo
+      - rules.oracle.hi
+  source_doc: docs/config-transfer.md
+  date: '2026-11-09'
+  note: 判定依標準 4（沒有任何規則通過）。事實表寫「所有規則都較差」，結果檔裡 7 條規則中有 5 條的區間全在 0 以上，「同題型」（+0.0032，區間含 0）與「全部其他題組」（+0.0026，區間含 0）的區間含 0，所以更精確的說法是「沒有任何規則較好」。24
+    個題組家族、留一，每個題組同時當依據與目標。現行路由本身是看過許多題目才定的，比較時佔了便宜。

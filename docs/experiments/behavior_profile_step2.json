@@ -1,0 +1,1895 @@
+{
+ "experiment": "behavior_profile",
+ "step": 2,
+ "design": "docs/behavior-profile.md",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "samples": 2,
+ "schema_version": 1,
+ "conditions": [
+  "N",
+  "Q",
+  "I",
+  "H",
+  "HQ",
+  "HI",
+  "I-demographics",
+  "I-knowledge",
+  "I-finance",
+  "I-risk",
+  "I-objectives"
+ ],
+ "prompt_versions": {
+  "infer": {
+   "behavior_profile/infer2.system": 2,
+   "behavior_profile/infer2.user": 1
+  },
+  "predict": {
+   "behavior_profile/predict2.system": 1,
+   "behavior_profile/predict2.user": 1
+  }
+ },
+ "subjects": [
+  "0074F23D1B45DF2A70DF",
+  "00C882AAE56555269995",
+  "010851ABF652C718CCA4",
+  "017B4C60E3DE9D9986CF",
+  "025EDFEC56FE84A4146A",
+  "0379E9FA641BD58FBAC6",
+  "03DD72529CB0C149C9CF",
+  "040F35F7C6F2D51C7F8E",
+  "041BCE632642D3FB8F07",
+  "0481461B3FE57174EF7F",
+  "053A0F76F3BDE1CFF092",
+  "05FDB3418423500D4D59",
+  "06378DF19DE6C837BDED",
+  "069D878580261A6721DB",
+  "06BC661DE8F50A738AEE",
+  "07354A9559BA4D335C20",
+  "076A6D70C8E03BA70C03",
+  "07EC3FF9C07C479AF31C",
+  "08427D73B21C2F3073C7",
+  "088A8DB77E86B16F8B49",
+  "098099ABE3074B390143",
+  "09F517D043E7888B2131",
+  "0A3D03CA05EE89EAE5AC",
+  "0AA3305698579F1D53CA",
+  "0AD0592EAE376D373FC7",
+  "0AD0AAF573C64E7D76C4",
+  "0AF72C6B77C3545076C7",
+  "0B39AA2937BDB4A2B208",
+  "0C1F97E1EDA3E7C61A9F",
+  "0C6A934E6C08F2AD9F32",
+  "0C9ACD63A020E54E83DE",
+  "0D1292675362E0B3B530",
+  "0E67424C1D5D2C819BF3",
+  "0E8C593A6A1B1C42EA1C",
+  "0F50F6DE43C1A3165457",
+  "0FFE9146E34227E2D2D2",
+  "10FAF88CEEE9E0E38BC9",
+  "110E1ED7E8D389870179",
+  "114464B8CB0F880E873D",
+  "11E1029466B2B5AB10B8",
+  "125ED558967B054E0F74",
+  "12D5E65B656AC421D81E",
+  "135605094274ADF13018",
+  "14B541DCDCA0402DCA5F",
+  "1525C6CE715D0609AFCA",
+  "152EA3828065E3C2646D",
+  "15906AD7C3557A2608CB",
+  "15DC798527E011A7149B",
+  "1681058266A33D2364F5",
+  "16CA3E267F2C14984400",
+  "183AD540F3295CC55980",
+  "1953CE541F0E2DB78B55",
+  "196CD99E3332028D770B",
+  "19AA2F995D7BD6A2DD17",
+  "1A0A8341BED93727117F",
+  "1AFE170DCD82682DA586",
+  "1B1D1A6E66AAEF0C560B",
+  "1B4DEC49CEC6C4264916",
+  "1BAE4F0B308FACE6BBB0",
+  "1C0CEE9AAC47B8FD55CD",
+  "1C472502F34F83F2F726",
+  "1D17FF46634B94237E7D",
+  "1DAA89B6A65BAEA28C2F",
+  "1EF5F1609442D83243DB",
+  "1F03BA9E23541336A8AD",
+  "1F03C94384B11713A06D",
+  "21D6ACF4ED5016B1A277",
+  "22D8A04864FA8F53A163",
+  "22E225C03F2E07F9921C",
+  "23115CB3A0D20C5AB600",
+  "23A07F14DD7FF1B780F9",
+  "23DB53D3CC0F8EBEBF02",
+  "248C909C2C21E21E31AB",
+  "267CFD8ECC381E90B773",
+  "26ED227007A7F2ABBB3E",
+  "2703D8C7E2041C769ECE",
+  "2757872059F25B0CAB02",
+  "282AA56754167B5C969B",
+  "29020D0379DC5A78406C",
+  "29C9210B3095A226DA1B",
+  "29CEA725AF2639A92830",
+  "2A17C050582E8917C646",
+  "2AAEF6AD0AF52BAEED7F",
+  "2AF9B05FB2E1E1305F54",
+  "2C5242DA16891C3AE6D2",
+  "2C9BC6A6B03CE0888505",
+  "2D39113A94FACBC97AA6",
+  "2E0AEBA8638F15138F63",
+  "2E457AF3180111A382B8",
+  "2E51DFDD6174CD952174",
+  "2EC2835B40B31F581586",
+  "2EEFF3EC54A1510DA5E5",
+  "30075107E0388586FFFD",
+  "30283B3053B2F93FFEA8",
+  "313D2C67321FBB17125A",
+  "316ADE669C2EF0D7D1D2",
+  "32863BE9440077C8A581",
+  "33C0EA02869087824729",
+  "33C63AA61FA04FED3F35",
+  "348F849653C841B12879",
+  "34EF21BA773437044D4C",
+  "3505DE8202BF0C75B9EB",
+  "355A4C335537B8045DE6",
+  "35B8E89286063BFFD7C4",
+  "3672DE8951C51570A777",
+  "36E60BE1B452CFC62CD8",
+  "3742ADF51E093299E696",
+  "37FBC159013D125A295B",
+  "3831725EFE782DD39B41",
+  "386D95AE7747941092C9",
+  "394EBB94CF8A92A08B46",
+  "39D662289BD2799A11D2",
+  "3A307052B67F2C23E7C4",
+  "3B4E1E74EA0D94A9F206",
+  "3C259F2D4CCF63B2BFF2",
+  "3D001148D5950F15A798",
+  "3D22A1B8FC598E7D1D26",
+  "3D2A12FE315EA4CB0C55",
+  "3D572B4F6A4E9682A51F",
+  "3D5E0A21E8A958EFB1FC",
+  "3E68D5605A4A33EB8EFE",
+  "3E778C2759DC18061C75",
+  "3F7D57925E417573BF53",
+  "3FC80D3B323DD49C2194",
+  "407DA79867C0455DE4BA",
+  "4086652767F72F0BD599",
+  "414E7F6292210BA4307B",
+  "43213362833B7BCFDA9F",
+  "436D8DE1CB0759838CFC",
+  "4492EE272A72BD4D68EB",
+  "44A90E446962637F0AC0",
+  "44A9DC36FA29C0903241",
+  "459F994772BC22234D78",
+  "45BEAD830FA0083BF700",
+  "46289C5D88CD2F4076C1",
+  "46D9019A7B0512CC4689",
+  "475B5744CB21DB3029CB",
+  "479CFE56DB1B75A76AE5",
+  "4898E258F2AEAD652C98",
+  "48C28D9988A94D755BC7",
+  "48FE5973BF0A083D008E",
+  "49686690383E474AD41A",
+  "49D51C6EA4FDB9A3682F",
+  "4A85CC23C7C6BC222AF6",
+  "4AA98A0BCE7C710179AD",
+  "4B1D3BDD77C9AF8EF7AC",
+  "4D19E466440130BBD9DA",
+  "4D7609C9672BDFC959D9",
+  "4E0DED1DEC0CE6C843E0",
+  "4E6A7212289A2EA941BB",
+  "4EA984EC3717D16DCDC8",
+  "4EFF2B2A914F248F7CA7",
+  "4FD5DC429447CDF635A7",
+  "4FE7F997591F02A9600B",
+  "5180B50A10AAD1C7D0F8",
+  "51A1D57EEF250DB92005",
+  "520FBB29F54E166E3A6E",
+  "521CDCA53AC6983226FB",
+  "5351E4FA559F21FC6C24",
+  "53AE87C21C824427EE7B",
+  "53EBA9207082DC359A8A",
+  "55241219AC03DCDC7172",
+  "55B5D5E678AE2C1D0414",
+  "563C755FD6EAF5EF99C4",
+  "563E980595F11CEA9E6F",
+  "567ADD20681C794B058D",
+  "576AF83964526A5C1506",
+  "584499598F91C125D3AA",
+  "5885EA019B45A51862F8",
+  "58EEB8BD13162BE01B1B",
+  "5933B3DBFD89702CD94A",
+  "599C47F916D59C825188",
+  "5A3E3E58D04A56EAED9A",
+  "5AAF8F055D2C535C8F05",
+  "5B55E254E9DB484D4C0E",
+  "5BD280CA75B5A986BAAE",
+  "5D1A0EEBF67E1E34FFBD",
+  "5D6309CAC3AF57206AAE",
+  "5D70778D8FB95F2D40F4",
+  "5DD71531AAB0685DAC0D",
+  "5E50956AD6AD6D8CAAEF",
+  "5E9CA79534FFF65E6770",
+  "5ECE17AD54C29353F0FB",
+  "5FB0922483D7DFC4646C",
+  "5FB45736E31AD73E74A2",
+  "5FC54B457082EE00CD44",
+  "60AF2589D95B2E61A276",
+  "613BD4B3CCA50210DF6F",
+  "616FA11AFB2470C9E055",
+  "61C9F8338D992EAD0C17",
+  "623E0705218635673721",
+  "62F8F699A61B50F6A00F",
+  "63658A340667B75D0BBA",
+  "6409DEC2DF1998D81BD3",
+  "64F221502396B191DC0E",
+  "67073910133C186E6DE7",
+  "670D36B6B16EDAC0574E",
+  "676EDAF67DC0CF87D62A",
+  "686D40286B888969A940",
+  "68F5538BFF61411BC1F9",
+  "690188CDB7129D1D6CD1",
+  "691FE68D424256E4797A",
+  "695976C8B090A81494B8",
+  "6AA46797FBB093C06479",
+  "6AF43917C15F7DDBDBE3",
+  "6BA06EDB95C4EEBC731F",
+  "6C2B82803D67320E1AA5",
+  "6CF3A4225AAED25980B2",
+  "6D587B91E81CAC3B836E",
+  "6D7E3B444F0E3F6779DF",
+  "6DF5717E2AD15623FFEF",
+  "6E0388D953F33D19BB3F",
+  "6EDEED47764304E50AD2",
+  "6EED391BF6EA3691B02C",
+  "6F152F438A1CE33DDC7B",
+  "70C9734832A390690651",
+  "71267E7B007A2FB67347",
+  "71E7F3F8FD841082F0C5",
+  "721E87AF36C1C0B90477",
+  "724AEFA810246A2303FF",
+  "725526D58BE75D327DAF",
+  "734BBFAE6437FA2DCC8B",
+  "740464F85508B789802D",
+  "741E308B3575ED5DEF9F",
+  "7494820557E453459176",
+  "76A8691B8A5C111DDE2D",
+  "76CC2170A42AD31F6A3B",
+  "778E780EE1172C001972",
+  "77C0FCEADC893F964AE3",
+  "78122F81795BF4AF095E",
+  "7901DB71BF6073537D3F",
+  "79577D9FAD25E8A7F2EC",
+  "79BF4708F32227B238A0",
+  "79C9DF0C20F2E3FD804B",
+  "7A04E8FCB6A71E7A6C82",
+  "7A8D3F7DF4DB1010DD95",
+  "7B7441EEF6B200DD6230",
+  "7C9B47CFAD3A320FCD98",
+  "7CB7F9D1AA31BF9DA75D",
+  "7D07EF9A0C3DC3FBA160",
+  "7EC67E50338513ED4A2D",
+  "80528008C2F85C898071",
+  "80D0A5F4AD2362569BC3",
+  "814C9F95DD9ED81CAF29",
+  "81C89EEDF24F8E9385F2",
+  "81CA415255BAAA14FE96",
+  "82084A9EF907EC1E4C8B",
+  "8281ADED7FB2007B853A",
+  "83E914A0ADA981279AB4",
+  "848AD6F57C8B9E8B4019",
+  "8552F3B2CA592E3ECE79",
+  "86080B1CABF2A9FA934C",
+  "8615AA056CDFF74FF255",
+  "862883E91EF789B29BA5",
+  "863FCBA37C93124A2C88",
+  "87A32893B586F4F23B2D",
+  "88001F19B010C84AE963",
+  "8800E16157C8FBBDE557",
+  "88DCD453DF905C992E7A",
+  "890706D8A2F1D5740AA9",
+  "899C130C5EA480A83390",
+  "89FC70A405882ABF1C07",
+  "8A220D47B1644E4FD349",
+  "8A30590EA4AE29504AEE",
+  "8A8286F3193938E0627A",
+  "8BC561AC8C11EA273B48",
+  "8BDB9D0A2AC752A0D68E",
+  "8C99A66D9E82778743BB",
+  "8CBFB41D1F76A37F4F0F",
+  "8D56556B2B78895B0A52",
+  "8E3853F8BBEAD4D0B444",
+  "8E6315E2C6AD26156E47",
+  "8E808B1E1B63A4C66252",
+  "8EC49DABA7A6E1716D26",
+  "8EDDADB1ECFF7D7FB693",
+  "8EE4C6FF89EEB94E0530",
+  "8EF222B0035A82FD2AFE",
+  "911A03438C1AA8131897",
+  "91346634327E2039B5C9",
+  "9165ECADF242A1DF62B1",
+  "918177A4FF8C1158C7EA",
+  "9190322BA8975C9CD19E",
+  "9218CB42525FA0D80730",
+  "9265BE4628BE823D6D29",
+  "94656DE248C4DC162E7A",
+  "951C5EE818D8A7CEB37A",
+  "981C12100CAD5254F9A2",
+  "996C96CA58C08BF58AB5",
+  "9A9C0C7840F62D466819",
+  "9BCB1075909EA99DF855",
+  "9C54306510F8D52FDD47",
+  "9C6CB2234573B2FC09AB",
+  "9F4DDEEE57C61E7E0432",
+  "9FF008A9EDE6082063CD",
+  "A0EDAE38833E14F24B75",
+  "A10D933B4D0309AB8662",
+  "A14CC6591E3A57E35364",
+  "A15D0491E522BA41B8D6",
+  "A18B335EDE7928DDD08A",
+  "A24DAAD7ADBA63252365",
+  "A2FB17E9CF91CEABE4F2",
+  "A3E0715032C7CF280013",
+  "A43B4BAD811F7147C4AF",
+  "A46533D2C9660ED61756",
+  "A4A622F9FD09D95CE17F",
+  "A4AC242D93D086E5A7BE",
+  "A4DA627F1F157E481231",
+  "A558F4F32433ECFF9217",
+  "A6180E4EAB5DA504E4B0",
+  "A6EA10A6E4007153D635",
+  "A70D7214BFF65ECD29D7",
+  "A78AD25CE71B8B17762C",
+  "A7F76C9F10F636681066",
+  "A82FD5C9AFFAF2AD1C7E",
+  "A8DF6C30D59B280D74A1",
+  "A95D6EDACD118B89FAB8",
+  "A9D25F18BA6DA1A8F81C",
+  "AAB863D72F6114173F5A",
+  "AAC5112E8C29DAF291FC",
+  "AC0A5D785E1F79FA360C",
+  "AC1DC9062106AE31B3ED",
+  "AC5584B034F0508DCCE5",
+  "AC822B5DC6E01E202EA8",
+  "ACE17F08AC5517248293",
+  "ADBDBE320B7AC47EAF49",
+  "AE6B1A671C04D58CE62A",
+  "AF402A79EFC47B6111F5",
+  "B0F960755FC3A77C1B61",
+  "B127D830DFF1D170A688",
+  "B19F8B4D41C280A72889",
+  "B1C2D51C059217D3DF16",
+  "B1DF04E7BD50164761D6",
+  "B229BD9A20186E8BF838",
+  "B253B9886ED1DAE65055",
+  "B48AF749FCD39F5F9328",
+  "B4B93630540816DBEA18",
+  "B538B222DE2B018810AB",
+  "B5739BF81101A9763D05",
+  "B5E5AE410481FBA84DB6",
+  "B5F380A5B55536131ADA",
+  "B6BFB4A975025BB8E1CF",
+  "B7436B9052E29FAFC4A3",
+  "B80E8766B415A94BE9FD",
+  "B822CDDD1DE2CB33F338",
+  "B890682A13AFF6D470D3",
+  "B938A579DA1908825639",
+  "B97E12D7D0C7FCA99B74",
+  "B9CF7C5497A5A2E238E5",
+  "BB13CF54D30F93075EFF",
+  "BB58FF6247B195781583",
+  "BBBF0A73E8FF425D2A7A",
+  "BC2D3D0A9C80A3A5ABA4",
+  "BC473BC3AD15863C834C",
+  "BC93907F774A196DA033",
+  "BD07C0FCEA32826718BF",
+  "BD424165648A0AFDC8E0",
+  "BE53C01B74A6EDB82267",
+  "BE8290E5E946AA041DA3",
+  "BEC6D93DE2BFAFF8C5B5",
+  "BF9398ECAB680290B0EC",
+  "C050B7FA0C8EB52B07B8",
+  "C14E42A60DA67C86DDAC",
+  "C18D89BF27E004BEDC19",
+  "C2626AF3DF9471CE654B",
+  "C36CC03CD6633FBB8FB9",
+  "C40482A9F6BB298D52D1",
+  "C483D7213F3C2DE8567B",
+  "C4F220D0435EA4074DF7",
+  "C56011EF6113E9399E47",
+  "C58209A7B68D0A7747F8",
+  "C582B2DBC441E43D85F3",
+  "C5B6C004DDB2DC860008",
+  "C6966CDE13AFCDCC3F7F",
+  "C6C82B45AB88051D0648",
+  "C7409E6C2D8670AC0088",
+  "C766C6B1043826637011",
+  "C7FB8A435EC7D7240877",
+  "C8A4B4362CB11292BAC0",
+  "C8C07114394B946172AF",
+  "C9784B92C1A2F34FBE50",
+  "C980976D14CADA2E452D",
+  "C98C9E2416A5DC8E40BC",
+  "CA0A3E25C3E5B681BC8D",
+  "CA2B61A774B6406D2FEC",
+  "CAD6B62C564014EC2732",
+  "CAF437C9AC77ACD8D6FF",
+  "CB0FC9518FA089B7EEB6",
+  "CB287B3D5EF7CF69D3CA",
+  "CB70F436A3A4ACE196E5",
+  "CC3CDE9EC5710AA77AAE",
+  "CD46D911873F5C01674C",
+  "CF2BC2CC27CA9AF95C6F",
+  "CFE73DACF1C4B61BCD76",
+  "D02195695D3126BBCA07",
+  "D03130F0C16151AAFBE0",
+  "D08F4947184478F14A2E",
+  "D09C8C16BD322D65E2D6",
+  "D166D6B93D62E74B1D1E",
+  "D190528E5AA1B554EFB1",
+  "D1E3C9413DF1E6FFEC47",
+  "D234B2488FB78F65C108",
+  "D2C337549295AA89DE09",
+  "D313E6EECA0E82A44E05",
+  "D371D746ECB5D0D20D9E",
+  "D42A158075DA14292BF8",
+  "D4364E27E3694369F953",
+  "D517768B552ADADE0B7A",
+  "D55495B39FE52F57F966",
+  "D5E568D7232FDA7C2BBE",
+  "D699034ECA0FA8E1AD82",
+  "D739592700F524FF4D08",
+  "D80B8772FEBA74F2A4F8",
+  "D842DAA4FF9BE639AF9B",
+  "D907A65B83F954B48E9B",
+  "D92F42145D9A73DC6F2B",
+  "D9A575DB2BA5CA09A2FE",
+  "D9C272D6CC2604814E05",
+  "DA580567D56D501EF62A",
+  "DAD37D689B460AB66082",
+  "DAECBCB175CE47770E8B",
+  "DB756BAEDA78683FC7B5",
+  "DC5A88AC19896659B521",
+  "DC6B319AC6129C54E839",
+  "DCF5C9CD81A7CBABB370",
+  "DD35198E5AFDB753ED0D",
+  "DE3F530674A7C7ECC1C3",
+  "E0E01117B712C1B7C474",
+  "E15E30D6FDBB6BF8E8DB",
+  "E2365DF0911634304E1C",
+  "E23FAEB46BAE00FD9664",
+  "E29055A3D90CB258107C",
+  "E2947AFE4237C2096253",
+  "E2C888DE14FE66B14F4B",
+  "E3021799D2F3DBD06673",
+  "E302E605DBB3F07E1D4F",
+  "E31E9F96373A7E6E5258",
+  "E3D69C4A9EF7DC1F3F96",
+  "E461FFB1F0ABAADD131F",
+  "E473B98815AB2BFC4CF3",
+  "E58C11DE9CCC334DC6CA",
+  "E5CE14E2BF9D869DA5A9",
+  "E5D4D9A4792A6B09D14A",
+  "E65E7D281122A9B77793",
+  "E6A28FFEB89B2E9F0C38",
+  "E6C5D59C03702D40AB5E",
+  "E6FA104BAA0D2108FFA2",
+  "E7355F5E9110930F82CF",
+  "E755C9B2CED4B79ACB54",
+  "E7C77EC11DE934C79308",
+  "E8497FEEB8D94B0B7040",
+  "E9CF13AD7E3FA1E9E3D9",
+  "EAC0A2348B891210A5B2",
+  "EB6284E2CE3CCA17B4DD",
+  "EC0933A1270EE6F8B896",
+  "ED0C5D52B5603C05E2A3",
+  "EDBEF2C0469D086D9751",
+  "EF0598B670C6435A1FBC",
+  "EF36A0A4BF8B80601DA2",
+  "EFF59D0F0F8570D3FAE3",
+  "F002B5FC475767185B17",
+  "F026F84A0387B1510C2D",
+  "F0430008387AD1B3B55F",
+  "F0D424716C52B7295E8C",
+  "F103D2DF470CAF5BE292",
+  "F1370C262DECEE1A5CAF",
+  "F17ED34CADC2D8B9D17A",
+  "F1C256835D5C38BF576C",
+  "F1F318D33AF0ED7523D1",
+  "F2029F2AE476D0DE38A4",
+  "F34E3F3B108E88171F99",
+  "F35ABF31B84ADBC16097",
+  "F3B6B4C7E1F815C1FFE6",
+  "F3BE901A9B0D47F8DE4E",
+  "F483729947E23F4DA835",
+  "F4A8066027FC2422FC3A",
+  "F4AC9E3534D5B6D172C8",
+  "F52F3D6BFCA3CB307605",
+  "F533D4CEA3B3F5D0CAB5",
+  "F56FE2644C3D6C8A4391",
+  "F58973F48F2A7A380C7B",
+  "F6C2AFFCED7AC215F123",
+  "F74E348FD731F6D06F0C",
+  "F7864B228C65F0EFDC42",
+  "F79BD7DBEA784A34BF7C",
+  "F84866C095C0376AC21D",
+  "F8DBC2B0536A000E9ACD",
+  "F9ABCDF1A2EECD32AD02",
+  "F9F863E14273C528E0CD",
+  "FA668B96F2379045077E",
+  "FB5C71C00BB9B05B6539",
+  "FB65BD55007DECC9E142",
+  "FB975C984BDED87CCA42",
+  "FBCA668CE76A3066A04B",
+  "FC149015A7E7B651C224",
+  "FE747505A5CD0BAE8B57",
+  "FE7ACEB500A8D8388A74",
+  "FEDB695B7B8A518B485C",
+  "FF9912219F5070DD1576",
+  "FFA4BC0D3F333E97F659",
+  "FFB92879CA42F1303A4E"
+ ],
+ "usage_this_run": {
+  "input": 0,
+  "output": 0,
+  "cache_read": 0,
+  "cache_write": 0
+ },
+ "cost_usd_this_run": 0.0,
+ "quality": {
+  "infer": {
+   "calls": 1000,
+   "records": 1000,
+   "valid": 1000,
+   "not_end_turn": 0,
+   "parse_error": 0,
+   "fields_dropped": 0
+  },
+  "predict": {
+   "N": {
+    "calls": 1000,
+    "records": 1000,
+    "valid": 1000,
+    "not_end_turn": 0,
+    "repairs": 0,
+    "skipped_no_profile": 0
+   },
+   "Q": {
+    "calls": 1000,
+    "records": 1000,
+    "valid": 1000,
+    "not_end_turn": 0,
+    "repairs": 0,
+    "skipped_no_profile": 0
+   },
+   "I": {
+    "calls": 1000,
+    "records": 1000,
+    "valid": 1000,
+    "not_end_turn": 0,
+    "repairs": 0,
+    "skipped_no_profile": 0
+   },
+   "H": {
+    "calls": 1000,
+    "records": 1000,
+    "valid": 1000,
+    "not_end_turn": 0,
+    "repairs": 0,
+    "skipped_no_profile": 0
+   },
+   "HQ": {
+    "calls": 1000,
+    "records": 1000,
+    "valid": 1000,
+    "not_end_turn": 0,
+    "repairs": 0,
+    "skipped_no_profile": 0
+   },
+   "HI": {
+    "calls": 1000,
+    "records": 1000,
+    "valid": 1000,
+    "not_end_turn": 0,
+    "repairs": 0,
+    "skipped_no_profile": 0
+   },
+   "I-demographics": {
+    "calls": 1000,
+    "records": 1000,
+    "valid": 1000,
+    "not_end_turn": 0,
+    "repairs": 0,
+    "skipped_no_profile": 0
+   },
+   "I-knowledge": {
+    "calls": 1000,
+    "records": 1000,
+    "valid": 1000,
+    "not_end_turn": 0,
+    "repairs": 0,
+    "skipped_no_profile": 0
+   },
+   "I-finance": {
+    "calls": 1000,
+    "records": 1000,
+    "valid": 1000,
+    "not_end_turn": 0,
+    "repairs": 0,
+    "skipped_no_profile": 0
+   },
+   "I-risk": {
+    "calls": 1000,
+    "records": 1000,
+    "valid": 1000,
+    "not_end_turn": 0,
+    "repairs": 0,
+    "skipped_no_profile": 0
+   },
+   "I-objectives": {
+    "calls": 1000,
+    "records": 1000,
+    "valid": 1000,
+    "not_end_turn": 0,
+    "repairs": 0,
+    "skipped_no_profile": 0
+   }
+  },
+  "failures": {}
+ },
+ "bootstrap": {
+  "reps": 2000,
+  "seed": 0,
+  "unit": "person"
+ },
+ "people": 2297,
+ "scored_people": 500,
+ "normalizer_range": {
+  "trade_days": 85.0,
+  "buys": 76.0,
+  "sells": 59.0,
+  "stock_buy_share": 0.1,
+  "size_band": 2.0,
+  "gain_share": 0.6429
+ },
+ "truth_summary": {
+  "trade_days": {
+   "mean": 38.6003,
+   "sd": 53.745,
+   "min": 0.0,
+   "max": 514.0,
+   "defined": 2297
+  },
+  "buys": {
+   "mean": 34.7706,
+   "sd": 77.2092,
+   "min": 0.0,
+   "max": 1565.0,
+   "defined": 2297
+  },
+  "sells": {
+   "mean": 27.6387,
+   "sd": 61.6194,
+   "min": 0.0,
+   "max": 938.0,
+   "defined": 2297
+  },
+  "stock_buy_share": {
+   "mean": 0.9704,
+   "sd": 0.1402,
+   "min": 0.0,
+   "max": 1.0,
+   "defined": 2138
+  },
+  "size_band": {
+   "mean": 1.8865,
+   "sd": 0.8536,
+   "min": 0.0,
+   "max": 4.0,
+   "defined": 2220
+  },
+  "gain_share": {
+   "mean": 0.6633,
+   "sd": 0.2434,
+   "min": 0.0,
+   "max": 1.0,
+   "defined": 2177
+  }
+ },
+ "methods": {
+  "pop": {
+   "interval_score": {
+    "value": 2.5611,
+    "lo": 2.1369,
+    "hi": 2.9982
+   },
+   "abs_error": {
+    "value": 0.3823,
+    "lo": 0.3375,
+    "hi": 0.43
+   },
+   "coverage_80": {
+    "value": 0.8399,
+    "lo": 0.8211,
+    "hi": 0.8599
+   },
+   "width": {
+    "value": 0.8542,
+    "lo": 0.8516,
+    "hi": 0.8568
+   },
+   "per_stat": {
+    "trade_days": {
+     "abs_error": 0.3462,
+     "interval_score": 1.9315,
+     "coverage_80": 0.822,
+     "n": 500
+    },
+    "buys": {
+     "abs_error": 0.4204,
+     "interval_score": 2.7847,
+     "coverage_80": 0.82,
+     "n": 500
+    },
+    "sells": {
+     "abs_error": 0.3747,
+     "interval_score": 2.352,
+     "coverage_80": 0.806,
+     "n": 500
+    },
+    "stock_buy_share": {
+     "abs_error": 0.5726,
+     "interval_score": 5.6765,
+     "coverage_80": 0.8586,
+     "n": 481
+    },
+    "size_band": {
+     "abs_error": 0.2959,
+     "interval_score": 1.4388,
+     "coverage_80": 0.9122,
+     "n": 490
+    },
+    "gain_share": {
+     "abs_error": 0.2979,
+     "interval_score": 1.2954,
+     "coverage_80": 0.8912,
+     "n": 478
+    }
+   }
+  },
+  "lin": {
+   "interval_score": {
+    "value": 2.1763,
+    "lo": 1.7612,
+    "hi": 2.7603
+   },
+   "abs_error": {
+    "value": 0.3463,
+    "lo": 0.3036,
+    "hi": 0.4056
+   },
+   "coverage_80": {
+    "value": 0.797,
+    "lo": 0.7779,
+    "hi": 0.8162
+   },
+   "width": {
+    "value": 0.6927,
+    "lo": 0.687,
+    "hi": 0.6985
+   },
+   "per_stat": {
+    "trade_days": {
+     "abs_error": 0.3084,
+     "interval_score": 1.6945,
+     "coverage_80": 0.804,
+     "n": 500
+    },
+    "buys": {
+     "abs_error": 0.4025,
+     "interval_score": 2.6402,
+     "coverage_80": 0.802,
+     "n": 500
+    },
+    "sells": {
+     "abs_error": 0.3917,
+     "interval_score": 2.423,
+     "coverage_80": 0.808,
+     "n": 500
+    },
+    "stock_buy_share": {
+     "abs_error": 0.4667,
+     "interval_score": 4.0091,
+     "coverage_80": 0.7879,
+     "n": 481
+    },
+    "size_band": {
+     "abs_error": 0.2213,
+     "interval_score": 1.09,
+     "coverage_80": 0.7939,
+     "n": 490
+    },
+    "gain_share": {
+     "abs_error": 0.2894,
+     "interval_score": 1.2932,
+     "coverage_80": 0.8054,
+     "n": 478
+    }
+   }
+  },
+  "N": {
+   "interval_score": {
+    "value": 3.1342,
+    "lo": 2.8169,
+    "hi": 3.5149
+   },
+   "abs_error": {
+    "value": 0.7471,
+    "lo": 0.7085,
+    "hi": 0.7916
+   },
+   "coverage_80": {
+    "value": 0.7019,
+    "lo": 0.6827,
+    "hi": 0.7213
+   },
+   "width": {
+    "value": 1.6621,
+    "lo": 1.6362,
+    "hi": 1.689
+   },
+   "per_stat": {
+    "trade_days": {
+     "abs_error": 0.366,
+     "interval_score": 2.3817,
+     "coverage_80": 0.622,
+     "n": 500
+    },
+    "buys": {
+     "abs_error": 0.4065,
+     "interval_score": 2.758,
+     "coverage_80": 0.714,
+     "n": 500
+    },
+    "sells": {
+     "abs_error": 0.3906,
+     "interval_score": 2.596,
+     "coverage_80": 0.698,
+     "n": 500
+    },
+    "stock_buy_share": {
+     "abs_error": 2.684,
+     "interval_score": 8.3732,
+     "coverage_80": 0.6798,
+     "n": 481
+    },
+    "size_band": {
+     "abs_error": 0.3116,
+     "interval_score": 1.3575,
+     "coverage_80": 0.8163,
+     "n": 490
+    },
+    "gain_share": {
+     "abs_error": 0.4252,
+     "interval_score": 1.6617,
+     "coverage_80": 0.6841,
+     "n": 478
+    }
+   },
+   "replaced": {
+    "cells": 3000,
+    "replaced_by_population": 0
+   }
+  },
+  "Q": {
+   "interval_score": {
+    "value": 3.418,
+    "lo": 3.1178,
+    "hi": 3.7992
+   },
+   "abs_error": {
+    "value": 0.8413,
+    "lo": 0.8019,
+    "hi": 0.8853
+   },
+   "coverage_80": {
+    "value": 0.6622,
+    "lo": 0.6426,
+    "hi": 0.6815
+   },
+   "width": {
+    "value": 1.7211,
+    "lo": 1.695,
+    "hi": 1.7484
+   },
+   "per_stat": {
+    "trade_days": {
+     "abs_error": 0.3496,
+     "interval_score": 2.2196,
+     "coverage_80": 0.658,
+     "n": 500
+    },
+    "buys": {
+     "abs_error": 0.4011,
+     "interval_score": 2.6249,
+     "coverage_80": 0.72,
+     "n": 500
+    },
+    "sells": {
+     "abs_error": 0.3784,
+     "interval_score": 2.4681,
+     "coverage_80": 0.724,
+     "n": 500
+    },
+    "stock_buy_share": {
+     "abs_error": 3.3385,
+     "interval_score": 10.6441,
+     "coverage_80": 0.3638,
+     "n": 481
+    },
+    "size_band": {
+     "abs_error": 0.2839,
+     "interval_score": 1.2982,
+     "coverage_80": 0.8143,
+     "n": 490
+    },
+    "gain_share": {
+     "abs_error": 0.4223,
+     "interval_score": 1.6575,
+     "coverage_80": 0.6841,
+     "n": 478
+    }
+   },
+   "replaced": {
+    "cells": 3000,
+    "replaced_by_population": 0
+   }
+  },
+  "I": {
+   "interval_score": {
+    "value": 3.3309,
+    "lo": 3.082,
+    "hi": 3.6476
+   },
+   "abs_error": {
+    "value": 0.8358,
+    "lo": 0.8,
+    "hi": 0.8765
+   },
+   "coverage_80": {
+    "value": 0.6101,
+    "lo": 0.5897,
+    "hi": 0.6302
+   },
+   "width": {
+    "value": 1.7024,
+    "lo": 1.672,
+    "hi": 1.7345
+   },
+   "per_stat": {
+    "trade_days": {
+     "abs_error": 0.3352,
+     "interval_score": 2.0018,
+     "coverage_80": 0.554,
+     "n": 500
+    },
+    "buys": {
+     "abs_error": 0.3818,
+     "interval_score": 2.3763,
+     "coverage_80": 0.646,
+     "n": 500
+    },
+    "sells": {
+     "abs_error": 0.3631,
+     "interval_score": 2.1659,
+     "coverage_80": 0.642,
+     "n": 500
+    },
+    "stock_buy_share": {
+     "abs_error": 3.3665,
+     "interval_score": 10.8862,
+     "coverage_80": 0.341,
+     "n": 481
+    },
+    "size_band": {
+     "abs_error": 0.2857,
+     "interval_score": 1.3279,
+     "coverage_80": 0.802,
+     "n": 490
+    },
+    "gain_share": {
+     "abs_error": 0.4034,
+     "interval_score": 1.6204,
+     "coverage_80": 0.6799,
+     "n": 478
+    }
+   },
+   "replaced": {
+    "cells": 3000,
+    "replaced_by_population": 0
+   }
+  },
+  "H": {
+   "interval_score": {
+    "value": 2.2251,
+    "lo": 2.0435,
+    "hi": 2.4243
+   },
+   "abs_error": {
+    "value": 0.4322,
+    "lo": 0.4057,
+    "hi": 0.4609
+   },
+   "coverage_80": {
+    "value": 0.6806,
+    "lo": 0.6603,
+    "hi": 0.7008
+   },
+   "width": {
+    "value": 1.1823,
+    "lo": 1.1368,
+    "hi": 1.243
+   },
+   "per_stat": {
+    "trade_days": {
+     "abs_error": 0.3441,
+     "interval_score": 2.1146,
+     "coverage_80": 0.438,
+     "n": 500
+    },
+    "buys": {
+     "abs_error": 0.3572,
+     "interval_score": 2.0334,
+     "coverage_80": 0.578,
+     "n": 500
+    },
+    "sells": {
+     "abs_error": 0.3462,
+     "interval_score": 2.1283,
+     "coverage_80": 0.492,
+     "n": 500
+    },
+    "stock_buy_share": {
+     "abs_error": 0.9671,
+     "interval_score": 4.7255,
+     "coverage_80": 0.9626,
+     "n": 481
+    },
+    "size_band": {
+     "abs_error": 0.2347,
+     "interval_score": 1.0623,
+     "coverage_80": 0.8571,
+     "n": 490
+    },
+    "gain_share": {
+     "abs_error": 0.3874,
+     "interval_score": 1.4794,
+     "coverage_80": 0.7866,
+     "n": 478
+    }
+   },
+   "replaced": {
+    "cells": 3000,
+    "replaced_by_population": 0
+   }
+  },
+  "HQ": {
+   "interval_score": {
+    "value": 2.263,
+    "lo": 2.0851,
+    "hi": 2.4606
+   },
+   "abs_error": {
+    "value": 0.4371,
+    "lo": 0.4098,
+    "hi": 0.4669
+   },
+   "coverage_80": {
+    "value": 0.6486,
+    "lo": 0.6274,
+    "hi": 0.6692
+   },
+   "width": {
+    "value": 1.1591,
+    "lo": 1.1161,
+    "hi": 1.2159
+   },
+   "per_stat": {
+    "trade_days": {
+     "abs_error": 0.3414,
+     "interval_score": 2.1798,
+     "coverage_80": 0.416,
+     "n": 500
+    },
+    "buys": {
+     "abs_error": 0.3464,
+     "interval_score": 2.0678,
+     "coverage_80": 0.52,
+     "n": 500
+    },
+    "sells": {
+     "abs_error": 0.3416,
+     "interval_score": 2.2168,
+     "coverage_80": 0.442,
+     "n": 500
+    },
+    "stock_buy_share": {
+     "abs_error": 1.0126,
+     "interval_score": 4.7642,
+     "coverage_80": 0.9543,
+     "n": 481
+    },
+    "size_band": {
+     "abs_error": 0.2315,
+     "interval_score": 1.0508,
+     "coverage_80": 0.8347,
+     "n": 490
+    },
+    "gain_share": {
+     "abs_error": 0.3913,
+     "interval_score": 1.4784,
+     "coverage_80": 0.7824,
+     "n": 478
+    }
+   },
+   "replaced": {
+    "cells": 3000,
+    "replaced_by_population": 0
+   }
+  },
+  "HI": {
+   "interval_score": {
+    "value": 2.2004,
+    "lo": 2.0196,
+    "hi": 2.3932
+   },
+   "abs_error": {
+    "value": 0.431,
+    "lo": 0.4038,
+    "hi": 0.4605
+   },
+   "coverage_80": {
+    "value": 0.6514,
+    "lo": 0.6317,
+    "hi": 0.6728
+   },
+   "width": {
+    "value": 1.1451,
+    "lo": 1.1037,
+    "hi": 1.1981
+   },
+   "per_stat": {
+    "trade_days": {
+     "abs_error": 0.3251,
+     "interval_score": 2.0636,
+     "coverage_80": 0.408,
+     "n": 500
+    },
+    "buys": {
+     "abs_error": 0.3393,
+     "interval_score": 2.051,
+     "coverage_80": 0.53,
+     "n": 500
+    },
+    "sells": {
+     "abs_error": 0.3392,
+     "interval_score": 2.1047,
+     "coverage_80": 0.468,
+     "n": 500
+    },
+    "stock_buy_share": {
+     "abs_error": 1.0197,
+     "interval_score": 4.6411,
+     "coverage_80": 0.9522,
+     "n": 481
+    },
+    "size_band": {
+     "abs_error": 0.2264,
+     "interval_score": 1.0325,
+     "coverage_80": 0.8265,
+     "n": 490
+    },
+    "gain_share": {
+     "abs_error": 0.3765,
+     "interval_score": 1.4803,
+     "coverage_80": 0.772,
+     "n": 478
+    }
+   },
+   "replaced": {
+    "cells": 3000,
+    "replaced_by_population": 0
+   }
+  },
+  "I-demographics": {
+   "interval_score": {
+    "value": 3.2582,
+    "lo": 2.9973,
+    "hi": 3.5882
+   },
+   "abs_error": {
+    "value": 0.8191,
+    "lo": 0.7818,
+    "hi": 0.8607
+   },
+   "coverage_80": {
+    "value": 0.6242,
+    "lo": 0.6039,
+    "hi": 0.6439
+   },
+   "width": {
+    "value": 1.6951,
+    "lo": 1.6646,
+    "hi": 1.7263
+   },
+   "per_stat": {
+    "trade_days": {
+     "abs_error": 0.3347,
+     "interval_score": 2.0219,
+     "coverage_80": 0.568,
+     "n": 500
+    },
+    "buys": {
+     "abs_error": 0.3799,
+     "interval_score": 2.3739,
+     "coverage_80": 0.652,
+     "n": 500
+    },
+    "sells": {
+     "abs_error": 0.3606,
+     "interval_score": 2.12,
+     "coverage_80": 0.65,
+     "n": 500
+    },
+    "stock_buy_share": {
+     "abs_error": 3.2612,
+     "interval_score": 10.4989,
+     "coverage_80": 0.3846,
+     "n": 481
+    },
+    "size_band": {
+     "abs_error": 0.2915,
+     "interval_score": 1.3197,
+     "coverage_80": 0.802,
+     "n": 490
+    },
+    "gain_share": {
+     "abs_error": 0.4062,
+     "interval_score": 1.6023,
+     "coverage_80": 0.6967,
+     "n": 478
+    }
+   },
+   "replaced": {
+    "cells": 3000,
+    "replaced_by_population": 0
+   }
+  },
+  "I-knowledge": {
+   "interval_score": {
+    "value": 3.3331,
+    "lo": 3.0371,
+    "hi": 3.6992
+   },
+   "abs_error": {
+    "value": 0.8145,
+    "lo": 0.7768,
+    "hi": 0.8606
+   },
+   "coverage_80": {
+    "value": 0.6614,
+    "lo": 0.6425,
+    "hi": 0.6801
+   },
+   "width": {
+    "value": 1.7035,
+    "lo": 1.6766,
+    "hi": 1.7313
+   },
+   "per_stat": {
+    "trade_days": {
+     "abs_error": 0.3307,
+     "interval_score": 1.9674,
+     "coverage_80": 0.668,
+     "n": 500
+    },
+    "buys": {
+     "abs_error": 0.3967,
+     "interval_score": 2.5279,
+     "coverage_80": 0.716,
+     "n": 500
+    },
+    "sells": {
+     "abs_error": 0.365,
+     "interval_score": 2.304,
+     "coverage_80": 0.746,
+     "n": 500
+    },
+    "stock_buy_share": {
+     "abs_error": 3.2209,
+     "interval_score": 10.6496,
+     "coverage_80": 0.3514,
+     "n": 481
+    },
+    "size_band": {
+     "abs_error": 0.2927,
+     "interval_score": 1.3102,
+     "coverage_80": 0.8041,
+     "n": 490
+    },
+    "gain_share": {
+     "abs_error": 0.3993,
+     "interval_score": 1.6312,
+     "coverage_80": 0.6862,
+     "n": 478
+    }
+   },
+   "replaced": {
+    "cells": 3000,
+    "replaced_by_population": 0
+   }
+  },
+  "I-finance": {
+   "interval_score": {
+    "value": 3.3007,
+    "lo": 3.0458,
+    "hi": 3.6253
+   },
+   "abs_error": {
+    "value": 0.8199,
+    "lo": 0.7833,
+    "hi": 0.8626
+   },
+   "coverage_80": {
+    "value": 0.633,
+    "lo": 0.6127,
+    "hi": 0.6523
+   },
+   "width": {
+    "value": 1.6922,
+    "lo": 1.661,
+    "hi": 1.7234
+   },
+   "per_stat": {
+    "trade_days": {
+     "abs_error": 0.3335,
+     "interval_score": 1.9709,
+     "coverage_80": 0.592,
+     "n": 500
+    },
+    "buys": {
+     "abs_error": 0.3817,
+     "interval_score": 2.3183,
+     "coverage_80": 0.686,
+     "n": 500
+    },
+    "sells": {
+     "abs_error": 0.3612,
+     "interval_score": 2.1397,
+     "coverage_80": 0.676,
+     "n": 500
+    },
+    "stock_buy_share": {
+     "abs_error": 3.2725,
+     "interval_score": 10.8756,
+     "coverage_80": 0.3389,
+     "n": 481
+    },
+    "size_band": {
+     "abs_error": 0.2845,
+     "interval_score": 1.3126,
+     "coverage_80": 0.8102,
+     "n": 490
+    },
+    "gain_share": {
+     "abs_error": 0.4048,
+     "interval_score": 1.5851,
+     "coverage_80": 0.6967,
+     "n": 478
+    }
+   },
+   "replaced": {
+    "cells": 3000,
+    "replaced_by_population": 0
+   }
+  },
+  "I-risk": {
+   "interval_score": {
+    "value": 3.3222,
+    "lo": 3.0676,
+    "hi": 3.648
+   },
+   "abs_error": {
+    "value": 0.8315,
+    "lo": 0.7937,
+    "hi": 0.8736
+   },
+   "coverage_80": {
+    "value": 0.6137,
+    "lo": 0.5943,
+    "hi": 0.6341
+   },
+   "width": {
+    "value": 1.7013,
+    "lo": 1.6705,
+    "hi": 1.7337
+   },
+   "per_stat": {
+    "trade_days": {
+     "abs_error": 0.339,
+     "interval_score": 2.0368,
+     "coverage_80": 0.53,
+     "n": 500
+    },
+    "buys": {
+     "abs_error": 0.3808,
+     "interval_score": 2.3164,
+     "coverage_80": 0.65,
+     "n": 500
+    },
+    "sells": {
+     "abs_error": 0.3634,
+     "interval_score": 2.1777,
+     "coverage_80": 0.644,
+     "n": 500
+    },
+    "stock_buy_share": {
+     "abs_error": 3.3262,
+     "interval_score": 10.8506,
+     "coverage_80": 0.3659,
+     "n": 481
+    },
+    "size_band": {
+     "abs_error": 0.2885,
+     "interval_score": 1.3186,
+     "coverage_80": 0.798,
+     "n": 490
+    },
+    "gain_share": {
+     "abs_error": 0.4102,
+     "interval_score": 1.6242,
+     "coverage_80": 0.705,
+     "n": 478
+    }
+   },
+   "replaced": {
+    "cells": 3000,
+    "replaced_by_population": 0
+   }
+  },
+  "I-objectives": {
+   "interval_score": {
+    "value": 3.2081,
+    "lo": 2.9618,
+    "hi": 3.5196
+   },
+   "abs_error": {
+    "value": 0.804,
+    "lo": 0.7676,
+    "hi": 0.8448
+   },
+   "coverage_80": {
+    "value": 0.6245,
+    "lo": 0.6046,
+    "hi": 0.6439
+   },
+   "width": {
+    "value": 1.6985,
+    "lo": 1.6665,
+    "hi": 1.7317
+   },
+   "per_stat": {
+    "trade_days": {
+     "abs_error": 0.332,
+     "interval_score": 1.9517,
+     "coverage_80": 0.546,
+     "n": 500
+    },
+    "buys": {
+     "abs_error": 0.3815,
+     "interval_score": 2.335,
+     "coverage_80": 0.652,
+     "n": 500
+    },
+    "sells": {
+     "abs_error": 0.3594,
+     "interval_score": 2.1081,
+     "coverage_80": 0.636,
+     "n": 500
+    },
+    "stock_buy_share": {
+     "abs_error": 3.1793,
+     "interval_score": 10.3068,
+     "coverage_80": 0.4075,
+     "n": 481
+    },
+    "size_band": {
+     "abs_error": 0.2842,
+     "interval_score": 1.3145,
+     "coverage_80": 0.8122,
+     "n": 490
+    },
+    "gain_share": {
+     "abs_error": 0.4028,
+     "interval_score": 1.6088,
+     "coverage_80": 0.705,
+     "n": 478
+    }
+   },
+   "replaced": {
+    "cells": 3000,
+    "replaced_by_population": 0
+   }
+  }
+ },
+ "comparisons": {
+  "I vs N": {
+   "interval_score": {
+    "value": -0.1967,
+    "lo": -0.3319,
+    "hi": -0.051
+   },
+   "abs_error": {
+    "value": -0.0887,
+    "lo": -0.1057,
+    "hi": -0.0715
+   }
+  },
+  "I vs Q": {
+   "interval_score": {
+    "value": 0.0871,
+    "lo": -0.0267,
+    "hi": 0.2134
+   },
+   "abs_error": {
+    "value": 0.0055,
+    "lo": -0.0101,
+    "hi": 0.0212
+   }
+  },
+  "H vs I": {
+   "interval_score": {
+    "value": 1.1058,
+    "lo": 0.9221,
+    "hi": 1.3438
+   },
+   "abs_error": {
+    "value": 0.4035,
+    "lo": 0.3756,
+    "hi": 0.4347
+   }
+  },
+  "Q vs N": {
+   "interval_score": {
+    "value": -0.2838,
+    "lo": -0.3553,
+    "hi": -0.215
+   },
+   "abs_error": {
+    "value": -0.0942,
+    "lo": -0.1091,
+    "hi": -0.0796
+   }
+  },
+  "H vs N": {
+   "interval_score": {
+    "value": 0.909,
+    "lo": 0.6827,
+    "hi": 1.1915
+   },
+   "abs_error": {
+    "value": 0.3148,
+    "lo": 0.2879,
+    "hi": 0.3457
+   }
+  },
+  "I vs pop": {
+   "interval_score": {
+    "value": -0.7698,
+    "lo": -1.1087,
+    "hi": -0.4243
+   },
+   "abs_error": {
+    "value": -0.4535,
+    "lo": -0.4938,
+    "hi": -0.4126
+   }
+  },
+  "I vs lin": {
+   "interval_score": {
+    "value": -1.1547,
+    "lo": -1.4506,
+    "hi": -0.8206
+   },
+   "abs_error": {
+    "value": -0.4895,
+    "lo": -0.527,
+    "hi": -0.4516
+   }
+  },
+  "H vs lin": {
+   "interval_score": {
+    "value": -0.0489,
+    "lo": -0.3905,
+    "hi": 0.4573
+   },
+   "abs_error": {
+    "value": -0.0859,
+    "lo": -0.1202,
+    "hi": -0.0378
+   }
+  },
+  "N vs pop": {
+   "interval_score": {
+    "value": -0.5731,
+    "lo": -0.872,
+    "hi": -0.2565
+   },
+   "abs_error": {
+    "value": -0.3647,
+    "lo": -0.3998,
+    "hi": -0.3279
+   }
+  },
+  "HQ vs H": {
+   "interval_score": {
+    "value": -0.0379,
+    "lo": -0.0866,
+    "hi": 0.0087
+   },
+   "abs_error": {
+    "value": -0.0049,
+    "lo": -0.0147,
+    "hi": 0.0045
+   }
+  },
+  "HI vs H": {
+   "interval_score": {
+    "value": 0.0247,
+    "lo": -0.0285,
+    "hi": 0.0806
+   },
+   "abs_error": {
+    "value": 0.0013,
+    "lo": -0.0073,
+    "hi": 0.0094
+   }
+  },
+  "HQ vs Q": {
+   "interval_score": {
+    "value": 1.155,
+    "lo": 0.9295,
+    "hi": 1.4521
+   },
+   "abs_error": {
+    "value": 0.4042,
+    "lo": 0.3718,
+    "hi": 0.4429
+   }
+  },
+  "HQ vs lin": {
+   "interval_score": {
+    "value": -0.0867,
+    "lo": -0.4357,
+    "hi": 0.4212
+   },
+   "abs_error": {
+    "value": -0.0908,
+    "lo": -0.1299,
+    "hi": -0.0359
+   }
+  }
+ },
+ "ablation": {
+  "demographics": {
+   "importance_interval_score": {
+    "value": -0.0727,
+    "lo": -0.1418,
+    "hi": 0.0006
+   },
+   "importance_abs_error": {
+    "value": -0.0167,
+    "lo": -0.0295,
+    "hi": -0.0043
+   }
+  },
+  "knowledge": {
+   "importance_interval_score": {
+    "value": 0.0022,
+    "lo": -0.112,
+    "hi": 0.1306
+   },
+   "importance_abs_error": {
+    "value": -0.0213,
+    "lo": -0.0352,
+    "hi": -0.0055
+   }
+  },
+  "finance": {
+   "importance_interval_score": {
+    "value": -0.0302,
+    "lo": -0.1023,
+    "hi": 0.0436
+   },
+   "importance_abs_error": {
+    "value": -0.0159,
+    "lo": -0.0286,
+    "hi": -0.003
+   }
+  },
+  "risk": {
+   "importance_interval_score": {
+    "value": -0.0087,
+    "lo": -0.0869,
+    "hi": 0.0716
+   },
+   "importance_abs_error": {
+    "value": -0.0043,
+    "lo": -0.0184,
+    "hi": 0.01
+   }
+  },
+  "objectives": {
+   "importance_interval_score": {
+    "value": -0.1228,
+    "lo": -0.1937,
+    "hi": -0.0517
+   },
+   "importance_abs_error": {
+    "value": -0.0318,
+    "lo": -0.045,
+    "hi": -0.0186
+   }
+  }
+ },
+ "share_of_H_gain_recovered_by_I": {
+  "value": -0.216,
+  "lo": -0.447,
+  "hi": -0.047
+ },
+ "recovery": {
+  "customer_type": {
+   "n": 500,
+   "accuracy": {
+    "value": 0.593,
+    "lo": 0.551,
+    "hi": 0.636
+   },
+   "majority_baseline": {
+    "option": "premium",
+    "accuracy": 0.582
+   },
+   "within_one_level": 1.0,
+   "samples_agree": 0.99,
+   "by_confidence": {
+    "high": {
+     "n": 535,
+     "accuracy": 0.7103
+    },
+    "low": {
+     "n": 39,
+     "accuracy": 0.6154
+    },
+    "medium": {
+     "n": 426,
+     "accuracy": 0.4437
+    }
+   }
+  },
+  "risk_level": {
+   "n": 500,
+   "accuracy": {
+    "value": 0.357,
+    "lo": 0.321,
+    "hi": 0.395
+   },
+   "majority_baseline": {
+    "option": "aggressive",
+    "accuracy": 0.334
+   },
+   "within_one_level": 0.78,
+   "samples_agree": 0.718,
+   "spearman": {
+    "value": 0.2117,
+    "lo": 0.1288,
+    "hi": 0.2877
+   },
+   "by_confidence": {
+    "high": {
+     "n": 13,
+     "accuracy": 0.6923
+    },
+    "low": {
+     "n": 577,
+     "accuracy": 0.3328
+    },
+    "medium": {
+     "n": 410,
+     "accuracy": 0.3805
+    }
+   }
+  },
+  "investment_capacity": {
+   "n": 500,
+   "accuracy": {
+    "value": 0.438,
+    "lo": 0.397,
+    "hi": 0.481
+   },
+   "majority_baseline": {
+    "option": "lt_30k",
+    "accuracy": 0.352
+   },
+   "within_one_level": 0.823,
+   "samples_agree": 0.874,
+   "spearman": {
+    "value": 0.4141,
+    "lo": 0.3403,
+    "hi": 0.4879
+   },
+   "by_confidence": {
+    "high": {
+     "n": 87,
+     "accuracy": 0.5977
+    },
+    "low": {
+     "n": 311,
+     "accuracy": 0.3151
+    },
+    "medium": {
+     "n": 602,
+     "accuracy": 0.4784
+    }
+   }
+  }
+ },
+ "criteria": {
+  "P1_I_beats_N": false,
+  "P2_I_not_worse_than_Q": true,
+  "P2_I_better_than_Q": false,
+  "P3_Q_beats_N": false,
+  "P4_H_beats_N": true,
+  "P5_candidate_groups": [],
+  "P5_order_by_point": [
+   "knowledge",
+   "risk",
+   "finance",
+   "demographics",
+   "objectives"
+  ],
+  "P8_I_beats_lin": false,
+  "P6_fields_above_majority": [
+   "customer_type",
+   "risk_level",
+   "investment_capacity"
+  ],
+  "P6_fields_below_or_equal_majority": [],
+  "P7_tendency_fields_above_majority": null
+ },
+ "funnel": {
+  "customers_with_transactions": 29090,
+  "with_profile_row": 29090,
+  "type_mass_or_premium": 27516,
+  "labels_from_questionnaire": 20245,
+  "enough_transactions_and_both_sides": 2565,
+  "front_half_at_least_3_dates": 2297
+ },
+ "strata": {
+  "Aggressive|CAP_30K_80K": 131,
+  "Aggressive|CAP_80K_300K": 125,
+  "Aggressive|CAP_GT300K": 35,
+  "Aggressive|CAP_LT30K": 153,
+  "Balanced|CAP_30K_80K": 271,
+  "Balanced|CAP_80K_300K": 126,
+  "Balanced|CAP_GT300K": 17,
+  "Balanced|CAP_LT30K": 631,
+  "Conservative|CAP_30K_80K": 7,
+  "Conservative|CAP_LT30K": 55,
+  "Income|CAP_30K_80K": 125,
+  "Income|CAP_80K_300K": 43,
+  "Income|CAP_GT300K": 2,
+  "Income|CAP_LT30K": 576
+ }
+}

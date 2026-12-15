@@ -1,0 +1,8 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# 凍結的人格集以檔案 sha256 驗證，各平台 checkout 都要是 LF
+data/personas/** text eol=lf
+data/layers/** text eol=lf
+data/memory_bank/** text eol=lf
+data/indicators/** text eol=lf

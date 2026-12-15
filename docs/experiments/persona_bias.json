@@ -1,0 +1,5935 @@
+{
+ "base": {
+  "quick": false,
+  "seed": 42,
+  "fit_period": "目標週 2018-01 .. 2020-12",
+  "sanity_period": "目標週 2021-01 .. 2021-12（只作健檢）",
+  "t1_rows": 3595855,
+  "t1_trade": {
+   "n_fit": 2537652,
+   "n_sanity": 1039671,
+   "rounds": 97,
+   "logloss_2021": 0.113682,
+   "logloss_const_2021": 0.167277,
+   "trade_rate_fit": 0.021281,
+   "trade_rate_2021": 0.038075,
+   "mean_pred_2021": 0.0368
+  },
+  "t1_type": {
+   "n_fit": 54003,
+   "n_sanity": 39585,
+   "rounds": 34,
+   "logloss_2021": 0.883939,
+   "logloss_const_2021": 1.044615,
+   "class_prior_fit": [
+    0.451845,
+    0.361684,
+    0.186471
+   ],
+   "class_share_2021": [
+    0.424631,
+    0.391007,
+    0.184363
+   ],
+   "classes": [
+    "buy_only",
+    "sell_only",
+    "both"
+   ]
+  },
+  "t2_sold": {
+   "n_fit": 130795,
+   "n_sanity": 120723,
+   "rounds": 52,
+   "logloss_2021": 0.48263,
+   "logloss_const_2021": 0.598086,
+   "sold_rate_fit": 0.336351,
+   "top1_hit_2021": 0.595863,
+   "random_hit_2021": 0.514903
+  },
+  "t2_frac": {
+   "n_fit": 43993,
+   "n_sanity": 33411,
+   "rounds": 24,
+   "logloss_2021": 0.876532,
+   "logloss_const_2021": 0.921657,
+   "class_prior_fit": [
+    0.25895,
+    0.130703,
+    0.610347
+   ],
+   "frac_means": [
+    0.213987,
+    0.655928,
+    1.0
+   ],
+   "classes": [
+    "<50%",
+    "50-<100%",
+    "100%"
+   ]
+  },
+  "t3_buy": {
+   "n_fit": 1083783,
+   "n_sanity": 773309,
+   "rounds": 56,
+   "logloss_2021": 0.129715,
+   "logloss_const_2021": 0.157185,
+   "buy_rate_fit": 0.045128,
+   "top1_hit_2021": 0.236985,
+   "random_hit_2021": 0.035975,
+   "candidate_coverage": {
+    "candidate_rows": 1870337,
+    "buy_rows_in_candidates": 77628,
+    "buys_in_those_weeks": 91345,
+    "coverage": 0.849833
+   }
+  },
+  "t4_bucket": {
+   "n_fit": 54542,
+   "n_sanity": 36123,
+   "rounds": 33,
+   "logloss_2021": 1.246662,
+   "logloss_const_2021": 1.609342,
+   "bucket_edges": [
+    375.0,
+    919.0,
+    1763.2,
+    4147.376
+   ],
+   "bucket_typical": [
+    168.0,
+    602.5,
+    1218.0,
+    2565.0,
+    7910.0
+   ]
+  },
+  "seconds": 15
+ },
+ "archetypes": {
+  "none": {
+   "trade_share": {
+    "value": 0.036366,
+    "se": 0.003618
+   },
+   "pgr_minus_plr": {
+    "value": 0.017948,
+    "se": 0.021272
+   },
+   "crash_amplification": {
+    "value": 1.564706,
+    "se": 0.235758
+   },
+   "crash_sell_share": {
+    "value": 0.43609,
+    "se": 0.037621
+   },
+   "buy_concentration_top5": {
+    "value": 0.383962,
+    "se": 0.016547
+   },
+   "buy_concentration_top5_real": {
+    "value": 0.383962,
+    "se": 0.016547
+   },
+   "buy_momentum_r4": {
+    "value": 0.009473,
+    "se": 0.007456
+   },
+   "mean_n_holdings": {
+    "value": 1.959011,
+    "se": 0.118692
+   },
+   "final_return": {
+    "value": 0.303517,
+    "se": 0.02271
+   },
+   "share_buys_into_losers": {
+    "value": 0.196226,
+    "se": 0.01221
+   },
+   "share_buys_already_held": {
+    "value": 0.489623,
+    "se": 0.023152
+   },
+   "share_buys_familiar": {
+    "value": 0.928302,
+    "se": 0.013341
+   },
+   "share_sells_near_cost": {
+    "value": 0.164493,
+    "se": 0.014918
+   },
+   "mean_buy_amount_rel_capital": {
+    "value": 0.175306,
+    "se": 0.015717
+   },
+   "sell_share_of_actions": {
+    "value": 0.484686,
+    "se": 0.010079
+   },
+   "share_never_traded": {
+    "value": 0.323333,
+    "se": 0.025541
+   },
+   "_n_traders": {
+    "value": 300.0
+   }
+  },
+  "處分型(disposition)": {
+   "trade_share": {
+    "value": 0.037204,
+    "se": 0.004353
+   },
+   "pgr_minus_plr": {
+    "value": 0.171708,
+    "se": 0.027731
+   },
+   "crash_amplification": {
+    "value": 1.573196,
+    "se": 0.26782
+   },
+   "crash_sell_share": {
+    "value": 0.4375,
+    "se": 0.039312
+   },
+   "buy_concentration_top5": {
+    "value": 0.372603,
+    "se": 0.017997
+   },
+   "buy_concentration_top5_real": {
+    "value": 0.372603,
+    "se": 0.017997
+   },
+   "buy_momentum_r4": {
+    "value": 0.01171,
+    "se": 0.006993
+   },
+   "mean_n_holdings": {
+    "value": 1.980839,
+    "se": 0.106171
+   },
+   "final_return": {
+    "value": 0.30749,
+    "se": 0.023046
+   },
+   "share_buys_into_losers": {
+    "value": 0.226484,
+    "se": 0.014246
+   },
+   "share_buys_already_held": {
+    "value": 0.49863,
+    "se": 0.025543
+   },
+   "share_buys_familiar": {
+    "value": 0.924201,
+    "se": 0.012592
+   },
+   "share_sells_near_cost": {
+    "value": 0.156126,
+    "se": 0.018517
+   },
+   "mean_buy_amount_rel_capital": {
+    "value": 0.172289,
+    "se": 0.016289
+   },
+   "sell_share_of_actions": {
+    "value": 0.480304,
+    "se": 0.010608
+   },
+   "share_never_traded": {
+    "value": 0.323333,
+    "se": 0.026999
+   },
+   "_n_traders": {
+    "value": 300.0
+   }
+  },
+  "攤平型(averaging_down)": {
+   "trade_share": {
+    "value": 0.034,
+    "se": 0.003732
+   },
+   "pgr_minus_plr": {
+    "value": 0.015482,
+    "se": 0.028418
+   },
+   "crash_amplification": {
+    "value": 1.542857,
+    "se": 0.230257
+   },
+   "crash_sell_share": {
+    "value": 0.416,
+    "se": 0.039875
+   },
+   "buy_concentration_top5": {
+    "value": 0.367828,
+    "se": 0.020723
+   },
+   "buy_concentration_top5_real": {
+    "value": 0.367828,
+    "se": 0.020723
+   },
+   "buy_momentum_r4": {
+    "value": -0.011564,
+    "se": 0.007087
+   },
+   "mean_n_holdings": {
+    "value": 1.890258,
+    "se": 0.112763
+   },
+   "final_return": {
+    "value": 0.304656,
+    "se": 0.026472
+   },
+   "share_buys_into_losers": {
+    "value": 0.353484,
+    "se": 0.016797
+   },
+   "share_buys_already_held": {
+    "value": 0.556352,
+    "se": 0.021052
+   },
+   "share_buys_familiar": {
+    "value": 0.920082,
+    "se": 0.013624
+   },
+   "share_sells_near_cost": {
+    "value": 0.158065,
+    "se": 0.01837
+   },
+   "mean_buy_amount_rel_capital": {
+    "value": 0.169374,
+    "se": 0.01595
+   },
+   "sell_share_of_actions": {
+    "value": 0.487933,
+    "se": 0.009846
+   },
+   "share_never_traded": {
+    "value": 0.323333,
+    "se": 0.027692
+   },
+   "_n_traders": {
+    "value": 300.0
+   }
+  },
+  "過度自信型(overconfidence+activity)": {
+   "trade_share": {
+    "value": 0.558344,
+    "se": 0.018138
+   },
+   "pgr_minus_plr": {
+    "value": -0.002307,
+    "se": 0.007751
+   },
+   "crash_amplification": {
+    "value": 1.030312,
+    "se": 0.022464
+   },
+   "crash_sell_share": {
+    "value": 0.483994,
+    "se": 0.007051
+   },
+   "buy_concentration_top5": {
+    "value": 0.371783,
+    "se": 0.004369
+   },
+   "buy_concentration_top5_real": {
+    "value": 0.371783,
+    "se": 0.004369
+   },
+   "buy_momentum_r4": {
+    "value": 0.012881,
+    "se": 0.001399
+   },
+   "mean_n_holdings": {
+    "value": 1.693075,
+    "se": 0.060095
+   },
+   "final_return": {
+    "value": 0.262923,
+    "se": 0.026269
+   },
+   "share_buys_into_losers": {
+    "value": 0.119142,
+    "se": 0.002911
+   },
+   "share_buys_already_held": {
+    "value": 0.289809,
+    "se": 0.004659
+   },
+   "share_buys_familiar": {
+    "value": 0.74064,
+    "se": 0.008561
+   },
+   "share_sells_near_cost": {
+    "value": 0.494863,
+    "se": 0.005956
+   },
+   "mean_buy_amount_rel_capital": {
+    "value": 0.547188,
+    "se": 0.006996
+   },
+   "sell_share_of_actions": {
+    "value": 0.496536,
+    "se": 0.001228
+   },
+   "share_never_traded": {
+    "value": 0.016667,
+    "se": 0.00701
+   },
+   "_n_traders": {
+    "value": 300.0
+   }
+  },
+  "追高型(momentum+2)": {
+   "trade_share": {
+    "value": 0.034882,
+    "se": 0.003944
+   },
+   "pgr_minus_plr": {
+    "value": 0.028646,
+    "se": 0.022843
+   },
+   "crash_amplification": {
+    "value": 1.558763,
+    "se": 0.277928
+   },
+   "crash_sell_share": {
+    "value": 0.44,
+    "se": 0.033945
+   },
+   "buy_concentration_top5": {
+    "value": 0.303607,
+    "se": 0.016996
+   },
+   "buy_concentration_top5_real": {
+    "value": 0.303607,
+    "se": 0.016996
+   },
+   "buy_momentum_r4": {
+    "value": 0.083922,
+    "se": 0.007335
+   },
+   "mean_n_holdings": {
+    "value": 1.950258,
+    "se": 0.122719
+   },
+   "final_return": {
+    "value": 0.308707,
+    "se": 0.024304
+   },
+   "share_buys_into_losers": {
+    "value": 0.134269,
+    "se": 0.015794
+   },
+   "share_buys_already_held": {
+    "value": 0.477956,
+    "se": 0.022436
+   },
+   "share_buys_familiar": {
+    "value": 0.931864,
+    "se": 0.010315
+   },
+   "share_sells_near_cost": {
+    "value": 0.141383,
+    "se": 0.011652
+   },
+   "mean_buy_amount_rel_capital": {
+    "value": 0.173086,
+    "se": 0.013098
+   },
+   "sell_share_of_actions": {
+    "value": 0.492628,
+    "se": 0.010909
+   },
+   "share_never_traded": {
+    "value": 0.323333,
+    "se": 0.027377
+   },
+   "_n_traders": {
+    "value": 300.0
+   }
+  },
+  "逢低型(momentum-2)": {
+   "trade_share": {
+    "value": 0.035613,
+    "se": 0.003943
+   },
+   "pgr_minus_plr": {
+    "value": 0.025126,
+    "se": 0.024124
+   },
+   "crash_amplification": {
+    "value": 1.453846,
+    "se": 0.221352
+   },
+   "crash_sell_share": {
+    "value": 0.448819,
+    "se": 0.038246
+   },
+   "buy_concentration_top5": {
+    "value": 0.384541,
+    "se": 0.025194
+   },
+   "buy_concentration_top5_real": {
+    "value": 0.384541,
+    "se": 0.025194
+   },
+   "buy_momentum_r4": {
+    "value": -0.063191,
+    "se": 0.007102
+   },
+   "mean_n_holdings": {
+    "value": 1.962903,
+    "se": 0.129329
+   },
+   "final_return": {
+    "value": 0.305968,
+    "se": 0.023767
+   },
+   "share_buys_into_losers": {
+    "value": 0.216425,
+    "se": 0.014954
+   },
+   "share_buys_already_held": {
+    "value": 0.475362,
+    "se": 0.022821
+   },
+   "share_buys_familiar": {
+    "value": 0.914976,
+    "se": 0.016569
+   },
+   "share_sells_near_cost": {
+    "value": 0.166496,
+    "se": 0.014347
+   },
+   "mean_buy_amount_rel_capital": {
+    "value": 0.178945,
+    "se": 0.016079
+   },
+   "sell_share_of_actions": {
+    "value": 0.486097,
+    "se": 0.010018
+   },
+   "share_never_traded": {
+    "value": 0.323333,
+    "se": 0.027855
+   },
+   "_n_traders": {
+    "value": 300.0
+   }
+  },
+  "羊群型(herding)": {
+   "trade_share": {
+    "value": 0.035333,
+    "se": 0.004005
+   },
+   "pgr_minus_plr": {
+    "value": 0.012674,
+    "se": 0.027875
+   },
+   "crash_amplification": {
+    "value": 1.6,
+    "se": 0.247338
+   },
+   "crash_sell_share": {
+    "value": 0.427481,
+    "se": 0.037931
+   },
+   "buy_concentration_top5": {
+    "value": 0.622201,
+    "se": 0.020015
+   },
+   "buy_concentration_top5_real": {
+    "value": 0.622201,
+    "se": 0.020015
+   },
+   "buy_momentum_r4": {
+    "value": 0.007292,
+    "se": 0.008571
+   },
+   "mean_n_holdings": {
+    "value": 1.929591,
+    "se": 0.12326
+   },
+   "final_return": {
+    "value": 0.319816,
+    "se": 0.025109
+   },
+   "share_buys_into_losers": {
+    "value": 0.201558,
+    "se": 0.01506
+   },
+   "share_buys_already_held": {
+    "value": 0.508277,
+    "se": 0.024098
+   },
+   "share_buys_familiar": {
+    "value": 0.915287,
+    "se": 0.014658
+   },
+   "share_sells_near_cost": {
+    "value": 0.145094,
+    "se": 0.014757
+   },
+   "mean_buy_amount_rel_capital": {
+    "value": 0.177418,
+    "se": 0.01742
+   },
+   "sell_share_of_actions": {
+    "value": 0.48262,
+    "se": 0.01112
+   },
+   "share_never_traded": {
+    "value": 0.323333,
+    "se": 0.027273
+   },
+   "_n_traders": {
+    "value": 300.0
+   }
+  },
+  "恐慌型(panic)": {
+   "trade_share": {
+    "value": 0.053161,
+    "se": 0.005361
+   },
+   "pgr_minus_plr": {
+    "value": 0.021785,
+    "se": 0.015955
+   },
+   "crash_amplification": {
+    "value": 3.213913,
+    "se": 0.432616
+   },
+   "crash_sell_share": {
+    "value": 0.556886,
+    "se": 0.020148
+   },
+   "buy_concentration_top5": {
+    "value": 0.373925,
+    "se": 0.014976
+   },
+   "buy_concentration_top5_real": {
+    "value": 0.373925,
+    "se": 0.014976
+   },
+   "buy_momentum_r4": {
+    "value": -0.008189,
+    "se": 0.007139
+   },
+   "mean_n_holdings": {
+    "value": 1.789419,
+    "se": 0.114569
+   },
+   "final_return": {
+    "value": 0.272167,
+    "se": 0.022823
+   },
+   "share_buys_into_losers": {
+    "value": 0.173395,
+    "se": 0.012927
+   },
+   "share_buys_already_held": {
+    "value": 0.440768,
+    "se": 0.022739
+   },
+   "share_buys_familiar": {
+    "value": 0.896757,
+    "se": 0.014795
+   },
+   "share_sells_near_cost": {
+    "value": 0.20076,
+    "se": 0.014123
+   },
+   "mean_buy_amount_rel_capital": {
+    "value": 0.185691,
+    "se": 0.016246
+   },
+   "sell_share_of_actions": {
+    "value": 0.511003,
+    "se": 0.007869
+   },
+   "share_never_traded": {
+    "value": 0.253333,
+    "se": 0.025446
+   },
+   "_n_traders": {
+    "value": 300.0
+   }
+  },
+  "注意力有限型(inattention+activity-1)": {
+   "trade_share": {
+    "value": 0.00129,
+    "se": 0.000212
+   },
+   "pgr_minus_plr": {
+    "value": 0.135417,
+    "se": 0.112766
+   },
+   "crash_amplification": {
+    "value": 0.466667,
+    "se": 1.100686
+   },
+   "crash_sell_share": {
+    "value": 0.5,
+    "se": 0.386136
+   },
+   "buy_concentration_top5": {
+    "value": 0.333333,
+    "se": 0.130036
+   },
+   "buy_concentration_top5_real": {
+    "value": 0.333333,
+    "se": 0.130036
+   },
+   "buy_momentum_r4": {
+    "value": 0.030224,
+    "se": 0.033594
+   },
+   "mean_n_holdings": {
+    "value": 2.030516,
+    "se": 0.126909
+   },
+   "final_return": {
+    "value": 0.388715,
+    "se": 0.031604
+   },
+   "share_buys_into_losers": {
+    "value": 0.0,
+    "se": 0.0
+   },
+   "share_buys_already_held": {
+    "value": 0.380952,
+    "se": 0.115957
+   },
+   "share_buys_familiar": {
+    "value": 0.857143,
+    "se": 0.088027
+   },
+   "share_sells_near_cost": {
+    "value": 0.045455,
+    "se": 0.033693
+   },
+   "mean_buy_amount_rel_capital": {
+    "value": 0.350983,
+    "se": 0.075382
+   },
+   "sell_share_of_actions": {
+    "value": 0.676923,
+    "se": 0.057385
+   },
+   "share_never_traded": {
+    "value": 0.856667,
+    "se": 0.02037
+   },
+   "_n_traders": {
+    "value": 300.0
+   }
+  }
+ },
+ "population": {
+  "population": {
+   "trade_share": {
+    "value": 0.138269,
+    "se": 0.010131
+   },
+   "pgr_minus_plr": {
+    "value": 0.058861,
+    "se": 0.012286
+   },
+   "crash_amplification": {
+    "value": 1.32523,
+    "se": 0.060883
+   },
+   "crash_sell_share": {
+    "value": 0.473761,
+    "se": 0.013953
+   },
+   "buy_concentration_top5": {
+    "value": 0.360364,
+    "se": 0.009299
+   },
+   "buy_concentration_top5_real": {
+    "value": 0.360364,
+    "se": 0.009299
+   },
+   "buy_momentum_r4": {
+    "value": 0.005707,
+    "se": 0.002811
+   },
+   "mean_n_holdings": {
+    "value": 1.779032,
+    "se": 0.070629
+   },
+   "final_return": {
+    "value": 0.345572,
+    "se": 0.02063
+   },
+   "share_buys_into_losers": {
+    "value": 0.166363,
+    "se": 0.005404
+   },
+   "share_buys_already_held": {
+    "value": 0.370969,
+    "se": 0.008059
+   },
+   "share_buys_familiar": {
+    "value": 0.818318,
+    "se": 0.010871
+   },
+   "share_sells_near_cost": {
+    "value": 0.415859,
+    "se": 0.010512
+   },
+   "mean_buy_amount_rel_capital": {
+    "value": 0.271147,
+    "se": 0.017408
+   },
+   "sell_share_of_actions": {
+    "value": 0.48136,
+    "se": 0.002517
+   },
+   "share_never_traded": {
+    "value": 0.318333,
+    "se": 0.017926
+   },
+   "_n_traders": {
+    "value": 600.0
+   }
+  }
+ },
+ "population_by_bias": {
+  "disposition": {
+   "-2": {
+    "trade_share": {
+     "value": 0.026979
+    },
+    "pgr_minus_plr": {
+     "value": -0.1875
+    },
+    "crash_amplification": {
+     "value": 2.8
+    },
+    "crash_sell_share": {
+     "value": 0.333333
+    },
+    "buy_concentration_top5": {
+     "value": 0.419355
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.419355
+    },
+    "buy_momentum_r4": {
+     "value": 0.008128
+    },
+    "mean_n_holdings": {
+     "value": 1.039883
+    },
+    "final_return": {
+     "value": 0.650225
+    },
+    "share_buys_into_losers": {
+     "value": 0.032258
+    },
+    "share_buys_already_held": {
+     "value": 0.290323
+    },
+    "share_buys_familiar": {
+     "value": 0.677419
+    },
+    "share_sells_near_cost": {
+     "value": 0.185185
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.126274
+    },
+    "sell_share_of_actions": {
+     "value": 0.465517
+    },
+    "share_never_traded": {
+     "value": 0.454545
+    }
+   },
+   "-1": {
+    "trade_share": {
+     "value": 0.127295
+    },
+    "pgr_minus_plr": {
+     "value": -0.058828
+    },
+    "crash_amplification": {
+     "value": 1.203509
+    },
+    "crash_sell_share": {
+     "value": 0.45
+    },
+    "buy_concentration_top5": {
+     "value": 0.31117
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.31117
+    },
+    "buy_momentum_r4": {
+     "value": 0.002508
+    },
+    "mean_n_holdings": {
+     "value": 1.705955
+    },
+    "final_return": {
+     "value": 0.406845
+    },
+    "share_buys_into_losers": {
+     "value": 0.105053
+    },
+    "share_buys_already_held": {
+     "value": 0.343085
+    },
+    "share_buys_familiar": {
+     "value": 0.829787
+    },
+    "share_sells_near_cost": {
+     "value": 0.445983
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.243476
+    },
+    "sell_share_of_actions": {
+     "value": 0.489824
+    },
+    "share_never_traded": {
+     "value": 0.307692
+    }
+   },
+   "0": {
+    "trade_share": {
+     "value": 0.138204
+    },
+    "pgr_minus_plr": {
+     "value": -0.008037
+    },
+    "crash_amplification": {
+     "value": 1.27673
+    },
+    "crash_sell_share": {
+     "value": 0.467337
+    },
+    "buy_concentration_top5": {
+     "value": 0.377885
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.377885
+    },
+    "buy_momentum_r4": {
+     "value": -0.000409
+    },
+    "mean_n_holdings": {
+     "value": 1.877768
+    },
+    "final_return": {
+     "value": 0.365107
+    },
+    "share_buys_into_losers": {
+     "value": 0.174991
+    },
+    "share_buys_already_held": {
+     "value": 0.394075
+    },
+    "share_buys_familiar": {
+     "value": 0.831554
+    },
+    "share_sells_near_cost": {
+     "value": 0.417454
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.234102
+    },
+    "sell_share_of_actions": {
+     "value": 0.476937
+    },
+    "share_never_traded": {
+     "value": 0.32973
+    }
+   },
+   "1": {
+    "trade_share": {
+     "value": 0.155545
+    },
+    "pgr_minus_plr": {
+     "value": 0.089249
+    },
+    "crash_amplification": {
+     "value": 1.354206
+    },
+    "crash_sell_share": {
+     "value": 0.471223
+    },
+    "buy_concentration_top5": {
+     "value": 0.340611
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.340611
+    },
+    "buy_momentum_r4": {
+     "value": 0.00534
+    },
+    "mean_n_holdings": {
+     "value": 1.894101
+    },
+    "final_return": {
+     "value": 0.32837
+    },
+    "share_buys_into_losers": {
+     "value": 0.168395
+    },
+    "share_buys_already_held": {
+     "value": 0.360808
+    },
+    "share_buys_familiar": {
+     "value": 0.810317
+    },
+    "share_sells_near_cost": {
+     "value": 0.424304
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.294947
+    },
+    "sell_share_of_actions": {
+     "value": 0.484814
+    },
+    "share_never_traded": {
+     "value": 0.309524
+    }
+   },
+   "2": {
+    "trade_share": {
+     "value": 0.125443
+    },
+    "pgr_minus_plr": {
+     "value": 0.159157
+    },
+    "crash_amplification": {
+     "value": 1.3875
+    },
+    "crash_sell_share": {
+     "value": 0.5
+    },
+    "buy_concentration_top5": {
+     "value": 0.388917
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.388917
+    },
+    "buy_momentum_r4": {
+     "value": 0.016455
+    },
+    "mean_n_holdings": {
+     "value": 1.564244
+    },
+    "final_return": {
+     "value": 0.299524
+    },
+    "share_buys_into_losers": {
+     "value": 0.175315
+    },
+    "share_buys_already_held": {
+     "value": 0.367758
+    },
+    "share_buys_familiar": {
+     "value": 0.811587
+    },
+    "share_sells_near_cost": {
+     "value": 0.389011
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.29414
+    },
+    "sell_share_of_actions": {
+     "value": 0.478318
+    },
+    "share_never_traded": {
+     "value": 0.309859
+    }
+   }
+  },
+  "averaging_down": {
+   "-2": {
+    "trade_share": {
+     "value": 0.123026
+    },
+    "pgr_minus_plr": {
+     "value": 0.044442
+    },
+    "crash_amplification": {
+     "value": 1.266667
+    },
+    "crash_sell_share": {
+     "value": 0.4
+    },
+    "buy_concentration_top5": {
+     "value": 0.414634
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.414634
+    },
+    "buy_momentum_r4": {
+     "value": -0.027047
+    },
+    "mean_n_holdings": {
+     "value": 1.967297
+    },
+    "final_return": {
+     "value": 0.411467
+    },
+    "share_buys_into_losers": {
+     "value": 0.143902
+    },
+    "share_buys_already_held": {
+     "value": 0.419512
+    },
+    "share_buys_familiar": {
+     "value": 0.885366
+    },
+    "share_sells_near_cost": {
+     "value": 0.396226
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.143974
+    },
+    "sell_share_of_actions": {
+     "value": 0.475032
+    },
+    "share_never_traded": {
+     "value": 0.448276
+    }
+   },
+   "-1": {
+    "trade_share": {
+     "value": 0.145085
+    },
+    "pgr_minus_plr": {
+     "value": 0.092967
+    },
+    "crash_amplification": {
+     "value": 1.230645
+    },
+    "crash_sell_share": {
+     "value": 0.496454
+    },
+    "buy_concentration_top5": {
+     "value": 0.364892
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.364892
+    },
+    "buy_momentum_r4": {
+     "value": 0.008205
+    },
+    "mean_n_holdings": {
+     "value": 1.760376
+    },
+    "final_return": {
+     "value": 0.338314
+    },
+    "share_buys_into_losers": {
+     "value": 0.114892
+    },
+    "share_buys_already_held": {
+     "value": 0.331854
+    },
+    "share_buys_familiar": {
+     "value": 0.827416
+    },
+    "share_sells_near_cost": {
+     "value": 0.405819
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.304318
+    },
+    "sell_share_of_actions": {
+     "value": 0.491347
+    },
+    "share_never_traded": {
+     "value": 0.314961
+    }
+   },
+   "0": {
+    "trade_share": {
+     "value": 0.140723
+    },
+    "pgr_minus_plr": {
+     "value": 0.064811
+    },
+    "crash_amplification": {
+     "value": 1.351351
+    },
+    "crash_sell_share": {
+     "value": 0.466867
+    },
+    "buy_concentration_top5": {
+     "value": 0.359368
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.359368
+    },
+    "buy_momentum_r4": {
+     "value": 0.005377
+    },
+    "mean_n_holdings": {
+     "value": 1.867879
+    },
+    "final_return": {
+     "value": 0.33691
+    },
+    "share_buys_into_losers": {
+     "value": 0.180685
+    },
+    "share_buys_already_held": {
+     "value": 0.379617
+    },
+    "share_buys_familiar": {
+     "value": 0.832888
+    },
+    "share_sells_near_cost": {
+     "value": 0.405933
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.261933
+    },
+    "sell_share_of_actions": {
+     "value": 0.479861
+    },
+    "share_never_traded": {
+     "value": 0.319149
+    }
+   },
+   "1": {
+    "trade_share": {
+     "value": 0.124169
+    },
+    "pgr_minus_plr": {
+     "value": 0.002651
+    },
+    "crash_amplification": {
+     "value": 1.483168
+    },
+    "crash_sell_share": {
+     "value": 0.486111
+    },
+    "buy_concentration_top5": {
+     "value": 0.360088
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.360088
+    },
+    "buy_momentum_r4": {
+     "value": 0.009636
+    },
+    "mean_n_holdings": {
+     "value": 1.585509
+    },
+    "final_return": {
+     "value": 0.405652
+    },
+    "share_buys_into_losers": {
+     "value": 0.182518
+    },
+    "share_buys_already_held": {
+     "value": 0.385377
+    },
+    "share_buys_familiar": {
+     "value": 0.789445
+    },
+    "share_sells_near_cost": {
+     "value": 0.438141
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.275528
+    },
+    "sell_share_of_actions": {
+     "value": 0.476697
+    },
+    "share_never_traded": {
+     "value": 0.323077
+    }
+   },
+   "2": {
+    "trade_share": {
+     "value": 0.160685
+    },
+    "pgr_minus_plr": {
+     "value": 0.0068
+    },
+    "crash_amplification": {
+     "value": 1.068421
+    },
+    "crash_sell_share": {
+     "value": 0.454545
+    },
+    "buy_concentration_top5": {
+     "value": 0.315068
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.315068
+    },
+    "buy_momentum_r4": {
+     "value": 0.010415
+    },
+    "mean_n_holdings": {
+     "value": 1.685685
+    },
+    "final_return": {
+     "value": 0.146928
+    },
+    "share_buys_into_losers": {
+     "value": 0.200342
+    },
+    "share_buys_already_held": {
+     "value": 0.361301
+    },
+    "share_buys_familiar": {
+     "value": 0.717466
+    },
+    "share_sells_near_cost": {
+     "value": 0.474576
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.302506
+    },
+    "sell_share_of_actions": {
+     "value": 0.476233
+    },
+    "share_never_traded": {
+     "value": 0.1875
+    }
+   }
+  },
+  "overconfidence": {
+   "-2": {
+    "trade_share": {
+     "value": 0.043382
+    },
+    "pgr_minus_plr": {
+     "value": 0.035628
+    },
+    "crash_amplification": {
+     "value": 2.6
+    },
+    "crash_sell_share": {
+     "value": 0.294118
+    },
+    "buy_concentration_top5": {
+     "value": 0.427536
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.427536
+    },
+    "buy_momentum_r4": {
+     "value": -0.040319
+    },
+    "mean_n_holdings": {
+     "value": 1.884316
+    },
+    "final_return": {
+     "value": 0.220947
+    },
+    "share_buys_into_losers": {
+     "value": 0.195652
+    },
+    "share_buys_already_held": {
+     "value": 0.405797
+    },
+    "share_buys_familiar": {
+     "value": 0.804348
+    },
+    "share_sells_near_cost": {
+     "value": 0.325758
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.094849
+    },
+    "sell_share_of_actions": {
+     "value": 0.488889
+    },
+    "share_never_traded": {
+     "value": 0.448276
+    }
+   },
+   "-1": {
+    "trade_share": {
+     "value": 0.080054
+    },
+    "pgr_minus_plr": {
+     "value": 0.061969
+    },
+    "crash_amplification": {
+     "value": 1.55
+    },
+    "crash_sell_share": {
+     "value": 0.385542
+    },
+    "buy_concentration_top5": {
+     "value": 0.34093
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.34093
+    },
+    "buy_momentum_r4": {
+     "value": -0.001121
+    },
+    "mean_n_holdings": {
+     "value": 2.056613
+    },
+    "final_return": {
+     "value": 0.36188
+    },
+    "share_buys_into_losers": {
+     "value": 0.195077
+    },
+    "share_buys_already_held": {
+     "value": 0.430264
+    },
+    "share_buys_familiar": {
+     "value": 0.881495
+    },
+    "share_sells_near_cost": {
+     "value": 0.385246
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.088784
+    },
+    "sell_share_of_actions": {
+     "value": 0.470815
+    },
+    "share_never_traded": {
+     "value": 0.4
+    }
+   },
+   "0": {
+    "trade_share": {
+     "value": 0.135285
+    },
+    "pgr_minus_plr": {
+     "value": 0.034981
+    },
+    "crash_amplification": {
+     "value": 1.337546
+    },
+    "crash_sell_share": {
+     "value": 0.495575
+    },
+    "buy_concentration_top5": {
+     "value": 0.351535
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.351535
+    },
+    "buy_momentum_r4": {
+     "value": 0.008549
+    },
+    "mean_n_holdings": {
+     "value": 1.773509
+    },
+    "final_return": {
+     "value": 0.379169
+    },
+    "share_buys_into_losers": {
+     "value": 0.1625
+    },
+    "share_buys_already_held": {
+     "value": 0.376754
+    },
+    "share_buys_familiar": {
+     "value": 0.821272
+    },
+    "share_sells_near_cost": {
+     "value": 0.420863
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.235689
+    },
+    "sell_share_of_actions": {
+     "value": 0.477663
+    },
+    "share_never_traded": {
+     "value": 0.349315
+    }
+   },
+   "1": {
+    "trade_share": {
+     "value": 0.176923
+    },
+    "pgr_minus_plr": {
+     "value": 0.079987
+    },
+    "crash_amplification": {
+     "value": 1.194406
+    },
+    "crash_sell_share": {
+     "value": 0.49697
+    },
+    "buy_concentration_top5": {
+     "value": 0.364715
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.364715
+    },
+    "buy_momentum_r4": {
+     "value": 0.011076
+    },
+    "mean_n_holdings": {
+     "value": 1.537767
+    },
+    "final_return": {
+     "value": 0.317376
+    },
+    "share_buys_into_losers": {
+     "value": 0.157437
+    },
+    "share_buys_already_held": {
+     "value": 0.349288
+    },
+    "share_buys_familiar": {
+     "value": 0.795095
+    },
+    "share_sells_near_cost": {
+     "value": 0.4266
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.355641
+    },
+    "sell_share_of_actions": {
+     "value": 0.486074
+    },
+    "share_never_traded": {
+     "value": 0.192308
+    }
+   },
+   "2": {
+    "trade_share": {
+     "value": 0.330812
+    },
+    "pgr_minus_plr": {
+     "value": 0.121417
+    },
+    "crash_amplification": {
+     "value": 1.235294
+    },
+    "crash_sell_share": {
+     "value": 0.463415
+    },
+    "buy_concentration_top5": {
+     "value": 0.401186
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.401186
+    },
+    "buy_momentum_r4": {
+     "value": -0.0069
+    },
+    "mean_n_holdings": {
+     "value": 1.662291
+    },
+    "final_return": {
+     "value": 0.190828
+    },
+    "share_buys_into_losers": {
+     "value": 0.170949
+    },
+    "share_buys_already_held": {
+     "value": 0.33004
+    },
+    "share_buys_familiar": {
+     "value": 0.796443
+    },
+    "share_sells_near_cost": {
+     "value": 0.411055
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.441572
+    },
+    "sell_share_of_actions": {
+     "value": 0.495765
+    },
+    "share_never_traded": {
+     "value": 0.103448
+    }
+   }
+  },
+  "momentum": {
+   "-2": {
+    "trade_share": {
+     "value": 0.128536
+    },
+    "pgr_minus_plr": {
+     "value": -0.017144
+    },
+    "crash_amplification": {
+     "value": 1.130769
+    },
+    "crash_sell_share": {
+     "value": 0.448276
+    },
+    "buy_concentration_top5": {
+     "value": 0.467742
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.467742
+    },
+    "buy_momentum_r4": {
+     "value": -0.044896
+    },
+    "mean_n_holdings": {
+     "value": 1.71737
+    },
+    "final_return": {
+     "value": 0.327185
+    },
+    "share_buys_into_losers": {
+     "value": 0.155914
+    },
+    "share_buys_already_held": {
+     "value": 0.376344
+    },
+    "share_buys_familiar": {
+     "value": 0.817204
+    },
+    "share_sells_near_cost": {
+     "value": 0.359375
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.331141
+    },
+    "sell_share_of_actions": {
+     "value": 0.462428
+    },
+    "share_never_traded": {
+     "value": 0.423077
+    }
+   },
+   "-1": {
+    "trade_share": {
+     "value": 0.140038
+    },
+    "pgr_minus_plr": {
+     "value": 0.071499
+    },
+    "crash_amplification": {
+     "value": 1.176471
+    },
+    "crash_sell_share": {
+     "value": 0.464567
+    },
+    "buy_concentration_top5": {
+     "value": 0.393172
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.393172
+    },
+    "buy_momentum_r4": {
+     "value": -0.028055
+    },
+    "mean_n_holdings": {
+     "value": 1.642667
+    },
+    "final_return": {
+     "value": 0.339418
+    },
+    "share_buys_into_losers": {
+     "value": 0.161894
+    },
+    "share_buys_already_held": {
+     "value": 0.328194
+    },
+    "share_buys_familiar": {
+     "value": 0.789648
+    },
+    "share_sells_near_cost": {
+     "value": 0.432218
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.334476
+    },
+    "sell_share_of_actions": {
+     "value": 0.492596
+    },
+    "share_never_traded": {
+     "value": 0.378151
+    }
+   },
+   "0": {
+    "trade_share": {
+     "value": 0.157432
+    },
+    "pgr_minus_plr": {
+     "value": 0.041728
+    },
+    "crash_amplification": {
+     "value": 1.375779
+    },
+    "crash_sell_share": {
+     "value": 0.467866
+    },
+    "buy_concentration_top5": {
+     "value": 0.344006
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.344006
+    },
+    "buy_momentum_r4": {
+     "value": 0.008632
+    },
+    "mean_n_holdings": {
+     "value": 1.855872
+    },
+    "final_return": {
+     "value": 0.372878
+    },
+    "share_buys_into_losers": {
+     "value": 0.161179
+    },
+    "share_buys_already_held": {
+     "value": 0.370748
+    },
+    "share_buys_familiar": {
+     "value": 0.816081
+    },
+    "share_sells_near_cost": {
+     "value": 0.429888
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.259725
+    },
+    "sell_share_of_actions": {
+     "value": 0.481219
+    },
+    "share_never_traded": {
+     "value": 0.27451
+    }
+   },
+   "1": {
+    "trade_share": {
+     "value": 0.115337
+    },
+    "pgr_minus_plr": {
+     "value": 0.113312
+    },
+    "crash_amplification": {
+     "value": 1.494382
+    },
+    "crash_sell_share": {
+     "value": 0.5
+    },
+    "buy_concentration_top5": {
+     "value": 0.34471
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.34471
+    },
+    "buy_momentum_r4": {
+     "value": 0.040355
+    },
+    "mean_n_holdings": {
+     "value": 1.827108
+    },
+    "final_return": {
+     "value": 0.284427
+    },
+    "share_buys_into_losers": {
+     "value": 0.191126
+    },
+    "share_buys_already_held": {
+     "value": 0.408191
+    },
+    "share_buys_familiar": {
+     "value": 0.851877
+    },
+    "share_sells_near_cost": {
+     "value": 0.368741
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.231163
+    },
+    "sell_share_of_actions": {
+     "value": 0.47359
+    },
+    "share_never_traded": {
+     "value": 0.342105
+    }
+   },
+   "2": {
+    "trade_share": {
+     "value": 0.046636
+    },
+    "pgr_minus_plr": {
+     "value": 0.126501
+    },
+    "crash_amplification": {
+     "value": 0.98
+    },
+    "crash_sell_share": {
+     "value": 0.529412
+    },
+    "buy_concentration_top5": {
+     "value": 0.432432
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.432432
+    },
+    "buy_momentum_r4": {
+     "value": 0.074975
+    },
+    "mean_n_holdings": {
+     "value": 1.460092
+    },
+    "final_return": {
+     "value": 0.340585
+    },
+    "share_buys_into_losers": {
+     "value": 0.189189
+    },
+    "share_buys_already_held": {
+     "value": 0.491892
+    },
+    "share_buys_familiar": {
+     "value": 0.902703
+    },
+    "share_sells_near_cost": {
+     "value": 0.292683
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.184897
+    },
+    "sell_share_of_actions": {
+     "value": 0.469914
+    },
+    "share_never_traded": {
+     "value": 0.342857
+    }
+   }
+  },
+  "herding": {
+   "-2": {
+    "trade_share": {
+     "value": 0.106118
+    },
+    "pgr_minus_plr": {
+     "value": 0.003143
+    },
+    "crash_amplification": {
+     "value": 1.034783
+    },
+    "crash_sell_share": {
+     "value": 0.5
+    },
+    "buy_concentration_top5": {
+     "value": 0.134897
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.134897
+    },
+    "buy_momentum_r4": {
+     "value": 0.015525
+    },
+    "mean_n_holdings": {
+     "value": 2.367519
+    },
+    "final_return": {
+     "value": 0.345772
+    },
+    "share_buys_into_losers": {
+     "value": 0.164223
+    },
+    "share_buys_already_held": {
+     "value": 0.41349
+    },
+    "share_buys_familiar": {
+     "value": 0.835777
+    },
+    "share_sells_near_cost": {
+     "value": 0.4
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.196234
+    },
+    "sell_share_of_actions": {
+     "value": 0.468019
+    },
+    "share_never_traded": {
+     "value": 0.275862
+    }
+   },
+   "-1": {
+    "trade_share": {
+     "value": 0.159811
+    },
+    "pgr_minus_plr": {
+     "value": 0.07154
+    },
+    "crash_amplification": {
+     "value": 1.307438
+    },
+    "crash_sell_share": {
+     "value": 0.468354
+    },
+    "buy_concentration_top5": {
+     "value": 0.243744
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.243744
+    },
+    "buy_momentum_r4": {
+     "value": 0.010042
+    },
+    "mean_n_holdings": {
+     "value": 1.877123
+    },
+    "final_return": {
+     "value": 0.401364
+    },
+    "share_buys_into_losers": {
+     "value": 0.173173
+    },
+    "share_buys_already_held": {
+     "value": 0.383884
+    },
+    "share_buys_familiar": {
+     "value": 0.846847
+    },
+    "share_sells_near_cost": {
+     "value": 0.412698
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.295007
+    },
+    "sell_share_of_actions": {
+     "value": 0.477647
+    },
+    "share_never_traded": {
+     "value": 0.311927
+    }
+   },
+   "0": {
+    "trade_share": {
+     "value": 0.145529
+    },
+    "pgr_minus_plr": {
+     "value": 0.053915
+    },
+    "crash_amplification": {
+     "value": 1.37619
+    },
+    "crash_sell_share": {
+     "value": 0.490765
+    },
+    "buy_concentration_top5": {
+     "value": 0.376976
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.376976
+    },
+    "buy_momentum_r4": {
+     "value": 0.008163
+    },
+    "mean_n_holdings": {
+     "value": 1.725949
+    },
+    "final_return": {
+     "value": 0.34624
+    },
+    "share_buys_into_losers": {
+     "value": 0.160432
+    },
+    "share_buys_already_held": {
+     "value": 0.362322
+    },
+    "share_buys_familiar": {
+     "value": 0.798882
+    },
+    "share_sells_near_cost": {
+     "value": 0.429425
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.255693
+    },
+    "sell_share_of_actions": {
+     "value": 0.483415
+    },
+    "share_never_traded": {
+     "value": 0.329114
+    }
+   },
+   "1": {
+    "trade_share": {
+     "value": 0.114228
+    },
+    "pgr_minus_plr": {
+     "value": 0.071594
+    },
+    "crash_amplification": {
+     "value": 1.274157
+    },
+    "crash_sell_share": {
+     "value": 0.428571
+    },
+    "buy_concentration_top5": {
+     "value": 0.456352
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.456352
+    },
+    "buy_momentum_r4": {
+     "value": -0.003348
+    },
+    "mean_n_holdings": {
+     "value": 1.763479
+    },
+    "final_return": {
+     "value": 0.335095
+    },
+    "share_buys_into_losers": {
+     "value": 0.162527
+    },
+    "share_buys_already_held": {
+     "value": 0.361959
+    },
+    "share_buys_familiar": {
+     "value": 0.842441
+    },
+    "share_sells_near_cost": {
+     "value": 0.386364
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.315784
+    },
+    "sell_share_of_actions": {
+     "value": 0.483694
+    },
+    "share_never_traded": {
+     "value": 0.276786
+    }
+   },
+   "2": {
+    "trade_share": {
+     "value": 0.108349
+    },
+    "pgr_minus_plr": {
+     "value": 0.06532
+    },
+    "crash_amplification": {
+     "value": 1.225
+    },
+    "crash_sell_share": {
+     "value": 0.4
+    },
+    "buy_concentration_top5": {
+     "value": 0.581047
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.581047
+    },
+    "buy_momentum_r4": {
+     "value": -0.025036
+    },
+    "mean_n_holdings": {
+     "value": 1.507211
+    },
+    "final_return": {
+     "value": 0.19485
+    },
+    "share_buys_into_losers": {
+     "value": 0.224439
+    },
+    "share_buys_already_held": {
+     "value": 0.413965
+    },
+    "share_buys_familiar": {
+     "value": 0.82793
+    },
+    "share_sells_near_cost": {
+     "value": 0.370879
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.259004
+    },
+    "sell_share_of_actions": {
+     "value": 0.475817
+    },
+    "share_never_traded": {
+     "value": 0.411765
+    }
+   }
+  },
+  "panic": {
+   "-2": {
+    "trade_share": {
+     "value": 0.041176
+    },
+    "pgr_minus_plr": {
+     "value": 0.038614
+    },
+    "crash_amplification": {
+     "value": 1.145455
+    },
+    "crash_sell_share": {
+     "value": 0.444444
+    },
+    "buy_concentration_top5": {
+     "value": 0.288732
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.288732
+    },
+    "buy_momentum_r4": {
+     "value": 0.031193
+    },
+    "mean_n_holdings": {
+     "value": 1.373435
+    },
+    "final_return": {
+     "value": 0.496741
+    },
+    "share_buys_into_losers": {
+     "value": 0.161972
+    },
+    "share_buys_already_held": {
+     "value": 0.387324
+    },
+    "share_buys_familiar": {
+     "value": 0.894366
+    },
+    "share_sells_near_cost": {
+     "value": 0.299213
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.223712
+    },
+    "sell_share_of_actions": {
+     "value": 0.472119
+    },
+    "share_never_traded": {
+     "value": 0.411765
+    }
+   },
+   "-1": {
+    "trade_share": {
+     "value": 0.15816
+    },
+    "pgr_minus_plr": {
+     "value": 0.085194
+    },
+    "crash_amplification": {
+     "value": 1.083871
+    },
+    "crash_sell_share": {
+     "value": 0.440945
+    },
+    "buy_concentration_top5": {
+     "value": 0.379944
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.379944
+    },
+    "buy_momentum_r4": {
+     "value": -0.011023
+    },
+    "mean_n_holdings": {
+     "value": 1.886873
+    },
+    "final_return": {
+     "value": 0.279687
+    },
+    "share_buys_into_losers": {
+     "value": 0.184958
+    },
+    "share_buys_already_held": {
+     "value": 0.367688
+    },
+    "share_buys_familiar": {
+     "value": 0.791643
+    },
+    "share_sells_near_cost": {
+     "value": 0.431481
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.309649
+    },
+    "sell_share_of_actions": {
+     "value": 0.474378
+    },
+    "share_never_traded": {
+     "value": 0.257426
+    }
+   },
+   "0": {
+    "trade_share": {
+     "value": 0.138273
+    },
+    "pgr_minus_plr": {
+     "value": 0.048896
+    },
+    "crash_amplification": {
+     "value": 1.335878
+    },
+    "crash_sell_share": {
+     "value": 0.438438
+    },
+    "buy_concentration_top5": {
+     "value": 0.369794
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.369794
+    },
+    "buy_momentum_r4": {
+     "value": 0.008354
+    },
+    "mean_n_holdings": {
+     "value": 1.822272
+    },
+    "final_return": {
+     "value": 0.365364
+    },
+    "share_buys_into_losers": {
+     "value": 0.164283
+    },
+    "share_buys_already_held": {
+     "value": 0.371897
+    },
+    "share_buys_familiar": {
+     "value": 0.817627
+    },
+    "share_sells_near_cost": {
+     "value": 0.42427
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.256818
+    },
+    "sell_share_of_actions": {
+     "value": 0.479755
+    },
+    "share_never_traded": {
+     "value": 0.343234
+    }
+   },
+   "1": {
+    "trade_share": {
+     "value": 0.142082
+    },
+    "pgr_minus_plr": {
+     "value": 0.060048
+    },
+    "crash_amplification": {
+     "value": 1.559649
+    },
+    "crash_sell_share": {
+     "value": 0.557471
+    },
+    "buy_concentration_top5": {
+     "value": 0.34369
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.34369
+    },
+    "buy_momentum_r4": {
+     "value": 0.01297
+    },
+    "mean_n_holdings": {
+     "value": 1.740958
+    },
+    "final_return": {
+     "value": 0.305147
+    },
+    "share_buys_into_losers": {
+     "value": 0.162046
+    },
+    "share_buys_already_held": {
+     "value": 0.375717
+    },
+    "share_buys_familiar": {
+     "value": 0.834608
+    },
+    "share_sells_near_cost": {
+     "value": 0.395361
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.271836
+    },
+    "sell_share_of_actions": {
+     "value": 0.486626
+    },
+    "share_never_traded": {
+     "value": 0.287879
+    }
+   },
+   "2": {
+    "trade_share": {
+     "value": 0.164516
+    },
+    "pgr_minus_plr": {
+     "value": 0.081991
+    },
+    "crash_amplification": {
+     "value": 1.4
+    },
+    "crash_sell_share": {
+     "value": 0.511628
+    },
+    "buy_concentration_top5": {
+     "value": 0.297101
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.297101
+    },
+    "buy_momentum_r4": {
+     "value": 0.003255
+    },
+    "mean_n_holdings": {
+     "value": 1.606452
+    },
+    "final_return": {
+     "value": 0.374037
+    },
+    "share_buys_into_losers": {
+     "value": 0.141304
+    },
+    "share_buys_already_held": {
+     "value": 0.351449
+    },
+    "share_buys_familiar": {
+     "value": 0.82971
+    },
+    "share_sells_near_cost": {
+     "value": 0.403636
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.278945
+    },
+    "sell_share_of_actions": {
+     "value": 0.499093
+    },
+    "share_never_traded": {
+     "value": 0.3
+    }
+   }
+  },
+  "familiarity": {
+   "-2": {
+    "trade_share": {
+     "value": 0.097969
+    },
+    "pgr_minus_plr": {
+     "value": 0.036129
+    },
+    "crash_amplification": {
+     "value": 1.54
+    },
+    "crash_sell_share": {
+     "value": 0.387097
+    },
+    "buy_concentration_top5": {
+     "value": 0.355705
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.355705
+    },
+    "buy_momentum_r4": {
+     "value": -0.011163
+    },
+    "mean_n_holdings": {
+     "value": 1.265711
+    },
+    "final_return": {
+     "value": 0.378015
+    },
+    "share_buys_into_losers": {
+     "value": 0.184564
+    },
+    "share_buys_already_held": {
+     "value": 0.38255
+    },
+    "share_buys_familiar": {
+     "value": 0.838926
+    },
+    "share_sells_near_cost": {
+     "value": 0.376761
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.265883
+    },
+    "sell_share_of_actions": {
+     "value": 0.487973
+    },
+    "share_never_traded": {
+     "value": 0.407407
+    }
+   },
+   "-1": {
+    "trade_share": {
+     "value": 0.165105
+    },
+    "pgr_minus_plr": {
+     "value": 0.070873
+    },
+    "crash_amplification": {
+     "value": 1.219355
+    },
+    "crash_sell_share": {
+     "value": 0.483871
+    },
+    "buy_concentration_top5": {
+     "value": 0.372441
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.372441
+    },
+    "buy_momentum_r4": {
+     "value": 0.007592
+    },
+    "mean_n_holdings": {
+     "value": 1.742783
+    },
+    "final_return": {
+     "value": 0.300885
+    },
+    "share_buys_into_losers": {
+     "value": 0.185827
+    },
+    "share_buys_already_held": {
+     "value": 0.38189
+    },
+    "share_buys_familiar": {
+     "value": 0.833858
+    },
+    "share_sells_near_cost": {
+     "value": 0.398058
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.221069
+    },
+    "sell_share_of_actions": {
+     "value": 0.482583
+    },
+    "share_never_traded": {
+     "value": 0.291971
+    }
+   },
+   "0": {
+    "trade_share": {
+     "value": 0.13618
+    },
+    "pgr_minus_plr": {
+     "value": 0.035597
+    },
+    "crash_amplification": {
+     "value": 1.42834
+    },
+    "crash_sell_share": {
+     "value": 0.483582
+    },
+    "buy_concentration_top5": {
+     "value": 0.370293
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.370293
+    },
+    "buy_momentum_r4": {
+     "value": 0.00162
+    },
+    "mean_n_holdings": {
+     "value": 1.82569
+    },
+    "final_return": {
+     "value": 0.363623
+    },
+    "share_buys_into_losers": {
+     "value": 0.159926
+    },
+    "share_buys_already_held": {
+     "value": 0.364249
+    },
+    "share_buys_familiar": {
+     "value": 0.811483
+    },
+    "share_sells_near_cost": {
+     "value": 0.430727
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.272288
+    },
+    "sell_share_of_actions": {
+     "value": 0.480372
+    },
+    "share_never_traded": {
+     "value": 0.298561
+    }
+   },
+   "1": {
+    "trade_share": {
+     "value": 0.132914
+    },
+    "pgr_minus_plr": {
+     "value": 0.101403
+    },
+    "crash_amplification": {
+     "value": 1.289888
+    },
+    "crash_sell_share": {
+     "value": 0.429907
+    },
+    "buy_concentration_top5": {
+     "value": 0.321122
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.321122
+    },
+    "buy_momentum_r4": {
+     "value": 0.017682
+    },
+    "mean_n_holdings": {
+     "value": 1.752488
+    },
+    "final_return": {
+     "value": 0.354179
+    },
+    "share_buys_into_losers": {
+     "value": 0.153978
+    },
+    "share_buys_already_held": {
+     "value": 0.369204
+    },
+    "share_buys_familiar": {
+     "value": 0.799084
+    },
+    "share_sells_near_cost": {
+     "value": 0.411728
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.316593
+    },
+    "sell_share_of_actions": {
+     "value": 0.48114
+    },
+    "share_never_traded": {
+     "value": 0.381356
+    }
+   },
+   "2": {
+    "trade_share": {
+     "value": 0.103871
+    },
+    "pgr_minus_plr": {
+     "value": 0.051985
+    },
+    "crash_amplification": {
+     "value": 1.00625
+    },
+    "crash_sell_share": {
+     "value": 0.555556
+    },
+    "buy_concentration_top5": {
+     "value": 0.352679
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.352679
+    },
+    "buy_momentum_r4": {
+     "value": -0.001534
+    },
+    "mean_n_holdings": {
+     "value": 2.00371
+    },
+    "final_return": {
+     "value": 0.325884
+    },
+    "share_buys_into_losers": {
+     "value": 0.154018
+    },
+    "share_buys_already_held": {
+     "value": 0.372768
+    },
+    "share_buys_familiar": {
+     "value": 0.857143
+    },
+    "share_sells_near_cost": {
+     "value": 0.417874
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.370405
+    },
+    "sell_share_of_actions": {
+     "value": 0.480278
+    },
+    "share_never_traded": {
+     "value": 0.3
+    }
+   }
+  },
+  "breakeven": {
+   "-2": {
+    "trade_share": {
+     "value": 0.160623
+    },
+    "pgr_minus_plr": {
+     "value": 0.119537
+    },
+    "crash_amplification": {
+     "value": 1.088889
+    },
+    "crash_sell_share": {
+     "value": 0.5
+    },
+    "buy_concentration_top5": {
+     "value": 0.430799
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.430799
+    },
+    "buy_momentum_r4": {
+     "value": 0.014828
+    },
+    "mean_n_holdings": {
+     "value": 1.86941
+    },
+    "final_return": {
+     "value": 0.2967
+    },
+    "share_buys_into_losers": {
+     "value": 0.167641
+    },
+    "share_buys_already_held": {
+     "value": 0.384016
+    },
+    "share_buys_familiar": {
+     "value": 0.88499
+    },
+    "share_sells_near_cost": {
+     "value": 0.364542
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.201914
+    },
+    "sell_share_of_actions": {
+     "value": 0.494581
+    },
+    "share_never_traded": {
+     "value": 0.37931
+    }
+   },
+   "-1": {
+    "trade_share": {
+     "value": 0.158775
+    },
+    "pgr_minus_plr": {
+     "value": 0.064101
+    },
+    "crash_amplification": {
+     "value": 1.589189
+    },
+    "crash_sell_share": {
+     "value": 0.459627
+    },
+    "buy_concentration_top5": {
+     "value": 0.364154
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.364154
+    },
+    "buy_momentum_r4": {
+     "value": 0.010055
+    },
+    "mean_n_holdings": {
+     "value": 1.802843
+    },
+    "final_return": {
+     "value": 0.315753
+    },
+    "share_buys_into_losers": {
+     "value": 0.170223
+    },
+    "share_buys_already_held": {
+     "value": 0.376008
+    },
+    "share_buys_familiar": {
+     "value": 0.847795
+    },
+    "share_sells_near_cost": {
+     "value": 0.395538
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.261306
+    },
+    "sell_share_of_actions": {
+     "value": 0.483215
+    },
+    "share_never_traded": {
+     "value": 0.305085
+    }
+   },
+   "0": {
+    "trade_share": {
+     "value": 0.129547
+    },
+    "pgr_minus_plr": {
+     "value": 0.057573
+    },
+    "crash_amplification": {
+     "value": 1.256818
+    },
+    "crash_sell_share": {
+     "value": 0.471875
+    },
+    "buy_concentration_top5": {
+     "value": 0.350865
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.350865
+    },
+    "buy_momentum_r4": {
+     "value": 0.004154
+    },
+    "mean_n_holdings": {
+     "value": 1.720394
+    },
+    "final_return": {
+     "value": 0.378563
+    },
+    "share_buys_into_losers": {
+     "value": 0.161658
+    },
+    "share_buys_already_held": {
+     "value": 0.360428
+    },
+    "share_buys_familiar": {
+     "value": 0.795082
+    },
+    "share_sells_near_cost": {
+     "value": 0.427346
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.29622
+    },
+    "sell_share_of_actions": {
+     "value": 0.481648
+    },
+    "share_never_traded": {
+     "value": 0.315615
+    }
+   },
+   "1": {
+    "trade_share": {
+     "value": 0.131698
+    },
+    "pgr_minus_plr": {
+     "value": 0.044273
+    },
+    "crash_amplification": {
+     "value": 1.373333
+    },
+    "crash_sell_share": {
+     "value": 0.48227
+    },
+    "buy_concentration_top5": {
+     "value": 0.359202
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.359202
+    },
+    "buy_momentum_r4": {
+     "value": 0.002144
+    },
+    "mean_n_holdings": {
+     "value": 1.906532
+    },
+    "final_return": {
+     "value": 0.310532
+    },
+    "share_buys_into_losers": {
+     "value": 0.178492
+    },
+    "share_buys_already_held": {
+     "value": 0.391353
+    },
+    "share_buys_familiar": {
+     "value": 0.833703
+    },
+    "share_sells_near_cost": {
+     "value": 0.413473
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.256478
+    },
+    "sell_share_of_actions": {
+     "value": 0.472823
+    },
+    "share_never_traded": {
+     "value": 0.338843
+    }
+   },
+   "2": {
+    "trade_share": {
+     "value": 0.149636
+    },
+    "pgr_minus_plr": {
+     "value": 0.028596
+    },
+    "crash_amplification": {
+     "value": 1.05
+    },
+    "crash_sell_share": {
+     "value": 0.5
+    },
+    "buy_concentration_top5": {
+     "value": 0.359768
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.359768
+    },
+    "buy_momentum_r4": {
+     "value": 0.004578
+    },
+    "mean_n_holdings": {
+     "value": 1.675546
+    },
+    "final_return": {
+     "value": 0.321235
+    },
+    "share_buys_into_losers": {
+     "value": 0.147002
+    },
+    "share_buys_already_held": {
+     "value": 0.355899
+    },
+    "share_buys_familiar": {
+     "value": 0.775629
+    },
+    "share_sells_near_cost": {
+     "value": 0.462322
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.218182
+    },
+    "sell_share_of_actions": {
+     "value": 0.487103
+    },
+    "share_never_traded": {
+     "value": 0.258065
+    }
+   }
+  },
+  "inattention": {
+   "-2": {
+    "trade_share": {
+     "value": 0.430968
+    },
+    "pgr_minus_plr": {
+     "value": 0.014803
+    },
+    "crash_amplification": {
+     "value": 1.116216
+    },
+    "crash_sell_share": {
+     "value": 0.418605
+    },
+    "buy_concentration_top5": {
+     "value": 0.361002
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.361002
+    },
+    "buy_momentum_r4": {
+     "value": 0.00502
+    },
+    "mean_n_holdings": {
+     "value": 2.127226
+    },
+    "final_return": {
+     "value": 0.244268
+    },
+    "share_buys_into_losers": {
+     "value": 0.139389
+    },
+    "share_buys_already_held": {
+     "value": 0.342208
+    },
+    "share_buys_familiar": {
+     "value": 0.803446
+    },
+    "share_sells_near_cost": {
+     "value": 0.444084
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.272708
+    },
+    "sell_share_of_actions": {
+     "value": 0.491438
+    },
+    "share_never_traded": {
+     "value": 0.04
+    }
+   },
+   "-1": {
+    "trade_share": {
+     "value": 0.273918
+    },
+    "pgr_minus_plr": {
+     "value": 0.039607
+    },
+    "crash_amplification": {
+     "value": 1.225
+    },
+    "crash_sell_share": {
+     "value": 0.473684
+    },
+    "buy_concentration_top5": {
+     "value": 0.352014
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.352014
+    },
+    "buy_momentum_r4": {
+     "value": 0.005579
+    },
+    "mean_n_holdings": {
+     "value": 1.856514
+    },
+    "final_return": {
+     "value": 0.317804
+    },
+    "share_buys_into_losers": {
+     "value": 0.164373
+    },
+    "share_buys_already_held": {
+     "value": 0.357518
+    },
+    "share_buys_familiar": {
+     "value": 0.8006
+    },
+    "share_sells_near_cost": {
+     "value": 0.454057
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.289358
+    },
+    "sell_share_of_actions": {
+     "value": 0.482187
+    },
+    "share_never_traded": {
+     "value": 0.147287
+    }
+   },
+   "0": {
+    "trade_share": {
+     "value": 0.109467
+    },
+    "pgr_minus_plr": {
+     "value": 0.088252
+    },
+    "crash_amplification": {
+     "value": 1.512796
+    },
+    "crash_sell_share": {
+     "value": 0.484848
+    },
+    "buy_concentration_top5": {
+     "value": 0.372193
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.372193
+    },
+    "buy_momentum_r4": {
+     "value": 0.007264
+    },
+    "mean_n_holdings": {
+     "value": 1.761543
+    },
+    "final_return": {
+     "value": 0.343096
+    },
+    "share_buys_into_losers": {
+     "value": 0.178877
+    },
+    "share_buys_already_held": {
+     "value": 0.39492
+    },
+    "share_buys_familiar": {
+     "value": 0.84492
+    },
+    "share_sells_near_cost": {
+     "value": 0.375147
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.245302
+    },
+    "sell_share_of_actions": {
+     "value": 0.475897
+    },
+    "share_never_traded": {
+     "value": 0.306189
+    }
+   },
+   "1": {
+    "trade_share": {
+     "value": 0.026745
+    },
+    "pgr_minus_plr": {
+     "value": 0.142017
+    },
+    "crash_amplification": {
+     "value": 1.10303
+    },
+    "crash_sell_share": {
+     "value": 0.46875
+    },
+    "buy_concentration_top5": {
+     "value": 0.331034
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.331034
+    },
+    "buy_momentum_r4": {
+     "value": -0.018588
+    },
+    "mean_n_holdings": {
+     "value": 1.710733
+    },
+    "final_return": {
+     "value": 0.379591
+    },
+    "share_buys_into_losers": {
+     "value": 0.158621
+    },
+    "share_buys_already_held": {
+     "value": 0.362069
+    },
+    "share_buys_familiar": {
+     "value": 0.782759
+    },
+    "share_sells_near_cost": {
+     "value": 0.296429
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.366254
+    },
+    "sell_share_of_actions": {
+     "value": 0.491228
+    },
+    "share_never_traded": {
+     "value": 0.518182
+    }
+   },
+   "2": {
+    "trade_share": {
+     "value": 0.010456
+    },
+    "pgr_minus_plr": {
+     "value": 0.113962
+    },
+    "crash_amplification": {
+     "value": 7.0
+    },
+    "crash_sell_share": {
+     "value": 0.8
+    },
+    "buy_concentration_top5": {
+     "value": 0.258065
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.258065
+    },
+    "buy_momentum_r4": {
+     "value": 0.092444
+    },
+    "mean_n_holdings": {
+     "value": 1.57842
+    },
+    "final_return": {
+     "value": 0.453601
+    },
+    "share_buys_into_losers": {
+     "value": 0.096774
+    },
+    "share_buys_already_held": {
+     "value": 0.483871
+    },
+    "share_buys_familiar": {
+     "value": 0.83871
+    },
+    "share_sells_near_cost": {
+     "value": 0.25
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.087259
+    },
+    "sell_share_of_actions": {
+     "value": 0.507937
+    },
+    "share_never_traded": {
+     "value": 0.689655
+    }
+   }
+  }
+ },
+ "dose_response": {
+  "disposition": {
+   "levels": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ],
+   "metrics": {
+    "pgr_minus_plr": {
+     "values": [
+      -0.151558,
+      -0.044567,
+      0.075547,
+      0.167443,
+      0.244342
+     ],
+     "se": [
+      0.030954,
+      0.023807,
+      0.021938,
+      0.023742,
+      0.021683
+     ],
+     "expected_sign": 1
+    }
+   },
+   "monotone": {
+    "pgr_minus_plr": {
+     "strictly_monotone": true,
+     "monotone_within_1se": true,
+     "spearman_with_level": 1.0,
+     "range": 0.3959
+    }
+   },
+   "paired_plus2_minus_minus2": {
+    "pgr_minus_plr": {
+     "diff": 0.3959,
+     "lo": 0.326849,
+     "hi": 0.458915
+    }
+   },
+   "all_metrics": {
+    "disposition=-2": {
+     "trade_share": 0.029398,
+     "pgr_minus_plr": -0.151558,
+     "crash_amplification": 1.794872,
+     "crash_sell_share": 0.39823,
+     "buy_concentration_top5": 0.363858,
+     "buy_concentration_top5_real": 0.363858,
+     "buy_momentum_r4": 0.014763,
+     "mean_n_holdings": 1.574194,
+     "final_return": 0.349735,
+     "share_buys_into_losers": 0.140415,
+     "share_buys_already_held": 0.477411,
+     "share_buys_familiar": 0.904762,
+     "share_sells_near_cost": 0.171036,
+     "mean_buy_amount_rel_capital": 0.153083,
+     "sell_share_of_actions": 0.494444,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "disposition=-1": {
+     "trade_share": 0.029247,
+     "pgr_minus_plr": -0.044567,
+     "crash_amplification": 1.860526,
+     "crash_sell_share": 0.405172,
+     "buy_concentration_top5": 0.3633,
+     "buy_concentration_top5_real": 0.3633,
+     "buy_momentum_r4": 0.01459,
+     "mean_n_holdings": 1.584473,
+     "final_return": 0.356133,
+     "share_buys_into_losers": 0.157635,
+     "share_buys_already_held": 0.48399,
+     "share_buys_familiar": 0.908867,
+     "share_sells_near_cost": 0.170854,
+     "mean_buy_amount_rel_capital": 0.154533,
+     "sell_share_of_actions": 0.495025,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "disposition=+0": {
+     "trade_share": 0.029462,
+     "pgr_minus_plr": 0.075547,
+     "crash_amplification": 1.89863,
+     "crash_sell_share": 0.401786,
+     "buy_concentration_top5": 0.385902,
+     "buy_concentration_top5_real": 0.385902,
+     "buy_momentum_r4": 0.01377,
+     "mean_n_holdings": 1.596731,
+     "final_return": 0.346363,
+     "share_buys_into_losers": 0.174432,
+     "share_buys_already_held": 0.483871,
+     "share_buys_familiar": 0.910394,
+     "share_sells_near_cost": 0.162907,
+     "mean_buy_amount_rel_capital": 0.160419,
+     "sell_share_of_actions": 0.488073,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "disposition=+1": {
+     "trade_share": 0.029699,
+     "pgr_minus_plr": 0.167443,
+     "crash_amplification": 1.854545,
+     "crash_sell_share": 0.401709,
+     "buy_concentration_top5": 0.371362,
+     "buy_concentration_top5_real": 0.371362,
+     "buy_momentum_r4": 0.01598,
+     "mean_n_holdings": 1.587441,
+     "final_return": 0.348472,
+     "share_buys_into_losers": 0.200233,
+     "share_buys_already_held": 0.490105,
+     "share_buys_familiar": 0.916182,
+     "share_sells_near_cost": 0.147022,
+     "mean_buy_amount_rel_capital": 0.156032,
+     "sell_share_of_actions": 0.478762,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "disposition=+2": {
+     "trade_share": 0.029204,
+     "pgr_minus_plr": 0.244342,
+     "crash_amplification": 1.772152,
+     "crash_sell_share": 0.39823,
+     "buy_concentration_top5": 0.384342,
+     "buy_concentration_top5_real": 0.384342,
+     "buy_momentum_r4": 0.01099,
+     "mean_n_holdings": 1.617957,
+     "final_return": 0.351852,
+     "share_buys_into_losers": 0.217082,
+     "share_buys_already_held": 0.483986,
+     "share_buys_familiar": 0.915777,
+     "share_sells_near_cost": 0.145266,
+     "mean_buy_amount_rel_capital": 0.154592,
+     "sell_share_of_actions": 0.477695,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    }
+   }
+  },
+  "averaging_down": {
+   "levels": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ],
+   "metrics": {
+    "share_buys_into_losers": {
+     "values": [
+      0.091114,
+      0.138921,
+      0.174432,
+      0.243812,
+      0.332882
+     ],
+     "se": [
+      0.013143,
+      0.015964,
+      0.014868,
+      0.017472,
+      0.022191
+     ],
+     "expected_sign": 1
+    }
+   },
+   "monotone": {
+    "share_buys_into_losers": {
+     "strictly_monotone": true,
+     "monotone_within_1se": true,
+     "spearman_with_level": 1.0,
+     "range": 0.241769
+    }
+   },
+   "paired_plus2_minus_minus2": {
+    "share_buys_into_losers": {
+     "diff": 0.241769,
+     "lo": 0.202908,
+     "hi": 0.276865
+    }
+   },
+   "all_metrics": {
+    "averaging_down=-2": {
+     "trade_share": 0.031118,
+     "pgr_minus_plr": 0.11193,
+     "crash_amplification": 1.8025,
+     "crash_sell_share": 0.398305,
+     "buy_concentration_top5": 0.353206,
+     "buy_concentration_top5_real": 0.353206,
+     "buy_momentum_r4": 0.025073,
+     "mean_n_holdings": 1.671849,
+     "final_return": 0.344704,
+     "share_buys_into_losers": 0.091114,
+     "share_buys_already_held": 0.438695,
+     "share_buys_familiar": 0.925759,
+     "share_sells_near_cost": 0.158522,
+     "mean_buy_amount_rel_capital": 0.155636,
+     "sell_share_of_actions": 0.485532,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "averaging_down=-1": {
+     "trade_share": 0.030387,
+     "pgr_minus_plr": 0.095588,
+     "crash_amplification": 1.8025,
+     "crash_sell_share": 0.40678,
+     "buy_concentration_top5": 0.340987,
+     "buy_concentration_top5_real": 0.340987,
+     "buy_momentum_r4": 0.013436,
+     "mean_n_holdings": 1.645548,
+     "final_return": 0.341107,
+     "share_buys_into_losers": 0.138921,
+     "share_buys_already_held": 0.463835,
+     "share_buys_familiar": 0.928817,
+     "share_sells_near_cost": 0.171324,
+     "mean_buy_amount_rel_capital": 0.153517,
+     "sell_share_of_actions": 0.485832,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "averaging_down=+0": {
+     "trade_share": 0.029462,
+     "pgr_minus_plr": 0.075547,
+     "crash_amplification": 1.89863,
+     "crash_sell_share": 0.401786,
+     "buy_concentration_top5": 0.385902,
+     "buy_concentration_top5_real": 0.385902,
+     "buy_momentum_r4": 0.01377,
+     "mean_n_holdings": 1.596731,
+     "final_return": 0.346363,
+     "share_buys_into_losers": 0.174432,
+     "share_buys_already_held": 0.483871,
+     "share_buys_familiar": 0.910394,
+     "share_sells_near_cost": 0.162907,
+     "mean_buy_amount_rel_capital": 0.160419,
+     "sell_share_of_actions": 0.488073,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "averaging_down=+1": {
+     "trade_share": 0.028903,
+     "pgr_minus_plr": 0.031216,
+     "crash_amplification": 1.789873,
+     "crash_sell_share": 0.405172,
+     "buy_concentration_top5": 0.367574,
+     "buy_concentration_top5_real": 0.367574,
+     "buy_momentum_r4": 0.010761,
+     "mean_n_holdings": 1.570237,
+     "final_return": 0.337541,
+     "share_buys_into_losers": 0.243812,
+     "share_buys_already_held": 0.52599,
+     "share_buys_familiar": 0.920792,
+     "share_sells_near_cost": 0.158442,
+     "mean_buy_amount_rel_capital": 0.152472,
+     "sell_share_of_actions": 0.487959,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "averaging_down=+2": {
+     "trade_share": 0.026645,
+     "pgr_minus_plr": 0.065889,
+     "crash_amplification": 1.853521,
+     "crash_sell_share": 0.40566,
+     "buy_concentration_top5": 0.362652,
+     "buy_concentration_top5_real": 0.362652,
+     "buy_momentum_r4": 0.015386,
+     "mean_n_holdings": 1.537398,
+     "final_return": 0.339959,
+     "share_buys_into_losers": 0.332882,
+     "share_buys_already_held": 0.553451,
+     "share_buys_familiar": 0.903924,
+     "share_sells_near_cost": 0.147727,
+     "mean_buy_amount_rel_capital": 0.156704,
+     "sell_share_of_actions": 0.487872,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    }
+   }
+  },
+  "overconfidence": {
+   "levels": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ],
+   "metrics": {
+    "trade_share": {
+     "values": [
+      0.007828,
+      0.013634,
+      0.029462,
+      0.100903,
+      0.243075
+     ],
+     "se": [
+      0.001038,
+      0.001761,
+      0.003666,
+      0.008085,
+      0.01497
+     ],
+     "expected_sign": 1
+    },
+    "mean_buy_amount_rel_capital": {
+     "values": [
+      0.069755,
+      0.112921,
+      0.160419,
+      0.350659,
+      0.50369
+     ],
+     "se": [
+      0.01148,
+      0.01447,
+      0.020124,
+      0.021058,
+      0.009817
+     ],
+     "expected_sign": 1
+    }
+   },
+   "monotone": {
+    "trade_share": {
+     "strictly_monotone": true,
+     "monotone_within_1se": true,
+     "spearman_with_level": 1.0,
+     "range": 0.235247
+    },
+    "mean_buy_amount_rel_capital": {
+     "strictly_monotone": true,
+     "monotone_within_1se": true,
+     "spearman_with_level": 1.0,
+     "range": 0.433936
+    }
+   },
+   "paired_plus2_minus_minus2": {
+    "trade_share": {
+     "diff": 0.235247,
+     "lo": 0.209193,
+     "hi": 0.262828
+    },
+    "mean_buy_amount_rel_capital": {
+     "diff": 0.433936,
+     "lo": 0.399508,
+     "hi": 0.459394
+    }
+   },
+   "all_metrics": {
+    "overconfidence=-2": {
+     "trade_share": 0.007828,
+     "pgr_minus_plr": 0.059024,
+     "crash_amplification": 4.529412,
+     "crash_sell_share": 0.508475,
+     "buy_concentration_top5": 0.358974,
+     "buy_concentration_top5_real": 0.358974,
+     "buy_momentum_r4": -0.005649,
+     "mean_n_holdings": 1.680086,
+     "final_return": 0.346167,
+     "share_buys_into_losers": 0.189744,
+     "share_buys_already_held": 0.415385,
+     "share_buys_familiar": 0.887179,
+     "share_sells_near_cost": 0.11165,
+     "mean_buy_amount_rel_capital": 0.069755,
+     "sell_share_of_actions": 0.513716,
+     "share_never_traded": 0.58,
+     "_n_traders": 300.0
+    },
+    "overconfidence=-1": {
+     "trade_share": 0.013634,
+     "pgr_minus_plr": 0.066726,
+     "crash_amplification": 3.266667,
+     "crash_sell_share": 0.454545,
+     "buy_concentration_top5": 0.32312,
+     "buy_concentration_top5_real": 0.32312,
+     "buy_momentum_r4": -0.007262,
+     "mean_n_holdings": 1.665376,
+     "final_return": 0.348752,
+     "share_buys_into_losers": 0.175487,
+     "share_buys_already_held": 0.454039,
+     "share_buys_familiar": 0.913649,
+     "share_sells_near_cost": 0.107955,
+     "mean_buy_amount_rel_capital": 0.112921,
+     "sell_share_of_actions": 0.495077,
+     "share_never_traded": 0.493333,
+     "_n_traders": 300.0
+    },
+    "overconfidence=+0": {
+     "trade_share": 0.029462,
+     "pgr_minus_plr": 0.075547,
+     "crash_amplification": 1.89863,
+     "crash_sell_share": 0.401786,
+     "buy_concentration_top5": 0.385902,
+     "buy_concentration_top5_real": 0.385902,
+     "buy_momentum_r4": 0.01377,
+     "mean_n_holdings": 1.596731,
+     "final_return": 0.346363,
+     "share_buys_into_losers": 0.174432,
+     "share_buys_already_held": 0.483871,
+     "share_buys_familiar": 0.910394,
+     "share_sells_near_cost": 0.162907,
+     "mean_buy_amount_rel_capital": 0.160419,
+     "sell_share_of_actions": 0.488073,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "overconfidence=+1": {
+     "trade_share": 0.100903,
+     "pgr_minus_plr": 0.029345,
+     "crash_amplification": 1.209877,
+     "crash_sell_share": 0.432,
+     "buy_concentration_top5": 0.372505,
+     "buy_concentration_top5_real": 0.372505,
+     "buy_momentum_r4": 0.011758,
+     "mean_n_holdings": 1.546151,
+     "final_return": 0.313318,
+     "share_buys_into_losers": 0.173857,
+     "share_buys_already_held": 0.425628,
+     "share_buys_familiar": 0.875402,
+     "share_sells_near_cost": 0.265533,
+     "mean_buy_amount_rel_capital": 0.350659,
+     "sell_share_of_actions": 0.481209,
+     "share_never_traded": 0.223333,
+     "_n_traders": 300.0
+    },
+    "overconfidence=+2": {
+     "trade_share": 0.243075,
+     "pgr_minus_plr": 0.015861,
+     "crash_amplification": 0.949038,
+     "crash_sell_share": 0.476619,
+     "buy_concentration_top5": 0.373337,
+     "buy_concentration_top5_real": 0.373337,
+     "buy_momentum_r4": 0.012586,
+     "mean_n_holdings": 1.464301,
+     "final_return": 0.308105,
+     "share_buys_into_losers": 0.155447,
+     "share_buys_already_held": 0.351469,
+     "share_buys_familiar": 0.815571,
+     "share_sells_near_cost": 0.390118,
+     "mean_buy_amount_rel_capital": 0.50369,
+     "sell_share_of_actions": 0.492512,
+     "share_never_traded": 0.08,
+     "_n_traders": 300.0
+    }
+   }
+  },
+  "momentum": {
+   "levels": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ],
+   "metrics": {
+    "buy_momentum_r4": {
+     "values": [
+      -0.062348,
+      -0.022823,
+      0.01377,
+      0.054652,
+      0.081956
+     ],
+     "se": [
+      0.008319,
+      0.008481,
+      0.008411,
+      0.008141,
+      0.009479
+     ],
+     "expected_sign": 1
+    }
+   },
+   "monotone": {
+    "buy_momentum_r4": {
+     "strictly_monotone": true,
+     "monotone_within_1se": true,
+     "spearman_with_level": 1.0,
+     "range": 0.144304
+    }
+   },
+   "paired_plus2_minus_minus2": {
+    "buy_momentum_r4": {
+     "diff": 0.144304,
+     "lo": 0.128605,
+     "hi": 0.160464
+    }
+   },
+   "all_metrics": {
+    "momentum=-2": {
+     "trade_share": 0.028108,
+     "pgr_minus_plr": 0.07675,
+     "crash_amplification": 1.990625,
+     "crash_sell_share": 0.427184,
+     "buy_concentration_top5": 0.351385,
+     "buy_concentration_top5_real": 0.351385,
+     "buy_momentum_r4": -0.062348,
+     "mean_n_holdings": 1.620731,
+     "final_return": 0.325454,
+     "share_buys_into_losers": 0.241814,
+     "share_buys_already_held": 0.484887,
+     "share_buys_familiar": 0.905542,
+     "share_sells_near_cost": 0.168421,
+     "mean_buy_amount_rel_capital": 0.153212,
+     "sell_share_of_actions": 0.48906,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "momentum=-1": {
+     "trade_share": 0.030194,
+     "pgr_minus_plr": 0.062254,
+     "crash_amplification": 1.892958,
+     "crash_sell_share": 0.435185,
+     "buy_concentration_top5": 0.411085,
+     "buy_concentration_top5_real": 0.411085,
+     "buy_momentum_r4": -0.022823,
+     "mean_n_holdings": 1.610473,
+     "final_return": 0.338489,
+     "share_buys_into_losers": 0.203233,
+     "share_buys_already_held": 0.489607,
+     "share_buys_familiar": 0.923788,
+     "share_sells_near_cost": 0.155473,
+     "mean_buy_amount_rel_capital": 0.150831,
+     "sell_share_of_actions": 0.481437,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "momentum=+0": {
+     "trade_share": 0.029462,
+     "pgr_minus_plr": 0.075547,
+     "crash_amplification": 1.89863,
+     "crash_sell_share": 0.401786,
+     "buy_concentration_top5": 0.385902,
+     "buy_concentration_top5_real": 0.385902,
+     "buy_momentum_r4": 0.01377,
+     "mean_n_holdings": 1.596731,
+     "final_return": 0.346363,
+     "share_buys_into_losers": 0.174432,
+     "share_buys_already_held": 0.483871,
+     "share_buys_familiar": 0.910394,
+     "share_sells_near_cost": 0.162907,
+     "mean_buy_amount_rel_capital": 0.160419,
+     "sell_share_of_actions": 0.488073,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "momentum=+1": {
+     "trade_share": 0.031441,
+     "pgr_minus_plr": 0.056428,
+     "crash_amplification": 1.693827,
+     "crash_sell_share": 0.418182,
+     "buy_concentration_top5": 0.345133,
+     "buy_concentration_top5_real": 0.345133,
+     "buy_momentum_r4": 0.054652,
+     "mean_n_holdings": 1.616688,
+     "final_return": 0.340978,
+     "share_buys_into_losers": 0.165929,
+     "share_buys_already_held": 0.46792,
+     "share_buys_familiar": 0.905973,
+     "share_sells_near_cost": 0.174734,
+     "mean_buy_amount_rel_capital": 0.16519,
+     "sell_share_of_actions": 0.483724,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "momentum=+2": {
+     "trade_share": 0.031054,
+     "pgr_minus_plr": 0.065116,
+     "crash_amplification": 1.75443,
+     "crash_sell_share": 0.419643,
+     "buy_concentration_top5": 0.303269,
+     "buy_concentration_top5_real": 0.303269,
+     "buy_momentum_r4": 0.081956,
+     "mean_n_holdings": 1.623699,
+     "final_return": 0.342261,
+     "share_buys_into_losers": 0.139797,
+     "share_buys_already_held": 0.459977,
+     "share_buys_familiar": 0.913191,
+     "share_sells_near_cost": 0.168831,
+     "mean_buy_amount_rel_capital": 0.153739,
+     "sell_share_of_actions": 0.488466,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    }
+   }
+  },
+  "herding": {
+   "levels": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ],
+   "metrics": {
+    "buy_concentration_top5": {
+     "values": [
+      0.122449,
+      0.242317,
+      0.385902,
+      0.474328,
+      0.591358
+     ],
+     "se": [
+      0.013139,
+      0.020008,
+      0.019045,
+      0.016939,
+      0.016879
+     ],
+     "expected_sign": 1
+    }
+   },
+   "monotone": {
+    "buy_concentration_top5": {
+     "strictly_monotone": true,
+     "monotone_within_1se": true,
+     "spearman_with_level": 1.0,
+     "range": 0.468909
+    }
+   },
+   "paired_plus2_minus_minus2": {
+    "buy_concentration_top5": {
+     "diff": 0.468909,
+     "lo": 0.430664,
+     "hi": 0.513523
+    }
+   },
+   "all_metrics": {
+    "herding=-2": {
+     "trade_share": 0.029613,
+     "pgr_minus_plr": 0.079467,
+     "crash_amplification": 1.88,
+     "crash_sell_share": 0.433962,
+     "buy_concentration_top5": 0.122449,
+     "buy_concentration_top5_real": 0.122449,
+     "buy_momentum_r4": 0.020157,
+     "mean_n_holdings": 1.599849,
+     "final_return": 0.348051,
+     "share_buys_into_losers": 0.182473,
+     "share_buys_already_held": 0.504202,
+     "share_buys_familiar": 0.929172,
+     "share_sells_near_cost": 0.149497,
+     "mean_buy_amount_rel_capital": 0.165345,
+     "sell_share_of_actions": 0.488643,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "herding=-1": {
+     "trade_share": 0.029656,
+     "pgr_minus_plr": 0.033446,
+     "crash_amplification": 1.763636,
+     "crash_sell_share": 0.409091,
+     "buy_concentration_top5": 0.242317,
+     "buy_concentration_top5_real": 0.242317,
+     "buy_momentum_r4": 0.010217,
+     "mean_n_holdings": 1.607269,
+     "final_return": 0.335738,
+     "share_buys_into_losers": 0.179669,
+     "share_buys_already_held": 0.486998,
+     "share_buys_familiar": 0.919622,
+     "share_sells_near_cost": 0.155975,
+     "mean_buy_amount_rel_capital": 0.160453,
+     "sell_share_of_actions": 0.484461,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "herding=+0": {
+     "trade_share": 0.029462,
+     "pgr_minus_plr": 0.075547,
+     "crash_amplification": 1.89863,
+     "crash_sell_share": 0.401786,
+     "buy_concentration_top5": 0.385902,
+     "buy_concentration_top5_real": 0.385902,
+     "buy_momentum_r4": 0.01377,
+     "mean_n_holdings": 1.596731,
+     "final_return": 0.346363,
+     "share_buys_into_losers": 0.174432,
+     "share_buys_already_held": 0.483871,
+     "share_buys_familiar": 0.910394,
+     "share_sells_near_cost": 0.162907,
+     "mean_buy_amount_rel_capital": 0.160419,
+     "sell_share_of_actions": 0.488073,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "herding=+1": {
+     "trade_share": 0.029247,
+     "pgr_minus_plr": 0.049368,
+     "crash_amplification": 1.730556,
+     "crash_sell_share": 0.46,
+     "buy_concentration_top5": 0.474328,
+     "buy_concentration_top5_real": 0.474328,
+     "buy_momentum_r4": 0.025219,
+     "mean_n_holdings": 1.56929,
+     "final_return": 0.328667,
+     "share_buys_into_losers": 0.168704,
+     "share_buys_already_held": 0.496333,
+     "share_buys_familiar": 0.914425,
+     "share_sells_near_cost": 0.158612,
+     "mean_buy_amount_rel_capital": 0.15433,
+     "sell_share_of_actions": 0.496615,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "herding=+2": {
+     "trade_share": 0.02886,
+     "pgr_minus_plr": 0.080549,
+     "crash_amplification": 1.904,
+     "crash_sell_share": 0.401709,
+     "buy_concentration_top5": 0.591358,
+     "buy_concentration_top5_real": 0.591358,
+     "buy_momentum_r4": 0.011998,
+     "mean_n_holdings": 1.567505,
+     "final_return": 0.340859,
+     "share_buys_into_losers": 0.22963,
+     "share_buys_already_held": 0.51358,
+     "share_buys_familiar": 0.908642,
+     "share_sells_near_cost": 0.16129,
+     "mean_buy_amount_rel_capital": 0.147637,
+     "sell_share_of_actions": 0.488959,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    }
+   }
+  },
+  "panic": {
+   "levels": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ],
+   "metrics": {
+    "crash_sell_share": {
+     "values": [
+      0.220339,
+      0.283784,
+      0.401786,
+      0.472222,
+      0.509225
+     ],
+     "se": [
+      0.040238,
+      0.047143,
+      0.041404,
+      0.03316,
+      0.024901
+     ],
+     "expected_sign": 1
+    }
+   },
+   "monotone": {
+    "crash_sell_share": {
+     "strictly_monotone": true,
+     "monotone_within_1se": true,
+     "spearman_with_level": 1.0,
+     "range": 0.288886
+    }
+   },
+   "paired_plus2_minus_minus2": {
+    "crash_sell_share": {
+     "diff": 0.288886,
+     "lo": 0.199072,
+     "hi": 0.373311
+    }
+   },
+   "all_metrics": {
+    "panic=-2": {
+     "trade_share": 0.022108,
+     "pgr_minus_plr": 0.108739,
+     "crash_amplification": 0.989333,
+     "crash_sell_share": 0.220339,
+     "buy_concentration_top5": 0.367412,
+     "buy_concentration_top5_real": 0.367412,
+     "buy_momentum_r4": 0.024491,
+     "mean_n_holdings": 1.640473,
+     "final_return": 0.354875,
+     "share_buys_into_losers": 0.191693,
+     "share_buys_already_held": 0.514377,
+     "share_buys_familiar": 0.923323,
+     "share_sells_near_cost": 0.124334,
+     "mean_buy_amount_rel_capital": 0.146879,
+     "sell_share_of_actions": 0.473507,
+     "share_never_traded": 0.41,
+     "_n_traders": 300.0
+    },
+    "panic=-1": {
+     "trade_share": 0.02529,
+     "pgr_minus_plr": 0.115468,
+     "crash_amplification": 1.250667,
+     "crash_sell_share": 0.283784,
+     "buy_concentration_top5": 0.379358,
+     "buy_concentration_top5_real": 0.379358,
+     "buy_momentum_r4": 0.021958,
+     "mean_n_holdings": 1.639785,
+     "final_return": 0.360249,
+     "share_buys_into_losers": 0.174338,
+     "share_buys_already_held": 0.504881,
+     "share_buys_familiar": 0.920502,
+     "share_sells_near_cost": 0.154312,
+     "mean_buy_amount_rel_capital": 0.162248,
+     "sell_share_of_actions": 0.479681,
+     "share_never_traded": 0.39,
+     "_n_traders": 300.0
+    },
+    "panic=+0": {
+     "trade_share": 0.029462,
+     "pgr_minus_plr": 0.075547,
+     "crash_amplification": 1.89863,
+     "crash_sell_share": 0.401786,
+     "buy_concentration_top5": 0.385902,
+     "buy_concentration_top5_real": 0.385902,
+     "buy_momentum_r4": 0.01377,
+     "mean_n_holdings": 1.596731,
+     "final_return": 0.346363,
+     "share_buys_into_losers": 0.174432,
+     "share_buys_already_held": 0.483871,
+     "share_buys_familiar": 0.910394,
+     "share_sells_near_cost": 0.162907,
+     "mean_buy_amount_rel_capital": 0.160419,
+     "sell_share_of_actions": 0.488073,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "panic=+1": {
+     "trade_share": 0.035054,
+     "pgr_minus_plr": 0.057961,
+     "crash_amplification": 2.370455,
+     "crash_sell_share": 0.472222,
+     "buy_concentration_top5": 0.374622,
+     "buy_concentration_top5_real": 0.374622,
+     "buy_momentum_r4": -0.001615,
+     "mean_n_holdings": 1.540237,
+     "final_return": 0.319965,
+     "share_buys_into_losers": 0.176234,
+     "share_buys_already_held": 0.4572,
+     "share_buys_familiar": 0.895267,
+     "share_sells_near_cost": 0.189938,
+     "mean_buy_amount_rel_capital": 0.169597,
+     "sell_share_of_actions": 0.49517,
+     "share_never_traded": 0.32,
+     "_n_traders": 300.0
+    },
+    "panic=+2": {
+     "trade_share": 0.048409,
+     "pgr_minus_plr": 0.068836,
+     "crash_amplification": 3.09697,
+     "crash_sell_share": 0.509225,
+     "buy_concentration_top5": 0.359329,
+     "buy_concentration_top5_real": 0.359329,
+     "buy_momentum_r4": -0.005007,
+     "mean_n_holdings": 1.54172,
+     "final_return": 0.299176,
+     "share_buys_into_losers": 0.162536,
+     "share_buys_already_held": 0.427114,
+     "share_buys_familiar": 0.893586,
+     "share_sells_near_cost": 0.195683,
+     "mean_buy_amount_rel_capital": 0.173197,
+     "sell_share_of_actions": 0.503259,
+     "share_never_traded": 0.29,
+     "_n_traders": 300.0
+    }
+   }
+  },
+  "familiarity": {
+   "levels": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ],
+   "metrics": {
+    "share_buys_already_held": {
+     "values": [
+      0.452703,
+      0.471721,
+      0.483871,
+      0.497658,
+      0.505214
+     ],
+     "se": [
+      0.020327,
+      0.021932,
+      0.024019,
+      0.021438,
+      0.023094
+     ],
+     "expected_sign": 1
+    },
+    "share_buys_familiar": {
+     "values": [
+      0.888514,
+      0.897714,
+      0.910394,
+      0.922717,
+      0.932793
+     ],
+     "se": [
+      0.018432,
+      0.01986,
+      0.020612,
+      0.018698,
+      0.016774
+     ],
+     "expected_sign": 1
+    }
+   },
+   "monotone": {
+    "share_buys_already_held": {
+     "strictly_monotone": true,
+     "monotone_within_1se": true,
+     "spearman_with_level": 1.0,
+     "range": 0.052512
+    },
+    "share_buys_familiar": {
+     "strictly_monotone": true,
+     "monotone_within_1se": true,
+     "spearman_with_level": 1.0,
+     "range": 0.044279
+    }
+   },
+   "paired_plus2_minus_minus2": {
+    "share_buys_already_held": {
+     "diff": 0.052512,
+     "lo": 0.031626,
+     "hi": 0.072897
+    },
+    "share_buys_familiar": {
+     "diff": 0.044279,
+     "lo": 0.022321,
+     "hi": 0.06875
+    }
+   },
+   "all_metrics": {
+    "familiarity=-2": {
+     "trade_share": 0.031226,
+     "pgr_minus_plr": 0.054834,
+     "crash_amplification": 1.879452,
+     "crash_sell_share": 0.414414,
+     "buy_concentration_top5": 0.386261,
+     "buy_concentration_top5_real": 0.386261,
+     "buy_momentum_r4": 0.015697,
+     "mean_n_holdings": 1.628065,
+     "final_return": 0.345957,
+     "share_buys_into_losers": 0.176802,
+     "share_buys_already_held": 0.452703,
+     "share_buys_familiar": 0.888514,
+     "share_sells_near_cost": 0.165083,
+     "mean_buy_amount_rel_capital": 0.163153,
+     "sell_share_of_actions": 0.486705,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "familiarity=-1": {
+     "trade_share": 0.029527,
+     "pgr_minus_plr": 0.07502,
+     "crash_amplification": 1.879452,
+     "crash_sell_share": 0.405405,
+     "buy_concentration_top5": 0.393502,
+     "buy_concentration_top5_real": 0.393502,
+     "buy_momentum_r4": 0.01189,
+     "mean_n_holdings": 1.598,
+     "final_return": 0.341851,
+     "share_buys_into_losers": 0.182912,
+     "share_buys_already_held": 0.471721,
+     "share_buys_familiar": 0.897714,
+     "share_sells_near_cost": 0.180798,
+     "mean_buy_amount_rel_capital": 0.159987,
+     "sell_share_of_actions": 0.491121,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "familiarity=+0": {
+     "trade_share": 0.029462,
+     "pgr_minus_plr": 0.075547,
+     "crash_amplification": 1.89863,
+     "crash_sell_share": 0.401786,
+     "buy_concentration_top5": 0.385902,
+     "buy_concentration_top5_real": 0.385902,
+     "buy_momentum_r4": 0.01377,
+     "mean_n_holdings": 1.596731,
+     "final_return": 0.346363,
+     "share_buys_into_losers": 0.174432,
+     "share_buys_already_held": 0.483871,
+     "share_buys_familiar": 0.910394,
+     "share_sells_near_cost": 0.162907,
+     "mean_buy_amount_rel_capital": 0.160419,
+     "sell_share_of_actions": 0.488073,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "familiarity=+1": {
+     "trade_share": 0.030022,
+     "pgr_minus_plr": 0.071645,
+     "crash_amplification": 1.932394,
+     "crash_sell_share": 0.4,
+     "buy_concentration_top5": 0.380562,
+     "buy_concentration_top5_real": 0.380562,
+     "buy_momentum_r4": 0.013376,
+     "mean_n_holdings": 1.596925,
+     "final_return": 0.343983,
+     "share_buys_into_losers": 0.189696,
+     "share_buys_already_held": 0.497658,
+     "share_buys_familiar": 0.922717,
+     "share_sells_near_cost": 0.168305,
+     "mean_buy_amount_rel_capital": 0.161393,
+     "sell_share_of_actions": 0.48801,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "familiarity=+2": {
+     "trade_share": 0.030108,
+     "pgr_minus_plr": 0.072695,
+     "crash_amplification": 1.932394,
+     "crash_sell_share": 0.396396,
+     "buy_concentration_top5": 0.381228,
+     "buy_concentration_top5_real": 0.381228,
+     "buy_momentum_r4": 0.007657,
+     "mean_n_holdings": 1.603269,
+     "final_return": 0.347265,
+     "share_buys_into_losers": 0.198146,
+     "share_buys_already_held": 0.505214,
+     "share_buys_familiar": 0.932793,
+     "share_sells_near_cost": 0.166052,
+     "mean_buy_amount_rel_capital": 0.158091,
+     "sell_share_of_actions": 0.485084,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    }
+   }
+  },
+  "breakeven": {
+   "levels": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ],
+   "metrics": {
+    "share_sells_near_cost": {
+     "values": [
+      0.144472,
+      0.158228,
+      0.162907,
+      0.171934,
+      0.174023
+     ],
+     "se": [
+      0.01782,
+      0.019464,
+      0.019255,
+      0.01929,
+      0.018082
+     ],
+     "expected_sign": 1
+    }
+   },
+   "monotone": {
+    "share_sells_near_cost": {
+     "strictly_monotone": true,
+     "monotone_within_1se": true,
+     "spearman_with_level": 1.0,
+     "range": 0.02955
+    }
+   },
+   "paired_plus2_minus_minus2": {
+    "share_sells_near_cost": {
+     "diff": 0.02955,
+     "lo": 0.015407,
+     "hi": 0.044028
+    }
+   },
+   "all_metrics": {
+    "breakeven=-2": {
+     "trade_share": 0.029591,
+     "pgr_minus_plr": 0.073764,
+     "crash_amplification": 1.89863,
+     "crash_sell_share": 0.401786,
+     "buy_concentration_top5": 0.385799,
+     "buy_concentration_top5_real": 0.385799,
+     "buy_momentum_r4": 0.016212,
+     "mean_n_holdings": 1.605097,
+     "final_return": 0.343976,
+     "share_buys_into_losers": 0.176331,
+     "share_buys_already_held": 0.486391,
+     "share_buys_familiar": 0.911243,
+     "share_sells_near_cost": 0.144472,
+     "mean_buy_amount_rel_capital": 0.162004,
+     "sell_share_of_actions": 0.48507,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "breakeven=-1": {
+     "trade_share": 0.029398,
+     "pgr_minus_plr": 0.072916,
+     "crash_amplification": 1.89863,
+     "crash_sell_share": 0.401786,
+     "buy_concentration_top5": 0.381406,
+     "buy_concentration_top5_real": 0.381406,
+     "buy_momentum_r4": 0.01413,
+     "mean_n_holdings": 1.600151,
+     "final_return": 0.346053,
+     "share_buys_into_losers": 0.178784,
+     "share_buys_already_held": 0.492253,
+     "share_buys_familiar": 0.9118,
+     "share_sells_near_cost": 0.158228,
+     "mean_buy_amount_rel_capital": 0.160579,
+     "sell_share_of_actions": 0.48496,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "breakeven=+0": {
+     "trade_share": 0.029462,
+     "pgr_minus_plr": 0.075547,
+     "crash_amplification": 1.89863,
+     "crash_sell_share": 0.401786,
+     "buy_concentration_top5": 0.385902,
+     "buy_concentration_top5_real": 0.385902,
+     "buy_momentum_r4": 0.01377,
+     "mean_n_holdings": 1.596731,
+     "final_return": 0.346363,
+     "share_buys_into_losers": 0.174432,
+     "share_buys_already_held": 0.483871,
+     "share_buys_familiar": 0.910394,
+     "share_sells_near_cost": 0.162907,
+     "mean_buy_amount_rel_capital": 0.160419,
+     "sell_share_of_actions": 0.488073,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "breakeven=+1": {
+     "trade_share": 0.029355,
+     "pgr_minus_plr": 0.085364,
+     "crash_amplification": 1.89863,
+     "crash_sell_share": 0.401786,
+     "buy_concentration_top5": 0.382036,
+     "buy_concentration_top5_real": 0.382036,
+     "buy_momentum_r4": 0.011701,
+     "mean_n_holdings": 1.604581,
+     "final_return": 0.345925,
+     "share_buys_into_losers": 0.172455,
+     "share_buys_already_held": 0.488623,
+     "share_buys_familiar": 0.91018,
+     "share_sells_near_cost": 0.171934,
+     "mean_buy_amount_rel_capital": 0.15871,
+     "sell_share_of_actions": 0.48647,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "breakeven=+2": {
+     "trade_share": 0.029505,
+     "pgr_minus_plr": 0.079726,
+     "crash_amplification": 1.89863,
+     "crash_sell_share": 0.401786,
+     "buy_concentration_top5": 0.381406,
+     "buy_concentration_top5_real": 0.381406,
+     "buy_momentum_r4": 0.009152,
+     "mean_n_holdings": 1.607376,
+     "final_return": 0.345577,
+     "share_buys_into_losers": 0.171633,
+     "share_buys_already_held": 0.494636,
+     "share_buys_familiar": 0.910608,
+     "share_sells_near_cost": 0.174023,
+     "mean_buy_amount_rel_capital": 0.157278,
+     "sell_share_of_actions": 0.485907,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    }
+   }
+  },
+  "inattention": {
+   "levels": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ],
+   "metrics": {
+    "trade_share": {
+     "values": [
+      0.476237,
+      0.200946,
+      0.029462,
+      0.007183,
+      0.00271
+     ],
+     "se": [
+      0.01949,
+      0.014496,
+      0.003666,
+      0.000762,
+      0.000336
+     ],
+     "expected_sign": -1
+    },
+    "crash_amplification": {
+     "values": [
+      1.207441,
+      1.502128,
+      1.89863,
+      1.792,
+      1.507692
+     ],
+     "se": [
+      0.035402,
+      0.093433,
+      0.386465,
+      0.518828,
+      0.849359
+     ],
+     "expected_sign": -1
+    }
+   },
+   "monotone": {
+    "trade_share": {
+     "strictly_monotone": true,
+     "monotone_within_1se": true,
+     "spearman_with_level": 1.0,
+     "range": -0.473527
+    },
+    "crash_amplification": {
+     "strictly_monotone": false,
+     "monotone_within_1se": false,
+     "spearman_with_level": -0.6,
+     "range": 0.300251
+    }
+   },
+   "paired_plus2_minus_minus2": {
+    "trade_share": {
+     "diff": -0.473527,
+     "lo": -0.510001,
+     "hi": -0.436671
+    },
+    "crash_amplification": {
+     "diff": 0.300251,
+     "lo": -0.649321,
+     "hi": 2.45331
+    }
+   },
+   "all_metrics": {
+    "inattention=-2": {
+     "trade_share": 0.476237,
+     "pgr_minus_plr": 0.022006,
+     "crash_amplification": 1.207441,
+     "crash_sell_share": 0.451465,
+     "buy_concentration_top5": 0.36428,
+     "buy_concentration_top5_real": 0.36428,
+     "buy_momentum_r4": 0.008266,
+     "mean_n_holdings": 1.831527,
+     "final_return": 0.26076,
+     "share_buys_into_losers": 0.161612,
+     "share_buys_already_held": 0.365845,
+     "share_buys_familiar": 0.822615,
+     "share_sells_near_cost": 0.457491,
+     "mean_buy_amount_rel_capital": 0.185321,
+     "sell_share_of_actions": 0.47321,
+     "share_never_traded": 0.043333,
+     "_n_traders": 300.0
+    },
+    "inattention=-1": {
+     "trade_share": 0.200946,
+     "pgr_minus_plr": 0.010659,
+     "crash_amplification": 1.502128,
+     "crash_sell_share": 0.405765,
+     "buy_concentration_top5": 0.355888,
+     "buy_concentration_top5_real": 0.355888,
+     "buy_momentum_r4": 0.010773,
+     "mean_n_holdings": 1.698237,
+     "final_return": 0.285808,
+     "share_buys_into_losers": 0.193698,
+     "share_buys_already_held": 0.435749,
+     "share_buys_familiar": 0.884565,
+     "share_sells_near_cost": 0.326463,
+     "mean_buy_amount_rel_capital": 0.179791,
+     "sell_share_of_actions": 0.466248,
+     "share_never_traded": 0.173333,
+     "_n_traders": 300.0
+    },
+    "inattention=+0": {
+     "trade_share": 0.029462,
+     "pgr_minus_plr": 0.075547,
+     "crash_amplification": 1.89863,
+     "crash_sell_share": 0.401786,
+     "buy_concentration_top5": 0.385902,
+     "buy_concentration_top5_real": 0.385902,
+     "buy_momentum_r4": 0.01377,
+     "mean_n_holdings": 1.596731,
+     "final_return": 0.346363,
+     "share_buys_into_losers": 0.174432,
+     "share_buys_already_held": 0.483871,
+     "share_buys_familiar": 0.910394,
+     "share_sells_near_cost": 0.162907,
+     "mean_buy_amount_rel_capital": 0.160419,
+     "sell_share_of_actions": 0.488073,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "inattention=+1": {
+     "trade_share": 0.007183,
+     "pgr_minus_plr": 0.09879,
+     "crash_amplification": 1.792,
+     "crash_sell_share": 0.485714,
+     "buy_concentration_top5": 0.314815,
+     "buy_concentration_top5_real": 0.314815,
+     "buy_momentum_r4": 0.002153,
+     "mean_n_holdings": 1.626538,
+     "final_return": 0.352249,
+     "share_buys_into_losers": 0.148148,
+     "share_buys_already_held": 0.407407,
+     "share_buys_familiar": 0.87037,
+     "share_sells_near_cost": 0.087805,
+     "mean_buy_amount_rel_capital": 0.225515,
+     "sell_share_of_actions": 0.558583,
+     "share_never_traded": 0.57,
+     "_n_traders": 300.0
+    },
+    "inattention=+2": {
+     "trade_share": 0.00271,
+     "pgr_minus_plr": 0.203502,
+     "crash_amplification": 1.507692,
+     "crash_sell_share": 0.4,
+     "buy_concentration_top5": 0.27451,
+     "buy_concentration_top5_real": 0.27451,
+     "buy_momentum_r4": -0.047625,
+     "mean_n_holdings": 1.651935,
+     "final_return": 0.37237,
+     "share_buys_into_losers": 0.137255,
+     "share_buys_already_held": 0.431373,
+     "share_buys_familiar": 0.803922,
+     "share_sells_near_cost": 0.072289,
+     "mean_buy_amount_rel_capital": 0.279475,
+     "sell_share_of_actions": 0.619403,
+     "share_never_traded": 0.743333,
+     "_n_traders": 300.0
+    }
+   }
+  },
+  "activity": {
+   "levels": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ],
+   "metrics": {
+    "trade_share": {
+     "values": [
+      0.002753,
+      0.006839,
+      0.029462,
+      0.200946,
+      0.476237
+     ],
+     "se": [
+      0.000394,
+      0.000786,
+      0.003666,
+      0.012719,
+      0.017749
+     ],
+     "expected_sign": 1
+    }
+   },
+   "monotone": {
+    "trade_share": {
+     "strictly_monotone": true,
+     "monotone_within_1se": true,
+     "spearman_with_level": 1.0,
+     "range": 0.473484
+    }
+   },
+   "paired_plus2_minus_minus2": {
+    "trade_share": {
+     "diff": 0.473484,
+     "lo": 0.436663,
+     "hi": 0.509647
+    }
+   },
+   "all_metrics": {
+    "activity=-2": {
+     "trade_share": 0.002753,
+     "pgr_minus_plr": 0.206667,
+     "crash_amplification": 1.615385,
+     "crash_sell_share": 0.333333,
+     "buy_concentration_top5": 0.264151,
+     "buy_concentration_top5_real": 0.264151,
+     "buy_momentum_r4": -0.023565,
+     "mean_n_holdings": 1.666925,
+     "final_return": 0.372294,
+     "share_buys_into_losers": 0.09434,
+     "share_buys_already_held": 0.358491,
+     "share_buys_familiar": 0.792453,
+     "share_sells_near_cost": 0.095238,
+     "mean_buy_amount_rel_capital": 0.218789,
+     "sell_share_of_actions": 0.613139,
+     "share_never_traded": 0.746667,
+     "_n_traders": 300.0
+    },
+    "activity=-1": {
+     "trade_share": 0.006839,
+     "pgr_minus_plr": 0.07577,
+     "crash_amplification": 1.947826,
+     "crash_sell_share": 0.323529,
+     "buy_concentration_top5": 0.277778,
+     "buy_concentration_top5_real": 0.277778,
+     "buy_momentum_r4": -0.005426,
+     "mean_n_holdings": 1.650065,
+     "final_return": 0.358343,
+     "share_buys_into_losers": 0.123457,
+     "share_buys_already_held": 0.462963,
+     "share_buys_familiar": 0.882716,
+     "share_sells_near_cost": 0.087432,
+     "mean_buy_amount_rel_capital": 0.207311,
+     "sell_share_of_actions": 0.530435,
+     "share_never_traded": 0.586667,
+     "_n_traders": 300.0
+    },
+    "activity=+0": {
+     "trade_share": 0.029462,
+     "pgr_minus_plr": 0.075547,
+     "crash_amplification": 1.89863,
+     "crash_sell_share": 0.401786,
+     "buy_concentration_top5": 0.385902,
+     "buy_concentration_top5_real": 0.385902,
+     "buy_momentum_r4": 0.01377,
+     "mean_n_holdings": 1.596731,
+     "final_return": 0.346363,
+     "share_buys_into_losers": 0.174432,
+     "share_buys_already_held": 0.483871,
+     "share_buys_familiar": 0.910394,
+     "share_sells_near_cost": 0.162907,
+     "mean_buy_amount_rel_capital": 0.160419,
+     "sell_share_of_actions": 0.488073,
+     "share_never_traded": 0.363333,
+     "_n_traders": 300.0
+    },
+    "activity=+1": {
+     "trade_share": 0.200946,
+     "pgr_minus_plr": 0.010659,
+     "crash_amplification": 1.502128,
+     "crash_sell_share": 0.405765,
+     "buy_concentration_top5": 0.355888,
+     "buy_concentration_top5_real": 0.355888,
+     "buy_momentum_r4": 0.010773,
+     "mean_n_holdings": 1.698237,
+     "final_return": 0.285808,
+     "share_buys_into_losers": 0.193698,
+     "share_buys_already_held": 0.435749,
+     "share_buys_familiar": 0.884565,
+     "share_sells_near_cost": 0.326463,
+     "mean_buy_amount_rel_capital": 0.179791,
+     "sell_share_of_actions": 0.466248,
+     "share_never_traded": 0.173333,
+     "_n_traders": 300.0
+    },
+    "activity=+2": {
+     "trade_share": 0.476237,
+     "pgr_minus_plr": 0.022006,
+     "crash_amplification": 1.207441,
+     "crash_sell_share": 0.451465,
+     "buy_concentration_top5": 0.36428,
+     "buy_concentration_top5_real": 0.36428,
+     "buy_momentum_r4": 0.008266,
+     "mean_n_holdings": 1.831527,
+     "final_return": 0.26076,
+     "share_buys_into_losers": 0.161612,
+     "share_buys_already_held": 0.365845,
+     "share_buys_familiar": 0.822615,
+     "share_sells_near_cost": 0.457491,
+     "mean_buy_amount_rel_capital": 0.185321,
+     "sell_share_of_actions": 0.47321,
+     "share_never_traded": 0.043333,
+     "_n_traders": 300.0
+    }
+   }
+  }
+ },
+ "loop": {
+  "definition": "閉迴路 − 開迴路（同一批初始狀態與亂數）",
+  "archetypes": {
+   "none": {
+    "trade_share": 0.000645,
+    "buy_concentration_top5": 0.072376,
+    "buy_concentration_top5_real": -0.033728,
+    "buy_momentum_r4": 0.001394,
+    "pgr_minus_plr": 0.0241,
+    "mean_n_holdings": -0.00628,
+    "final_return": 0.005301
+   },
+   "處分型(disposition)": {
+    "trade_share": -0.001634,
+    "buy_concentration_top5": 0.072702,
+    "buy_concentration_top5_real": -0.03572,
+    "buy_momentum_r4": -0.007192,
+    "pgr_minus_plr": -0.008891,
+    "mean_n_holdings": -0.016645,
+    "final_return": 0.002439
+   },
+   "攤平型(averaging_down)": {
+    "trade_share": -0.000753,
+    "buy_concentration_top5": 0.095587,
+    "buy_concentration_top5_real": -0.009397,
+    "buy_momentum_r4": 0.012151,
+    "pgr_minus_plr": -0.006947,
+    "mean_n_holdings": -0.04114,
+    "final_return": -0.001183
+   },
+   "過度自信型(overconfidence+activity)": {
+    "trade_share": 0.001462,
+    "buy_concentration_top5": -0.048877,
+    "buy_concentration_top5_real": -0.176312,
+    "buy_momentum_r4": 0.002672,
+    "pgr_minus_plr": -0.002525,
+    "mean_n_holdings": 0.076796,
+    "final_return": 0.060462
+   },
+   "追高型(momentum+2)": {
+    "trade_share": 0.001892,
+    "buy_concentration_top5": 0.13489,
+    "buy_concentration_top5_real": -0.036941,
+    "buy_momentum_r4": -0.003655,
+    "pgr_minus_plr": 0.010142,
+    "mean_n_holdings": 0.029183,
+    "final_return": 0.006489
+   },
+   "逢低型(momentum-2)": {
+    "trade_share": 0.001355,
+    "buy_concentration_top5": 0.131891,
+    "buy_concentration_top5_real": -0.004259,
+    "buy_momentum_r4": -0.009972,
+    "pgr_minus_plr": -0.024295,
+    "mean_n_holdings": 0.000538,
+    "final_return": -0.002489
+   },
+   "羊群型(herding)": {
+    "trade_share": -0.001462,
+    "buy_concentration_top5": 0.157882,
+    "buy_concentration_top5_real": -0.037138,
+    "buy_momentum_r4": 0.004059,
+    "pgr_minus_plr": 0.014787,
+    "mean_n_holdings": -0.042903,
+    "final_return": -0.007348
+   },
+   "恐慌型(panic)": {
+    "trade_share": 0.00157,
+    "buy_concentration_top5": 0.076859,
+    "buy_concentration_top5_real": -0.05731,
+    "buy_momentum_r4": 0.003532,
+    "pgr_minus_plr": -9.1e-05,
+    "mean_n_holdings": -0.000882,
+    "final_return": 0.003666
+   },
+   "注意力有限型(inattention+activity-1)": {
+    "trade_share": 0.0,
+    "buy_concentration_top5": -0.095238,
+    "buy_concentration_top5_real": -0.047619,
+    "buy_momentum_r4": -0.000271,
+    "pgr_minus_plr": 0.0,
+    "mean_n_holdings": 0.002129,
+    "final_return": -0.000173
+   }
+  },
+  "population": {
+   "population": {
+    "trade_share": -0.003452,
+    "buy_concentration_top5": -0.00567,
+    "buy_concentration_top5_real": -0.140296,
+    "buy_momentum_r4": 0.005545,
+    "pgr_minus_plr": -0.007201,
+    "mean_n_holdings": 0.022753,
+    "final_return": 0.018294
+   }
+  },
+  "dose_herding": {
+   "herding=-2": {
+    "trade_share": 0.000882,
+    "buy_concentration_top5": 0.014333,
+    "buy_concentration_top5_real": -0.004058,
+    "buy_momentum_r4": -0.001585,
+    "pgr_minus_plr": 0.009059,
+    "mean_n_holdings": 0.011204,
+    "final_return": -0.00637
+   },
+   "herding=-1": {
+    "trade_share": -0.000129,
+    "buy_concentration_top5": 0.030301,
+    "buy_concentration_top5_real": -0.032425,
+    "buy_momentum_r4": 0.008863,
+    "pgr_minus_plr": 0.03095,
+    "mean_n_holdings": 0.023032,
+    "final_return": 0.001537
+   },
+   "herding=+0": {
+    "trade_share": 0.00086,
+    "buy_concentration_top5": 0.029789,
+    "buy_concentration_top5_real": -0.074427,
+    "buy_momentum_r4": -0.000189,
+    "pgr_minus_plr": 0.016917,
+    "mean_n_holdings": 0.012258,
+    "final_return": 0.000648
+   },
+   "herding=+1": {
+    "trade_share": -0.001892,
+    "buy_concentration_top5": 0.150838,
+    "buy_concentration_top5_real": -0.020023,
+    "buy_momentum_r4": -0.012965,
+    "pgr_minus_plr": 0.026816,
+    "mean_n_holdings": 0.011548,
+    "final_return": 0.008957
+   },
+   "herding=+2": {
+    "trade_share": -2.2e-05,
+    "buy_concentration_top5": 0.196034,
+    "buy_concentration_top5_real": 0.018036,
+    "buy_momentum_r4": 0.001592,
+    "pgr_minus_plr": -0.017061,
+    "mean_n_holdings": -0.013032,
+    "final_return": -0.003705
+   }
+  },
+  "archetypes_closed": {
+   "none": {
+    "trade_share": {
+     "value": 0.037011,
+     "se": 0.003625
+    },
+    "pgr_minus_plr": {
+     "value": 0.042048,
+     "se": 0.024029
+    },
+    "crash_amplification": {
+     "value": 1.477064,
+     "se": 0.216032
+    },
+    "crash_sell_share": {
+     "value": 0.437956,
+     "se": 0.036581
+    },
+    "buy_concentration_top5": {
+     "value": 0.456338,
+     "se": 0.015997
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.350235,
+     "se": 0.016363
+    },
+    "buy_momentum_r4": {
+     "value": 0.010867,
+     "se": 0.006163
+    },
+    "mean_n_holdings": {
+     "value": 1.952731,
+     "se": 0.119842
+    },
+    "final_return": {
+     "value": 0.308818,
+     "se": 0.023347
+    },
+    "share_buys_into_losers": {
+     "value": 0.212207,
+     "se": 0.014129
+    },
+    "share_buys_already_held": {
+     "value": 0.49108,
+     "se": 0.022513
+    },
+    "share_buys_familiar": {
+     "value": 0.929577,
+     "se": 0.011749
+    },
+    "share_sells_near_cost": {
+     "value": 0.153998,
+     "se": 0.016933
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.1833,
+     "se": 0.017808
+    },
+    "sell_share_of_actions": {
+     "value": 0.487488,
+     "se": 0.010744
+    },
+    "share_never_traded": {
+     "value": 0.323333,
+     "se": 0.025541
+    },
+    "_n_traders": {
+     "value": 300.0
+    }
+   },
+   "處分型(disposition)": {
+    "trade_share": {
+     "value": 0.03557,
+     "se": 0.004088
+    },
+    "pgr_minus_plr": {
+     "value": 0.162817,
+     "se": 0.028524
+    },
+    "crash_amplification": {
+     "value": 1.670968,
+     "se": 0.283555
+    },
+    "crash_sell_share": {
+     "value": 0.403101,
+     "se": 0.039198
+    },
+    "buy_concentration_top5": {
+     "value": 0.445305,
+     "se": 0.019618
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.336883,
+     "se": 0.020395
+    },
+    "buy_momentum_r4": {
+     "value": 0.004518,
+     "se": 0.006333
+    },
+    "mean_n_holdings": {
+     "value": 1.964194,
+     "se": 0.106914
+    },
+    "final_return": {
+     "value": 0.309929,
+     "se": 0.022748
+    },
+    "share_buys_into_losers": {
+     "value": 0.231365,
+     "se": 0.016875
+    },
+    "share_buys_already_held": {
+     "value": 0.494676,
+     "se": 0.02419
+    },
+    "share_buys_familiar": {
+     "value": 0.93514,
+     "se": 0.010351
+    },
+    "share_sells_near_cost": {
+     "value": 0.141962,
+     "se": 0.018003
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.185643,
+     "se": 0.017932
+    },
+    "sell_share_of_actions": {
+     "value": 0.481165,
+     "se": 0.010444
+    },
+    "share_never_traded": {
+     "value": 0.323333,
+     "se": 0.026999
+    },
+    "_n_traders": {
+     "value": 300.0
+    }
+   },
+   "攤平型(averaging_down)": {
+    "trade_share": {
+     "value": 0.033247,
+     "se": 0.003673
+    },
+    "pgr_minus_plr": {
+     "value": 0.008535,
+     "se": 0.02332
+    },
+    "crash_amplification": {
+     "value": 1.542857,
+     "se": 0.228047
+    },
+    "crash_sell_share": {
+     "value": 0.436508,
+     "se": 0.03773
+    },
+    "buy_concentration_top5": {
+     "value": 0.463415,
+     "se": 0.02125
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.358431,
+     "se": 0.020734
+    },
+    "buy_momentum_r4": {
+     "value": 0.000587,
+     "se": 0.007207
+    },
+    "mean_n_holdings": {
+     "value": 1.849118,
+     "se": 0.109788
+    },
+    "final_return": {
+     "value": 0.303473,
+     "se": 0.026445
+    },
+    "share_buys_into_losers": {
+     "value": 0.299046,
+     "se": 0.019708
+    },
+    "share_buys_already_held": {
+     "value": 0.550371,
+     "se": 0.025804
+    },
+    "share_buys_familiar": {
+     "value": 0.898197,
+     "se": 0.014749
+    },
+    "share_sells_near_cost": {
+     "value": 0.173436,
+     "se": 0.015596
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.178719,
+     "se": 0.019451
+    },
+    "sell_share_of_actions": {
+     "value": 0.49137,
+     "se": 0.01041
+    },
+    "share_never_traded": {
+     "value": 0.323333,
+     "se": 0.027692
+    },
+    "_n_traders": {
+     "value": 300.0
+    }
+   },
+   "過度自信型(overconfidence+activity)": {
+    "trade_share": {
+     "value": 0.559806,
+     "se": 0.01847
+    },
+    "pgr_minus_plr": {
+     "value": -0.004832,
+     "se": 0.007525
+    },
+    "crash_amplification": {
+     "value": 1.045484,
+     "se": 0.02355
+    },
+    "crash_sell_share": {
+     "value": 0.481255,
+     "se": 0.006918
+    },
+    "buy_concentration_top5": {
+     "value": 0.322906,
+     "se": 0.003706
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.195471,
+     "se": 0.004051
+    },
+    "buy_momentum_r4": {
+     "value": 0.015553,
+     "se": 0.001386
+    },
+    "mean_n_holdings": {
+     "value": 1.769871,
+     "se": 0.061395
+    },
+    "final_return": {
+     "value": 0.323385,
+     "se": 0.024826
+    },
+    "share_buys_into_losers": {
+     "value": 0.117186,
+     "se": 0.002899
+    },
+    "share_buys_already_held": {
+     "value": 0.286688,
+     "se": 0.004921
+    },
+    "share_buys_familiar": {
+     "value": 0.772603,
+     "se": 0.007997
+    },
+    "share_sells_near_cost": {
+     "value": 0.497075,
+     "se": 0.006251
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.542178,
+     "se": 0.007222
+    },
+    "sell_share_of_actions": {
+     "value": 0.497614,
+     "se": 0.001164
+    },
+    "share_never_traded": {
+     "value": 0.016667,
+     "se": 0.00701
+    },
+    "_n_traders": {
+     "value": 300.0
+    }
+   },
+   "追高型(momentum+2)": {
+    "trade_share": {
+     "value": 0.036774,
+     "se": 0.004037
+    },
+    "pgr_minus_plr": {
+     "value": 0.038787,
+     "se": 0.020946
+    },
+    "crash_amplification": {
+     "value": 1.555556,
+     "se": 0.281632
+    },
+    "crash_sell_share": {
+     "value": 0.390625,
+     "se": 0.037271
+    },
+    "buy_concentration_top5": {
+     "value": 0.438498,
+     "se": 0.017309
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.266667,
+     "se": 0.015929
+    },
+    "buy_momentum_r4": {
+     "value": 0.080267,
+     "se": 0.007269
+    },
+    "mean_n_holdings": {
+     "value": 1.979441,
+     "se": 0.122518
+    },
+    "final_return": {
+     "value": 0.315196,
+     "se": 0.025337
+    },
+    "share_buys_into_losers": {
+     "value": 0.157746,
+     "se": 0.012199
+    },
+    "share_buys_already_held": {
+     "value": 0.480751,
+     "se": 0.021379
+    },
+    "share_buys_familiar": {
+     "value": 0.924883,
+     "se": 0.010977
+    },
+    "share_sells_near_cost": {
+     "value": 0.147557,
+     "se": 0.014535
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.178425,
+     "se": 0.018667
+    },
+    "sell_share_of_actions": {
+     "value": 0.48501,
+     "se": 0.010102
+    },
+    "share_never_traded": {
+     "value": 0.323333,
+     "se": 0.027377
+    },
+    "_n_traders": {
+     "value": 300.0
+    }
+   },
+   "逢低型(momentum-2)": {
+    "trade_share": {
+     "value": 0.036968,
+     "se": 0.004019
+    },
+    "pgr_minus_plr": {
+     "value": 0.000831,
+     "se": 0.0227
+    },
+    "crash_amplification": {
+     "value": 1.438889,
+     "se": 0.210303
+    },
+    "crash_sell_share": {
+     "value": 0.458015,
+     "se": 0.037465
+    },
+    "buy_concentration_top5": {
+     "value": 0.516432,
+     "se": 0.023427
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.380282,
+     "se": 0.016061
+    },
+    "buy_momentum_r4": {
+     "value": -0.073163,
+     "se": 0.00759
+    },
+    "mean_n_holdings": {
+     "value": 1.963441,
+     "se": 0.127439
+    },
+    "final_return": {
+     "value": 0.303479,
+     "se": 0.023759
+    },
+    "share_buys_into_losers": {
+     "value": 0.21784,
+     "se": 0.013663
+    },
+    "share_buys_already_held": {
+     "value": 0.474178,
+     "se": 0.019517
+    },
+    "share_buys_familiar": {
+     "value": 0.920188,
+     "se": 0.015405
+    },
+    "share_sells_near_cost": {
+     "value": 0.164694,
+     "se": 0.01648
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.171829,
+     "se": 0.014831
+    },
+    "sell_share_of_actions": {
+     "value": 0.487734,
+     "se": 0.0106
+    },
+    "share_never_traded": {
+     "value": 0.323333,
+     "se": 0.027855
+    },
+    "_n_traders": {
+     "value": 300.0
+    }
+   },
+   "羊群型(herding)": {
+    "trade_share": {
+     "value": 0.033871,
+     "se": 0.003896
+    },
+    "pgr_minus_plr": {
+     "value": 0.027461,
+     "se": 0.030266
+    },
+    "crash_amplification": {
+     "value": 1.484848,
+     "se": 0.227996
+    },
+    "crash_sell_share": {
+     "value": 0.428571,
+     "se": 0.042666
+    },
+    "buy_concentration_top5": {
+     "value": 0.780083,
+     "se": 0.013162
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.585062,
+     "se": 0.018966
+    },
+    "buy_momentum_r4": {
+     "value": 0.01135,
+     "se": 0.00793
+    },
+    "mean_n_holdings": {
+     "value": 1.886688,
+     "se": 0.119441
+    },
+    "final_return": {
+     "value": 0.312468,
+     "se": 0.02454
+    },
+    "share_buys_into_losers": {
+     "value": 0.231328,
+     "se": 0.014824
+    },
+    "share_buys_already_held": {
+     "value": 0.528008,
+     "se": 0.026715
+    },
+    "share_buys_familiar": {
+     "value": 0.905602,
+     "se": 0.018509
+    },
+    "share_sells_near_cost": {
+     "value": 0.16468,
+     "se": 0.020011
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.17544,
+     "se": 0.018763
+    },
+    "sell_share_of_actions": {
+     "value": 0.489136,
+     "se": 0.011255
+    },
+    "share_never_traded": {
+     "value": 0.323333,
+     "se": 0.027273
+    },
+    "_n_traders": {
+     "value": 300.0
+    }
+   },
+   "恐慌型(panic)": {
+    "trade_share": {
+     "value": 0.054731,
+     "se": 0.005674
+    },
+    "pgr_minus_plr": {
+     "value": 0.021694,
+     "se": 0.015605
+    },
+    "crash_amplification": {
+     "value": 3.144068,
+     "se": 0.404847
+    },
+    "crash_sell_share": {
+     "value": 0.547337,
+     "se": 0.01974
+    },
+    "buy_concentration_top5": {
+     "value": 0.450784,
+     "se": 0.014828
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.316614,
+     "se": 0.015222
+    },
+    "buy_momentum_r4": {
+     "value": -0.004657,
+     "se": 0.005754
+    },
+    "mean_n_holdings": {
+     "value": 1.788538,
+     "se": 0.116266
+    },
+    "final_return": {
+     "value": 0.275833,
+     "se": 0.021879
+    },
+    "share_buys_into_losers": {
+     "value": 0.206897,
+     "se": 0.01248
+    },
+    "share_buys_already_held": {
+     "value": 0.480251,
+     "se": 0.020947
+    },
+    "share_buys_familiar": {
+     "value": 0.899687,
+     "se": 0.015308
+    },
+    "share_sells_near_cost": {
+     "value": 0.174843,
+     "se": 0.011292
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.180667,
+     "se": 0.016177
+    },
+    "sell_share_of_actions": {
+     "value": 0.499215,
+     "se": 0.008508
+    },
+    "share_never_traded": {
+     "value": 0.253333,
+     "se": 0.025446
+    },
+    "_n_traders": {
+     "value": 300.0
+    }
+   },
+   "注意力有限型(inattention+activity-1)": {
+    "trade_share": {
+     "value": 0.00129,
+     "se": 0.000212
+    },
+    "pgr_minus_plr": {
+     "value": 0.135417,
+     "se": 0.112766
+    },
+    "crash_amplification": {
+     "value": 0.466667,
+     "se": 1.100686
+    },
+    "crash_sell_share": {
+     "value": 0.5,
+     "se": 0.386136
+    },
+    "buy_concentration_top5": {
+     "value": 0.238095,
+     "se": 0.116787
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.285714,
+     "se": 0.122633
+    },
+    "buy_momentum_r4": {
+     "value": 0.029953,
+     "se": 0.033639
+    },
+    "mean_n_holdings": {
+     "value": 2.032645,
+     "se": 0.127565
+    },
+    "final_return": {
+     "value": 0.388543,
+     "se": 0.031605
+    },
+    "share_buys_into_losers": {
+     "value": 0.0,
+     "se": 0.0
+    },
+    "share_buys_already_held": {
+     "value": 0.333333,
+     "se": 0.114104
+    },
+    "share_buys_familiar": {
+     "value": 0.857143,
+     "se": 0.088027
+    },
+    "share_sells_near_cost": {
+     "value": 0.045455,
+     "se": 0.033693
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.350983,
+     "se": 0.075382
+    },
+    "sell_share_of_actions": {
+     "value": 0.676923,
+     "se": 0.057385
+    },
+    "share_never_traded": {
+     "value": 0.856667,
+     "se": 0.02037
+    },
+    "_n_traders": {
+     "value": 300.0
+    }
+   }
+  },
+  "population_closed": {
+   "population": {
+    "trade_share": {
+     "value": 0.134817,
+     "se": 0.010215
+    },
+    "pgr_minus_plr": {
+     "value": 0.05166,
+     "se": 0.013108
+    },
+    "crash_amplification": {
+     "value": 1.3125,
+     "se": 0.060478
+    },
+    "crash_sell_share": {
+     "value": 0.484286,
+     "se": 0.012756
+    },
+    "buy_concentration_top5": {
+     "value": 0.354694,
+     "se": 0.008418
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.220068,
+     "se": 0.005818
+    },
+    "buy_momentum_r4": {
+     "value": 0.011252,
+     "se": 0.002451
+    },
+    "mean_n_holdings": {
+     "value": 1.801785,
+     "se": 0.072047
+    },
+    "final_return": {
+     "value": 0.363866,
+     "se": 0.021141
+    },
+    "share_buys_into_losers": {
+     "value": 0.157301,
+     "se": 0.005846
+    },
+    "share_buys_already_held": {
+     "value": 0.363676,
+     "se": 0.00834
+    },
+    "share_buys_familiar": {
+     "value": 0.833059,
+     "se": 0.011619
+    },
+    "share_sells_near_cost": {
+     "value": 0.413866,
+     "se": 0.010131
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.274629,
+     "se": 0.018279
+    },
+    "sell_share_of_actions": {
+     "value": 0.482454,
+     "se": 0.002426
+    },
+    "share_never_traded": {
+     "value": 0.318333,
+     "se": 0.017926
+    },
+    "_n_traders": {
+     "value": 600.0
+    }
+   }
+  },
+  "dose_herding_closed": {
+   "herding=-2": {
+    "trade_share": {
+     "value": 0.030495,
+     "se": 0.003924
+    },
+    "pgr_minus_plr": {
+     "value": 0.088526,
+     "se": 0.021064
+    },
+    "crash_amplification": {
+     "value": 1.6975,
+     "se": 0.294733
+    },
+    "crash_sell_share": {
+     "value": 0.459459,
+     "se": 0.041348
+    },
+    "buy_concentration_top5": {
+     "value": 0.136782,
+     "se": 0.013972
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.118391,
+     "se": 0.012388
+    },
+    "buy_momentum_r4": {
+     "value": 0.018573,
+     "se": 0.006924
+    },
+    "mean_n_holdings": {
+     "value": 1.611054,
+     "se": 0.085211
+    },
+    "final_return": {
+     "value": 0.341681,
+     "se": 0.028062
+    },
+    "share_buys_into_losers": {
+     "value": 0.18046,
+     "se": 0.018433
+    },
+    "share_buys_already_held": {
+     "value": 0.473563,
+     "se": 0.021175
+    },
+    "share_buys_familiar": {
+     "value": 0.917241,
+     "se": 0.016203
+    },
+    "share_sells_near_cost": {
+     "value": 0.157074,
+     "se": 0.019697
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.16259,
+     "se": 0.017102
+    },
+    "sell_share_of_actions": {
+     "value": 0.489437,
+     "se": 0.012142
+    },
+    "share_never_traded": {
+     "value": 0.363333,
+     "se": 0.028158
+    },
+    "_n_traders": {
+     "value": 300.0
+    }
+   },
+   "herding=-1": {
+    "trade_share": {
+     "value": 0.029527,
+     "se": 0.00346
+    },
+    "pgr_minus_plr": {
+     "value": 0.064396,
+     "se": 0.02548
+    },
+    "crash_amplification": {
+     "value": 1.723077,
+     "se": 0.3139
+    },
+    "crash_sell_share": {
+     "value": 0.45045,
+     "se": 0.042509
+    },
+    "buy_concentration_top5": {
+     "value": 0.272618,
+     "se": 0.015264
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.209891,
+     "se": 0.016701
+    },
+    "buy_momentum_r4": {
+     "value": 0.01908,
+     "se": 0.00733
+    },
+    "mean_n_holdings": {
+     "value": 1.630301,
+     "se": 0.083753
+    },
+    "final_return": {
+     "value": 0.337275,
+     "se": 0.028953
+    },
+    "share_buys_into_losers": {
+     "value": 0.155609,
+     "se": 0.017902
+    },
+    "share_buys_already_held": {
+     "value": 0.472859,
+     "se": 0.024087
+    },
+    "share_buys_familiar": {
+     "value": 0.921592,
+     "se": 0.017677
+    },
+    "share_sells_near_cost": {
+     "value": 0.148194,
+     "se": 0.014896
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.149523,
+     "se": 0.013208
+    },
+    "sell_share_of_actions": {
+     "value": 0.492034,
+     "se": 0.012035
+    },
+    "share_never_traded": {
+     "value": 0.363333,
+     "se": 0.027532
+    },
+    "_n_traders": {
+     "value": 300.0
+    }
+   },
+   "herding=+0": {
+    "trade_share": {
+     "value": 0.030323,
+     "se": 0.003631
+    },
+    "pgr_minus_plr": {
+     "value": 0.092465,
+     "se": 0.024668
+    },
+    "crash_amplification": {
+     "value": 1.94,
+     "se": 0.386019
+    },
+    "crash_sell_share": {
+     "value": 0.422018,
+     "se": 0.042052
+    },
+    "buy_concentration_top5": {
+     "value": 0.415691,
+     "se": 0.014003
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.311475,
+     "se": 0.021739
+    },
+    "buy_momentum_r4": {
+     "value": 0.013581,
+     "se": 0.00788
+    },
+    "mean_n_holdings": {
+     "value": 1.608989,
+     "se": 0.082612
+    },
+    "final_return": {
+     "value": 0.347011,
+     "se": 0.028129
+    },
+    "share_buys_into_losers": {
+     "value": 0.189696,
+     "se": 0.013625
+    },
+    "share_buys_already_held": {
+     "value": 0.490632,
+     "se": 0.023831
+    },
+    "share_buys_familiar": {
+     "value": 0.912178,
+     "se": 0.016565
+    },
+    "share_sells_near_cost": {
+     "value": 0.159119,
+     "se": 0.014311
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.156082,
+     "se": 0.013249
+    },
+    "sell_share_of_actions": {
+     "value": 0.488929,
+     "se": 0.011851
+    },
+    "share_never_traded": {
+     "value": 0.363333,
+     "se": 0.025949
+    },
+    "_n_traders": {
+     "value": 300.0
+    }
+   },
+   "herding=+1": {
+    "trade_share": {
+     "value": 0.027355,
+     "se": 0.00285
+    },
+    "pgr_minus_plr": {
+     "value": 0.076184,
+     "se": 0.02963
+    },
+    "crash_amplification": {
+     "value": 1.859701,
+     "se": 0.389915
+    },
+    "crash_sell_share": {
+     "value": 0.435644,
+     "se": 0.040098
+    },
+    "buy_concentration_top5": {
+     "value": 0.625166,
+     "se": 0.024959
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.454305,
+     "se": 0.029339
+    },
+    "buy_momentum_r4": {
+     "value": 0.012253,
+     "se": 0.008458
+    },
+    "mean_n_holdings": {
+     "value": 1.580839,
+     "se": 0.081489
+    },
+    "final_return": {
+     "value": 0.337624,
+     "se": 0.027174
+    },
+    "share_buys_into_losers": {
+     "value": 0.182781,
+     "se": 0.016554
+    },
+    "share_buys_already_held": {
+     "value": 0.501987,
+     "se": 0.021435
+    },
+    "share_buys_familiar": {
+     "value": 0.908609,
+     "se": 0.016583
+    },
+    "share_sells_near_cost": {
+     "value": 0.143631,
+     "se": 0.015862
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.155727,
+     "se": 0.014818
+    },
+    "sell_share_of_actions": {
+     "value": 0.494307,
+     "se": 0.011725
+    },
+    "share_never_traded": {
+     "value": 0.363333,
+     "se": 0.026046
+    },
+    "_n_traders": {
+     "value": 300.0
+    }
+   },
+   "herding=+2": {
+    "trade_share": {
+     "value": 0.028839,
+     "se": 0.002993
+    },
+    "pgr_minus_plr": {
+     "value": 0.063488,
+     "se": 0.027857
+    },
+    "crash_amplification": {
+     "value": 1.866667,
+     "se": 0.312921
+    },
+    "crash_sell_share": {
+     "value": 0.39823,
+     "se": 0.035516
+    },
+    "buy_concentration_top5": {
+     "value": 0.787392,
+     "se": 0.017659
+    },
+    "buy_concentration_top5_real": {
+     "value": 0.609394,
+     "se": 0.023932
+    },
+    "buy_momentum_r4": {
+     "value": 0.01359,
+     "se": 0.010475
+    },
+    "mean_n_holdings": {
+     "value": 1.554473,
+     "se": 0.065102
+    },
+    "final_return": {
+     "value": 0.337154,
+     "se": 0.03057
+    },
+    "share_buys_into_losers": {
+     "value": 0.228677,
+     "se": 0.019149
+    },
+    "share_buys_already_held": {
+     "value": 0.550062,
+     "se": 0.021789
+    },
+    "share_buys_familiar": {
+     "value": 0.894932,
+     "se": 0.018609
+    },
+    "share_sells_near_cost": {
+     "value": 0.150266,
+     "se": 0.019123
+    },
+    "mean_buy_amount_rel_capital": {
+     "value": 0.151804,
+     "se": 0.013054
+    },
+    "sell_share_of_actions": {
+     "value": 0.481742,
+     "se": 0.011429
+    },
+    "share_never_traded": {
+     "value": 0.363333,
+     "se": 0.031366
+    },
+    "_n_traders": {
+     "value": 300.0
+    }
+   }
+  }
+ },
+ "sim_config": {
+  "quick": false,
+  "weeks": [
+   53,
+   207
+  ],
+  "traders_per_archetype": 100,
+  "population": 200,
+  "reps": 3,
+  "dose_traders_per_level": 100,
+  "kappa": 10.0,
+  "top_n": 30,
+  "seed": 42,
+  "init_pool": 14088,
+  "seconds_per_run": {
+   "archetypes_open": 7.0,
+   "population_open": 2.0,
+   "taiwan_open": 1.5,
+   "taiwan_centered_open": 2.2,
+   "dose_disposition_open": 2.5,
+   "dose_averaging_down_open": 2.4,
+   "dose_overconfidence_open": 3.3,
+   "dose_momentum_open": 2.6,
+   "dose_herding_open": 2.5,
+   "dose_panic_open": 2.5,
+   "dose_familiarity_open": 2.5,
+   "dose_breakeven_open": 2.4,
+   "dose_inattention_open": 5.4,
+   "dose_activity_open": 5.4,
+   "archetypes_closed": 7.0,
+   "population_closed": 1.9,
+   "dose_herding_closed": 2.5
+  },
+  "seconds_total": 56
+ },
+ "taiwan": {
+  "taiwan": {
+   "trade_share": {
+    "value": 0.004756,
+    "se": 0.000461
+   },
+   "pgr_minus_plr": {
+    "value": 0.082125,
+    "se": 0.029579
+   },
+   "crash_amplification": {
+    "value": 2.141176,
+    "se": 0.445161
+   },
+   "crash_sell_share": {
+    "value": 0.46988,
+    "se": 0.056273
+   },
+   "buy_concentration_top5": {
+    "value": 0.498681,
+    "se": 0.031563
+   },
+   "buy_concentration_top5_real": {
+    "value": 0.498681,
+    "se": 0.031563
+   },
+   "buy_momentum_r4": {
+    "value": -0.022874,
+    "se": 0.012735
+   },
+   "mean_n_holdings": {
+    "value": 1.87783,
+    "se": 0.07094
+   },
+   "final_return": {
+    "value": 0.392457,
+    "se": 0.015808
+   },
+   "share_buys_into_losers": {
+    "value": 0.176781,
+    "se": 0.020784
+   },
+   "share_buys_already_held": {
+    "value": 0.472296,
+    "se": 0.025448
+   },
+   "share_buys_familiar": {
+    "value": 0.881266,
+    "se": 0.019603
+   },
+   "share_sells_near_cost": {
+    "value": 0.106987,
+    "se": 0.017064
+   },
+   "mean_buy_amount_rel_capital": {
+    "value": 0.131728,
+    "se": 0.01483
+   },
+   "sell_share_of_actions": {
+    "value": 0.547192,
+    "se": 0.019575
+   },
+   "share_never_traded": {
+    "value": 0.733333,
+    "se": 0.01225
+   },
+   "_n_traders": {
+    "value": 1020.0
+   }
+  }
+ },
+ "taiwan_centered": {
+  "taiwan_centered": {
+   "trade_share": {
+    "value": 0.0642,
+    "se": 0.005385
+   },
+   "pgr_minus_plr": {
+    "value": 0.015577,
+    "se": 0.009678
+   },
+   "crash_amplification": {
+    "value": 1.307692,
+    "se": 0.079366
+   },
+   "crash_sell_share": {
+    "value": 0.488764,
+    "se": 0.015444
+   },
+   "buy_concentration_top5": {
+    "value": 0.426879,
+    "se": 0.009402
+   },
+   "buy_concentration_top5_real": {
+    "value": 0.426879,
+    "se": 0.009402
+   },
+   "buy_momentum_r4": {
+    "value": 0.010496,
+    "se": 0.002918
+   },
+   "mean_n_holdings": {
+    "value": 1.813144,
+    "se": 0.065692
+   },
+   "final_return": {
+    "value": 0.369096,
+    "se": 0.016005
+   },
+   "share_buys_into_losers": {
+    "value": 0.140751,
+    "se": 0.005993
+   },
+   "share_buys_already_held": {
+    "value": 0.365751,
+    "se": 0.010122
+   },
+   "share_buys_familiar": {
+    "value": 0.810694,
+    "se": 0.011498
+   },
+   "share_sells_near_cost": {
+    "value": 0.373849,
+    "se": 0.013113
+   },
+   "mean_buy_amount_rel_capital": {
+    "value": 0.395828,
+    "se": 0.018871
+   },
+   "sell_share_of_actions": {
+    "value": 0.489035,
+    "se": 0.003433
+   },
+   "share_never_traded": {
+    "value": 0.482353,
+    "se": 0.015266
+   },
+   "_n_traders": {
+    "value": 1020.0
+   }
+  },
+  "_medians_subtracted": {
+   "disposition": 0.0,
+   "averaging_down": 0.0,
+   "overconfidence": -1.0,
+   "momentum": 0.0,
+   "herding": 0.0,
+   "panic": 0.0,
+   "familiarity": 0.0,
+   "breakeven": 0.0,
+   "inattention": 0.0,
+   "activity": -1.0,
+   "amount": -1.0
+  }
+ }
+}

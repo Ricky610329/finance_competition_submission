@@ -1,0 +1,255 @@
+topic:
+  id: events-prior
+  title: 先驗資訊：給模擬受訪者上個月的結果（G1）
+  order: 96
+  docs: []
+claims:
+- id: events-prior-p1e-level
+  status: 現行
+  verdict: 較差
+  statement: 給了上個月的真實分布再加當月事件（P1E），Haiku 模擬的水準預測比「維持上個月」誤差高很多；模擬變化與真實變化的相關也沒到門檻 0.4，月份層級的排列檢定不顯著。這是事先登錄的主要檢定，不是描述。
+  values:
+  - label: P1E 水準：模擬變化與真實變化的相關（54 組，門檻 0.4）
+    show: '0.32'
+    ci:
+    - '0.30'
+    - '0.34'
+    key: true
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.arms.P1E_水準.corr
+      ci_path:
+      - haiku.arms.P1E_水準.corr_ci.0
+      - haiku.arms.P1E_水準.corr_ci.1
+  - label: P1E 水準：預測的平均誤差
+    show: '8.36'
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.arms.P1E_水準.mae_pred
+  - label: 「維持上個月」的平均誤差（同一批 54 組）
+    show: '1.96'
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.arms.P1E_水準.mae_persistence
+  - label: P1E 水準：誤差差（預測 − 維持上個月）
+    show: '+6.41'
+    ci:
+    - '+5.69'
+    - '+7.15'
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.arms.P1E_水準.diff
+      ci_path:
+      - haiku.arms.P1E_水準.diff_ci.0
+      - haiku.arms.P1E_水準.diff_ci.1
+  - label: P1E 水準：月份排列檢定，誤差的單尾 p（門檻 0.0167）
+    show: '0.375'
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.arms.P1E_水準.permutation.p_diff
+  source_doc: docs/events-prior.md
+  date: '2026-12-04'
+  note: 區間是 98.33% 雙尾（三個主要檢定的 Bonferroni）；人格 300 位、1,000 次重抽。
+- id: events-prior-p1-level
+  status: 現行
+  verdict: 較差
+  statement: 只給上個月的真實分布（P1，沒有任何當月資訊），Haiku 模擬的水準預測比「維持上個月」誤差高很多。事先登錄的預期是未達門檻（照抄先驗），實際是較差：模型只採用了先驗的一部分（見採用度），水準仍離真實很遠。
+  values:
+  - label: P1 水準：模擬變化與真實變化的相關（54 組，門檻 0.4）
+    show: '0.30'
+    ci:
+    - '0.28'
+    - '0.31'
+    key: true
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.arms.P1_水準.corr
+      ci_path:
+      - haiku.arms.P1_水準.corr_ci.0
+      - haiku.arms.P1_水準.corr_ci.1
+  - label: P1 水準：預測的平均誤差
+    show: '7.72'
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.arms.P1_水準.mae_pred
+  - label: P1 水準：誤差差（預測 − 維持上個月）
+    show: '+5.77'
+    ci:
+    - '+5.16'
+    - '+6.40'
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.arms.P1_水準.diff
+      ci_path:
+      - haiku.arms.P1_水準.diff_ci.0
+      - haiku.arms.P1_水準.diff_ci.1
+  - label: P1 水準：月份排列檢定，誤差的單尾 p（門檻 0.0167）
+    show: '0.592'
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.arms.P1_水準.permutation.p_diff
+  source_doc: docs/events-prior.md
+  date: '2026-12-04'
+- id: events-prior-p2-anchored
+  status: 現行
+  verdict: 較差
+  statement: 給這個人自己上個月的模擬回答（P2，逐月接力），錨定預測比「維持上個月」誤差高；模擬變化與真實變化幾乎沒有相關。模擬幾乎不動（變化的標準差約為真實的三分之一）。
+  values:
+  - label: P2 錨定：模擬變化與真實變化的相關（54 組，門檻 0.4）
+    show: '0.01'
+    ci:
+    - '-0.05'
+    - '0.07'
+    key: true
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.arms.P2_錨定.corr
+      ci_path:
+      - haiku.arms.P2_錨定.corr_ci.0
+      - haiku.arms.P2_錨定.corr_ci.1
+  - label: P2 錨定：預測的平均誤差
+    show: '2.68'
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.arms.P2_錨定.mae_pred
+  - label: P2 錨定：誤差差（預測 − 維持上個月）
+    show: '+0.73'
+    ci:
+    - '+0.66'
+    - '+0.80'
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.arms.P2_錨定.diff
+      ci_path:
+      - haiku.arms.P2_錨定.diff_ci.0
+      - haiku.arms.P2_錨定.diff_ci.1
+  - label: P2 錨定：月份排列檢定，誤差的單尾 p（門檻 0.0167）
+    show: '0.539'
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.arms.P2_錨定.permutation.p_diff
+  - label: P2 錨定：模擬月變化的標準差（真實 3.08）
+    show: '0.98'
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.arms.P2_錨定.change_sd
+  source_doc: docs/events-prior.md
+  date: '2026-12-04'
+- id: events-prior-sonnet-p1e
+  status: 描述
+  statement: 跨模型檢查：Sonnet 5.5 做 P1E（100 位人格、6 個月），水準誤差比 Haiku 的 P1E 低一些，但仍遠高於「維持上個月」，相關也沒到 0.4。這是 100 人的跨模型描述，不下判定。Sonnet
+    每次呼叫只輸出約 349 個 token（Haiku 約 1,550），表示沒有產生推理 token。
+  values:
+  - label: Sonnet P1E 水準：模擬變化與真實變化的相關（54 組，門檻 0.4）
+    show: '0.28'
+    ci:
+    - '0.27'
+    - '0.30'
+    key: true
+    source:
+      file: docs/experiments/events_prior.json
+      path: sonnet.arms.Sonnet_P1E_水準.corr
+      ci_path:
+      - sonnet.arms.Sonnet_P1E_水準.corr_ci.0
+      - sonnet.arms.Sonnet_P1E_水準.corr_ci.1
+  - label: Sonnet P1E 水準：預測的平均誤差
+    show: '7.54'
+    source:
+      file: docs/experiments/events_prior.json
+      path: sonnet.arms.Sonnet_P1E_水準.mae_pred
+  - label: Sonnet P1E 水準：誤差差（預測 − 維持上個月）
+    show: '+5.59'
+    ci:
+    - '+4.70'
+    - '+6.53'
+    source:
+      file: docs/experiments/events_prior.json
+      path: sonnet.arms.Sonnet_P1E_水準.diff
+      ci_path:
+      - sonnet.arms.Sonnet_P1E_水準.diff_ci.0
+      - sonnet.arms.Sonnet_P1E_水準.diff_ci.1
+  - label: Sonnet 的 P1E 減 Haiku 的 P1E 的誤差差（同一批 100 位人格）
+    show: '-0.82'
+    ci:
+    - '-1.40'
+    - '-0.31'
+    source:
+      file: docs/experiments/events_prior.json
+      path: sonnet.contrasts.Sonnet_P1E_水準 − P1E_水準.diff
+      ci_path:
+      - sonnet.contrasts.Sonnet_P1E_水準 − P1E_水準.ci.0
+      - sonnet.contrasts.Sonnet_P1E_水準 − P1E_水準.ci.1
+  source_doc: docs/events-prior.md
+  date: '2026-12-04'
+- id: events-prior-adoption
+  status: 描述
+  statement: 先驗只被採用了一部分：有先驗時模擬離上個月真實值的平均距離，是沒有先驗時（P0）的 0.54 倍（P1）與 0.60 倍（P1E）。沒有照抄，也沒有不理；水準仍離真實約 8 到 9 個指數點，所以水準預測的誤差遠高於「維持上個月」。加事件之後採用度略低（距離略大）。
+  values:
+  - label: P1 的先驗採用度（有先驗距離 ÷ 沒先驗距離；1 ＝ 沒理先驗，0 ＝ 完全照抄）
+    show: '0.54'
+    key: true
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.prior_adoption.P1_水準.ratio
+  - label: P1E 的先驗採用度
+    show: '0.60'
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.prior_adoption.P1E_水準.ratio
+  - label: P1 有先驗時，模擬離上個月真實值的平均距離（指數點）
+    show: '8.33'
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.prior_adoption.P1_水準.distance_with_prior
+  - label: P1E 有先驗時的平均距離（指數點）
+    show: '9.21'
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.prior_adoption.P1E_水準.distance_with_prior
+  - label: 沒有先驗（P0）時的平均距離（指數點）
+    show: '15.39'
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.prior_adoption.P1_水準.distance_without_prior
+  source_doc: docs/events-prior.md
+  date: '2026-12-04'
+- id: events-prior-event-contrast
+  status: 描述
+  statement: P1E 與 P1 只在 07 到 10 月的提示不同。事件讓水準誤差再高一些（誤差差的區間不含 0），相關只高一點點，兩者都沒過門檻。事件沒有幫上忙。
+  values:
+  - label: P1E 減 P1 的水準誤差差
+    show: '+0.64'
+    ci:
+    - '+0.45'
+    - '+0.86'
+    key: true
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.contrasts.P1E_水準 − P1_水準.diff
+      ci_path:
+      - haiku.contrasts.P1E_水準 − P1_水準.ci.0
+      - haiku.contrasts.P1E_水準 − P1_水準.ci.1
+  - label: P1E 的水準變化標準差（真實 3.08）
+    show: '9.47'
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.arms.P1E_水準.change_sd
+  source_doc: docs/events-prior.md
+  date: '2026-12-04'
+- id: events-prior-effective-pairs
+  status: 描述
+  statement: 54 組月變化（6 次月變化 × 9 個分項）因為同月各題一起動，有效的獨立資訊只有約 9 組；這是這個實驗檢定力很低的原因。
+  values:
+  - label: 有效組數（54 組扣掉同月各題的共同變動）
+    show: '9.2'
+    key: true
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.real_effective_pairs.effective_pairs
+  - label: 同月各題變化的相關（平均）
+    show: '0.61'
+    source:
+      file: docs/experiments/events_prior.json
+      path: haiku.real_effective_pairs.mean_cross_question_corr
+  source_doc: docs/events-prior.md
+  date: '2026-12-04'

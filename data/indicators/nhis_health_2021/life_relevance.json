@@ -1,0 +1,11 @@
+{
+ "relevant": [],
+ "rationale": "自覺健康狀況主要取決於本人的身體感受與健康狀態，這些財務或家庭事實與題目內容沒有直接關係。收入、房貸、保險或照顧負擔等，只能間接推論影響，依原則不確定就不選。",
+ "model": "claude-haiku-5-5",
+ "effort": "high",
+ "prompt_versions": {
+  "shared/simulator_background.system": 2,
+  "memory/life_relevance.system": 1,
+  "memory/life_relevance.user": 1
+ }
+}

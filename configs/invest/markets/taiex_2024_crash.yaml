@@ -1,0 +1,44 @@
+# 真實行情轉接：2024-08 台股急跌（08-02 −4.43%、08-05 −8.35%）。和 taiex_replay 只差 id、start、days
+# 遮蔽：重設基準為 100、日期換成「第 n 天」、不提真實名稱
+version: 1
+id: taiex_2024_crash
+kind: csv
+path: data/lived/taiex_daily.csv
+start: "2024-06-14"   # 依規則：2024-08-05 是第 35 天（docs/tw-crash-2024.md）
+days: 45
+warmup: 20
+seed: 11              # 只用在由大盤衍生的 B、C 的個別波動
+cash_rate: 0.01
+volume_base: 1.0
+
+# A 直接用 CSV 的收盤（重設基準為 100）；B、C 由 A 的日報酬依 beta 衍生，加上固定種子的個別波動（假設，因為 CSV 只有指數）
+assets:
+  - code: A
+    kind: etf
+    masked: 大盤型 ETF，追蹤台灣上市大型股的整體表現
+    real_name: 台灣加權指數
+    source: csv
+    start_price: 100
+  - code: B
+    kind: stock
+    masked: 高波動的成長股，屬於科技產業
+    real_name: 某科技成長股（由加權指數衍生）
+    beta: 1.6
+    idio_vol: 0.018
+    start_price: 100
+  - code: C
+    kind: stock
+    masked: 穩定配息的大型股，屬於傳統產業
+    real_name: 某電信股（由加權指數衍生）
+    beta: 0.5
+    idio_vol: 0.005
+    start_price: 100
+
+shocks: []
+
+social:
+  hot_threshold: 0.03
+  panic_threshold: -0.03
+  hot: [討論區氣氛熱絡，很多人貼出獲利截圖，喊著還會再漲。, 社群上一堆人說「現在不買就來不及了」。]
+  panic: [討論區一片哀號，不少人說要全部出場。, 社群上很多人在問要不要停損。]
+  calm: [討論區沒什麼特別的話題。, 社群上討論股票的人不多。]

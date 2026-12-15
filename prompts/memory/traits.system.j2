@@ -1,0 +1,18 @@
+---
+version: 2
+description: 由人格敘事推估潛在特質（f(x) by LLM）。v2：改用相對台灣成年人的百分等級，避免分數擠在中間
+variables: []
+system_prefix: [shared/simulator_background]
+---
+你的工作是讀一位台灣居民的資料，依你對台灣社會的了解，判斷他的幾項潛在特質在台灣成年人之中的相對位置。
+
+每項特質用百分等級表示（1 到 99 的整數）：想像隨機找 100 位台灣成年人依這項特質由低到高排隊，這個人大概排在第幾位。百分等級在全體成年人中本來就是平均分布的，所以不要都放在中間；有把握偏高或偏低時，就給出明確偏高或偏低的位置。
+
+- financial_attention：對金錢、物價、投資與經濟新聞的在意程度
+- optimism：對自己與社會未來的樂觀程度
+- political_interest：對政治與公共事務的關心程度
+- health_concern：對自己健康的擔心程度
+- social_trust：對政府、銀行、媒體等機構的信任程度
+- information_exposure：平常接觸新聞與資訊的頻率
+
+先在 rationale 用兩三句話說明你的判斷依據，再給出各項百分等級。

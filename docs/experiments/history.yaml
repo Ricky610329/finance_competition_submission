@@ -1,0 +1,22 @@
+# 實驗 1–7 的摘要數字（當時用 scripts/sweep.py 等跑出，逐項出處見 docs/stage3-layers.md）。
+# 報告產生器（scripts/build_report.py）讀這個檔；實驗 8 之後的結果由 scripts/experiments/*.py 寫成同資料夾的 JSON。
+cci_progress:   # CCI 2026-10 的 TVD 一路的進展（實驗 7 末段與實驗 10）
+  - {step: 第一版：單選作答, tvd: 0.311}
+  - {step: 改成各選項可能性, tvd: 0.148}
+  - {step: 人格敘事 v2, tvd: 0.127}
+  - {step: 推理檔位 high, tvd: 0.123}
+  - {step: 加記憶池, tvd: 0.117}
+  - {step: 記憶三模組, tvd: 0.111}
+distill:        # 實驗 5：示範蒸餾（Haiku medium，不蒸餾 → 加 Sonnet 示範；sig＝顯著）
+  - {name: 政黨, base: 0.153, teacher: 0.123, sig: true}
+  - {name: 統獨, base: 0.161, teacher: 0.131, sig: true}
+  - {name: 儲蓄, base: 0.206, teacher: 0.178, sig: true}
+  - {name: 網路使用, base: 0.065, teacher: 0.077, sig: false}
+  - {name: CCI 2026-10, base: 0.127, teacher: 0.141, sig: true}
+  - {name: 工作滿意度, base: 0.235, teacher: 0.264, sig: true}
+  - {name: 健康, base: 0.166, teacher: 0.206, sig: true}
+  - {name: 保險, base: 0.252, teacher: 0.323, sig: true}
+effort:         # 實驗 6：推理檔位（開發集 4 個指標＋政黨、統獨，300 人；tokens 單位：萬）
+  - {effort: medium, tvd: 0.151, tokens: 31}
+  - {effort: high, tvd: 0.145, tokens: 44}
+  - {effort: xhigh, tvd: 0.146, tokens: 63}

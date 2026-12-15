@@ -1,0 +1,25 @@
+---
+version: 1
+description: 一位投資人的資料：基本資料、人格敘事與人格卡、生活知識的事實
+variables: [persona, narrative, card, life_lines]
+---
+這位投資人的資料：
+- {{ persona.sex }}性，{{ persona.age }} 歲，住在{{ persona.county }}
+- 婚姻狀況：{{ persona.marital }}
+- 教育程度：{{ persona.education }}
+- 勞動狀態：{{ persona.labor_status }}
+{% if narrative %}
+
+關於這個人：
+{{ narrative.narrative }}
+{% for label, text in card %}
+- {{ label }}：{{ text }}
+{% endfor %}
+{% endif %}
+
+這個人自己生活中確定的狀況（如果和上面的描述不一致，以這裡為準）：
+{% for label, text in life_lines %}
+- {{ label }}：{{ text }}
+{% endfor %}
+
+請評定這個人的九項交易傾向與兩個尺度。

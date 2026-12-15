@@ -1,0 +1,14 @@
+---
+version: 1
+description: 示範蒸餾：較強的模型對幾位不同受訪者仔細推想後的作答，作為參考範例（所有受訪者共用，可快取）
+variables: [examples]
+---
+以下是幾位不同受訪者經過仔細推想後的作答，可以參考他們如何依各自的處境作答。你仍要依你扮演的這個人自己的條件回答，不要照抄。
+{% for ex in examples %}
+
+範例 {{ loop.index }}：{{ ex.card }}
+{% for q in ex.answers %}
+- [{{ q.key }}] {% for o, p in q.dist %}{{ o }} {{ p }}{% if not loop.last %}／{% endif %}{% endfor %}
+
+{% endfor %}
+{% endfor %}

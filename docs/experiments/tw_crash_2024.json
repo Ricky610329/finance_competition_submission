@@ -1,0 +1,111 @@
+{
+  "run_id": "taiex_2024_crash_dall_x6_llm-ehigh_mem-ledger_tw2024",
+  "targets": {
+    "T1_count_ratio": 1.467,
+    "T1b_value_ratio": 1.185,
+    "T2_non_institutional_net_e8": 2246.5,
+    "T3_rebound_net_e8": -270.0,
+    "T4_margin_units_change": -0.07
+  },
+  "n_personas": 20,
+  "n_agents": 120,
+  "invalid_rate": 0.0,
+  "metrics": {
+    "S1_count_ratio": {
+      "value": 2.103960396039604,
+      "lo": 1.6665973377703827,
+      "hi": 3.0633263133263116
+    },
+    "S1b_any_ratio": {
+      "value": 2.0854271356783918,
+      "lo": 1.637512855126867,
+      "hi": 3.0608466065485014
+    },
+    "S2_net_over_nav": {
+      "value": -0.022523356855977426,
+      "lo": -0.04064755891614491,
+      "hi": -0.005423186436126759
+    },
+    "S3_rebound_net_over_nav": {
+      "value": 0.009034646518449185,
+      "lo": -0.00047995366988610674,
+      "hi": 0.02632536453028713
+    },
+    "S4_shares_change": {
+      "value": -0.03147548528130706,
+      "lo": -0.08040415136437905,
+      "hi": 0.00877396096971898
+    },
+    "crash_trade_share": {
+      "value": 0.3458333333333333,
+      "lo": 0.26666666666666666,
+      "hi": 0.425
+    },
+    "pre_trade_share": {
+      "value": 0.16583333333333333,
+      "lo": 0.09665625,
+      "hi": 0.2429374999999999
+    }
+  },
+  "verdict": {
+    "R1": "一致（交易放大）",
+    "R2": "方向相反（淨賣）",
+    "overall": "不成立"
+  },
+  "by_segment": {
+    "mid_dividend": {
+      "S1_count_ratio": 3.0,
+      "S1b_any_ratio": 3.0,
+      "S2_net_over_nav": 0.014163045219850592,
+      "S3_rebound_net_over_nav": 0.004723960009989159,
+      "S4_shares_change": 0.030675596661882798,
+      "crash_trade_share": 0.1875,
+      "pre_trade_share": 0.0625
+    },
+    "pre_retire": {
+      "S1_count_ratio": 120.0,
+      "S1b_any_ratio": 120.0,
+      "S2_net_over_nav": -0.03342696159212852,
+      "S3_rebound_net_over_nav": -0.005673256740874028,
+      "S4_shares_change": -0.1473684210526316,
+      "crash_trade_share": 0.25,
+      "pre_trade_share": 0.0020833333333333333
+    },
+    "salary_dca": {
+      "S1_count_ratio": 1.7241379310344829,
+      "S1b_any_ratio": 1.7241379310344829,
+      "S2_net_over_nav": 0.019614418022608063,
+      "S3_rebound_net_over_nav": 0.0015629022276199334,
+      "S4_shares_change": 0.03617310059657197,
+      "crash_trade_share": 0.20833333333333334,
+      "pre_trade_share": 0.12083333333333333
+    },
+    "social_short": {
+      "S1_count_ratio": 1.341991341991342,
+      "S1b_any_ratio": 1.2888888888888888,
+      "S2_net_over_nav": -0.16289779938589655,
+      "S3_rebound_net_over_nav": 0.14195631414764606,
+      "S4_shares_change": -0.015356102727032028,
+      "crash_trade_share": 0.6041666666666666,
+      "pre_trade_share": 0.46875
+    },
+    "young_growth": {
+      "S1_count_ratio": 2.7380952380952386,
+      "S1b_any_ratio": 2.7380952380952386,
+      "S2_net_over_nav": -0.008632057065833131,
+      "S3_rebound_net_over_nav": 0.008975370342161573,
+      "S4_shares_change": -0.008736671416638031,
+      "crash_trade_share": 0.4791666666666667,
+      "pre_trade_share": 0.175
+    }
+  },
+  "net_crash_value": -2285988.302688249,
+  "nav_base_value": 101494120.85,
+  "usage": {
+    "input": 9623909,
+    "output": 3435440,
+    "cache_read": 7803000,
+    "cache_write": 0,
+    "calls": 5400
+  }
+}

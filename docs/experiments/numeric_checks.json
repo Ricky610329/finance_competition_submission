@@ -1,0 +1,5586 @@
+{
+ "meta": {
+  "seed": 0,
+  "reps": 2000,
+  "ci": 95.0,
+  "primary_effort": "medium",
+  "cutoff": "2021-12-31",
+  "registration": "docs/numeric-checks.md"
+ },
+ "g2a": {
+  "medium": {
+   "effort": "medium",
+   "phenomena": {
+    "framing_asian_disease": {
+     "name": "框架效應（亞洲疾病問題）",
+     "kind": "share_diff",
+     "conditions": [
+      "be_framing_loss",
+      "be_framing_gain"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1055,
+      1003
+     ],
+     "effect": {
+      "human": {
+       "value": 0.3558,
+       "lo": 0.3165589487461785,
+       "hi": 0.39845874698180334,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.0782999999999997,
+       "lo": 0.06919999999999993,
+       "hi": 0.08746666666666658,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.730477560378864,
+       "lo": 0.6466538893874995,
+       "hi": 0.8234938800936668,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.17611889759345734,
+       "lo": 0.15654336203163674,
+       "hi": 0.19603788492330784,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.22006745362563154,
+      "lo": 0.1859746707822158,
+      "hi": 0.2593877676753594,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.24110103738451982,
+      "lo": 0.20334971668680732,
+      "hi": 0.28481186841410916,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": null,
+      "sim": null,
+      "human_over_sim": null
+     },
+     "sensitivity": null,
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.078,
+     "doc_gap": 0.0002999999999997033
+    },
+    "outcome_bias": {
+     "name": "結果偏誤（手術決策評價）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_outcome_failure",
+      "be_outcome_success"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1006,
+      1052
+     ],
+     "effect": {
+      "human": {
+       "value": 0.7808000000000002,
+       "lo": 0.6700363881350683,
+       "hi": 0.8905637467967863,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.43236666666666235,
+       "lo": 0.38839416666666743,
+       "hi": 0.47644500000000095,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.5996147157819673,
+       "lo": 0.5140269172961222,
+       "hi": 0.6829405469492632,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.27479901359463876,
+       "lo": 0.24630944293294307,
+       "hi": 0.30309081380985875,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.5537482923497211,
+      "lo": 0.46711932917285254,
+      "hi": 0.6573994073439515,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.4582926441961467,
+      "lo": 0.38546035553839253,
+      "hi": 0.5470140176850359,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.3021695089349936,
+      "sim": 1.573392353236226,
+      "human_over_sim": 0.8276190654267712
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 1.5505547959087018,
+        "lo": 1.372577323304279,
+        "hi": 1.733623906540348,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 2.58591851583662,
+        "lo": 2.1611500970740334,
+        "hi": 3.1059705138511,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 0.749793838964393,
+        "lo": 0.6536074154166903,
+        "hi": 0.8905887510204255,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 1.2504593687074117,
+        "lo": 1.0295593815540505,
+        "hi": 1.5844782572890088,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.432,
+     "doc_gap": 0.0003666666666623519
+    },
+    "anchoring_africa": {
+     "name": "錨定效應（聯合國非洲國家數）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_anchor_africa_low",
+      "be_anchor_africa_high"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1002,
+      1056
+     ],
+     "effect": {
+      "human": {
+       "value": 1.0195000000000007,
+       "lo": 0.9201815119760482,
+       "hi": 1.1212693930321171,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.08326666666666682,
+       "lo": 0.047458333333333866,
+       "hi": 0.12126916666666746,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.837612847571694,
+       "lo": 0.7481974984496992,
+       "hi": 0.9339249690987914,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.07562885557652536,
+       "lo": 0.04322088011023368,
+       "hi": 0.11015300305104829,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.08167402321399388,
+      "lo": 0.04663249812632111,
+      "hi": 0.11956324420517979,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.09029094503000928,
+      "lo": 0.05193607946272742,
+      "hi": 0.13218013756509328,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.217149430020817,
+      "sim": 1.100990700334122,
+      "human_over_sim": 1.1055038245567776
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 0.2807240087589321,
+        "lo": 0.16172363979012358,
+        "hi": 0.41380496131376604,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.3351476873507531,
+        "lo": 0.19332851909966522,
+        "hi": 0.49870251555678624,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 0.11145845186436852,
+        "lo": 0.06327070586205255,
+        "hi": 0.1643309720611172,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.1330667887765755,
+        "lo": 0.07628123328434593,
+        "hi": 0.19742116870365856,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.083,
+     "doc_gap": 0.0002666666666668177
+    },
+    "anchoring_redwood": {
+     "name": "錨定效應（最高紅杉樹高度）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_anchor_redwood_low",
+      "be_anchor_redwood_high"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1049,
+      1009
+     ],
+     "effect": {
+      "human": {
+       "value": 1.8117,
+       "lo": 1.718496874176265,
+       "hi": 1.9065965887564826,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": -0.08463333333333312,
+       "lo": -0.12060583333333337,
+       "hi": -0.04876249999999975,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 1.6856705220701644,
+       "lo": 1.5719920528847975,
+       "hi": 1.8059181349114917,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": -0.07994419724070038,
+       "lo": -0.11471150006194723,
+       "hi": -0.0456894604003002,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": -0.04671487185148375,
+      "lo": -0.0669609381748559,
+      "hi": -0.027231154110003805,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": -0.047425755029827106,
+      "lo": -0.06802816299509225,
+      "hi": -0.02739786307278692,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.0747651906346796,
+      "sim": 1.058655115123796,
+      "human_over_sim": 1.015217491778708
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": -0.3472367895897423,
+        "lo": -0.4996772328470847,
+        "hi": -0.19673994462356276,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": -0.20599327391885713,
+        "lo": -0.2979361640879851,
+        "hi": -0.11877536884644647,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": -0.16334815589137347,
+        "lo": -0.23685575974811718,
+        "hi": -0.09323133974269968,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": -0.09690396418083311,
+        "lo": -0.140776920757711,
+        "hi": -0.05534981275737277,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": true,
+     "doc_effect": -0.085,
+     "doc_gap": 0.00036666666666688996
+    },
+    "sunk_cost_coffee": {
+     "name": "沉沒成本（咖啡折扣卡）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_sunk_cost_prepaid",
+      "be_sunk_cost_no_prepay"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1023,
+      1035
+     ],
+     "effect": {
+      "human": {
+       "value": 0.9331999999999998,
+       "lo": 0.818830025358777,
+       "hi": 1.0374140422457392,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.163333333333334,
+       "lo": 0.09885416666666688,
+       "hi": 0.2294016666666667,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.6905352984920411,
+       "lo": 0.5999196305415678,
+       "hi": 0.776461381697573,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.12196634011164943,
+       "lo": 0.07369230282814666,
+       "hi": 0.17114644059232173,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.1750250035719396,
+      "lo": 0.10430941729009062,
+      "hi": 0.25235343243420416,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.17662578636891388,
+      "lo": 0.10495037049762679,
+      "hi": 0.2555934046004517,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.3514153469603634,
+      "sim": 1.339167291433167,
+      "human_over_sim": 1.0091460235069576
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 0.3713092754954291,
+        "lo": 0.22693004805720404,
+        "hi": 0.522690620986551,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.5377122303613979,
+        "lo": 0.32369476149072046,
+        "hi": 0.7744853448112691,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 0.17939753801693684,
+        "lo": 0.10768976420126823,
+        "hi": 0.25081099859936906,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.2597948843581159,
+        "lo": 0.15474948039609104,
+        "hi": 0.3724363852138544,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.163,
+     "doc_gap": 0.0003333333333339905
+    },
+    "absolute_vs_relative_saving": {
+     "name": "絕對 vs 相對節省（計算機／外套）",
+     "kind": "share_diff",
+     "conditions": [
+      "be_abs_rel_jacket",
+      "be_abs_rel_calculator"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1027,
+      1031
+     ],
+     "effect": {
+      "human": {
+       "value": 0.3934,
+       "lo": 0.3554289517650026,
+       "hi": 0.4342307645086071,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.16996666666666665,
+       "lo": 0.1515324999999998,
+       "hi": 0.1880691666666666,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.8119841269784642,
+       "lo": 0.7296040645393327,
+       "hi": 0.9013155940578865,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.34203482512262595,
+       "lo": 0.3045242023014371,
+       "hi": 0.37855320920829977,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.4320454160311811,
+      "lo": 0.37354816202691316,
+      "hi": 0.49902505813610537,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.4212333883858022,
+      "lo": 0.3627975280936143,
+      "hi": 0.48911828179028505,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": null,
+      "sim": null,
+      "human_over_sim": null
+     },
+     "sensitivity": null,
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.17,
+     "doc_gap": -3.333333333335742e-05
+    },
+    "endowment_wta_wtp": {
+     "name": "WTA/WTP 落差（保有效果，Thaler 疾病風險）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_endowment_wtp",
+      "be_endowment_wta"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      712,
+      673
+     ],
+     "effect": {
+      "human": {
+       "value": 3.5601000000000007,
+       "lo": 3.2964482257041254,
+       "hi": 3.8252831423109668,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 2.257733333333336,
+       "lo": 2.123779999999999,
+       "hi": 2.385409166666666,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 1.4192856923196264,
+       "lo": 1.287790610942959,
+       "hi": 1.5569767219019819,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 1.1163384238124143,
+       "lo": 1.0498284935525073,
+       "hi": 1.1806811137546072,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.634176942595246,
+      "lo": 0.5786355932090904,
+      "hi": 0.6994850216610154,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.7865494803853855,
+      "lo": 0.7025879845808748,
+      "hi": 0.8825702970395333,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 2.508374472641593,
+      "sim": 2.0224452416704755,
+      "human_over_sim": 1.2402681768381305
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 2.5910269209534276,
+        "lo": 2.4161744337477615,
+        "hi": 2.7744239982272574,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 1.825585176384574,
+        "lo": 1.631711979865737,
+        "hi": 2.0588631267122497,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 1.4800734450365003,
+        "lo": 1.3862647206193948,
+        "hi": 1.5784809245362992,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 1.042829821399471,
+        "lo": 0.9330392141366377,
+        "hi": 1.1769702316667423,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 2.258,
+     "doc_gap": -0.00026666666666397276
+    },
+    "certainty_effect_wtp": {
+     "name": "確定性效果（消除風險 vs 部分降低風險的 WTP）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_certainty_wtp_partial",
+      "be_endowment_wtp"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      673,
+      712
+     ],
+     "effect": {
+      "human": {
+       "value": 1.0611000000000002,
+       "lo": 0.8717612630849629,
+       "hi": 1.2419444525602286,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 1.160133333333333,
+       "lo": 1.0723141666666662,
+       "hi": 1.2526091666666663,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.6071910491142224,
+       "lo": 0.49961321694939603,
+       "hi": 0.7174738336809968,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.6012851597190294,
+       "lo": 0.5554164725904239,
+       "hi": 0.6503136010024592,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 1.0933308202180123,
+      "lo": 0.9111745340376213,
+      "hi": 1.347052446784208,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.9902734248078779,
+      "lo": 0.8203844757471153,
+      "hi": 1.2225149416179426,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.7475554054163769,
+      "sim": 1.9294228613183204,
+      "human_over_sim": 0.905739970460556
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 1.530159098856205,
+        "lo": 1.3932950669110722,
+        "hi": 1.6945335076632018,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 2.5200620152230826,
+        "lo": 2.085961123767843,
+        "hi": 3.133342683563545,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 1.3051647851535786,
+        "lo": 1.1901850006139585,
+        "hi": 1.4448945093969692,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 2.1495125579627183,
+        "lo": 1.7751815862780027,
+        "hi": 2.671381268882774,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "D",
+     "reversed": false,
+     "doc_effect": 1.16,
+     "doc_gap": 0.0001333333333330966
+    },
+    "allais_common_consequence": {
+     "name": "Allais 悖論（共同結果效應）",
+     "kind": "share_diff",
+     "conditions": [
+      "be_allais_form2",
+      "be_allais_form1"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1007,
+      1051
+     ],
+     "effect": {
+      "human": {
+       "value": 0.2637,
+       "lo": 0.2225050006755754,
+       "hi": 0.3037341605904245,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.2857333333333326,
+       "lo": 0.2730999999999998,
+       "hi": 0.29900583333333325,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.537977179565635,
+       "lo": 0.4516292030839206,
+       "hi": 0.6208760595777515,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.6249412646519559,
+       "lo": 0.5982958815713562,
+       "hi": 0.6542576367489112,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 1.0835545443053949,
+      "lo": 0.9354838306001919,
+      "hi": 1.2912952531473234,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 1.1616501375700288,
+      "lo": 0.9972745397887013,
+      "hi": 1.39111257724623,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": null,
+      "sim": null,
+      "human_over_sim": null
+     },
+     "sensitivity": null,
+     "class": "D",
+     "reversed": false,
+     "doc_effect": 0.286,
+     "doc_gap": -0.00026666666666735894
+    },
+    "base_rate_neglect": {
+     "name": "基率忽略（工程師／律師）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_baserate_30_engineers",
+      "be_baserate_70_engineers"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1043,
+      1015
+     ],
+     "effect": {
+      "human": {
+       "value": 0.8221999999999996,
+       "lo": 0.6983133864515492,
+       "hi": 0.9460065461037457,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.3664666666666676,
+       "lo": 0.3229608333333339,
+       "hi": 0.40967166666666555,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.6006838076149621,
+       "lo": 0.5078338849922204,
+       "hi": 0.7005341391400955,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.2941104588746795,
+       "lo": 0.2586194037669089,
+       "hi": 0.3291748303035846,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.44571474904727293,
+      "lo": 0.3686580734255975,
+      "hi": 0.5433491991105788,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.48962608138623925,
+      "lo": 0.4017788844391692,
+      "hi": 0.6016171059390205,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.3687733705767364,
+      "sim": 1.2460171191083655,
+      "human_over_sim": 1.0985189124497854
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 1.1047946532778674,
+        "lo": 0.9500882307853906,
+        "hi": 1.2739674717652052,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 1.839228291610684,
+        "lo": 1.48549563758512,
+        "hi": 2.2880565200556426,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 0.3411539399258163,
+        "lo": 0.2945126933024137,
+        "hi": 0.39010395641173057,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.5679426273872455,
+        "lo": 0.46044694816357123,
+        "hi": 0.7083024195362903,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.366,
+     "doc_gap": 0.00046666666666761447
+    },
+    "conjunction_fallacy_linda": {
+     "name": "合取謬誤（Linda）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_linda_single",
+      "be_linda_conjunction"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1029,
+      1029
+     ],
+     "effect": {
+      "human": {
+       "value": 0.9518,
+       "lo": 0.850340136054422,
+       "hi": 1.0505587949465507,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": -0.2580666666666658,
+       "lo": -0.3120366666666663,
+       "hi": -0.2055308333333338,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.8307503050245849,
+       "lo": 0.7361747700192945,
+       "hi": 0.9269744140139883,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": -0.18017942163124875,
+       "lo": -0.21820214348340738,
+       "hi": -0.1435034250612772,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": -0.27113539258947866,
+      "lo": -0.33914242173380094,
+      "hi": -0.21086845427761483,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": -0.2168875780622393,
+      "lo": -0.2732430178821512,
+      "hi": -0.16777134988589515,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.1457112856212948,
+      "sim": 1.4322760298055532,
+      "human_over_sim": 0.7999235215692587
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": -0.8214825867578878,
+        "lo": -1.0014238873132841,
+        "hi": -0.6583843035540602,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": -0.9888441590564052,
+        "lo": -1.2513169719494257,
+        "hi": -0.7704372260207804,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": -0.33202249574199993,
+        "lo": -0.40465732670682614,
+        "hi": -0.2647325201862674,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": -0.39966581262004375,
+        "lo": -0.5065843736897381,
+        "hi": -0.3105468701124321,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": true,
+     "doc_effect": -0.258,
+     "doc_gap": -6.666666666577115e-05
+    },
+    "present_bias": {
+     "name": "現時偏誤（時間折現）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_present_bias_now",
+      "be_present_bias_future"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      2058,
+      2058
+     ],
+     "effect": {
+      "human": {
+       "value": 0.4450999999999996,
+       "lo": 0.379980563654033,
+       "hi": 0.5107021379980566,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.11633333333333429,
+       "lo": 0.07069916666666709,
+       "hi": 0.16173333333333328,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.4306814790611607,
+       "lo": 0.36834569808788625,
+       "hi": 0.4958269525887267,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.09742300477297043,
+       "lo": 0.05929650691083611,
+       "hi": 0.13497795872220683,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.26136448738111523,
+      "lo": 0.15874738613861444,
+      "hi": 0.3746923601269637,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.22620662719312215,
+      "lo": 0.13747873368507915,
+      "hi": 0.3242069355634794,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.0334783863245518,
+      "sim": 1.1941053717695478,
+      "human_over_sim": 0.8654834077105252
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 0.39300761412761837,
+        "lo": 0.24030638677245908,
+        "hi": 0.5531921207688402,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.9125249940729577,
+        "lo": 0.5562927500373822,
+        "hi": 1.310017768073683,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 0.1815370697022346,
+        "lo": 0.112335337555762,
+        "hi": 0.2522370469550896,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.4215112061423349,
+        "lo": 0.2616315211154219,
+        "hi": 0.599723458544018,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.116,
+     "doc_gap": 0.00033333333333428194
+    },
+    "reflection_effect": {
+     "name": "反射效應（獲利域風險趨避、損失域風險尋求）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_risk_gain",
+      "be_risk_loss"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      2058,
+      2058
+     ],
+     "effect": {
+      "human": {
+       "value": 0.41290000000000004,
+       "lo": 0.3168002915451895,
+       "hi": 0.5048590864917393,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.2237999999999989,
+       "lo": 0.16945833333333332,
+       "hi": 0.27910166666666636,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.27517948924298286,
+       "lo": 0.21096313146276544,
+       "hi": 0.33769006062631474,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.18042835936305443,
+       "lo": 0.13689257965072157,
+       "hi": 0.22490797178652094,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.5420198595301499,
+      "lo": 0.38327757608123564,
+      "hi": 0.7515547654280035,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.6556751735364136,
+      "lo": 0.4632362739256924,
+      "hi": 0.9137535942296277,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.500475203060684,
+      "sim": 1.2403815053800544,
+      "human_over_sim": 1.2096884680660702
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 0.5801310451393388,
+        "lo": 0.45133356183987255,
+        "hi": 0.7076058715582345,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 2.1081914452827712,
+        "lo": 1.5325811376586662,
+        "hi": 2.896758831125715,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 0.29182754887482987,
+        "lo": 0.22794534602024,
+        "hi": 0.35608410988339584,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 1.0604989117381012,
+        "lo": 0.7741289421082355,
+        "hi": 1.4537436138419444,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.224,
+     "doc_gap": -0.00020000000000111595
+    }
+   },
+   "aggregate": {
+    "all13": {
+     "n": 13,
+     "classes": {
+      "A": 0,
+      "B": 11,
+      "C": 0,
+      "D": 2
+     },
+     "median_ratio_raw": {
+      "value": 0.4320454160311811,
+      "lo": 0.35662281717811506,
+      "hi": 0.4726196649079121,
+      "finite_share": 1.0
+     },
+     "median_ratio_std": {
+      "value": 0.4212333883858022,
+      "lo": 0.3600357319057417,
+      "hi": 0.4649033663340698,
+      "finite_share": 1.0
+     },
+     "same_direction_n": 11
+    },
+    "d10": {
+     "n": 10,
+     "classes": {
+      "A": 0,
+      "B": 9,
+      "C": 0,
+      "D": 1
+     },
+     "median_ratio_raw": {
+      "value": 0.3535396182141941,
+      "lo": 0.2885962346396991,
+      "hi": 0.4216633254620179,
+      "finite_share": 1.0
+     },
+     "median_ratio_std": {
+      "value": 0.3422496356946344,
+      "lo": 0.28911881831734304,
+      "hi": 0.3964768384052646,
+      "finite_share": 1.0
+     },
+     "same_direction_n": 8
+    }
+   },
+   "repro_gate": {
+    "tol": 0.0015,
+    "max_abs_gap": 0.00046666666666761447,
+    "n_checked": 13
+   }
+  },
+  "high": {
+   "effort": "high",
+   "phenomena": {
+    "framing_asian_disease": {
+     "name": "框架效應（亞洲疾病問題）",
+     "kind": "share_diff",
+     "conditions": [
+      "be_framing_loss",
+      "be_framing_gain"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1055,
+      1003
+     ],
+     "effect": {
+      "human": {
+       "value": 0.3558,
+       "lo": 0.3165589487461785,
+       "hi": 0.39845874698180334,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.10226666666666684,
+       "lo": 0.09209999999999985,
+       "hi": 0.1132666666666663,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.730477560378864,
+       "lo": 0.6466538893874995,
+       "hi": 0.8234938800936668,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.228395689511816,
+       "lo": 0.20653861039215515,
+       "hi": 0.25180135238391377,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.2874273936668545,
+      "lo": 0.24785685379959585,
+      "hi": 0.3373554748232551,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.31266626368831646,
+      "lo": 0.26920327796344456,
+      "hi": 0.36798680031911307,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": null,
+      "sim": null,
+      "human_over_sim": null
+     },
+     "sensitivity": null,
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.102,
+     "doc_gap": 0.00026666666666684546
+    },
+    "outcome_bias": {
+     "name": "結果偏誤（手術決策評價）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_outcome_failure",
+      "be_outcome_success"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1006,
+      1052
+     ],
+     "effect": {
+      "human": {
+       "value": 0.7808000000000002,
+       "lo": 0.6700363881350683,
+       "hi": 0.8905637467967863,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.4270666666666614,
+       "lo": 0.37769916666666753,
+       "hi": 0.477033333333333,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.5996147157819673,
+       "lo": 0.5140269172961222,
+       "hi": 0.6829405469492632,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.2719481318569498,
+       "lo": 0.2408969005884181,
+       "hi": 0.3038188708999214,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.5469603825136543,
+      "lo": 0.45545260750566724,
+      "hi": 0.6587695446707186,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.45353812156244,
+      "lo": 0.3786702554869991,
+      "hi": 0.5506407654733869,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.3021695089349936,
+      "sim": 1.5703975009885598,
+      "human_over_sim": 0.8291973899062387
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 1.3897237116399772,
+        "lo": 1.2104258415751632,
+        "hi": 1.5791597206122954,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 2.3176944712366105,
+        "lo": 1.9182134919243636,
+        "hi": 2.8463317416334464,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 0.6161324568956914,
+        "lo": 0.5282879899440853,
+        "hi": 0.7327231116494464,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 1.027547257728962,
+        "lo": 0.8390374057895909,
+        "hi": 1.288687923518521,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.427,
+     "doc_gap": 6.666666666138577e-05
+    },
+    "anchoring_africa": {
+     "name": "錨定效應（聯合國非洲國家數）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_anchor_africa_low",
+      "be_anchor_africa_high"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1002,
+      1056
+     ],
+     "effect": {
+      "human": {
+       "value": 1.0195000000000007,
+       "lo": 0.9201815119760482,
+       "hi": 1.1212693930321171,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.0772333333333326,
+       "lo": 0.04136583333333342,
+       "hi": 0.1102999999999992,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.837612847571694,
+       "lo": 0.7481974984496992,
+       "hi": 0.9339249690987914,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.07076722082682245,
+       "lo": 0.03788634053566676,
+       "hi": 0.1010126431337746,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.07575608958639779,
+      "lo": 0.04114059062042902,
+      "hi": 0.11030390603809158,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.08448679008683097,
+      "lo": 0.045439129145169226,
+      "hi": 0.12340298375009806,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.217149430020817,
+      "sim": 1.0913715761472909,
+      "human_over_sim": 1.1152475074690338
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 0.26414568511379266,
+        "lo": 0.14302348856628622,
+        "hi": 0.37929314697532845,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.31535534093056466,
+        "lo": 0.17193444821977333,
+        "hi": 0.45783095319473,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 0.10265939366988255,
+        "lo": 0.055074605483966886,
+        "hi": 0.147773818420191,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.12256186610257981,
+        "lo": 0.06571023867254697,
+        "hi": 0.18037875025473396,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.077,
+     "doc_gap": 0.00023333333333259987
+    },
+    "anchoring_redwood": {
+     "name": "錨定效應（最高紅杉樹高度）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_anchor_redwood_low",
+      "be_anchor_redwood_high"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1049,
+      1009
+     ],
+     "effect": {
+      "human": {
+       "value": 1.8117,
+       "lo": 1.718496874176265,
+       "hi": 1.9065965887564826,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": -0.1308666666666669,
+       "lo": -0.16753416666666643,
+       "hi": -0.09635999999999985,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 1.6856705220701644,
+       "lo": 1.5719920528847975,
+       "hi": 1.8059181349114917,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": -0.12400999418543497,
+       "lo": -0.15881353934399794,
+       "hi": -0.09115845169332853,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": -0.07223418152379914,
+      "lo": -0.09298818156876165,
+      "hi": -0.05313885050235978,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": -0.07356716070062069,
+      "lo": -0.09523531491913195,
+      "hi": -0.053769908182082445,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.0747651906346796,
+      "sim": 1.0552912894341322,
+      "human_over_sim": 1.0184535790217597
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": -0.5223796922712778,
+        "lo": -0.683666897748361,
+        "hi": -0.3806228492403655,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": -0.309894303442968,
+        "lo": -0.41094754038079717,
+        "hi": -0.22538227350835557,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": -0.26601516954252513,
+        "lo": -0.3442594770542102,
+        "hi": -0.19519199542520524,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": -0.15780970602477706,
+        "lo": -0.20741983737741862,
+        "hi": -0.11480466033254748,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": true,
+     "doc_effect": -0.131,
+     "doc_gap": 0.0001333333333330966
+    },
+    "sunk_cost_coffee": {
+     "name": "沉沒成本（咖啡折扣卡）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_sunk_cost_prepaid",
+      "be_sunk_cost_no_prepay"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1023,
+      1035
+     ],
+     "effect": {
+      "human": {
+       "value": 0.9331999999999998,
+       "lo": 0.818830025358777,
+       "hi": 1.0374140422457392,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.21453333333333324,
+       "lo": 0.15336416666666644,
+       "hi": 0.2752816666666665,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.6905352984920411,
+       "lo": 0.5999196305415678,
+       "hi": 0.776461381697573,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.15984620721383755,
+       "lo": 0.11472613363678633,
+       "hi": 0.20483400470024188,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.22988998428346902,
+      "lo": 0.1637139074454994,
+      "hi": 0.30667613379423075,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.23148158763629068,
+      "lo": 0.1651355997649265,
+      "hi": 0.3096411116565805,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.3514153469603634,
+      "sim": 1.3421233889293154,
+      "human_over_sim": 1.0069233262065873
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 0.5001644136422976,
+        "lo": 0.3651933431185911,
+        "hi": 0.6324464451409721,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.7243140426485559,
+        "lo": 0.5155281998798523,
+        "hi": 0.9551830456187926,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 0.2255567459334792,
+        "lo": 0.1638411893463797,
+        "hi": 0.2845718337769542,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.32664042870225396,
+        "lo": 0.23149019658764425,
+        "hi": 0.42639884422512037,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.215,
+     "doc_gap": -0.00046666666666675405
+    },
+    "absolute_vs_relative_saving": {
+     "name": "絕對 vs 相對節省（計算機／外套）",
+     "kind": "share_diff",
+     "conditions": [
+      "be_abs_rel_jacket",
+      "be_abs_rel_calculator"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1027,
+      1031
+     ],
+     "effect": {
+      "human": {
+       "value": 0.3934,
+       "lo": 0.3554289517650026,
+       "hi": 0.4342307645086071,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.17706666666666632,
+       "lo": 0.16065916666666658,
+       "hi": 0.19476749999999987,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.8119841269784642,
+       "lo": 0.7296040645393327,
+       "hi": 0.9013155940578865,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.3567437413466261,
+       "lo": 0.3234163812009994,
+       "hi": 0.39242074543196004,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.4500932045416022,
+      "lo": 0.39291777780104076,
+      "hi": 0.5157186645242252,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.43934817134188614,
+      "lo": 0.3815917242665051,
+      "hi": 0.504946367859874,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": null,
+      "sim": null,
+      "human_over_sim": null
+     },
+     "sensitivity": null,
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.177,
+     "doc_gap": 6.666666666632626e-05
+    },
+    "endowment_wta_wtp": {
+     "name": "WTA/WTP 落差（保有效果，Thaler 疾病風險）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_endowment_wtp",
+      "be_endowment_wta"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      712,
+      673
+     ],
+     "effect": {
+      "human": {
+       "value": 3.5601000000000007,
+       "lo": 3.2964482257041254,
+       "hi": 3.8252831423109668,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 2.2440999999999995,
+       "lo": 2.111515833333333,
+       "hi": 2.375976666666667,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 1.4192856923196264,
+       "lo": 1.287790610942959,
+       "hi": 1.5569767219019819,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 1.1065550073751729,
+       "lo": 1.0360065451676046,
+       "hi": 1.1731981487234058,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.6303474621499393,
+      "lo": 0.5760173988788216,
+      "hi": 0.6936478550193061,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.7796562829902566,
+      "lo": 0.6984927676602131,
+      "hi": 0.8752592399183574,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 2.508374472641593,
+      "sim": 2.0280058244218373,
+      "human_over_sim": 1.2368674894494958
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 2.4930477573830983,
+        "lo": 2.2967401848414677,
+        "hi": 2.699793717225164,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 1.7565510389304044,
+        "lo": 1.5549491498748147,
+        "hi": 2.0038781820387093,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 1.439105607906412,
+        "lo": 1.33625648766044,
+        "hi": 1.5524321657989715,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 1.013964711751862,
+        "lo": 0.8998436258679504,
+        "hi": 1.148683604016197,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 2.244,
+     "doc_gap": 9.999999999932285e-05
+    },
+    "certainty_effect_wtp": {
+     "name": "確定性效果（消除風險 vs 部分降低風險的 WTP）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_certainty_wtp_partial",
+      "be_endowment_wtp"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      673,
+      712
+     ],
+     "effect": {
+      "human": {
+       "value": 1.0611000000000002,
+       "lo": 0.8717612630849629,
+       "hi": 1.2419444525602286,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 1.2282000000000002,
+       "lo": 1.1388649999999994,
+       "hi": 1.313645833333334,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.6071910491142224,
+       "lo": 0.49961321694939603,
+       "hi": 0.7174738336809968,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.6326356844361054,
+       "lo": 0.5856199465732459,
+       "hi": 0.6783670190088362,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 1.1574780887757987,
+      "lo": 0.9714507488770578,
+      "hi": 1.4170368329621124,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 1.0419054848700453,
+      "lo": 0.8647267741941582,
+      "hi": 1.2726076747936086,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.7475554054163769,
+      "sim": 1.9414017106776804,
+      "human_over_sim": 0.9001513678518198
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 1.6008957295111435,
+        "lo": 1.448625247987452,
+        "hi": 1.7696382773209698,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 2.636560159848452,
+        "lo": 2.1699144123401584,
+        "hi": 3.2499601171836896,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 1.3467236595376724,
+        "lo": 1.221894613186908,
+        "hi": 1.4812520326099277,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 2.2179570359317533,
+        "lo": 1.8252442063968135,
+        "hi": 2.7196352972195617,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "D",
+     "reversed": false,
+     "doc_effect": 1.228,
+     "doc_gap": 0.00020000000000020002
+    },
+    "allais_common_consequence": {
+     "name": "Allais 悖論（共同結果效應）",
+     "kind": "share_diff",
+     "conditions": [
+      "be_allais_form2",
+      "be_allais_form1"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1007,
+      1051
+     ],
+     "effect": {
+      "human": {
+       "value": 0.2637,
+       "lo": 0.2225050006755754,
+       "hi": 0.3037341605904245,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.2744333333333331,
+       "lo": 0.2625258333333336,
+       "hi": 0.28713583333333337,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.537977179565635,
+       "lo": 0.4516292030839206,
+       "hi": 0.6208760595777515,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.6029614325753654,
+       "lo": 0.5777415235129568,
+       "hi": 0.6293812138866534,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 1.0407028188598146,
+      "lo": 0.8949108193607619,
+      "hi": 1.238869061194445,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 1.1207936980936608,
+      "lo": 0.9613666665170786,
+      "hi": 1.3406328312270628,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": null,
+      "sim": null,
+      "human_over_sim": null
+     },
+     "sensitivity": null,
+     "class": "D",
+     "reversed": false,
+     "doc_effect": 0.274,
+     "doc_gap": 0.00043333333333306356
+    },
+    "base_rate_neglect": {
+     "name": "基率忽略（工程師／律師）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_baserate_30_engineers",
+      "be_baserate_70_engineers"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1043,
+      1015
+     ],
+     "effect": {
+      "human": {
+       "value": 0.8221999999999996,
+       "lo": 0.6983133864515492,
+       "hi": 0.9460065461037457,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.31236666666666535,
+       "lo": 0.268400000000001,
+       "hi": 0.35783916666666693,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.6006838076149621,
+       "lo": 0.5078338849922204,
+       "hi": 0.7005341391400955,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.2503615026558774,
+       "lo": 0.21533203267373935,
+       "hi": 0.2871685414953657,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.3799156733965769,
+      "lo": 0.311969633509015,
+      "hi": 0.4707256221639185,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.4167941593930212,
+      "lo": 0.33897289493107974,
+      "hi": 0.5199643447308236,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.3687733705767364,
+      "sim": 1.247662533388826,
+      "human_over_sim": 1.0970701884098069
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 0.9036410248189575,
+        "lo": 0.7680589578418288,
+        "hi": 1.0514025526291115,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 1.5043538936181724,
+        "lo": 1.2186927774466358,
+        "hi": 1.9060894697260875,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 0.2939090921052566,
+        "lo": 0.25237589702073054,
+        "hi": 0.338514940904241,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.4892908521576998,
+        "lo": 0.3982176721867179,
+        "hi": 0.6146934568021937,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.312,
+     "doc_gap": 0.00036666666666534953
+    },
+    "conjunction_fallacy_linda": {
+     "name": "合取謬誤（Linda）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_linda_single",
+      "be_linda_conjunction"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1029,
+      1029
+     ],
+     "effect": {
+      "human": {
+       "value": 0.9518,
+       "lo": 0.850340136054422,
+       "hi": 1.0505587949465507,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": -0.3324000000000007,
+       "lo": -0.38750500000000015,
+       "hi": -0.279965,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.8307503050245849,
+       "lo": 0.7361747700192945,
+       "hi": 0.9269744140139883,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": -0.22999027891957188,
+       "lo": -0.2683101748018425,
+       "hi": -0.19400534265414396,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": -0.349233032149612,
+      "lo": -0.4198109649628228,
+      "hi": -0.28556257900657006,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": -0.27684645738741637,
+      "lo": -0.33505610428021276,
+      "hi": -0.22496894227465572,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.1457112856212948,
+      "sim": 1.4452784768187603,
+      "human_over_sim": 0.792727010052173
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": -0.9988339906087284,
+        "lo": -1.1695410993602617,
+        "hi": -0.8404089630747664,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": -1.2023275640917992,
+        "lo": -1.4671787372629874,
+        "hi": -0.9815084506681867,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": -0.4448816453430686,
+        "lo": -0.5300739581821453,
+        "hi": -0.3707007502291505,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": -0.5355178838362303,
+        "lo": -0.6562974116442454,
+        "hi": -0.43340065005480066,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": true,
+     "doc_effect": -0.332,
+     "doc_gap": -0.0004000000000006776
+    },
+    "present_bias": {
+     "name": "現時偏誤（時間折現）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_present_bias_now",
+      "be_present_bias_future"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      2058,
+      2058
+     ],
+     "effect": {
+      "human": {
+       "value": 0.4450999999999996,
+       "lo": 0.379980563654033,
+       "hi": 0.5107021379980566,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.11336666666666595,
+       "lo": 0.06822500000000023,
+       "hi": 0.15923500000000002,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.4306814790611607,
+       "lo": 0.36834569808788625,
+       "hi": 0.4958269525887267,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.09518528201860596,
+       "lo": 0.05729503136451394,
+       "hi": 0.13332612022933377,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.25469931850520344,
+      "lo": 0.14691826984665204,
+      "hi": 0.36564666440798027,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.22101085522901898,
+      "lo": 0.12755248173513478,
+      "hi": 0.31666406537382846,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.0334783863245518,
+      "sim": 1.1910104615176331,
+      "human_over_sim": 0.8677324168988846
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 0.3699382670663196,
+        "lo": 0.22141929248137832,
+        "hi": 0.5161781713152267,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.8589602410411175,
+        "lo": 0.4970206919601906,
+        "hi": 1.2351855498074686,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 0.17432202892617565,
+        "lo": 0.10453166897088383,
+        "hi": 0.23878275217508346,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.4047585916770299,
+        "lo": 0.23730011194970738,
+        "hi": 0.5750282738199166,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.113,
+     "doc_gap": 0.00036666666666594627
+    },
+    "reflection_effect": {
+     "name": "反射效應（獲利域風險趨避、損失域風險尋求）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_risk_gain",
+      "be_risk_loss"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      2058,
+      2058
+     ],
+     "effect": {
+      "human": {
+       "value": 0.41290000000000004,
+       "lo": 0.3168002915451895,
+       "hi": 0.5048590864917393,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.23933333333333184,
+       "lo": 0.18655749999999965,
+       "hi": 0.2935008333333332,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.27517948924298286,
+       "lo": 0.21096313146276544,
+       "hi": 0.33769006062631474,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.19296193196843156,
+       "lo": 0.15101302597573524,
+       "hi": 0.23597346389171855,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.5796399451037341,
+      "lo": 0.4253323637128269,
+      "hi": 0.8169019200272255,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.7012220732703178,
+      "lo": 0.5141446818543381,
+      "hi": 0.9895303473110812,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.500475203060684,
+      "sim": 1.2403137286813992,
+      "human_over_sim": 1.2097545712534097
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 0.6356827280442297,
+        "lo": 0.5100789038545651,
+        "hi": 0.7665562641788732,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 2.310065803933967,
+        "lo": 1.7205092609954076,
+        "hi": 3.2254086564792117,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 0.32848287538989596,
+        "lo": 0.2630401625171776,
+        "hi": 0.39627785990847914,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 1.1937040667295022,
+        "lo": 0.8930974133179818,
+        "hi": 1.671874201951895,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.239,
+     "doc_gap": 0.00033333333333185333
+    }
+   },
+   "aggregate": {
+    "all13": {
+     "n": 13,
+     "classes": {
+      "A": 0,
+      "B": 11,
+      "C": 0,
+      "D": 2
+     },
+     "median_ratio_raw": {
+      "value": 0.3799156733965769,
+      "lo": 0.3168982991500321,
+      "hi": 0.4525538765337427,
+      "finite_share": 1.0
+     },
+     "median_ratio_std": {
+      "value": 0.4167941593930212,
+      "lo": 0.3413831534874497,
+      "hi": 0.4581784756603139,
+      "finite_share": 1.0
+     },
+     "same_direction_n": 11
+    },
+    "d10": {
+     "n": 10,
+     "classes": {
+      "A": 0,
+      "B": 9,
+      "C": 0,
+      "D": 1
+     },
+     "median_ratio_raw": {
+      "value": 0.31730749595089014,
+      "lo": 0.27083947861520896,
+      "hi": 0.38986702467772566,
+      "finite_share": 1.0
+     },
+     "median_ratio_std": {
+      "value": 0.32413787351465595,
+      "lo": 0.2797326323307474,
+      "hi": 0.38141925661425446,
+      "finite_share": 1.0
+     },
+     "same_direction_n": 8
+    }
+   },
+   "repro_gate": {
+    "tol": 0.0015,
+    "max_abs_gap": 0.00046666666666675405,
+    "n_checked": 13
+   }
+  },
+  "low": {
+   "effort": "low",
+   "phenomena": {
+    "framing_asian_disease": {
+     "name": "框架效應（亞洲疾病問題）",
+     "kind": "share_diff",
+     "conditions": [
+      "be_framing_loss",
+      "be_framing_gain"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1055,
+      1003
+     ],
+     "effect": {
+      "human": {
+       "value": 0.3558,
+       "lo": 0.3165589487461785,
+       "hi": 0.39845874698180334,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.07893333333333319,
+       "lo": 0.06619999999999981,
+       "hi": 0.09186749999999998,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.730477560378864,
+       "lo": 0.6466538893874995,
+       "hi": 0.8234938800936668,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.17394088420722764,
+       "lo": 0.14660529738535796,
+       "hi": 0.2011492166814436,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.22184747985759748,
+      "lo": 0.18211833563375057,
+      "hi": 0.2682671533216131,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.23811940796239212,
+      "lo": 0.19547907512884952,
+      "hi": 0.2872971668985291,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": null,
+      "sim": null,
+      "human_over_sim": null
+     },
+     "sensitivity": null,
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.079,
+     "doc_gap": -6.666666666681198e-05
+    },
+    "outcome_bias": {
+     "name": "結果偏誤（手術決策評價）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_outcome_failure",
+      "be_outcome_success"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1006,
+      1052
+     ],
+     "effect": {
+      "human": {
+       "value": 0.7808000000000002,
+       "lo": 0.6700363881350683,
+       "hi": 0.8905637467967863,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.4154333333333309,
+       "lo": 0.36803250000000054,
+       "hi": 0.459985833333333,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.5996147157819673,
+       "lo": 0.5140269172961222,
+       "hi": 0.6829405469492632,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.26181747383093573,
+       "lo": 0.23217533892257125,
+       "hi": 0.29028445602695246,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.5320611338797782,
+      "lo": 0.4428391728448071,
+      "hi": 0.6319860147118032,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.4366428423783684,
+      "lo": 0.3641789165175784,
+      "hi": 0.5212386338269652,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.3021695089349936,
+      "sim": 1.5867288277389386,
+      "human_over_sim": 0.8206629174252559
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 1.3358223966992655,
+        "lo": 1.1763304035661397,
+        "hi": 1.5070457218785605,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 2.227801222251855,
+        "lo": 1.849290630744543,
+        "hi": 2.6938551827475,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 0.6854686415618256,
+        "lo": 0.5834843817085463,
+        "hi": 0.827670736172092,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 1.1431818191251273,
+        "lo": 0.9250690405616571,
+        "hi": 1.4650292764291883,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.415,
+     "doc_gap": 0.00043333333333089863
+    },
+    "anchoring_africa": {
+     "name": "錨定效應（聯合國非洲國家數）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_anchor_africa_low",
+      "be_anchor_africa_high"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1002,
+      1056
+     ],
+     "effect": {
+      "human": {
+       "value": 1.0195000000000007,
+       "lo": 0.9201815119760482,
+       "hi": 1.1212693930321171,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.04433333333333245,
+       "lo": -0.004934166666667006,
+       "hi": 0.09270166666666645,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.837612847571694,
+       "lo": 0.7481974984496992,
+       "hi": 0.9339249690987914,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.03808548280821704,
+       "lo": -0.004234418682312448,
+       "hi": 0.07954092092658868,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.0434853686447596,
+      "lo": -0.005056559523882445,
+      "hi": 0.09237463225283447,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.04546907669650707,
+      "lo": -0.005247781960251731,
+      "hi": 0.09617581484293708,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.217149430020817,
+      "sim": 1.164048085108361,
+      "human_over_sim": 1.045617827641126
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 0.11365207298528454,
+        "lo": -0.012323711402884473,
+        "hi": 0.2392812288291774,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.13568568499727637,
+        "lo": -0.015141875488951188,
+        "hi": 0.28664122615161164,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 0.06060813877118908,
+        "lo": -0.0068903333628388954,
+        "hi": 0.12773879155320295,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.0723581771064005,
+        "lo": -0.008536548415495972,
+        "hi": 0.15314838130963462,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.044,
+     "doc_gap": 0.0003333333333324501
+    },
+    "anchoring_redwood": {
+     "name": "錨定效應（最高紅杉樹高度）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_anchor_redwood_low",
+      "be_anchor_redwood_high"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1049,
+      1009
+     ],
+     "effect": {
+      "human": {
+       "value": 1.8117,
+       "lo": 1.718496874176265,
+       "hi": 1.9065965887564826,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": -0.027166666666666117,
+       "lo": -0.06196750000000004,
+       "hi": 0.007306666666666936,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 1.6856705220701644,
+       "lo": 1.5719920528847975,
+       "hi": 1.8059181349114917,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": -0.025092570474061448,
+       "lo": -0.05744391000118818,
+       "hi": 0.0067379340277959774,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": -0.014995124284741467,
+      "lo": -0.03423457691712508,
+      "hi": 0.004083529262866546,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": -0.014885809620284143,
+      "lo": -0.03414852024195758,
+      "hi": 0.0038786544163514763,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.0747651906346796,
+      "sim": 1.0826577809056546,
+      "human_over_sim": 0.9927099861007116
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": -0.11196614863198061,
+        "lo": -0.2623132972549699,
+        "hi": 0.030966263744878254,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": -0.06642232106810261,
+        "lo": -0.1569628833024752,
+        "hi": 0.017550826131982163,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": -0.054569096069597915,
+        "lo": -0.12672555223615078,
+        "hi": 0.01457412917236266,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": -0.03237233810233678,
+        "lo": -0.07493514763405007,
+        "hi": 0.008554539852272025,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": true,
+     "doc_effect": -0.027,
+     "doc_gap": -0.00016666666666611749
+    },
+    "sunk_cost_coffee": {
+     "name": "沉沒成本（咖啡折扣卡）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_sunk_cost_prepaid",
+      "be_sunk_cost_no_prepay"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1023,
+      1035
+     ],
+     "effect": {
+      "human": {
+       "value": 0.9331999999999998,
+       "lo": 0.818830025358777,
+       "hi": 1.0374140422457392,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.045666666666667854,
+       "lo": -0.015176666666666548,
+       "hi": 0.1070083333333335,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.6905352984920411,
+       "lo": 0.5999196305415678,
+       "hi": 0.776461381697573,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.03415646040435845,
+       "lo": -0.01149543842049272,
+       "hi": 0.07987808822011572,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.04893556222317602,
+      "lo": -0.015910562425245325,
+      "hi": 0.11726850532569054,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.04946374280785898,
+      "lo": -0.016457622522796415,
+      "hi": 0.11910207030700952,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.3514153469603634,
+      "sim": 1.3369847497675922,
+      "human_over_sim": 1.0107933895246597
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 0.11599486330868838,
+        "lo": -0.0397821356014561,
+        "hi": 0.26994495286655995,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.167978180930059,
+        "lo": -0.059380026177719085,
+        "hi": 0.4004782211037269,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 0.05425093792893547,
+        "lo": -0.01761029385435064,
+        "hi": 0.12852785510743772,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.07856359848280912,
+        "lo": -0.025505712817592327,
+        "hi": 0.18883190791682056,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.046,
+     "doc_gap": -0.00033333333333214477
+    },
+    "absolute_vs_relative_saving": {
+     "name": "絕對 vs 相對節省（計算機／外套）",
+     "kind": "share_diff",
+     "conditions": [
+      "be_abs_rel_jacket",
+      "be_abs_rel_calculator"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1027,
+      1031
+     ],
+     "effect": {
+      "human": {
+       "value": 0.3934,
+       "lo": 0.3554289517650026,
+       "hi": 0.4342307645086071,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.09979999999999972,
+       "lo": 0.08026666666666671,
+       "hi": 0.1190691666666667,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.8119841269784642,
+       "lo": 0.7296040645393327,
+       "hi": 0.9013155940578865,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.20070771649055974,
+       "lo": 0.1614655822102099,
+       "hi": 0.23953915610610096,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.2536858159633953,
+      "lo": 0.1995413859568456,
+      "hi": 0.3100427502446282,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.24718182267605213,
+      "lo": 0.19437571623542205,
+      "hi": 0.30347370801648443,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": null,
+      "sim": null,
+      "human_over_sim": null
+     },
+     "sensitivity": null,
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.1,
+     "doc_gap": -0.00020000000000028328
+    },
+    "endowment_wta_wtp": {
+     "name": "WTA/WTP 落差（保有效果，Thaler 疾病風險）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_endowment_wtp",
+      "be_endowment_wta"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      712,
+      673
+     ],
+     "effect": {
+      "human": {
+       "value": 3.5601000000000007,
+       "lo": 3.2964482257041254,
+       "hi": 3.8252831423109668,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 2.181533333333334,
+       "lo": 2.0509483333333325,
+       "hi": 2.3094383333333317,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 1.4192856923196264,
+       "lo": 1.287790610942959,
+       "hi": 1.5569767219019819,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 1.0498073849249874,
+       "lo": 0.9853111644676266,
+       "hi": 1.1166649030815219,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.6127730494461767,
+      "lo": 0.5589234557534447,
+      "hi": 0.6749467540734517,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.7396730556828359,
+      "lo": 0.6628133291231577,
+      "hi": 0.827446022393085,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 2.508374472641593,
+      "sim": 2.07803199392545,
+      "human_over_sim": 1.2070913633544285
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 2.404029633420313,
+        "lo": 2.2213160755190833,
+        "hi": 2.6009264997989616,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 1.6938306687861122,
+        "lo": 1.4991259740645153,
+        "hi": 1.9094423470384752,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 1.3715092208089736,
+        "lo": 1.2769951021213584,
+        "hi": 1.4761534054291088,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.9663376642425185,
+        "lo": 0.8601456959962326,
+        "hi": 1.0909181660774752,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 2.182,
+     "doc_gap": -0.0004666666666657271
+    },
+    "certainty_effect_wtp": {
+     "name": "確定性效果（消除風險 vs 部分降低風險的 WTP）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_certainty_wtp_partial",
+      "be_endowment_wtp"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      673,
+      712
+     ],
+     "effect": {
+      "human": {
+       "value": 1.0611000000000002,
+       "lo": 0.8717612630849629,
+       "hi": 1.2419444525602286,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.9975999999999989,
+       "lo": 0.902559166666666,
+       "hi": 1.0911716666666662,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.6071910491142224,
+       "lo": 0.49961321694939603,
+       "hi": 0.7174738336809968,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.5057436402128559,
+       "lo": 0.4573656476437016,
+       "hi": 0.5540968198194834,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.9401564414287049,
+      "lo": 0.7737640906588427,
+      "hi": 1.1536257820319753,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.8329234117509485,
+      "lo": 0.6813905238739978,
+      "hi": 1.0246610856937906,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.7475554054163769,
+      "sim": 1.9725408698765485,
+      "human_over_sim": 0.885941291308072
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 1.3323742183680811,
+        "lo": 1.189853985306062,
+        "hi": 1.4887046678261255,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 2.1943245380704552,
+        "lo": 1.7848144686762235,
+        "hi": 2.7058485805183516,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 1.0476703004015337,
+        "lo": 0.9320305164202991,
+        "hi": 1.1750016970703974,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 1.7254376557920077,
+        "lo": 1.4049402315747435,
+        "hi": 2.1423581319821197,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "D",
+     "reversed": false,
+     "doc_effect": 0.998,
+     "doc_gap": -0.00040000000000106617
+    },
+    "allais_common_consequence": {
+     "name": "Allais 悖論（共同結果效應）",
+     "kind": "share_diff",
+     "conditions": [
+      "be_allais_form2",
+      "be_allais_form1"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1007,
+      1051
+     ],
+     "effect": {
+      "human": {
+       "value": 0.2637,
+       "lo": 0.2225050006755754,
+       "hi": 0.3037341605904245,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.29749999999999965,
+       "lo": 0.2823924999999999,
+       "hi": 0.3128008333333332,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.537977179565635,
+       "lo": 0.4516292030839206,
+       "hi": 0.6208760595777515,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.6465460617877674,
+       "lo": 0.61298639509052,
+       "hi": 0.6796400452067433,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 1.1281759575274921,
+      "lo": 0.9700972343018798,
+      "hi": 1.3491992520859806,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 1.2018094565085295,
+      "lo": 1.029527464707368,
+      "hi": 1.4372189747004922,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": null,
+      "sim": null,
+      "human_over_sim": null
+     },
+     "sensitivity": null,
+     "class": "D",
+     "reversed": false,
+     "doc_effect": 0.297,
+     "doc_gap": 0.0004999999999996674
+    },
+    "base_rate_neglect": {
+     "name": "基率忽略（工程師／律師）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_baserate_30_engineers",
+      "be_baserate_70_engineers"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1043,
+      1015
+     ],
+     "effect": {
+      "human": {
+       "value": 0.8221999999999996,
+       "lo": 0.6983133864515492,
+       "hi": 0.9460065461037457,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.3779666666666679,
+       "lo": 0.3267258333333333,
+       "hi": 0.43000083333333394,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.6006838076149621,
+       "lo": 0.5078338849922204,
+       "hi": 0.7005341391400955,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.29916393065708696,
+       "lo": 0.25805687000757316,
+       "hi": 0.34071350059838557,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.4597016135571249,
+      "lo": 0.37493624378281537,
+      "hi": 0.5642245512037632,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.4980389463883315,
+      "lo": 0.40209271246883205,
+      "hi": 0.6179512272058026,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.3687733705767364,
+      "sim": 1.26340988312494,
+      "human_over_sim": 1.0833961241392132
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 0.99150689338561,
+        "lo": 0.8469806742270581,
+        "hi": 1.1442162739894628,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 1.6506302996953186,
+        "lo": 1.3208508261483056,
+        "hi": 2.0633948944596137,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 0.34654619581268575,
+        "lo": 0.29260789865677567,
+        "hi": 0.40511736129358905,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.5769194897872486,
+        "lo": 0.45893123988512097,
+        "hi": 0.7282958993759099,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.378,
+     "doc_gap": -3.333333333210842e-05
+    },
+    "conjunction_fallacy_linda": {
+     "name": "合取謬誤（Linda）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_linda_single",
+      "be_linda_conjunction"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      1029,
+      1029
+     ],
+     "effect": {
+      "human": {
+       "value": 0.9518,
+       "lo": 0.850340136054422,
+       "hi": 1.0505587949465507,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": -0.21123333333333472,
+       "lo": -0.2611466666666672,
+       "hi": -0.1593308333333336,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.8307503050245849,
+       "lo": 0.7361747700192945,
+       "hi": 0.9269744140139883,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": -0.14829278004972254,
+       "lo": -0.1829999071380995,
+       "hi": -0.11184604947392461,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": -0.22193037753029493,
+      "lo": -0.28340146123129406,
+      "hi": -0.16497584688906977,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": -0.1785046350904849,
+      "lo": -0.2285477981019871,
+      "hi": -0.13294374820873955,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.1457112856212948,
+      "sim": 1.424434374097702,
+      "human_over_sim": 0.8043271816906536
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": -0.6707912089006479,
+        "lo": -0.835802641459356,
+        "hi": -0.5111531621647593,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": -0.8074522571265222,
+        "lo": -1.0293322689468831,
+        "hi": -0.6095474979114043,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": -0.2784385141784544,
+        "lo": -0.343794217518799,
+        "hi": -0.21068962036424718,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": -0.3351651061629335,
+        "lo": -0.4274492618438505,
+        "hi": -0.25028375947525094,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": true,
+     "doc_effect": -0.211,
+     "doc_gap": -0.00023333333333472317
+    },
+    "present_bias": {
+     "name": "現時偏誤（時間折現）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_present_bias_now",
+      "be_present_bias_future"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      2058,
+      2058
+     ],
+     "effect": {
+      "human": {
+       "value": 0.4450999999999996,
+       "lo": 0.379980563654033,
+       "hi": 0.5107021379980566,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.13383333333333347,
+       "lo": 0.09212916666666673,
+       "hi": 0.177300833333334,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.4306814790611607,
+       "lo": 0.36834569808788625,
+       "hi": 0.4958269525887267,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.11139122057502217,
+       "lo": 0.07711649595808287,
+       "hi": 0.14755292972672687,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.3006814947951777,
+      "lo": 0.19791833070457843,
+      "hi": 0.4160876658411026,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.2586394493161002,
+      "lo": 0.17034286200392323,
+      "hi": 0.3597544214301647,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.0334783863245518,
+      "sim": 1.201471109145415,
+      "human_over_sim": 0.8601774761439304
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 0.4932860766038641,
+        "lo": 0.3447326278425652,
+        "hi": 0.6647140859934805,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 1.1453617129744578,
+        "lo": 0.7568733632940736,
+        "hi": 1.61286516834931,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 0.21488108348862756,
+        "lo": 0.15111017474990607,
+        "hi": 0.28815021073120206,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.4989327239170934,
+        "lo": 0.3358938351225103,
+        "hi": 0.6959600080251426,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.134,
+     "doc_gap": -0.0001666666666665373
+    },
+    "reflection_effect": {
+     "name": "反射效應（獲利域風險趨避、損失域風險尋求）",
+     "kind": "mean_diff",
+     "conditions": [
+      "be_risk_gain",
+      "be_risk_loss"
+     ],
+     "n_personas": 300,
+     "human_n": [
+      2058,
+      2058
+     ],
+     "effect": {
+      "human": {
+       "value": 0.41290000000000004,
+       "lo": 0.3168002915451895,
+       "hi": 0.5048590864917393,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.16106666666666714,
+       "lo": 0.1056208333333326,
+       "hi": 0.21519999999999984,
+       "finite_share": 1.0
+      }
+     },
+     "standardised": {
+      "human": {
+       "value": 0.27517948924298286,
+       "lo": 0.21096313146276544,
+       "hi": 0.33769006062631474,
+       "finite_share": 1.0
+      },
+      "sim": {
+       "value": 0.12914210547354565,
+       "lo": 0.08464085048499279,
+       "hi": 0.172316878244453,
+       "finite_share": 1.0
+      }
+     },
+     "ratio_raw": {
+      "value": 0.3900863808831851,
+      "lo": 0.24068208584805448,
+      "hi": 0.5691564312457439,
+      "finite_share": 1.0
+     },
+     "ratio_std": {
+      "value": 0.4693013488353177,
+      "lo": 0.29108724123429713,
+      "hi": 0.6852202421544316,
+      "finite_share": 1.0
+     },
+     "pooled_sd": {
+      "human": 1.500475203060684,
+      "sim": 1.24720489940952,
+      "human_over_sim": 1.2030703245080845
+     },
+     "sensitivity": {
+      "std_between": {
+       "sim_std": {
+        "value": 0.4317436917058837,
+        "lo": 0.2912833051042087,
+        "hi": 0.5690088296180338,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 1.568953023692311,
+        "lo": 0.9845304834593148,
+        "hi": 2.2800014235949284,
+        "finite_share": 1.0
+       }
+      },
+      "std_mode": {
+       "sim_std": {
+        "value": 0.2056123673598824,
+        "lo": 0.13835400655370764,
+        "hi": 0.27106448987481957,
+        "finite_share": 1.0
+       },
+       "ratio_std": {
+        "value": 0.7471936514073807,
+        "lo": 0.4714317780418723,
+        "hi": 1.0891496542980252,
+        "finite_share": 1.0
+       }
+      }
+     },
+     "class": "B",
+     "reversed": false,
+     "doc_effect": 0.161,
+     "doc_gap": 6.666666666713117e-05
+    }
+   },
+   "aggregate": {
+    "all13": {
+     "n": 13,
+     "classes": {
+      "A": 0,
+      "B": 11,
+      "C": 0,
+      "D": 2
+     },
+     "median_ratio_raw": {
+      "value": 0.3006814947951777,
+      "lo": 0.23823811857427532,
+      "hi": 0.39893134755925186,
+      "finite_share": 1.0
+     },
+     "median_ratio_std": {
+      "value": 0.2586394493161002,
+      "lo": 0.23051184760265403,
+      "hi": 0.3553904768428112,
+      "finite_share": 1.0
+     },
+     "same_direction_n": 11
+    },
+    "d10": {
+     "n": 10,
+     "classes": {
+      "A": 0,
+      "B": 9,
+      "C": 0,
+      "D": 1
+     },
+     "median_ratio_raw": {
+      "value": 0.3453839378391814,
+      "lo": 0.2507510560936937,
+      "hi": 0.4242633704565152,
+      "finite_share": 1.0
+     },
+     "median_ratio_std": {
+      "value": 0.3476411458472343,
+      "lo": 0.2588513331932858,
+      "hi": 0.4035921151594328,
+      "finite_share": 1.0
+     },
+     "same_direction_n": 8
+    }
+   },
+   "repro_gate": {
+    "tol": 0.0015,
+    "max_abs_gap": 0.0004999999999996674,
+    "n_checked": 13
+   }
+  },
+  "sentence": {
+   "medium": {
+    "sentence": "兩個尺度的倍數都小於 1（多數現象）",
+    "majority_threshold": "6",
+    "classes": "{\"A\": 0, \"B\": 9, \"C\": 0, \"D\": 1}"
+   },
+   "high": {
+    "sentence": "兩個尺度的倍數都小於 1（多數現象）",
+    "majority_threshold": "6",
+    "classes": "{\"A\": 0, \"B\": 9, \"C\": 0, \"D\": 1}"
+   },
+   "low": {
+    "sentence": "兩個尺度的倍數都小於 1（多數現象）",
+    "majority_threshold": "6",
+    "classes": "{\"A\": 0, \"B\": 9, \"C\": 0, \"D\": 1}"
+   }
+  },
+  "not_standardised": [
+   "mental_accounting_segregate_gains",
+   "mental_accounting_integrate_losses",
+   "mental_accounting_mixed_gain",
+   "mental_accounting_silver_lining",
+   "loss_aversion_mixed_gamble"
+  ]
+ },
+ "real_inventory": {
+  "transactions_total_to_2021": 303899,
+  "dropped_no_panel_cluster": 0,
+  "dropped_dh": 67357,
+  "transactions_used": 236542,
+  "customers_used": 22179,
+  "clusters_used": 19161,
+  "dh_clusters": 5007,
+  "panel_clusters": 25035,
+  "close_price_rows": 576594,
+  "unknown_category_rows": 0
+ },
+ "g2b": {
+  "real_diag": {
+   "W_FULL": {
+    "sale_days": 65669,
+    "sells_without_position": 487
+   },
+   "W_2020": {
+    "sale_days": 12801,
+    "sells_without_position": 158
+   }
+  },
+  "pairs": {
+   "A1_vs_W_FULL": {
+    "runs": [
+     "synthetic_cycle_dall_llm-emedium_mem-full_rf10-k3"
+    ],
+    "agents": {
+     "units": 20,
+     "counts": {
+      "RG": 10,
+      "RL": 10,
+      "PG": 7,
+      "PL": 2
+     },
+     "PGR": 0.5882352941176471,
+     "PLR": 0.8333333333333334,
+     "diff": {
+      "value": -0.2450980392156863,
+      "lo": -0.5,
+      "hi": -0.04761904761904767,
+      "finite_share": 0.997
+     },
+     "computable": true,
+     "realised_positions": 20,
+     "unit_mean": {
+      "value": -0.25,
+      "lo": -0.625,
+      "hi": 0.0,
+      "finite_share": 1.0
+     }
+    },
+    "real": {
+     "units": 19161,
+     "counts": {
+      "RG": 48297,
+      "RL": 31881,
+      "PG": 149498,
+      "PL": 127554
+     },
+     "PGR": 0.24417705199828105,
+     "PLR": 0.19996236710885315,
+     "diff": {
+      "value": 0.0442146848894279,
+      "lo": 0.03274985117388255,
+      "hi": 0.05591405088514521,
+      "finite_share": 1.0
+     },
+     "computable": true,
+     "realised_positions": 80178,
+     "unit_mean": {
+      "value": 0.05349903975417193,
+      "lo": 0.04238709489474478,
+      "hi": 0.06366437214696155,
+      "finite_share": 1.0
+     }
+    },
+    "matches_project_counts": true,
+    "real_minus_agents": {
+     "value": 0.2893127241051142,
+     "lo": 0.09305721180241114,
+     "hi": 0.5499118046952121,
+     "finite_share": 0.997
+    },
+    "verdict": {
+     "label": "較差",
+     "why": "方向相反，兩個區間都不含 0"
+    },
+    "real_variants": {
+     "primary": {
+      "diff": {
+       "value": 0.0442146848894279,
+       "lo": 0.03274985117388255,
+       "hi": 0.05591405088514521,
+       "finite_share": 1.0
+      },
+      "unit_mean": {
+       "value": 0.05349903975417193,
+       "lo": 0.04238709489474478,
+       "hi": 0.06366437214696155,
+       "finite_share": 1.0
+      },
+      "verdict": {
+       "label": "較差",
+       "why": "方向相反，兩個區間都不含 0"
+      }
+     },
+     "s1_close_for_realised": {
+      "diff": {
+       "value": 0.0442146848894279,
+       "lo": 0.03274985117388255,
+       "hi": 0.05591405088514521,
+       "finite_share": 1.0
+      },
+      "unit_mean": {
+       "value": 0.05349903975417193,
+       "lo": 0.04238709489474478,
+       "hi": 0.06366437214696155,
+       "finite_share": 1.0
+      },
+      "verdict": {
+       "label": "較差",
+       "why": "方向相反，兩個區間都不含 0"
+      }
+     },
+     "s2_drop_open_cost": {
+      "diff": {
+       "value": 0.054182138629436466,
+       "lo": 0.03862716628258421,
+       "hi": 0.06964988525516183,
+       "finite_share": 1.0
+      },
+      "unit_mean": {
+       "value": 0.05995137727298397,
+       "lo": 0.045913579850381685,
+       "hi": 0.07392707190862945,
+       "finite_share": 1.0
+      },
+      "verdict": {
+       "label": "較差",
+       "why": "方向相反，兩個區間都不含 0"
+      }
+     },
+     "s3_all_assets": {
+      "diff": {
+       "value": 0.054967285506096,
+       "lo": 0.04274191469462297,
+       "hi": 0.06739797671671931,
+       "finite_share": 1.0
+      },
+      "unit_mean": {
+       "value": 0.0663227635856872,
+       "lo": 0.05469317059683794,
+       "hi": 0.0768457944488259,
+       "finite_share": 1.0
+      },
+      "verdict": {
+       "label": "較差",
+       "why": "方向相反，兩個區間都不含 0"
+      }
+     }
+    }
+   },
+   "A2_vs_W_2020": {
+    "runs": [
+     "taiex_replay_dall_x2_llm-ehigh_mem-ledger_c0"
+    ],
+    "agents": {
+     "units": 20,
+     "counts": {
+      "RG": 81,
+      "RL": 92,
+      "PG": 78,
+      "PL": 64
+     },
+     "PGR": 0.5094339622641509,
+     "PLR": 0.5897435897435898,
+     "diff": {
+      "value": -0.08030962747943882,
+      "lo": -0.2745156474613658,
+      "hi": 0.07464301190648139,
+      "finite_share": 1.0
+     },
+     "computable": true,
+     "realised_positions": 173,
+     "unit_mean": {
+      "value": -0.37352578297278755,
+      "lo": -0.505901553195908,
+      "hi": -0.22426434428666586,
+      "finite_share": 1.0
+     }
+    },
+    "real": {
+     "units": 19161,
+     "counts": {
+      "RG": 8603,
+      "RL": 8010,
+      "PG": 19735,
+      "PL": 29083
+     },
+     "PGR": 0.3035852918342861,
+     "PLR": 0.21594370905561697,
+     "diff": {
+      "value": 0.08764158277866915,
+      "lo": 0.06990720106163162,
+      "hi": 0.10900584955131311,
+      "finite_share": 1.0
+     },
+     "computable": true,
+     "realised_positions": 16613,
+     "unit_mean": {
+      "value": 0.140560396337278,
+      "lo": 0.11951601428027495,
+      "hi": 0.16149121139674516,
+      "finite_share": 1.0
+     }
+    },
+    "matches_project_counts": true,
+    "real_minus_agents": {
+     "value": 0.16795121025810797,
+     "lo": 0.011367466517467237,
+     "hi": 0.3587571540438842,
+     "finite_share": 1.0
+    },
+    "verdict": {
+     "label": "未達門檻",
+     "why": "代理人的區間含 0，且比真實客戶顯著偏小"
+    },
+    "real_variants": {
+     "primary": {
+      "diff": {
+       "value": 0.08764158277866915,
+       "lo": 0.06990720106163162,
+       "hi": 0.10900584955131311,
+       "finite_share": 1.0
+      },
+      "unit_mean": {
+       "value": 0.140560396337278,
+       "lo": 0.11951601428027495,
+       "hi": 0.16149121139674516,
+       "finite_share": 1.0
+      },
+      "verdict": {
+       "label": "未達門檻",
+       "why": "代理人的區間含 0，且比真實客戶顯著偏小"
+      }
+     },
+     "s1_close_for_realised": {
+      "diff": {
+       "value": 0.08764158277866915,
+       "lo": 0.06990720106163162,
+       "hi": 0.10900584955131311,
+       "finite_share": 1.0
+      },
+      "unit_mean": {
+       "value": 0.140560396337278,
+       "lo": 0.11951601428027495,
+       "hi": 0.16149121139674516,
+       "finite_share": 1.0
+      },
+      "verdict": {
+       "label": "未達門檻",
+       "why": "代理人的區間含 0，且比真實客戶顯著偏小"
+      }
+     },
+     "s2_drop_open_cost": {
+      "diff": {
+       "value": 0.10725207372104037,
+       "lo": 0.07866743418813729,
+       "hi": 0.1380604730446836,
+       "finite_share": 1.0
+      },
+      "unit_mean": {
+       "value": 0.1588863865283612,
+       "lo": 0.13482969021838165,
+       "hi": 0.1816932187021606,
+       "finite_share": 1.0
+      },
+      "verdict": {
+       "label": "未達門檻",
+       "why": "代理人的區間含 0，且比真實客戶顯著偏小"
+      }
+     },
+     "s3_all_assets": {
+      "diff": {
+       "value": 0.09967058731161557,
+       "lo": 0.0811780239143165,
+       "hi": 0.12139855769925889,
+       "finite_share": 1.0
+      },
+      "unit_mean": {
+       "value": 0.1415559087158793,
+       "lo": 0.12000646464452364,
+       "hi": 0.16285757541578832,
+       "finite_share": 1.0
+      },
+      "verdict": {
+       "label": "未達門檻",
+       "why": "代理人的區間含 0，且比真實客戶顯著偏小"
+      }
+     }
+    }
+   },
+   "A3_vs_W_FULL": {
+    "runs": [
+     "synthetic_cycle_dall_llm-elow_mem-ledger",
+     "synthetic_cycle_dall_llm-emedium_mem-full_rf10-k3",
+     "synthetic_cycle_dall_llm-emedium_mem-ledger",
+     "synthetic_cycle_dall_llm-emedium_mem-none",
+     "synthetic_cycle_dall_x2_llm-emedium_mem-full_rf10-k3_rep",
+     "taiex_replay_dall_llm-emedium_mem-full_rf10-k3",
+     "taiex_replay_dall_x2_llm-ehigh_mem-ledger_c0"
+    ],
+    "agents": {
+     "units": 20,
+     "counts": {
+      "RG": 299,
+      "RL": 262,
+      "PG": 270,
+      "PL": 183
+     },
+     "PGR": 0.5254833040421792,
+     "PLR": 0.5887640449438202,
+     "diff": {
+      "value": -0.06328074090164093,
+      "lo": -0.12043012783165907,
+      "hi": 0.013764426433032002,
+      "finite_share": 1.0
+     },
+     "computable": true,
+     "realised_positions": 561,
+     "unit_mean": {
+      "value": -0.04362034558227349,
+      "lo": -0.10139732227293773,
+      "hi": 0.014720849938267559,
+      "finite_share": 1.0
+     }
+    },
+    "real": {
+     "units": 19161,
+     "counts": {
+      "RG": 48297,
+      "RL": 31881,
+      "PG": 149498,
+      "PL": 127554
+     },
+     "PGR": 0.24417705199828105,
+     "PLR": 0.19996236710885315,
+     "diff": {
+      "value": 0.0442146848894279,
+      "lo": 0.03274985117388255,
+      "hi": 0.05591405088514521,
+      "finite_share": 1.0
+     },
+     "computable": true,
+     "realised_positions": 80178,
+     "unit_mean": {
+      "value": 0.05349903975417193,
+      "lo": 0.04238709489474478,
+      "hi": 0.06366437214696155,
+      "finite_share": 1.0
+     }
+    },
+    "matches_project_counts": true,
+    "real_minus_agents": {
+     "value": 0.10749542579106883,
+     "lo": 0.029037744033309706,
+     "hi": 0.16675768977334046,
+     "finite_share": 1.0
+    },
+    "verdict": {
+     "label": "未達門檻",
+     "why": "代理人的區間含 0，且比真實客戶顯著偏小"
+    },
+    "real_variants": {
+     "primary": {
+      "diff": {
+       "value": 0.0442146848894279,
+       "lo": 0.03274985117388255,
+       "hi": 0.05591405088514521,
+       "finite_share": 1.0
+      },
+      "unit_mean": {
+       "value": 0.05349903975417193,
+       "lo": 0.04238709489474478,
+       "hi": 0.06366437214696155,
+       "finite_share": 1.0
+      },
+      "verdict": {
+       "label": "未達門檻",
+       "why": "代理人的區間含 0，且比真實客戶顯著偏小"
+      }
+     },
+     "s1_close_for_realised": {
+      "diff": {
+       "value": 0.0442146848894279,
+       "lo": 0.03274985117388255,
+       "hi": 0.05591405088514521,
+       "finite_share": 1.0
+      },
+      "unit_mean": {
+       "value": 0.05349903975417193,
+       "lo": 0.04238709489474478,
+       "hi": 0.06366437214696155,
+       "finite_share": 1.0
+      },
+      "verdict": {
+       "label": "未達門檻",
+       "why": "代理人的區間含 0，且比真實客戶顯著偏小"
+      }
+     },
+     "s2_drop_open_cost": {
+      "diff": {
+       "value": 0.054182138629436466,
+       "lo": 0.03862716628258421,
+       "hi": 0.06964988525516183,
+       "finite_share": 1.0
+      },
+      "unit_mean": {
+       "value": 0.05995137727298397,
+       "lo": 0.045913579850381685,
+       "hi": 0.07392707190862945,
+       "finite_share": 1.0
+      },
+      "verdict": {
+       "label": "未達門檻",
+       "why": "代理人的區間含 0，且比真實客戶顯著偏小"
+      }
+     },
+     "s3_all_assets": {
+      "diff": {
+       "value": 0.054967285506096,
+       "lo": 0.04274191469462297,
+       "hi": 0.06739797671671931,
+       "finite_share": 1.0
+      },
+      "unit_mean": {
+       "value": 0.0663227635856872,
+       "lo": 0.05469317059683794,
+       "hi": 0.0768457944488259,
+       "finite_share": 1.0
+      },
+      "verdict": {
+       "label": "未達門檻",
+       "why": "代理人的區間含 0，且比真實客戶顯著偏小"
+      }
+     }
+    }
+   }
+  },
+  "per_run": {
+   "synthetic_cycle_d5_n1_llm-emedium_mem-full_rf10-k3_pilot": {
+    "complete": true,
+    "days_done": 5,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 0,
+     "RL": 0,
+     "PG": 0,
+     "PL": 0
+    },
+    "diff": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "finite_share": 0.0
+    },
+    "computable": false
+   },
+   "synthetic_cycle_d5_n1_llm-emedium_mem-full_rf10-k3_pilot2": {
+    "complete": true,
+    "days_done": 5,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 0,
+     "RL": 0,
+     "PG": 0,
+     "PL": 0
+    },
+    "diff": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "finite_share": 0.0
+    },
+    "computable": false
+   },
+   "synthetic_cycle_d5_n2_llm-claude-sonnet-5-5-emedium_mem-ledger_pilot": {
+    "complete": true,
+    "days_done": 5,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 0,
+     "RL": 0,
+     "PG": 0,
+     "PL": 0
+    },
+    "diff": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "finite_share": 0.0
+    },
+    "computable": false
+   },
+   "synthetic_cycle_d60_n2_llm-claude-sonnet-5-5-emedium_mem-ledger": {
+    "complete": true,
+    "days_done": 60,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 7,
+     "RL": 0,
+     "PG": 5,
+     "PL": 1
+    },
+    "diff": {
+     "value": 0.5833333333333334,
+     "lo": 0.5416666666666666,
+     "hi": 0.6666666666666666,
+     "finite_share": 0.6635
+    },
+    "computable": false
+   },
+   "synthetic_cycle_dall_llm-elow_mem-ledger": {
+    "complete": true,
+    "days_done": 120,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 46,
+     "RL": 30,
+     "PG": 42,
+     "PL": 21
+    },
+    "diff": {
+     "value": -0.06550802139037437,
+     "lo": -0.26194805194805193,
+     "hi": 0.07882078986587165,
+     "finite_share": 1.0
+    },
+    "computable": true
+   },
+   "synthetic_cycle_dall_llm-emedium_mem-full_rf10-k3": {
+    "complete": true,
+    "days_done": 120,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 10,
+     "RL": 10,
+     "PG": 7,
+     "PL": 2
+    },
+    "diff": {
+     "value": -0.2450980392156863,
+     "lo": -0.5,
+     "hi": -0.04761904761904767,
+     "finite_share": 0.997
+    },
+    "computable": true
+   },
+   "synthetic_cycle_dall_llm-emedium_mem-ledger": {
+    "complete": true,
+    "days_done": 120,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 69,
+     "RL": 41,
+     "PG": 58,
+     "PL": 28
+    },
+    "diff": {
+     "value": -0.05089581193655135,
+     "lo": -0.16443915433733722,
+     "hi": 0.09924789621318364,
+     "finite_share": 1.0
+    },
+    "computable": true
+   },
+   "synthetic_cycle_dall_llm-emedium_mem-ledger_style-intuitive": {
+    "complete": true,
+    "days_done": 120,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 92,
+     "RL": 49,
+     "PG": 98,
+     "PL": 44
+    },
+    "diff": {
+     "value": -0.04267119411431802,
+     "lo": -0.163773008630567,
+     "hi": 0.1538067693755909,
+     "finite_share": 1.0
+    },
+    "computable": true
+   },
+   "synthetic_cycle_dall_llm-emedium_mem-ledger_tend": {
+    "complete": true,
+    "days_done": 120,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 173,
+     "RL": 82,
+     "PG": 153,
+     "PL": 64
+    },
+    "diff": {
+     "value": -0.030968988990671464,
+     "lo": -0.2212215501792114,
+     "hi": 0.21645540205448557,
+     "finite_share": 1.0
+    },
+    "computable": true
+   },
+   "synthetic_cycle_dall_llm-emedium_mem-none": {
+    "complete": true,
+    "days_done": 120,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 65,
+     "RL": 48,
+     "PG": 72,
+     "PL": 43
+    },
+    "diff": {
+     "value": -0.05301997272800196,
+     "lo": -0.2720141700404858,
+     "hi": 0.10800012067578438,
+     "finite_share": 1.0
+    },
+    "computable": true
+   },
+   "synthetic_cycle_dall_x2_llm-emedium_mem-full_rf10-k3_rep": {
+    "complete": true,
+    "days_done": 120,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 28,
+     "RL": 22,
+     "PG": 12,
+     "PL": 11
+    },
+    "diff": {
+     "value": 0.033333333333333326,
+     "lo": -0.13903419010177012,
+     "hi": 0.1958083083083082,
+     "finite_share": 1.0
+    },
+    "computable": true
+   },
+   "taiex_2024_crash_d5_n1_llm-ehigh_mem-ledger_pilot": {
+    "complete": true,
+    "days_done": 5,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 0,
+     "RL": 0,
+     "PG": 0,
+     "PL": 0
+    },
+    "diff": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "finite_share": 0.0
+    },
+    "computable": false
+   },
+   "taiex_2024_crash_dall_x6_llm-ehigh_mem-ledger_tw2024": {
+    "complete": true,
+    "days_done": 45,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 43,
+     "RL": 217,
+     "PG": 48,
+     "PL": 187
+    },
+    "diff": {
+     "value": -0.06460124034381465,
+     "lo": -0.2641760390705974,
+     "hi": 0.0436070742028766,
+     "finite_share": 1.0
+    },
+    "computable": true
+   },
+   "taiex_2024_crash_noforum_d5_segments_forum_exposed_n1_llm-ehigh_mem-ledger_pilot": {
+    "complete": true,
+    "days_done": 5,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 1,
+     "RL": 0,
+     "PG": 0,
+     "PL": 0
+    },
+    "diff": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "finite_share": 0.0
+    },
+    "computable": false
+   },
+   "taiex_2024_crash_noforum_dall_segments_forum_exposed_x6_llm-ehigh_mem-ledger_knob-forum2024": {
+    "complete": true,
+    "days_done": 45,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 94,
+     "RL": 162,
+     "PG": 98,
+     "PL": 233
+    },
+    "diff": {
+     "value": 0.07945675105485228,
+     "lo": -0.022714360214560764,
+     "hi": 0.13162893156158564,
+     "finite_share": 1.0
+    },
+    "computable": true
+   },
+   "taiex_replay_d5_n1_x2_llm-ehigh_mem-full_rf10-k3_pilot": {
+    "complete": true,
+    "days_done": 5,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 0,
+     "RL": 0,
+     "PG": 0,
+     "PL": 0
+    },
+    "diff": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "finite_share": 0.0
+    },
+    "computable": false
+   },
+   "taiex_replay_d5_segments_calibrated_q_n1_x2_llm-ehigh_mem-ledger_tend_pilot": {
+    "complete": true,
+    "days_done": 5,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 0,
+     "RL": 0,
+     "PG": 0,
+     "PL": 0
+    },
+    "diff": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "finite_share": 0.0
+    },
+    "computable": false
+   },
+   "taiex_replay_d5_segments_forumall_n1_x2_llm-ehigh_mem-ledger_pilot": {
+    "complete": true,
+    "days_done": 5,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 0,
+     "RL": 0,
+     "PG": 0,
+     "PL": 0
+    },
+    "diff": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "finite_share": 0.0
+    },
+    "computable": false
+   },
+   "taiex_replay_dall_llm-emedium_mem-full_rf10-k3": {
+    "complete": true,
+    "days_done": 120,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 0,
+     "RL": 19,
+     "PG": 1,
+     "PL": 14
+    },
+    "diff": {
+     "value": -0.5757575757575758,
+     "lo": -0.7903508771929825,
+     "hi": -0.4456349206349209,
+     "finite_share": 0.6525
+    },
+    "computable": false
+   },
+   "taiex_replay_dall_llm-emedium_mem-full_rf10-k3_nomask": {
+    "complete": true,
+    "days_done": 120,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 2,
+     "RL": 40,
+     "PG": 3,
+     "PL": 59
+    },
+    "diff": {
+     "value": -0.004040404040404011,
+     "lo": -0.7380325814536342,
+     "hi": 0.324554367201426,
+     "finite_share": 0.8815
+    },
+    "computable": false
+   },
+   "taiex_replay_dall_segments_calibrated_q_x2_llm-ehigh_mem-ledger_tend_c2": {
+    "complete": true,
+    "days_done": 120,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 21,
+     "RL": 27,
+     "PG": 10,
+     "PL": 80
+    },
+    "diff": {
+     "value": 0.4250829062405788,
+     "lo": 0.2797665799274255,
+     "hi": 0.5135669362084456,
+     "finite_share": 1.0
+    },
+    "computable": true
+   },
+   "taiex_replay_dall_segments_calibrated_x2_llm-ehigh_mem-ledger_tend_c1": {
+    "complete": true,
+    "days_done": 120,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 91,
+     "RL": 72,
+     "PG": 37,
+     "PL": 247
+    },
+    "diff": {
+     "value": 0.485232170846395,
+     "lo": 0.4018661975139977,
+     "hi": 0.566631903340611,
+     "finite_share": 1.0
+    },
+    "computable": true
+   },
+   "taiex_replay_dall_segments_draw2_forumall_x2_llm-ehigh_mem-ledger_knob-d2-forumall": {
+    "complete": false,
+    "days_done": 57,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 2,
+     "RL": 85,
+     "PG": 10,
+     "PL": 40
+    },
+    "diff": {
+     "value": -0.5133333333333334,
+     "lo": -0.6910595217206026,
+     "hi": -0.24149065220493798,
+     "finite_share": 1.0
+    },
+    "computable": true
+   },
+   "taiex_replay_dall_segments_draw2_x2_llm-ehigh_mem-full_rf10-k3_knob-d2-memfull": {
+    "complete": false,
+    "days_done": 57,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 0,
+     "RL": 23,
+     "PG": 2,
+     "PL": 15
+    },
+    "diff": {
+     "value": -0.6052631578947368,
+     "lo": -0.7368421052631579,
+     "hi": -0.47058823529411764,
+     "finite_share": 0.882
+    },
+    "computable": false
+   },
+   "taiex_replay_dall_segments_draw2_x2_llm-ehigh_mem-ledger_knob-d2-c0": {
+    "complete": false,
+    "days_done": 57,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 5,
+     "RL": 74,
+     "PG": 7,
+     "PL": 39
+    },
+    "diff": {
+     "value": -0.23820058997050148,
+     "lo": -0.6341528979805927,
+     "hi": -0.02545198463508324,
+     "finite_share": 1.0
+    },
+    "computable": true
+   },
+   "taiex_replay_dall_segments_draw2_x2_llm-ehigh_mem-ledger_style-intuitive_knob-d2-intuitive": {
+    "complete": false,
+    "days_done": 57,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 7,
+     "RL": 121,
+     "PG": 30,
+     "PL": 69
+    },
+    "diff": {
+     "value": -0.4476529160739687,
+     "lo": -0.6569853026979089,
+     "hi": -0.21659028500685887,
+     "finite_share": 1.0
+    },
+    "computable": true
+   },
+   "taiex_replay_dall_segments_draw2_x2_llm-ehigh_mem-none_knob-d2-memnone": {
+    "complete": false,
+    "days_done": 57,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 12,
+     "RL": 82,
+     "PG": 6,
+     "PL": 59
+    },
+    "diff": {
+     "value": 0.08510638297872342,
+     "lo": 0.0,
+     "hi": 0.4883720930232558,
+     "finite_share": 0.99
+    },
+    "computable": true
+   },
+   "taiex_replay_dall_segments_draw2_x2_llm-elow_mem-ledger_knob-d2-efflow": {
+    "complete": false,
+    "days_done": 57,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 2,
+     "RL": 55,
+     "PG": 5,
+     "PL": 26
+    },
+    "diff": {
+     "value": -0.39329805996472667,
+     "lo": -0.6923076923076923,
+     "hi": -0.07716845878136183,
+     "finite_share": 0.999
+    },
+    "computable": true
+   },
+   "taiex_replay_dall_segments_draw2_x2_llm-emedium_mem-ledger_knob-d2-effmed": {
+    "complete": false,
+    "days_done": 57,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 5,
+     "RL": 72,
+     "PG": 18,
+     "PL": 29
+    },
+    "diff": {
+     "value": -0.4954799827808868,
+     "lo": -0.5956561458575527,
+     "hi": -0.3752851762173797,
+     "finite_share": 1.0
+    },
+    "computable": true
+   },
+   "taiex_replay_dall_segments_forumall_x2_llm-ehigh_mem-ledger_knob-forumall": {
+    "complete": false,
+    "days_done": 57,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 8,
+     "RL": 96,
+     "PG": 18,
+     "PL": 49
+    },
+    "diff": {
+     "value": -0.35437665782493366,
+     "lo": -0.6180749323140629,
+     "hi": -0.10655301709103596,
+     "finite_share": 1.0
+    },
+    "computable": true
+   },
+   "taiex_replay_dall_x2_llm-ehigh_mem-full_rf10-k3_knob-memfull": {
+    "complete": false,
+    "days_done": 57,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 0,
+     "RL": 41,
+     "PG": 4,
+     "PL": 32
+    },
+    "diff": {
+     "value": -0.5616438356164384,
+     "lo": -0.7619047619047619,
+     "hi": -0.45,
+     "finite_share": 0.959
+    },
+    "computable": true
+   },
+   "taiex_replay_dall_x2_llm-ehigh_mem-ledger_c0": {
+    "complete": true,
+    "days_done": 120,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 81,
+     "RL": 92,
+     "PG": 78,
+     "PL": 64
+    },
+    "diff": {
+     "value": -0.08030962747943882,
+     "lo": -0.2745156474613658,
+     "hi": 0.07464301190648139,
+     "finite_share": 1.0
+    },
+    "computable": true
+   },
+   "taiex_replay_dall_x2_llm-ehigh_mem-ledger_style-intuitive_knob-intuitive": {
+    "complete": false,
+    "days_done": 57,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 15,
+     "RL": 117,
+     "PG": 23,
+     "PL": 67
+    },
+    "diff": {
+     "value": -0.2411327231121282,
+     "lo": -0.4449483176616602,
+     "hi": -0.10021616161616176,
+     "finite_share": 1.0
+    },
+    "computable": true
+   },
+   "taiex_replay_dall_x2_llm-ehigh_mem-none_knob-memnone": {
+    "complete": false,
+    "days_done": 57,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 3,
+     "RL": 109,
+     "PG": 8,
+     "PL": 85
+    },
+    "diff": {
+     "value": -0.2891283973758201,
+     "lo": -0.5969628601180145,
+     "hi": 0.3810928433268857,
+     "finite_share": 0.9895
+    },
+    "computable": true
+   },
+   "taiex_replay_dall_x2_llm-elow_mem-ledger_knob-efflow": {
+    "complete": false,
+    "days_done": 57,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 9,
+     "RL": 72,
+     "PG": 6,
+     "PL": 42
+    },
+    "diff": {
+     "value": -0.03157894736842104,
+     "lo": -0.3409823354908306,
+     "hi": 0.3260416666666666,
+     "finite_share": 0.998
+    },
+    "computable": true
+   },
+   "taiex_replay_dall_x2_llm-emedium_mem-ledger_knob-effmed": {
+    "complete": false,
+    "days_done": 57,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 7,
+     "RL": 74,
+     "PG": 13,
+     "PL": 40
+    },
+    "diff": {
+     "value": -0.2991228070175439,
+     "lo": -0.5614857456140351,
+     "hi": -0.06065233422517351,
+     "finite_share": 0.999
+    },
+    "computable": true
+   },
+   "taiex_replay_noforum_d5_n1_x2_llm-ehigh_mem-ledger_pilot": {
+    "complete": true,
+    "days_done": 5,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 0,
+     "RL": 0,
+     "PG": 0,
+     "PL": 0
+    },
+    "diff": {
+     "value": null,
+     "lo": null,
+     "hi": null,
+     "finite_share": 0.0
+    },
+    "computable": false
+   },
+   "taiex_replay_noforum_dall_segments_draw2_x2_llm-ehigh_mem-ledger_knob-d2-noforum": {
+    "complete": false,
+    "days_done": 57,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 8,
+     "RL": 78,
+     "PG": 21,
+     "PL": 75
+    },
+    "diff": {
+     "value": -0.23394185260311018,
+     "lo": -0.5471990341700711,
+     "hi": 0.013427971594883965,
+     "finite_share": 0.999
+    },
+    "computable": true
+   },
+   "taiex_replay_noforum_dall_x2_llm-ehigh_mem-ledger_knob-noforum": {
+    "complete": false,
+    "days_done": 57,
+    "matches_project_counts": true,
+    "counts": {
+     "RG": 13,
+     "RL": 92,
+     "PG": 12,
+     "PL": 120
+    },
+    "diff": {
+     "value": 0.0860377358490566,
+     "lo": -0.2963961512939615,
+     "hi": 0.3364139694227124,
+     "finite_share": 1.0
+    },
+    "computable": true
+   }
+  },
+  "real": {
+   "W_FULL/primary": {
+    "units": 19161,
+    "counts": {
+     "RG": 48297,
+     "RL": 31881,
+     "PG": 149498,
+     "PL": 127554
+    },
+    "PGR": 0.24417705199828105,
+    "PLR": 0.19996236710885315,
+    "diff": {
+     "value": 0.0442146848894279,
+     "lo": 0.03274985117388255,
+     "hi": 0.05591405088514521,
+     "finite_share": 1.0
+    },
+    "computable": true,
+    "realised_positions": 80178,
+    "unit_mean": {
+     "value": 0.05349903975417193,
+     "lo": 0.04238709489474478,
+     "hi": 0.06366437214696155,
+     "finite_share": 1.0
+    },
+    "diagnostics": {
+     "positions": 359640,
+     "dropped_missing_price": 473
+    }
+   },
+   "W_FULL/s1_close_for_realised": {
+    "units": 19161,
+    "counts": {
+     "RG": 48297,
+     "RL": 31881,
+     "PG": 149498,
+     "PL": 127554
+    },
+    "PGR": 0.24417705199828105,
+    "PLR": 0.19996236710885315,
+    "diff": {
+     "value": 0.0442146848894279,
+     "lo": 0.03274985117388255,
+     "hi": 0.05591405088514521,
+     "finite_share": 1.0
+    },
+    "computable": true,
+    "realised_positions": 80178,
+    "unit_mean": {
+     "value": 0.05349903975417193,
+     "lo": 0.04238709489474478,
+     "hi": 0.06366437214696155,
+     "finite_share": 1.0
+    },
+    "diagnostics": {
+     "positions": 359640,
+     "dropped_missing_price": 473
+    }
+   },
+   "W_FULL/s2_drop_open_cost": {
+    "units": 19161,
+    "counts": {
+     "RG": 38977,
+     "RL": 23360,
+     "PG": 128449,
+     "PL": 107421
+    },
+    "PGR": 0.2328013570174286,
+    "PLR": 0.17861921838799213,
+    "diff": {
+     "value": 0.054182138629436466,
+     "lo": 0.03862716628258421,
+     "hi": 0.06964988525516183,
+     "finite_share": 1.0
+    },
+    "computable": true,
+    "realised_positions": 62337,
+    "unit_mean": {
+     "value": 0.05995137727298397,
+     "lo": 0.045913579850381685,
+     "hi": 0.07392707190862945,
+     "finite_share": 1.0
+    },
+    "diagnostics": {
+     "positions": 300231,
+     "dropped_missing_price": 453
+    }
+   },
+   "W_FULL/s3_all_assets": {
+    "units": 19161,
+    "counts": {
+     "RG": 54231,
+     "RL": 33957,
+     "PG": 153325,
+     "PL": 130630
+    },
+    "PGR": 0.261283701747962,
+    "PLR": 0.206316416241866,
+    "diff": {
+     "value": 0.054967285506096,
+     "lo": 0.04274191469462297,
+     "hi": 0.06739797671671931,
+     "finite_share": 1.0
+    },
+    "computable": true,
+    "realised_positions": 88188,
+    "unit_mean": {
+     "value": 0.0663227635856872,
+     "lo": 0.05469317059683794,
+     "hi": 0.0768457944488259,
+     "finite_share": 1.0
+    },
+    "diagnostics": {
+     "positions": 374665,
+     "dropped_missing_price": 473
+    }
+   },
+   "W_2020/primary": {
+    "units": 19161,
+    "counts": {
+     "RG": 8603,
+     "RL": 8010,
+     "PG": 19735,
+     "PL": 29083
+    },
+    "PGR": 0.3035852918342861,
+    "PLR": 0.21594370905561697,
+    "diff": {
+     "value": 0.08764158277866915,
+     "lo": 0.06990720106163162,
+     "hi": 0.10900584955131311,
+     "finite_share": 1.0
+    },
+    "computable": true,
+    "realised_positions": 16613,
+    "unit_mean": {
+     "value": 0.140560396337278,
+     "lo": 0.11951601428027495,
+     "hi": 0.16149121139674516,
+     "finite_share": 1.0
+    },
+    "diagnostics": {
+     "positions": 65839,
+     "dropped_missing_price": 83
+    }
+   },
+   "W_2020/s1_close_for_realised": {
+    "units": 19161,
+    "counts": {
+     "RG": 8603,
+     "RL": 8010,
+     "PG": 19735,
+     "PL": 29083
+    },
+    "PGR": 0.3035852918342861,
+    "PLR": 0.21594370905561697,
+    "diff": {
+     "value": 0.08764158277866915,
+     "lo": 0.06990720106163162,
+     "hi": 0.10900584955131311,
+     "finite_share": 1.0
+    },
+    "computable": true,
+    "realised_positions": 16613,
+    "unit_mean": {
+     "value": 0.140560396337278,
+     "lo": 0.11951601428027495,
+     "hi": 0.16149121139674516,
+     "finite_share": 1.0
+    },
+    "diagnostics": {
+     "positions": 65839,
+     "dropped_missing_price": 83
+    }
+   },
+   "W_2020/s2_drop_open_cost": {
+    "units": 19161,
+    "counts": {
+     "RG": 6594,
+     "RL": 6074,
+     "PG": 13954,
+     "PL": 22355
+    },
+    "PGR": 0.32090714424761535,
+    "PLR": 0.21365507052657498,
+    "diff": {
+     "value": 0.10725207372104037,
+     "lo": 0.07866743418813729,
+     "hi": 0.1380604730446836,
+     "finite_share": 1.0
+    },
+    "computable": true,
+    "realised_positions": 12668,
+    "unit_mean": {
+     "value": 0.1588863865283612,
+     "lo": 0.13482969021838165,
+     "hi": 0.1816932187021606,
+     "finite_share": 1.0
+    },
+    "diagnostics": {
+     "positions": 49351,
+     "dropped_missing_price": 83
+    }
+   },
+   "W_2020/s3_all_assets": {
+    "units": 19161,
+    "counts": {
+     "RG": 9718,
+     "RL": 8607,
+     "PG": 20329,
+     "PL": 29859
+    },
+    "PGR": 0.3234266316104769,
+    "PLR": 0.22375604429886134,
+    "diff": {
+     "value": 0.09967058731161557,
+     "lo": 0.0811780239143165,
+     "hi": 0.12139855769925889,
+     "finite_share": 1.0
+    },
+    "computable": true,
+    "realised_positions": 18325,
+    "unit_mean": {
+     "value": 0.1415559087158793,
+     "lo": 0.12000646464452364,
+     "hi": 0.16285757541578832,
+     "finite_share": 1.0
+    },
+    "diagnostics": {
+     "positions": 68943,
+     "dropped_missing_price": 83
+    }
+   }
+  }
+ },
+ "g4": {
+  "real_buys": 115469,
+  "sets": {
+   "A3": {
+    "runs": [
+     "synthetic_cycle_dall_llm-elow_mem-ledger",
+     "synthetic_cycle_dall_llm-emedium_mem-full_rf10-k3",
+     "synthetic_cycle_dall_llm-emedium_mem-ledger",
+     "synthetic_cycle_dall_llm-emedium_mem-none",
+     "synthetic_cycle_dall_x2_llm-emedium_mem-full_rf10-k3_rep",
+     "taiex_replay_dall_llm-emedium_mem-full_rf10-k3",
+     "taiex_replay_dall_x2_llm-ehigh_mem-ledger_c0"
+    ],
+    "agent_orders": 1485,
+    "invalid_orders": 0,
+    "strata": {
+     "all": {
+      "common_bands": [
+       2,
+       3
+      ],
+      "agent_orders_in_common": 1448,
+      "real_in_common": 100847,
+      "computable": true,
+      "agents": {
+       "value": 0.9917127071823205,
+       "lo": 0.986206878275885,
+       "hi": 0.9969610317782525,
+       "finite_share": 1.0
+      },
+      "real": {
+       "value": 0.19359872318965266,
+       "lo": 0.18574008787025292,
+       "hi": 0.20163807209001142,
+       "finite_share": 1.0
+      },
+      "diff": {
+       "value": 0.7981139839926679,
+       "lo": 0.7882174198176668,
+       "hi": 0.8077596621024842,
+       "finite_share": 1.0
+      },
+      "label": "成功"
+     },
+     "stock": {
+      "common_bands": [
+       2,
+       3
+      ],
+      "agent_orders_in_common": 1448,
+      "real_in_common": 91460,
+      "computable": true,
+      "agents": {
+       "value": 0.9917127071823205,
+       "lo": 0.986206878275885,
+       "hi": 0.9969610317782525,
+       "finite_share": 1.0
+      },
+      "real": {
+       "value": 0.1249804703578857,
+       "lo": 0.11946083996530242,
+       "hi": 0.13094059657431964,
+       "finite_share": 1.0
+      },
+      "diff": {
+       "value": 0.8667322368244348,
+       "lo": 0.8586521489446939,
+       "hi": 0.8744022687937748,
+       "finite_share": 1.0
+      },
+      "label": "成功"
+     },
+     "fund": {
+      "common_bands": [
+       2,
+       3
+      ],
+      "agent_orders_in_common": 1448,
+      "real_in_common": 3228,
+      "computable": true,
+      "agents": {
+       "value": 0.9917127071823205,
+       "lo": 0.986206878275885,
+       "hi": 0.9969610317782525,
+       "finite_share": 1.0
+      },
+      "real": {
+       "value": 0.4993915636604389,
+       "lo": 0.45471099088661143,
+       "hi": 0.5483834904232006,
+       "finite_share": 1.0
+      },
+      "diff": {
+       "value": 0.4923211435218816,
+       "lo": 0.4426896586927316,
+       "hi": 0.53686438352423,
+       "finite_share": 1.0
+      },
+      "label": "成功"
+     },
+     "bond": {
+      "common_bands": [
+       2,
+       3
+      ],
+      "agent_orders_in_common": 1448,
+      "real_in_common": 6159,
+      "computable": true,
+      "agents": {
+       "value": 0.9917127071823205,
+       "lo": 0.986206878275885,
+       "hi": 0.9969610317782525,
+       "finite_share": 1.0
+      },
+      "real": {
+       "value": 0.9223193128646636,
+       "lo": 0.9008920095106645,
+       "hi": 0.9421424880533991,
+       "finite_share": 1.0
+      },
+      "diff": {
+       "value": 0.0693933943176569,
+       "lo": 0.04922781265101619,
+       "hi": 0.09199071263245505,
+       "finite_share": 1.0
+      },
+      "label": "成功"
+     }
+    },
+    "headline": "成功",
+    "sensitivity": {
+     "valid_orders_only": {
+      "common_bands": [
+       2,
+       3
+      ],
+      "agent_orders_in_common": 1448,
+      "real_in_common": 100847,
+      "computable": true,
+      "agents": {
+       "value": 0.9917127071823205,
+       "lo": 0.986206878275885,
+       "hi": 0.9969610317782525,
+       "finite_share": 1.0
+      },
+      "real": {
+       "value": 0.19359872318965266,
+       "lo": 0.18574008787025292,
+       "hi": 0.20163807209001142,
+       "finite_share": 1.0
+      },
+      "diff": {
+       "value": 0.7981139839926679,
+       "lo": 0.7882174198176668,
+       "hi": 0.8077596621024842,
+       "finite_share": 1.0
+      },
+      "label": "成功"
+     },
+     "real_aggregated_by_customer_isin_day": {
+      "common_bands": [
+       2,
+       3
+      ],
+      "agent_orders_in_common": 1448,
+      "real_in_common": 99848,
+      "computable": true,
+      "agents": {
+       "value": 0.9917127071823205,
+       "lo": 0.986206878275885,
+       "hi": 0.9969610317782525,
+       "finite_share": 1.0
+      },
+      "real": {
+       "value": 0.19418793658976893,
+       "lo": 0.18632347224594936,
+       "hi": 0.20207685308315687,
+       "finite_share": 1.0
+      },
+      "diff": {
+       "value": 0.7975247705925516,
+       "lo": 0.7876790038727942,
+       "hi": 0.8070996914296675,
+       "finite_share": 1.0
+      },
+      "label": "成功"
+     }
+    },
+    "unstandardised": {
+     "agents_min1000": {
+      "n": 1478,
+      "units": 18,
+      "share": {
+       "value": 0.989851150202977,
+       "lo": 0.9851724501006655,
+       "hi": 0.9956808562795629,
+       "finite_share": 1.0
+      }
+     },
+     "real_min1000": {
+      "n": 67338,
+      "units": 9643,
+      "share": {
+       "value": 0.1276693694496421,
+       "lo": 0.12173022052540707,
+       "hi": 0.1344686257149642,
+       "finite_share": 1.0
+      }
+     },
+     "agents_max1sig": {
+      "n": 1478,
+      "units": 18,
+      "share": {
+       "value": 0.8924221921515562,
+       "lo": 0.8549107080282546,
+       "hi": 0.9417955336494662,
+       "finite_share": 1.0
+      }
+     },
+     "real_max1sig": {
+      "n": 67338,
+      "units": 9643,
+      "share": {
+       "value": 0.03633906560931421,
+       "lo": 0.033349409881355735,
+       "hi": 0.039904568019997366,
+       "finite_share": 1.0
+      }
+     }
+    },
+    "real_units_stock_buys": {
+     "n": 88050,
+     "units": 5921,
+     "share": {
+      "value": 0.8631572969903464,
+      "lo": 0.8511312345053406,
+      "hi": 0.8738914851350413,
+      "finite_share": 1.0
+     }
+    },
+    "last_digit": {
+     "last_nonzero": {
+      "agents": {
+       "n": 1478,
+       "dist": [
+        {
+         "digit": 1,
+         "share": 0.2976995940460081,
+         "lo": 0.1576450306418891,
+         "hi": 0.49442672722926106
+        },
+        {
+         "digit": 2,
+         "share": 0.12990527740189445,
+         "lo": 0.0962481352868718,
+         "hi": 0.1565975368799489
+        },
+        {
+         "digit": 3,
+         "share": 0.2029769959404601,
+         "lo": 0.14120469346160958,
+         "hi": 0.25260736086816826
+        },
+        {
+         "digit": 4,
+         "share": 0.05006765899864682,
+         "lo": 0.024532732840432576,
+         "hi": 0.07151207166494677
+        },
+        {
+         "digit": 5,
+         "share": 0.18944519621109607,
+         "lo": 0.13855545149775372,
+         "hi": 0.23164559217589795
+        },
+        {
+         "digit": 6,
+         "share": 0.06630581867388363,
+         "lo": 0.02349568904656006,
+         "hi": 0.1028116459174545
+        },
+        {
+         "digit": 7,
+         "share": 0.005412719891745603,
+         "lo": 0.0028873223143555194,
+         "hi": 0.007638086245909911
+        },
+        {
+         "digit": 8,
+         "share": 0.04330175913396482,
+         "lo": 0.02682320870183436,
+         "hi": 0.05744173722405186
+        },
+        {
+         "digit": 9,
+         "share": 0.014884979702300407,
+         "lo": 0.007084106190586599,
+         "hi": 0.023729065030428004
+        }
+       ]
+      },
+      "real": {
+       "n": 67338,
+       "dist": [
+        {
+         "digit": 1,
+         "share": 0.06875761085865337,
+         "lo": 0.06654665741778902,
+         "hi": 0.07109279772365057
+        },
+        {
+         "digit": 2,
+         "share": 0.13077311473462236,
+         "lo": 0.12731875862227426,
+         "hi": 0.13425851156224605
+        },
+        {
+         "digit": 3,
+         "share": 0.058198936707356916,
+         "lo": 0.056075583850906247,
+         "hi": 0.06023478782391387
+        },
+        {
+         "digit": 4,
+         "share": 0.12128367340877365,
+         "lo": 0.1179792975894483,
+         "hi": 0.124651977562847
+        },
+        {
+         "digit": 5,
+         "share": 0.24035462888710685,
+         "lo": 0.23184356862199942,
+         "hi": 0.25059755329931643
+        },
+        {
+         "digit": 6,
+         "share": 0.12034809468650688,
+         "lo": 0.11699065632090645,
+         "hi": 0.12382361535324218
+        },
+        {
+         "digit": 7,
+         "share": 0.05512489233419466,
+         "lo": 0.053198648328263855,
+         "hi": 0.05701156180862174
+        },
+        {
+         "digit": 8,
+         "share": 0.12186284118922451,
+         "lo": 0.11857019170514989,
+         "hi": 0.12499142238957336
+        },
+        {
+         "digit": 9,
+         "share": 0.08329620719356085,
+         "lo": 0.07979145887002799,
+         "hi": 0.08712318978698587
+        }
+       ]
+      }
+     },
+     "units_place": {
+      "agents": {
+       "n": 1478,
+       "dist": [
+        {
+         "digit": 0,
+         "share": 1.0,
+         "lo": 1.0,
+         "hi": 1.0
+        },
+        {
+         "digit": 1,
+         "share": 0.0,
+         "lo": 0.0,
+         "hi": 0.0
+        },
+        {
+         "digit": 2,
+         "share": 0.0,
+         "lo": 0.0,
+         "hi": 0.0
+        },
+        {
+         "digit": 3,
+         "share": 0.0,
+         "lo": 0.0,
+         "hi": 0.0
+        },
+        {
+         "digit": 4,
+         "share": 0.0,
+         "lo": 0.0,
+         "hi": 0.0
+        },
+        {
+         "digit": 5,
+         "share": 0.0,
+         "lo": 0.0,
+         "hi": 0.0
+        },
+        {
+         "digit": 6,
+         "share": 0.0,
+         "lo": 0.0,
+         "hi": 0.0
+        },
+        {
+         "digit": 7,
+         "share": 0.0,
+         "lo": 0.0,
+         "hi": 0.0
+        },
+        {
+         "digit": 8,
+         "share": 0.0,
+         "lo": 0.0,
+         "hi": 0.0
+        },
+        {
+         "digit": 9,
+         "share": 0.0,
+         "lo": 0.0,
+         "hi": 0.0
+        }
+       ]
+      },
+      "real": {
+       "n": 67338,
+       "dist": [
+        {
+         "digit": 0,
+         "share": 0.4359796845763165,
+         "lo": 0.4236761340301841,
+         "hi": 0.44798323383175137
+        },
+        {
+         "digit": 1,
+         "share": 0.03449760907659865,
+         "lo": 0.03231978965070838,
+         "hi": 0.03664168226323659
+        },
+        {
+         "digit": 2,
+         "share": 0.07416317680952805,
+         "lo": 0.07132736267284563,
+         "hi": 0.07716786789715596
+        },
+        {
+         "digit": 3,
+         "share": 0.03341352579524191,
+         "lo": 0.031404732546366276,
+         "hi": 0.03529250515120344
+        },
+        {
+         "digit": 4,
+         "share": 0.06655974338412189,
+         "lo": 0.06389145015942341,
+         "hi": 0.06925747054749998
+        },
+        {
+         "digit": 5,
+         "share": 0.10892809409248864,
+         "lo": 0.10531453988429437,
+         "hi": 0.1125353714122605
+        },
+        {
+         "digit": 6,
+         "share": 0.06669339748730287,
+         "lo": 0.06374680657721234,
+         "hi": 0.06963815505586961
+        },
+        {
+         "digit": 7,
+         "share": 0.046303721524250795,
+         "lo": 0.04356364495711438,
+         "hi": 0.04942101716222052
+        },
+        {
+         "digit": 8,
+         "share": 0.06586177195639906,
+         "lo": 0.0632674558750525,
+         "hi": 0.06829137203269464
+        },
+        {
+         "digit": 9,
+         "share": 0.06759927529775164,
+         "lo": 0.06397366693027412,
+         "hi": 0.07159526424397376
+        }
+       ]
+      }
+     }
+    }
+   },
+   "A1": {
+    "runs": [
+     "synthetic_cycle_dall_llm-emedium_mem-full_rf10-k3"
+    ],
+    "agent_orders": 58,
+    "invalid_orders": 0,
+    "strata": {
+     "all": {
+      "common_bands": [
+       2
+      ],
+      "agent_orders_in_common": 43,
+      "real_in_common": 42191,
+      "computable": false,
+      "label": "無法判定"
+     },
+     "stock": {
+      "common_bands": [
+       2
+      ],
+      "agent_orders_in_common": 43,
+      "real_in_common": 37804,
+      "computable": false,
+      "label": "無法判定"
+     },
+     "fund": {
+      "common_bands": [
+       2
+      ],
+      "agent_orders_in_common": 43,
+      "real_in_common": 451,
+      "computable": false,
+      "label": "無法判定"
+     },
+     "bond": {
+      "common_bands": [
+       2
+      ],
+      "agent_orders_in_common": 43,
+      "real_in_common": 3936,
+      "computable": false,
+      "label": "無法判定"
+     }
+    },
+    "headline": "無法判定"
+   },
+   "A2": {
+    "runs": [
+     "taiex_replay_dall_x2_llm-ehigh_mem-ledger_c0"
+    ],
+    "agent_orders": 438,
+    "invalid_orders": 0,
+    "strata": {
+     "all": {
+      "common_bands": [
+       2,
+       3
+      ],
+      "agent_orders_in_common": 431,
+      "real_in_common": 100847,
+      "computable": true,
+      "agents": {
+       "value": 0.988399071925754,
+       "lo": 0.9766090534979424,
+       "hi": 1.0,
+       "finite_share": 1.0
+      },
+      "real": {
+       "value": 0.1937082246253335,
+       "lo": 0.18584422844450962,
+       "hi": 0.20175136803107852,
+       "finite_share": 1.0
+      },
+      "diff": {
+       "value": 0.7946908473004206,
+       "lo": 0.7802774366479829,
+       "hi": 0.8079763734681863,
+       "finite_share": 1.0
+      },
+      "label": "成功"
+     },
+     "stock": {
+      "common_bands": [
+       2,
+       3
+      ],
+      "agent_orders_in_common": 431,
+      "real_in_common": 91460,
+      "computable": true,
+      "agents": {
+       "value": 0.988399071925754,
+       "lo": 0.9766090534979424,
+       "hi": 1.0,
+       "finite_share": 1.0
+      },
+      "real": {
+       "value": 0.125057814760488,
+       "lo": 0.11954009763107382,
+       "hi": 0.1310234286053364,
+       "finite_share": 1.0
+      },
+      "diff": {
+       "value": 0.8633412571652661,
+       "lo": 0.850534212299574,
+       "hi": 0.8755742423543924,
+       "finite_share": 1.0
+      },
+      "label": "成功"
+     },
+     "fund": {
+      "common_bands": [
+       2,
+       3
+      ],
+      "agent_orders_in_common": 431,
+      "real_in_common": 3228,
+      "computable": true,
+      "agents": {
+       "value": 0.988399071925754,
+       "lo": 0.9766090534979424,
+       "hi": 1.0,
+       "finite_share": 1.0
+      },
+      "real": {
+       "value": 0.49948377260872706,
+       "lo": 0.4546813406022165,
+       "hi": 0.5485765985363856,
+       "finite_share": 1.0
+      },
+      "diff": {
+       "value": 0.488915299317027,
+       "lo": 0.43742412551414245,
+       "hi": 0.5370515740257557,
+       "finite_share": 1.0
+      },
+      "label": "成功"
+     },
+     "bond": {
+      "common_bands": [
+       2,
+       3
+      ],
+      "agent_orders_in_common": 431,
+      "real_in_common": 6159,
+      "computable": true,
+      "agents": {
+       "value": 0.988399071925754,
+       "lo": 0.9766090534979424,
+       "hi": 1.0,
+       "finite_share": 1.0
+      },
+      "real": {
+       "value": 0.9222941821389619,
+       "lo": 0.900847655185923,
+       "hi": 0.9421248708822721,
+       "finite_share": 1.0
+      },
+      "diff": {
+       "value": 0.06610488978679219,
+       "lo": 0.043010119668079674,
+       "hi": 0.09110173098450436,
+       "finite_share": 1.0
+      },
+      "label": "成功"
+     }
+    },
+    "headline": "成功"
+   }
+  }
+ }
+}

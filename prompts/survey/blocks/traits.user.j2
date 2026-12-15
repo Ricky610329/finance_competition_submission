@@ -1,0 +1,12 @@
+---
+version: 1
+description: 特質層區塊：這個人在台灣成年人中的相對位置（百分等級）
+variables: [traits]
+---
+這個人在台灣成年人之中的相對位置（百分等級，50 為中間）：
+- 對金錢與經濟的在意程度：第 {{ traits.financial_attention }} 百分位
+- 對未來的樂觀程度：第 {{ traits.optimism }} 百分位
+- 對政治與公共事務的關心程度：第 {{ traits.political_interest }} 百分位
+- 對自己健康的擔心程度：第 {{ traits.health_concern }} 百分位
+- 對政府、銀行、媒體等機構的信任程度：第 {{ traits.social_trust }} 百分位
+- 接觸新聞與資訊的頻率：第 {{ traits.information_exposure }} 百分位

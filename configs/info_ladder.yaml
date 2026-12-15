@@ -1,0 +1,129 @@
+# 資訊梯子（docs/info-ladder.md）的具名設定。每一輪「推」都是新增一個具名設定，不改舊的：
+#   - 改提示寫法 = 新增 prompts/info_ladder/forecast_v2.{system,user}.j2（version: 1，因為是新檔），再新增設定指向它；
+#     不要在原檔上把 version 加 1（那會讓 r*_v1 重新渲染成不同的提示，舊結果就對不回去了）。
+#   - 區塊的內容（這一階看得到什麼資訊）是登錄的設計，由程式的 RUNG_BLOCKS 決定；blocks 這一欄必須和它完全一致，不一致就拒絕。
+#   - formats：區塊的格式版本（info_ladder.py 的 BLOCK_FORMATS）；沒寫 = v1。
+#   - final：true 才能跑 --stage exam。定稿時（每一階選開發期總分最好的設定）才改成 true，並 commit。
+configs:
+  r0_v1:
+    rung: 0
+    template: info_ladder/forecast_v1
+    effort: high
+    max_tokens: 16000
+    blocks: [market, bins, candidates, positions_codes]
+    final: false
+    note: "起始設定：第 0 階（行情與選項；沒有個人資訊）"
+  r1_v1:
+    rung: 1
+    template: info_ladder/forecast_v1
+    effort: high
+    max_tokens: 16000
+    blocks: [market, bins, candidates, positions_codes, tags]
+    final: false
+    note: "起始設定：第 1 階（加銀行的三個標籤）"
+  r2_v1:
+    rung: 2
+    template: info_ladder/forecast_v1
+    effort: high
+    max_tokens: 16000
+    blocks: [market, bins, candidates, tags, positions_full]
+    final: false
+    note: "起始設定：第 2 階（持股改成完整：占比、帳面損益、持有多久）"
+  r3_v1:
+    rung: 3
+    template: info_ladder/forecast_v1
+    effort: high
+    max_tokens: 16000
+    blocks: [market, bins, candidates, tags, positions_full, habits]
+    final: false
+    note: "起始設定：第 3 階（加交易習慣摘要）"
+  r4_v1:
+    rung: 4
+    template: info_ladder/forecast_v1
+    effort: high
+    max_tokens: 16000
+    blocks: [market, bins, candidates_own, tags, positions_full, habits, orders]
+    final: false
+    note: "起始設定：第 4 階（加逐筆紀錄；候選清單加上這位客戶自己交易過的資產）"
+  r5_v1:
+    rung: 5
+    template: info_ladder/forecast_v1
+    effort: high
+    max_tokens: 16000
+    blocks: [market, bins, candidates_own, tags, positions_full, habits, orders, model]
+    final: false
+    note: "起始設定：第 5 階（加統計模型的機率）"
+  # ---- 第二輪：提示的寫法（system v2：作答指引；priors：全行客戶的參考比例；own_stats：自己紀錄的次數，只有第 4、5 階）----
+  r0_v2:
+    rung: 0
+    template: info_ladder/forecast_v2
+    effort: high
+    max_tokens: 16000
+    blocks: [market, bins, candidates, positions_codes, priors]
+    final: true
+    note: "第二輪：v1 加 priors（全行客戶的參考比例）、system 第 2 版的作答指引"
+  r1_v2:
+    rung: 1
+    template: info_ladder/forecast_v2
+    effort: high
+    max_tokens: 16000
+    blocks: [market, bins, candidates, positions_codes, tags, priors]
+    final: true
+    note: "同上，第 1 階"
+  r2_v2:
+    rung: 2
+    template: info_ladder/forecast_v2
+    effort: high
+    max_tokens: 16000
+    blocks: [market, bins, candidates, tags, positions_full, priors]
+    final: true
+    note: "同上，第 2 階"
+  r3_v2:
+    rung: 3
+    template: info_ladder/forecast_v2
+    effort: high
+    max_tokens: 16000
+    blocks: [market, bins, candidates, tags, positions_full, habits, priors]
+    final: true
+    note: "同上，第 3 階"
+  r4_v2:
+    rung: 4
+    template: info_ladder/forecast_v2
+    effort: high
+    max_tokens: 16000
+    blocks: [market, bins, candidates_own, tags, positions_full, habits, orders, priors, own_stats]
+    final: true
+    note: "同上，第 4 階，另開 own_stats（自己紀錄的次數）"
+  r5_v2:
+    rung: 5
+    template: info_ladder/forecast_v2
+    effort: high
+    max_tokens: 16000
+    blocks: [market, bins, candidates_own, tags, positions_full, habits, orders, model, priors, own_stats]
+    final: true
+    note: "同上，第 5 階，另開 own_stats"
+  # ---- 第三輪（只有第 3、4、5 階）：system v3（Q3 以自己的金額為準；Q4 看過去對各檔的買賣）；第 4、5 階加 position_history ----
+  r3_v3:
+    rung: 3
+    template: info_ladder/forecast_v3
+    effort: high
+    max_tokens: 16000
+    blocks: [market, bins, candidates, tags, positions_full, habits, priors]
+    final: false
+    note: "同 r3_v2，system 第 3 版"
+  r4_v3:
+    rung: 4
+    template: info_ladder/forecast_v3
+    effort: high
+    max_tokens: 16000
+    blocks: [market, bins, candidates_own, tags, positions_full, habits, orders, priors, own_stats, position_history]
+    final: false
+    note: "同 r4_v2，system 第 3 版，加開 position_history（對每一檔持股，過去買它、賣它的週數與距上次幾週）"
+  r5_v3:
+    rung: 5
+    template: info_ladder/forecast_v3
+    effort: high
+    max_tokens: 16000
+    blocks: [market, bins, candidates_own, tags, positions_full, habits, orders, model, priors, own_stats, position_history]
+    final: false
+    note: "同 r5_v2，system 第 3 版，加開 position_history"

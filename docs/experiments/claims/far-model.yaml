@@ -1,0 +1,298 @@
+topic:
+  id: far-model
+  title: 用交易紀錄訓練的統計模型（希臘銀行資料）
+  order: 60
+  docs: []
+claims:
+- id: far-model-headline
+  status: 現行
+  verdict: 成功
+  statement: 預測客戶下週實際會做什麼（交易嗎、買或賣、買哪一檔、買多少、賣哪一檔、賣幾成）時，統計模型比簡單規則好約 12.8%（2022 年測試期，只看有交易的客戶週）
+  values:
+  - label: 統計模型對簡單規則的相對改善（條件對數似然），2022 年測試期
+    show: '+12.83'
+    unit: '%'
+    ci:
+    - '+12.41'
+    - '+13.29'
+    key: true
+    source:
+      file: docs/experiments/far_joint.json
+      path: main_design.main.joint_conditional.model_vs_rule.rel.value
+      ci_path:
+      - main_design.main.joint_conditional.model_vs_rule.rel.lo
+      - main_design.main.joint_conditional.model_vs_rule.rel.hi
+      scale: 100
+  - label: 同上，保留不用的兩成客戶（從沒進過任何擬合與選擇）
+    show: '+12.44'
+    unit: '%'
+    ci:
+    - '+11.63'
+    - '+13.25'
+    source:
+      file: docs/experiments/far_joint.json
+      path: main_design.dh.joint_conditional.model_vs_rule.rel.value
+      ci_path:
+      - main_design.dh.joint_conditional.model_vs_rule.rel.lo
+      - main_design.dh.joint_conditional.model_vs_rule.rel.hi
+      scale: 100
+  source_doc: docs/far-trans-joint.md
+  date: '2026-11-18'
+  note: 事先登錄的成功標準是相對改善 ≥ 2%、區間下界 > 0、且比亂猜的基準好（區間下界 > 0）。這是 2022 年測試期的第六次使用，不是乾淨的盲測。
+- id: far-model-step-sizes
+  status: 描述
+  statement: 六步裡「買多少」比簡單規則好的幅度最小（約 6.39%），「賣幾成」最大（約 19.95%）
+  values:
+  - label: 「買多少」對簡單規則的相對改善（條件對數似然），2022 年測試期
+    show: '+6.39'
+    unit: '%'
+    ci:
+    - '+5.66'
+    - '+7.14'
+    key: true
+    source:
+      file: docs/experiments/far_joint.json
+      path: main_design.main.stages.S4.model_vs_rule.rel.value
+      ci_path:
+      - main_design.main.stages.S4.model_vs_rule.rel.lo
+      - main_design.main.stages.S4.model_vs_rule.rel.hi
+      scale: 100
+  - label: 「賣幾成」對簡單規則的相對改善，2022 年測試期
+    show: '+19.95'
+    unit: '%'
+    ci:
+    - '+18.68'
+    - '+21.17'
+    source:
+      file: docs/experiments/far_joint.json
+      path: main_design.main.stages.S6.model_vs_rule.rel.value
+      ci_path:
+      - main_design.main.stages.S6.model_vs_rule.rel.lo
+      - main_design.main.stages.S6.model_vs_rule.rel.hi
+      scale: 100
+  source_doc: docs/far-trans-joint.md
+  date: '2026-11-18'
+  note: 事先登錄只替標題（整體條件對數似然）下判定，各步只報告，所以這裡不下判定（描述）。五步的區間下界都 > 0，沒有任何一步比簡單規則差。
+- id: far-model-weekly-buy-total
+  status: 現行
+  verdict: 較差
+  statement: 預測全行每週買進總額時，模型比「沿用訓練期的固定比率」這個最簡單的基準還差約 21%
+  values:
+  - label: 衍生的每週買進總額預測對最佳簡單基準的相對改善（絕對誤差比例），2022 年測試期 47 週
+    show: '-21.2'
+    unit: '%'
+    ci:
+    - '-56.6'
+    - '-9.1'
+    key: true
+    source:
+      file: docs/experiments/far_joint.json
+      path: main_design.aggregates.D4_weekly_buy_amount.derived_vs_best_baseline.rel.value
+      ci_path:
+      - main_design.aggregates.D4_weekly_buy_amount.derived_vs_best_baseline.rel.lo
+      - main_design.aggregates.D4_weekly_buy_amount.derived_vs_best_baseline.rel.hi
+      scale: 100
+  source_doc: docs/far-trans-joint.md
+  date: '2026-11-18'
+  note: 依事先登錄的規則（區間上界 < 0 為較差）。registry.yaml 把「每檔需求與每週申購總額」合併寫成未達門檻；文件第 16.5 節對這一筆寫較差，這裡照文件。
+- id: far-model-liquidation-list
+  status: 現行
+  verdict: 較差
+  statement: 預測誰會「把某檔資產全部賣光」時，模型的前 10% 名單比簡單規則少抓到約 11.56 個百分點的人
+  values:
+  - label: 「全部賣光」前 10% 名單的捕捉率，模型減簡單規則，2022 年測試期
+    show: '-11.56'
+    unit: 個百分點
+    ci:
+    - '-13.49'
+    - '-9.54'
+    key: true
+    source:
+      file: docs/experiments/far_ladder.json
+      path: P4.primary.main.comparisons.best_model_vs_best_rule.cluster_bootstrap.capture10_gain_pp.value
+      ci_path:
+      - P4.primary.main.comparisons.best_model_vs_best_rule.cluster_bootstrap.capture10_gain_pp.lo
+      - P4.primary.main.comparisons.best_model_vs_best_rule.cluster_bootstrap.capture10_gain_pp.hi
+      scale: 1
+  source_doc: docs/far-trans-ladder.md
+  date: '2026-11-17'
+  note: 文件寫的是「不成功（對數損失較好、捕捉率較差）」與「未通過」；registry.yaml 5.21 寫較差，這裡照 registry。
+- id: far-model-train-recipe
+  status: 現行
+  verdict: 成功
+  statement: 不調模型參數、只改訓練做法：11 個做法一次試一個，5 個通過確認；疊起來在 2022 年測試期再比原本好 3.24%
+  values:
+  - label: 訓練做法配方對原本做法的相對改善（條件對數似然），2022 年測試期
+    show: '+3.24'
+    unit: '%'
+    ci:
+    - '+3.04'
+    - '+3.45'
+    key: true
+    source:
+      file: docs/experiments/far_train.json
+      path: main.recipe_vs_baseline_seedmean.rel.value
+      ci_path:
+      - main.recipe_vs_baseline_seedmean.rel.lo
+      - main.recipe_vs_baseline_seedmean.rel.hi
+      scale: 100
+  - label: 同上，保留不用的兩成客戶
+    show: '+3.06'
+    unit: '%'
+    ci:
+    - '+2.71'
+    - '+3.44'
+    source:
+      file: docs/experiments/far_train.json
+      path: dh.recipe_vs_baseline_seedmean.rel.value
+      ci_path:
+      - dh.recipe_vs_baseline_seedmean.rel.lo
+      - dh.recipe_vs_baseline_seedmean.rel.hi
+      scale: 100
+  - label: 試過的訓練做法個數
+    show: '11'
+    unit: 個
+    source:
+      doc: docs/far-train.md
+  - label: 通過 2021 年確認而被採用的做法個數
+    show: '5'
+    unit: 個
+    source:
+      doc: docs/far-train.md
+  source_doc: docs/far-train.md
+  date: '2026-11-22'
+  note: 兩個個數沒有結果檔欄位可以對（far_train_dev.json 的 screen.arms 有 11 項、confirm.adopted 有 5 項，是清單長度），只確認文件有寫。這是 2022 年測試期的第十一次使用，次要分析；2021
+    年四折的對應數字是 +2.48%（採用規則看的是那一個）。
+- id: far-model-train-architecture
+  status: 現行
+  verdict: 較差
+  statement: 把梯度提升樹換成序列模型或一般神經網路，條件對數似然都變差；梯度提升樹在這份資料上仍是最合適的
+  values:
+  - label: 只用序列模型取代梯度提升樹的相對改善，2020 年四折（篩選）
+    show: '-4.84'
+    unit: '%'
+    ci:
+    - '-5.26'
+    - '-4.45'
+    key: true
+    source:
+      file: docs/experiments/far_train2_dev.json
+      path: screen.arms.N4s.pooled.joint.rel.value
+      ci_path:
+      - screen.arms.N4s.pooled.joint.rel.lo
+      - screen.arms.N4s.pooled.joint.rel.hi
+      scale: 100
+  - label: 一般神經網路取代梯度提升樹的相對改善，2020 年四折（篩選）
+    show: '-5.96'
+    unit: '%'
+    ci:
+    - '-6.28'
+    - '-5.67'
+    source:
+      file: docs/experiments/far_train2_dev.json
+      path: screen.arms.M1.pooled.joint.rel.value
+      ci_path:
+      - screen.arms.M1.pooled.joint.rel.lo
+      - screen.arms.M1.pooled.joint.rel.hi
+      scale: 100
+  - label: 序列模型取代梯度提升樹，2021 年四折（只報告，沒有跑神經網路）
+    show: '-2.72'
+    unit: '%'
+    ci:
+    - '-3.03'
+    - '-2.40'
+    source:
+      file: docs/experiments/far_train2_dev.json
+      path: confirm.arms.N4s.pooled.joint.rel.value
+      ci_path:
+      - confirm.arms.N4s.pooled.joint.rel.lo
+      - confirm.arms.N4s.pooled.joint.rel.hi
+      scale: 100
+  source_doc: docs/far-train2.md
+  date: '2026-11-22'
+  note: -4.84 與 -5.96 是 2020 年四折（篩選）的數字，不是 2021 年；神經網路只有 2020 年的篩選。這一輪 8 個做法都沒有通過確認，沒有新配方。這兩個替換臂沒有調過參數，結論限於當時的固定設定。
+- id: far-model-crash-rank
+  status: 現行
+  verdict: 成功
+  statement: 用 2020 年崩盤學到的規律搬到 2022 年，「誰在大跌時會動」排得準（排序指標 0.914 到 0.946）
+  values:
+  - label: 2022 年主要窗口，預測「有沒有交易」的排序指標（不重新擬合）
+    show: '0.914'
+    unit: ''
+    ci:
+    - '0.908'
+    - '0.921'
+    key: true
+    source:
+      file: docs/experiments/far_events.json
+      path: D.transfer.main.event2_primary.E1.raw.LBK.auc.value
+      ci_path:
+      - D.transfer.main.event2_primary.E1.raw.LBK.auc.lo
+      - D.transfer.main.event2_primary.E1.raw.LBK.auc.hi
+      scale: 1
+  - label: 同上，預測「有沒有買進」
+    show: '0.931'
+    unit: ''
+    ci:
+    - '0.924'
+    - '0.938'
+    source:
+      file: docs/experiments/far_events.json
+      path: D.transfer.main.event2_primary.E2.raw.LBK.auc.value
+      ci_path:
+      - D.transfer.main.event2_primary.E2.raw.LBK.auc.lo
+      - D.transfer.main.event2_primary.E2.raw.LBK.auc.hi
+      scale: 1
+  - label: 2022 年重複窗口（8 月起），預測「有沒有買進」
+    show: '0.946'
+    unit: ''
+    ci:
+    - '0.939'
+    - '0.952'
+    source:
+      file: docs/experiments/far_events.json
+      path: D.transfer.main.event2_replicate.E2.raw.LBK.auc.value
+      ci_path:
+      - D.transfer.main.event2_replicate.E2.raw.LBK.auc.lo
+      - D.transfer.main.event2_replicate.E2.raw.LBK.auc.hi
+      scale: 1
+  source_doc: docs/far-trans-events.md
+  date: '2026-11-17'
+  note: 事先登錄的標準（D2）是兩個主要標籤（有交易、有買進）的排序指標區間下界 > 0.5。0.914 到 0.946 是文件挑的兩個格子（主要窗口的有交易，與重複窗口的有買進），其他探索標籤落在 0.897 到 0.959，不在這個範圍內。這裡的模型用行為加銀行標籤；只用行為的結果幾乎一樣（主要窗口有交易
+    0.916），銀行標籤沒有幫助。
+- id: far-model-crash-level
+  status: 描述
+  statement: 大跌時「誰會動」的排序可以搬到 2022 年，但「動多少」不行：模型高估實際比率約 1.6 到 3.2 倍
+  values:
+  - label: 預測平均除以實際，2022 年主要窗口，「有沒有交易」
+    show: '1.6'
+    unit: 倍
+    key: true
+    source:
+      file: docs/experiments/far_events.json
+      path: D.transfer.main.event2_primary.E1.calibration_in_the_large_ratio.LBK
+      scale: 1
+  - label: 同上，另一個探索標籤（3.17 倍）
+    show: '3.2'
+    unit: 倍
+    source:
+      file: docs/experiments/far_events.json
+      path: D.transfer.main.event2_primary.E3.calibration_in_the_large_ratio.LBK
+      scale: 1
+  source_doc: docs/far-trans-events.md
+  date: '2026-11-17'
+  note: 登錄時預期絕對水準不成立，只報告（D6），所以不下判定。1.6 倍是主要標籤（1.61），3.2 倍是探索標籤 E3（3.17）。用前要用最近一段時間重新校準。
+- id: far-model-holdout-2022-uses
+  status: 描述
+  statement: 希臘資料的 2022 年已被不同研究當成測試期使用 11 次，所以這一年不是乾淨的盲測，相關結果要打折看
+  values:
+  - label: 2022 年測試期被使用的次數（到訓練做法研究為止）
+    show: '11'
+    unit: 次
+    key: true
+    source:
+      doc: docs/submission/report.md
+  source_doc: docs/submission/report.md
+  date: '2026-11-22'
+  note: 沒有結果檔：次數來自 registry.yaml 各節的 holdout_2022 次序與報告附錄 C（報告 5.27 的訓練做法配方是第十一次，之後 5.28 以後只用 2020 到 2021 年）。其中部分次序是由文件的相對次序推算的（說明在
+    registry.yaml 的 holdout_2022_note）。

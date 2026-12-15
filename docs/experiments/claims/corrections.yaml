@@ -1,0 +1,175 @@
+topic:
+  id: corrections
+  title: 更正紀錄
+  order: 900
+  docs: []
+claims:
+- id: corrections-market-reading-v1
+  status: 已被取代
+  statement: 用交易紀錄訓練的模型實際上不靠市場資訊在預測（沒有用到市場資訊）
+  reason: 和同一張表矛盾：拿掉大盤數字或商品行情後，預測會改變，而且有三處穩定變好；模型有用到這些數字，只是沒有得到可靠的增益
+  superseded_by: far-market-all-removed-2021
+  stale:
+    forms:
+    - 不靠市場資訊在預測
+    - 沒有用到市場資訊
+    - 沒有用市場資訊
+    unless:
+    - 有沒有
+    - 不成立
+    - 不準確
+    - 不能說成
+  source_doc: docs/far-market.md
+  date: '2026-11-26'
+- id: corrections-market-reading-v2
+  status: 已被取代
+  statement: 拿掉市場數字的效果兩年方向相反、不穩定
+  reason: 用到了沒通過事先規則的結果：那幾個比較 5 組亂數只有 3 組同號，依規則是無法判定，不能拿來說方向
+  superseded_by: far-market-all-removed-2021
+  stale:
+    forms:
+    - 兩年方向相反
+    unless:
+    - 不能讀成
+    - 不成立
+    - 不準確
+  source_doc: docs/far-market.md
+  date: '2026-11-26'
+- id: corrections-s1-index-helps
+  status: 已被取代
+  statement: 大盤特徵對預測「下週交易嗎」略有幫助（單一驗證期，拿掉後 log loss 差 0.00013）
+  reason: 那是單一驗證期的結果；在八個滾動季上，拿掉大盤特徵反而較準（2021 年 +0.135%、2020 年 +1.382%）
+  superseded_by: far-market-s1-index
+  source_doc: docs/far-trans-model.md
+  date: '2026-11-26'
+  note: 原來的數字仍留在 docs/far-trans-model.md 第 12.2 節（那次測量本身沒有錯，被取代的是「略有幫助」的讀法），所以不設 stale。
+- id: corrections-gate-2020q1
+  status: 已被取代
+  statement: 學出來的「清單外商品」閘門在 2020 年第一季讓分數變差 6.8%
+  reason: 那是程式呼叫錯誤時的數字；正確呼叫是變差 1.31%（docs/far-gate.md）
+  superseded_by: far-tuning-gate-learned-2020q1
+  stale:
+    forms:
+    - -6.8%
+    - 變差 6.8%
+    keywords:
+    - 閘
+  source_doc: docs/far-gate.md
+  date: '2026-11-21'
+  note: docs/far-train.md、docs/far-joint-tune.md 開頭有勘誤說明，內文保留當時的數字，所以列在 allow。
+- id: corrections-gate-2022
+  status: 已被取代
+  statement: 把「清單外商品」的常數閘門換成學出來的閘門，2022 年好 2.4%
+  reason: 那是程式呼叫錯誤時的數字；正確呼叫是 +2.65%（規則式閘門 +3.01%）
+  superseded_by: far-tuning-gate-only-2022
+  stale:
+    forms:
+    - +2.4%
+    - 好 2.4%
+    keywords:
+    - 閘
+  source_doc: docs/far-gate.md
+  date: '2026-11-21'
+- id: corrections-knob-runs-stopped
+  status: 已被取代
+  statement: 多日模擬第二組人格的 4 個設定只跑到第 16 到 20 天
+  reason: 2026-11-20 已補跑到第 57 天；結果只當描述
+  superseded_by: null
+  stale:
+    forms:
+    - 只跑到第 16 到 20 天
+    unless:
+    - 補跑
+  source_doc: docs/sim-knobs.md
+  date: '2026-11-26'
+- id: corrections-invest-sim-not-run
+  status: 已被取代
+  statement: 多日投資模擬還沒呼叫任何模型，只用規則式的假代理人跑通
+  reason: 已用 Haiku 與 Sonnet 跑過（docs/invest-runs.md、docs/sim-vs-real.md、docs/sim-knobs.md）
+  superseded_by: null
+  stale:
+    forms:
+    - 還沒呼叫任何模型
+  source_doc: docs/invest-sim.md
+  date: '2026-11-26'
+- id: corrections-retire-format
+  status: 已被取代
+  statement: 退休規劃題列出原問卷的來源選項後，模擬「有規劃」的比例是 51%
+  reason: 列出來源選項後是 49%；再加持有狀態才是 51%（真實 71%）
+  superseded_by: survey-ablation-question-format
+  stale:
+    forms:
+    - 來源選項後 51%
+  source_doc: docs/design-patterns.md
+  date: '2026-11-26'
+- id: corrections-pricing-presentation
+  status: 已被取代
+  statement: 定價情境的月繳對年繳效果只有 1 到 1.6 個百分點
+  reason: 情境文件是 6 個價位都在 ±1.5 個百分點以內，區間多半含 0
+  superseded_by: survey-events-monthly-annual
+  stale:
+    forms:
+    - 1 到 1.6 個百分點
+  source_doc: docs/design-patterns.md
+  date: '2026-11-26'
+- id: corrections-persona-bias-noise
+  status: 已被取代
+  statement: 偏差角色的「不太看帳戶 → 崩盤放大」不單調，是因為成交太少（雜訊）
+  reason: 不是雜訊：負等級時標準誤很小（0.035、0.093）。原因是這個指標不適合這項偏差（負等級的交易本來就少，放大倍數被壓縮）
+  superseded_by: null
+  stale:
+    forms:
+    - 因成交太少不單調
+    - 否（成交太少）
+  source_doc: docs/persona-bias.md
+  date: '2026-11-24'
+- id: corrections-event-overreaction
+  status: 已被取代
+  statement: 放進歷史大事件的新聞後，國內景氣題的反應過頭約 3 到 4 倍
+  reason: 有放進事件的兩個窗（關稅 −13.0 對 −2.8、三級警戒 −11.2 對 −2.5）都是約 4.6 倍；疫情窗沒有放進事件，不能算在內
+  superseded_by: survey-events-domestic-economy-overreaction
+  stale:
+    forms:
+    - 3 到 4 倍
+    - 2.6 到 4.6 倍
+    keywords:
+    - 反應過
+  source_doc: docs/stage4-events.md
+  date: '2026-11-26'
+- id: corrections-config-transfer-all-worse
+  status: 已被取代
+  statement: 依相似題目自動選設定，所有規則都較差
+  reason: 7 條規則中 5 條顯著較差，另外 2 條的區間含 0（無法判定）；準確的說法是沒有一條較好
+  superseded_by: survey-ablation-config-transfer
+  stale:
+    forms:
+    - 所有規則都較差
+  source_doc: docs/config-transfer.md
+  date: '2026-11-26'
+- id: corrections-persona-bias-unvalidated
+  status: 已被取代
+  statement: 偏差交易者角色沒有和真人行為的分布比較過，像不像不知道
+  reason: 2026-11-26 用同一批來源客戶、同一段期間、同一套指標程式比過了（docs/persona-bias-real.md）
+  superseded_by: persona-bias-real-h3-behaviour
+  stale:
+    forms:
+    - 沒有和真人行為的分布比較
+    - 沒有和真人比對過
+    - 沒有和真人比較過
+    unless:
+    - 當時
+    - 比過了
+  source_doc: docs/persona-bias.md
+  date: '2026-11-26'
+- id: corrections-no-previous-wave
+  status: 已被取代
+  statement: 26 組調查的模擬沒有和「沿用上一期調查」比過
+  reason: 2026-12-03 的事先登錄研究（docs/survey-baselines.md）比了：能比的只有消費者信心 2026 年 8 到 10 月，模擬的分布差距 0.127，沿用上個月 0.038，判定較差
+  superseded_by: survey-baselines-prev-wave
+  stale:
+    forms:
+    - 沒有拿「沿用上一期調查」比過
+    - 沒有和「沿用上一期調查」比過
+    - 還沒和「沿用上一期調查」比過
+  source_doc: docs/survey-baselines.md
+  date: '2026-12-03'

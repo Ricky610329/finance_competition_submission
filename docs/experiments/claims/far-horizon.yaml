@@ -1,0 +1,1208 @@
+topic:
+  id: far-horizon
+  title: 統計模型：資料、多週期預測與對簡單規則的比較
+  order: 58
+  docs:
+  - docs/far-trans-data.md
+claims:
+- id: far-horizon-data-scope
+  status: 描述
+  statement: FAR-Trans 是希臘一家大型銀行的真實客戶交易資料，約 2.9 萬位客戶、2018 到 2022 年；這份文件記錄下載、核對與建面板的步驟
+  values:
+  - label: 原始交易表的客戶數
+    show: '29090'
+    unit: 位
+    key: true
+    source:
+      doc: docs/far-trans-data.md
+  source_doc: docs/far-trans-data.md
+  date: '2026-11-26'
+  note: 結果檔 far_panel_meta.json 只有丟掉不完整最後一週之後的客戶數（見 far-horizon-data-panel），原始的 29,090 位只出現在文件（far-trans-model.md 第 2 節與第
+    11 節第 2 項）。資料授權 CC BY 4.0。
+- id: far-horizon-data-panel
+  status: 描述
+  statement: 建好的客戶乘週面板有 587 萬列、2.9 萬位客戶；不完整最後一週的 830 筆交易被丟掉，所以客戶與群數比原始資料略少
+  values:
+  - label: 面板列數
+    show: '5870414'
+    unit: 列
+    key: true
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: panel_rows
+  - label: 面板裡的客戶數
+    show: '29052'
+    unit: 位
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: panel_customers
+  - label: 丟掉不完整最後一週後仍有交易的客戶數
+    show: '29072'
+    unit: 位
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: customers_in_data
+  - label: 被丟掉的不完整最後一週的交易筆數
+    show: '830'
+    unit: 筆
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: transactions_in_partial_last_week_dropped
+  - label: 交易編號與別人共用而連成的群數（丟掉最後一週之後）
+    show: '25051'
+    unit: 群
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: clusters
+  - label: 與別人同一群（2 人以上）的客戶數
+    show: '7096'
+    unit: 位
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: customers_in_clusters_of_2plus
+  source_doc: docs/far-trans-model.md
+  date: '2026-11-26'
+  note: far-trans-data.md 本身只寫「先跑 far_panel.py 建面板」，沒有列這些數字，所以來源文件是 far-trans-model.md 第 11 節第 2 項與第 12.1 節。同一節寫面板的群是 25,035、丟週前是
+    25,051；結果檔的 clusters 是 25,051，這裡只登錄 25,051 並在 label 註明。
+- id: far-horizon-data-split
+  status: 描述
+  statement: 下週有沒有交易的資料依時間切成訓練、驗證、測試三段，測試期（2022 年）有 134 萬列、正例率 2.82%，訓練期是 2.51%、驗證期是 3.39%
+  values:
+  - label: 訓練期列數
+    show: '3803786'
+    unit: 列
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: by_split_t1.train.rows
+  - label: 驗證期列數
+    show: '668184'
+    unit: 列
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: by_split_t1.val.rows
+  - label: 測試期列數
+    show: '1345490'
+    unit: 列
+    key: true
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: by_split_t1.test.rows
+  - label: 跨界而丟棄的列數
+    show: '52954'
+    unit: 列
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: by_split_t1.dropped.rows
+  - label: 訓練期正例率（下週有交易）
+    show: '2.51'
+    unit: '%'
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: by_split_t1.train.positive_rate
+      scale: 100
+  - label: 驗證期正例率
+    show: '3.39'
+    unit: '%'
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: by_split_t1.val.positive_rate
+      scale: 100
+  - label: 測試期正例率
+    show: '2.82'
+    unit: '%'
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: by_split_t1.test.positive_rate
+      scale: 100
+  source_doc: docs/far-trans-model.md
+  date: '2026-11-26'
+  note: 三段的正例率不同（驗證期偏高），是 2022 年模型機率低機率區間高估的背景；數字出現在 far-trans-model.md 第 12.1 節。
+- id: far-horizon-data-kyc-clean
+  status: 描述
+  statement: 銀行客戶類型、風險等級、投資能力這些標籤，在測試期有九成多是乾淨的（沒有退而取最早一列、問卷日期不晚於該週）；全部列只有約七成乾淨
+  values:
+  - label: 標籤乾淨的列占比，測試期
+    show: '94.8'
+    unit: '%'
+    key: true
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: kyc.clean_rate_test_rows
+      scale: 100
+  - label: 標籤乾淨的列占比，全部列
+    show: '69.5'
+    unit: '%'
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: kyc.clean_rate_all_rows
+      scale: 100
+  - label: 標籤退而取最早一列的占比，測試期
+    show: '1.5'
+    unit: '%'
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: kyc.fallback_rate_test_rows
+      scale: 100
+  - label: 標籤退而取最早一列的占比，全部列
+    show: '8.8'
+    unit: '%'
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: kyc.fallback_rate_all_rows
+      scale: 100
+  source_doc: docs/far-trans-model.md
+  date: '2026-11-26'
+  note: 風險等級有 28.4% 是演算法推估的那一筆已在 individual-caveat-kyc-estimated，這裡不重複。
+- id: far-horizon-data-opening-load
+  status: 描述
+  statement: 2018-01-02 當天是期初持倉載入（不是交易）：有 3.6 萬列、近 1.9 萬位客戶的第一筆在這天；持倉成本超過一半是這天的價格，不是客戶真實成本
+  values:
+  - label: 2018-01-02 的載入列數
+    show: '35739'
+    unit: 列
+    key: true
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: opening_day.rows
+  - label: 第一筆就在這天的客戶數
+    show: '18964'
+    unit: 位
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: opening_day.customers_starting_there
+  - label: 持倉成本是期初價的部位占比
+    show: '55.5'
+    unit: '%'
+    source:
+      file: docs/experiments/far_panel_meta.json
+      path: positions.cost_open_rate
+      scale: 100
+  source_doc: docs/far-trans-model.md
+  date: '2026-11-26'
+  note: 處理規則見 far-trans-model.md 第 3.1 節；處分效果的主要母體排除了成本是期初價的部位。
+- id: far-horizon-model-gbm-vs-history
+  status: 現行
+  verdict: 成功
+  statement: 預測客戶下週有沒有交易，梯度提升樹模型明顯比「客戶自己的歷史交易率」準，訊號主要來自客戶最近的活動
+  values:
+  - label: 對數損失改善量（歷史率減模型），2022 年測試期
+    show: '+0.01535'
+    ci:
+    - '0.01478'
+    - '0.01596'
+    key: true
+    source:
+      file: docs/experiments/far_models.json
+      path: T1_main_all_customers.comparisons.a_M4_vs_M2v.logloss_gain.value
+      ci_path:
+      - T1_main_all_customers.comparisons.a_M4_vs_M2v.logloss_gain.lo
+      - T1_main_all_customers.comparisons.a_M4_vs_M2v.logloss_gain.hi
+  - label: 模型的排序指標（AUC）
+    show: '0.9168'
+    source:
+      file: docs/experiments/far_models.json
+      path: T1_main_all_customers.models.M4.auc.value
+  - label: 客戶自己歷史率的排序指標（AUC）
+    show: '0.8158'
+    source:
+      file: docs/experiments/far_models.json
+      path: T1_main_all_customers.models.M2v.auc.value
+  source_doc: docs/far-trans-model.md
+  date: '2026-11-26'
+  note: 事先寫的標準 S1：『(a) 的 log loss 差值 95% 區間下界 > 0』（far-trans-model.md 第 9 節）；下界 0.01478 > 0，成立。以客戶群為單位重抽，週區塊重抽也排除 0。
+- id: far-horizon-model-gbm-vs-logistic
+  status: 現行
+  verdict: 成功
+  statement: 預測下週有沒有交易，梯度提升樹只比邏輯迴歸好一點點：對數損失好 0.0018，但另一個誤差指標（Brier）反而差 0.00007，買進類別那一題樹還比邏輯迴歸差
+  values:
+  - label: 對數損失改善量（邏輯迴歸減樹模型），2022 年測試期
+    show: '+0.00178'
+    ci:
+    - '0.00164'
+    - '0.00192'
+    key: true
+    source:
+      file: docs/experiments/far_models.json
+      path: T1_main_all_customers.comparisons.d_M4_vs_M3.logloss_gain.value
+      ci_path:
+      - T1_main_all_customers.comparisons.d_M4_vs_M3.logloss_gain.lo
+      - T1_main_all_customers.comparisons.d_M4_vs_M3.logloss_gain.hi
+  - label: Brier 改善量（同上，負值代表樹模型較差）
+    show: '-0.00007'
+    ci:
+    - '-0.00010'
+    - '-0.00005'
+    source:
+      file: docs/experiments/far_models.json
+      path: T1_main_all_customers.comparisons.d_M4_vs_M3.brier_gain.value
+      ci_path:
+      - T1_main_all_customers.comparisons.d_M4_vs_M3.brier_gain.lo
+      - T1_main_all_customers.comparisons.d_M4_vs_M3.brier_gain.hi
+  source_doc: docs/far-trans-model.md
+  date: '2026-11-26'
+  note: 事先寫的標準 S2：『(d) 的 M3 − M4 區間下界 > 0 才採用 GBM』；對數損失下界 0.00164 > 0，文件判成立（有但書：Brier 是邏輯迴歸較好、買進類別 T2b 也是邏輯迴歸較好）。
+- id: far-horizon-model-kyc-alone
+  status: 現行
+  verdict: 成功
+  statement: 只用銀行貼的客戶標籤（客戶類型、風險等級、投資能力）預測下週有沒有交易，有訊號，但這個訊號大半是活躍程度的影子，加進行為特徵後沒有邊際價值
+  values:
+  - label: 只用標籤的模型對基準率的對數損失改善量，2022 年測試期
+    show: '+0.00612'
+    ci:
+    - '0.00552'
+    - '0.00675'
+    key: true
+    source:
+      file: docs/experiments/far_models.json
+      path: T1_main_all_customers.comparisons.c_M4c_vs_M1v.logloss_gain.value
+      ci_path:
+      - T1_main_all_customers.comparisons.c_M4c_vs_M1v.logloss_gain.lo
+      - T1_main_all_customers.comparisons.c_M4c_vs_M1v.logloss_gain.hi
+  - label: 只用標籤的模型的排序指標（AUC）
+    show: '0.6884'
+    source:
+      file: docs/experiments/far_models.json
+      path: T1_main_all_customers.models.M4c.auc.value
+  source_doc: docs/far-trans-model.md
+  date: '2026-11-26'
+  note: 事先寫的標準 S4：『(c) 區間下界 > 0 才說 KYC 單獨有訊號』；下界 0.00552 > 0，成立。KYC 在行為之外的邊際價值（S3）已在 individual-kyc-labels-in-model。
+- id: far-horizon-model-calibration
+  status: 現行
+  verdict: 未達門檻
+  statement: 模型預測的機率，排序可以用、絕對水準不能直接用：整體誤差很小，但 2022 年活動下降，低機率的箱子被高估，九個箱子有六個落在可接受範圍之外
+  values:
+  - label: M4 的校準誤差（ECE），2022 年測試期
+    show: '0.00235'
+    ci:
+    - '0.00207'
+    - '0.00264'
+    key: true
+    source:
+      file: docs/experiments/far_models.json
+      path: T1_main_all_customers.models.M4.ece.value
+      ci_path:
+      - T1_main_all_customers.models.M4.ece.lo
+      - T1_main_all_customers.models.M4.ece.hi
+  - label: 九個箱子裡「實際 ÷ 預測」落在 0.8 到 1.25 之外的箱數
+    show: '6'
+    unit: 箱
+    source:
+      doc: docs/far-trans-model.md
+  source_doc: docs/far-trans-model.md
+  date: '2026-11-26'
+  note: 事先寫的標準 S5：『ECE ≤ 平均正例率的 10%，且可靠度曲線各箱的 (實際 ÷ 預測) 落在 0.8 到 1.25』。ECE 0.00235 通過門檻 0.00282，但 6 箱在範圍外，所以整體 S5 不成立。箱數由
+    far_models.json 的 reliability 重算得 1.26、0.43、0.68、0.57、0.52、1.05、1.54、0.90、1.03（6 箱在 0.8 到 1.25 之外），結果檔沒有直接存這個計數，所以來源是文件。
+- id: far-horizon-model-unseen-clients
+  status: 現行
+  verdict: 成功
+  statement: 對沒看過的客戶（保留 20% 的客戶群不參與訓練）同樣成立：模型仍明顯比客戶自己的歷史率準
+  values:
+  - label: 對數損失改善量（歷史率減模型），保留的客戶群
+    show: '+0.01561'
+    ci:
+    - '0.01426'
+    - '0.01712'
+    key: true
+    source:
+      file: docs/experiments/far_models.json
+      path: T1_holdout_unseen_clusters.comparisons.a_M4_vs_M2v.logloss_gain.value
+      ci_path:
+      - T1_holdout_unseen_clusters.comparisons.a_M4_vs_M2v.logloss_gain.lo
+      - T1_holdout_unseen_clusters.comparisons.a_M4_vs_M2v.logloss_gain.hi
+  source_doc: docs/far-trans-model.md
+  date: '2026-11-26'
+  note: 事先寫的標準 S6：『客戶 holdout（流程 B）M4 對 M2v 的 log loss 差值下界 > 0』；下界 0.01426 > 0，成立。
+- id: far-horizon-model-disposition
+  status: 現行
+  verdict: 成功
+  statement: 真實銀行客戶有處分效果：持股大賺（報酬 10% 以上）後 4 週內賣出的比率，約是大賠（損失 10% 以上）後的 2 倍多，各風險等級都看得到
+  values:
+  - label: 大賺部位 4 週內賣出率，2022 年測試期
+    show: '6.49'
+    unit: '%'
+    ci:
+    - '6.11'
+    - '6.88'
+    source:
+      file: docs/experiments/far_models.json
+      path: T3.disposition.primary_cost_from_behaviour_buys.test_period.pooled.p_sell_gain.value
+      ci_path:
+      - T3.disposition.primary_cost_from_behaviour_buys.test_period.pooled.p_sell_gain.lo
+      - T3.disposition.primary_cost_from_behaviour_buys.test_period.pooled.p_sell_gain.hi
+      scale: 100
+  - label: 大賠部位 4 週內賣出率
+    show: '3.02'
+    unit: '%'
+    ci:
+    - '2.80'
+    - '3.26'
+    source:
+      file: docs/experiments/far_models.json
+      path: T3.disposition.primary_cost_from_behaviour_buys.test_period.pooled.p_sell_loss.value
+      ci_path:
+      - T3.disposition.primary_cost_from_behaviour_buys.test_period.pooled.p_sell_loss.lo
+      - T3.disposition.primary_cost_from_behaviour_buys.test_period.pooled.p_sell_loss.hi
+      scale: 100
+  - label: 兩者差（大賺減大賠）
+    show: '+3.47'
+    unit: 個百分點
+    ci:
+    - '3.11'
+    - '3.86'
+    key: true
+    source:
+      file: docs/experiments/far_models.json
+      path: T3.disposition.primary_cost_from_behaviour_buys.test_period.pooled.diff_gain_minus_loss.value
+      ci_path:
+      - T3.disposition.primary_cost_from_behaviour_buys.test_period.pooled.diff_gain_minus_loss.lo
+      - T3.disposition.primary_cost_from_behaviour_buys.test_period.pooled.diff_gain_minus_loss.hi
+      scale: 100
+  - label: 兩者比值（大賺 ÷ 大賠）
+    show: '2.15'
+    unit: 倍
+    ci:
+    - '1.99'
+    - '2.32'
+    source:
+      file: docs/experiments/far_models.json
+      path: T3.disposition.primary_cost_from_behaviour_buys.test_period.pooled.ratio_gain_over_loss.value
+      ci_path:
+      - T3.disposition.primary_cost_from_behaviour_buys.test_period.pooled.ratio_gain_over_loss.lo
+      - T3.disposition.primary_cost_from_behaviour_buys.test_period.pooled.ratio_gain_over_loss.hi
+  source_doc: docs/far-trans-model.md
+  date: '2026-11-26'
+  note: 事先寫的標準 S7：『T3 合併的 P(賣|獲利) − P(賣|虧損) 的 95% 區間排除 0』；區間 3.11 到 3.86 個百分點排除 0，方向是處分效果，成立。主要母體只含成本來自行為買進的部位（排除成本是期初價的部位）。
+- id: far-horizon-model-crash-2020
+  status: 描述
+  statement: 2020 年崩盤時，銀行客戶的週交易率是 2019 年的約 6.8 倍，賣出占交易的比例從一半降到約三分之一，買進幾乎都落在逢低的資產上
+  values:
+  - label: 週交易率倍數（2020 崩盤六週對 2019 全年）
+    show: '6.82'
+    unit: 倍
+    ci:
+    - '6.36'
+    - '7.35'
+    key: true
+    source:
+      file: docs/experiments/far_models.json
+      path: T5.crash_2020.all.trade_rate.ratio.value
+      ci_path:
+      - T5.crash_2020.all.trade_rate.ratio.lo
+      - T5.crash_2020.all.trade_rate.ratio.hi
+  - label: 賣出占交易的比例，2019 年
+    show: '51'
+    unit: '%'
+    source:
+      file: docs/experiments/far_models.json
+      path: T5.crash_2020.all.sell_share.base
+      scale: 100
+  - label: 賣出占交易的比例，崩盤窗口
+    show: '35'
+    unit: '%'
+    source:
+      file: docs/experiments/far_models.json
+      path: T5.crash_2020.all.sell_share.window
+      scale: 100
+  - label: 買進落在逢低資產的比例，2019 年
+    show: '31'
+    unit: '%'
+    source:
+      file: docs/experiments/far_models.json
+      path: T5.crash_2020.all.dip_buy_share.base
+      scale: 100
+  - label: 買進落在逢低資產的比例，崩盤窗口
+    show: '98'
+    unit: '%'
+    source:
+      file: docs/experiments/far_models.json
+      path: T5.crash_2020.all.dip_buy_share.window
+      scale: 100
+  source_doc: docs/far-trans-model.md
+  date: '2026-11-26'
+  note: 描述性分析，事先沒有成功標準。比值是相對 2019 年，含銀行整體活動量從 2020 年起上升的成分；崩盤窗口的逢低倍率已飽和，不能讀成客戶更積極抄底（文件第 12.5 節）。
+- id: far-horizon-model-never-traded
+  status: 描述
+  statement: 從沒交易過的客戶什麼時候第一次動，行為特徵預測不了（排序指標約 0.50，等於亂猜）；要預測「啟動」需要交易紀錄以外的資料
+  values:
+  - label: 樹模型對「從沒交易過」客戶的排序指標（AUC）
+    show: '0.502'
+    key: true
+    source:
+      file: docs/experiments/far_models.json
+      path: T1_main_all_customers.exploratory_by_ever_traded.never_traded.models.M4.auc
+  - label: 這群客戶占測試列的比例
+    show: '6.2'
+    unit: '%'
+    source:
+      file: docs/experiments/far_models.json
+      path: T1_main_all_customers.exploratory_by_ever_traded.never_traded.share_of_rows
+      scale: 100
+  source_doc: docs/far-trans-model.md
+  date: '2026-11-26'
+  note: 事後加入的探索（far-trans-model.md 第 11 節第 6 項），只有點估計、沒有區間，不下判定。
+- id: far-horizon-seq-vs-gbm
+  status: 現行
+  verdict: 未達門檻
+  statement: 序列模型（GRU）對下週有沒有交易，在全部客戶上比梯度提升樹好得極少，增益小於事先設的實務門檻，換一個隨機種子就可以反轉
+  values:
+  - label: 對數損失改善量（樹模型減序列模型），全部客戶，主要種子
+    show: '+0.00032'
+    ci:
+    - '0.00018'
+    - '0.00044'
+    key: true
+    source:
+      file: docs/experiments/far_seq.json
+      path: flow_A_all_customers.comparisons.S42_vs_M4.logloss_gain.value
+      ci_path:
+      - flow_A_all_customers.comparisons.S42_vs_M4.logloss_gain.lo
+      - flow_A_all_customers.comparisons.S42_vs_M4.logloss_gain.hi
+  - label: 同上，種子 44
+    show: '-0.00029'
+    ci:
+    - '-0.00043'
+    - '-0.00016'
+    source:
+      file: docs/experiments/far_seq.json
+      path: flow_A_all_customers.comparisons.S44_vs_M4.logloss_gain.value
+      ci_path:
+      - flow_A_all_customers.comparisons.S44_vs_M4.logloss_gain.lo
+      - flow_A_all_customers.comparisons.S44_vs_M4.logloss_gain.hi
+  source_doc: docs/far-trans-model.md
+  date: '2026-11-26'
+  note: 事先寫的標準 S8：『序列模型對 M4 的 log loss 差值 95% 區間下界 > 0；差值點估計 < 0.0005 時改稱統計上贏、實務上持平』。下界 0.00018 > 0 但點估計 0.00032 < 0.0005，所以換算為未達門檻（登錄表沿用
+    far-derived 的做法：下界 > 0 但不到幅度門檻 = 未達門檻）；文件寫「成立（有但書）」。另外三個種子裡種子 44 比樹模型差，週區塊重抽的區間含 0。
+- id: far-horizon-seq-unseen-clients
+  status: 現行
+  verdict: 較差
+  statement: 對沒看過的客戶，序列模型比梯度提升樹略差，不是略好
+  values:
+  - label: 對數損失改善量（樹模型減序列模型），沒看過的客戶，主要種子
+    show: '-0.00052'
+    ci:
+    - '-0.00083'
+    - '-0.00020'
+    key: true
+    source:
+      file: docs/experiments/far_seq.json
+      path: flow_B_unseen_clusters.comparisons.S42_vs_M4.logloss_gain.value
+      ci_path:
+      - flow_B_unseen_clusters.comparisons.S42_vs_M4.logloss_gain.lo
+      - flow_B_unseen_clusters.comparisons.S42_vs_M4.logloss_gain.hi
+  source_doc: docs/far-trans-model.md
+  date: '2026-11-26'
+  note: 事先寫的標準 S9：『流程 B 序列模型對 M4 的 log loss 差值下界 > 0』；區間 −0.00083 到 −0.00020 整段在 0 以下，序列模型較差，文件寫「不成立」。
+- id: far-horizon-seq-calibration
+  status: 現行
+  verdict: 較差
+  statement: 序列模型的機率校準比梯度提升樹差一點：校準誤差高 0.0011，超過事先容許的 0.0005
+  values:
+  - label: 校準誤差差（序列模型減樹模型），全部客戶
+    show: '+0.00106'
+    ci:
+    - '0.00077'
+    - '0.00133'
+    key: true
+    source:
+      file: docs/experiments/far_seq.json
+      path: flow_A_all_customers.S10.ece_diff_seq_minus_M4.value
+      ci_path:
+      - flow_A_all_customers.S10.ece_diff_seq_minus_M4.lo
+      - flow_A_all_customers.S10.ece_diff_seq_minus_M4.hi
+  source_doc: docs/far-trans-model.md
+  date: '2026-11-26'
+  note: 事先寫的標準 S10：『ECE 差的配對 95% 區間上界 ≤ +0.0005（非劣性），且箱數不多於 M4』兩條都要成立；上界 0.00133 > 0.0005，區間整段在 0 以上（序列模型的誤差較大），所以寫較差；箱數那一條成立（5
+    箱對 6 箱）。文件寫「不成立」。
+- id: far-horizon-seq-explore
+  status: 描述
+  statement: 序列模型在「有交易時是買還是賣」上比梯度提升樹好 0.014，但輸入多了上週實際動作、沒有做消融；客戶向量與風險等級只有很弱的對應
+  values:
+  - label: 對數損失改善量（樹模型減序列模型），有交易的客戶週
+    show: '+0.01375'
+    ci:
+    - '0.00952'
+    - '0.01790'
+    key: true
+    source:
+      file: docs/experiments/far_seq.json
+      path: flow_A_all_customers.T2a.comparisons.S42_vs_G.logloss_gain.value
+      ci_path:
+      - flow_A_all_customers.T2a.comparisons.S42_vs_G.logloss_gain.lo
+      - flow_A_all_customers.T2a.comparisons.S42_vs_G.logloss_gain.hi
+  - label: 客戶向量分成 4 群對風險等級的調整蘭德指數（滿分 1）
+    show: '0.0281'
+    source:
+      file: docs/experiments/far_seq.json
+      path: flow_A_all_customers.S11_embedding_vs_kyc.k4.embedding.ari
+  - label: 同樣分群，改用原始行為特徵平均的調整蘭德指數
+    show: '0.0402'
+    source:
+      file: docs/experiments/far_seq.json
+      path: flow_A_all_customers.S11_embedding_vs_kyc.k4.baseline_B_raw_features.ari
+  source_doc: docs/far-trans-model.md
+  date: '2026-11-26'
+  note: S11、S12 在文件裡標明是探索，不影響採用與否，所以登錄為描述。S12 的標準寫了『下界 > 0』，結果成立（下界 0.00952），但單一種子、沒有消融。S11 的『對應』判定是超過活躍度分層置換的 95 百分位，但很弱，而且原始特徵的平均比向量更對得上風險等級。
+- id: far-horizon-multi-horizon-vs-history
+  status: 現行
+  verdict: 成功
+  statement: 預測 1、2、4、13、26 週內有沒有交易，直接訓練的模型和離散時間風險模型，在每個週期都明顯比「客戶自己歷史率的幾何外推」準，週期越長差距越大
+  values:
+  - label: 對數損失改善量（歷史率外推減直接模型），1 週，主要測試
+    show: '+0.01511'
+    ci:
+    - '0.01449'
+    - '0.01573'
+    key: true
+    source:
+      file: docs/experiments/far_horizon.json
+      path: criteria_auto.main.S15a.per_horizon.1.value
+      ci_path:
+      - criteria_auto.main.S15a.per_horizon.1.lo
+      - criteria_auto.main.S15a.per_horizon.1.hi
+  - label: 同上，13 週
+    show: '+0.09160'
+    ci:
+    - '0.08900'
+    - '0.09432'
+    source:
+      file: docs/experiments/far_horizon.json
+      path: criteria_auto.main.S15a.per_horizon.13.value
+      ci_path:
+      - criteria_auto.main.S15a.per_horizon.13.lo
+      - criteria_auto.main.S15a.per_horizon.13.hi
+  - label: 同上，26 週（沒有校準）
+    show: '+0.21541'
+    ci:
+    - '0.20900'
+    - '0.22158'
+    source:
+      file: docs/experiments/far_horizon.json
+      path: criteria_auto.main.S15a.per_horizon.26.value
+      ci_path:
+      - criteria_auto.main.S15a.per_horizon.26.lo
+      - criteria_auto.main.S15a.per_horizon.26.hi
+  - label: 離散時間風險模型，26 週（沒有校準）
+    show: '+0.24476'
+    ci:
+    - '0.23850'
+    - '0.25111'
+    source:
+      file: docs/experiments/far_horizon.json
+      path: criteria_auto.main.S15b.per_horizon.26.value
+      ci_path:
+      - criteria_auto.main.S15b.per_horizon.26.lo
+      - criteria_auto.main.S15b.per_horizon.26.hi
+  - label: 直接模型，1 週，保留客戶群
+    show: '+0.01698'
+    ci:
+    - '0.01567'
+    - '0.01837'
+    source:
+      file: docs/experiments/far_horizon.json
+      path: criteria_auto.dh.S15a.per_horizon.1.value
+      ci_path:
+      - criteria_auto.dh.S15a.per_horizon.1.lo
+      - criteria_auto.dh.S15a.per_horizon.1.hi
+  source_doc: docs/far-trans-horizon.md
+  date: '2026-11-26'
+  note: 事先寫的標準 S15：『每個週期模型對自己歷史率的 log loss 差值區間下界 > 0；兩個家族（直接 GBM 與風險模型）在五個週期都成立才寫成立』；主要測試與保留客戶群的區間下界都 > 0，成立。26 週沒有驗證列，全部是未校準的機率。
+- id: far-horizon-rhythm-1w
+  status: 現行
+  verdict: 未達門檻
+  statement: 加上個人交易節奏與日曆特徵，對預測下一週有沒有交易沒有幫助
+  values:
+  - label: 對數損失改善量（不加減加），主要測試
+    show: '+0.00003'
+    ci:
+    - '-0.00007'
+    - '0.00013'
+    key: true
+    source:
+      file: docs/experiments/far_horizon.json
+      path: criteria_auto.main.S13.gain.value
+      ci_path:
+      - criteria_auto.main.S13.gain.lo
+      - criteria_auto.main.S13.gain.hi
+  - label: 同上，保留客戶群
+    show: '-0.00014'
+    ci:
+    - '-0.00034'
+    - '0.00006'
+    source:
+      file: docs/experiments/far_horizon.json
+      path: criteria_auto.dh.S13.gain.value
+      ci_path:
+      - criteria_auto.dh.S13.gain.lo
+      - criteria_auto.dh.S13.gain.hi
+  source_doc: docs/far-trans-horizon.md
+  date: '2026-11-26'
+  note: 事先寫的標準 S13：『h = 1 D_rhy 對 D_beh 的 log loss 差，區間下界 > 0』；兩邊區間都含 0，不成立，換算為未達門檻。
+- id: far-horizon-rhythm-13w
+  status: 現行
+  verdict: 較差
+  statement: 預測 13 週內有沒有交易時，加上個人節奏與日曆特徵反而變差，保留客戶群也一樣
+  values:
+  - label: 對數損失改善量（不加減加），主要測試
+    show: '-0.00321'
+    ci:
+    - '-0.00384'
+    - '-0.00255'
+    key: true
+    source:
+      file: docs/experiments/far_horizon.json
+      path: criteria_auto.main.S14.gain.value
+      ci_path:
+      - criteria_auto.main.S14.gain.lo
+      - criteria_auto.main.S14.gain.hi
+  - label: 同上，保留客戶群
+    show: '-0.00377'
+    ci:
+    - '-0.00493'
+    - '-0.00254'
+    source:
+      file: docs/experiments/far_horizon.json
+      path: criteria_auto.dh.S14.gain.value
+      ci_path:
+      - criteria_auto.dh.S14.gain.lo
+      - criteria_auto.dh.S14.gain.hi
+  source_doc: docs/far-trans-horizon.md
+  date: '2026-11-26'
+  note: 事先寫的標準 S14：『h = 13 同 S13（下界 > 0）』；區間整段在 0 以下，方向相反，文件寫「不成立（方向相反）」，換算為較差。登錄表 5.19 一節把「節奏特徵」整體寫成未達門檻，這裡把 13 週這一格寫較差。
+- id: far-horizon-gru-long
+  status: 描述
+  statement: 序列模型（GRU）在 13 週與 26 週的預測比直接訓練的樹模型好一點，單一種子、26 週的比較協議較弱
+  values:
+  - label: 對數損失改善量（樹模型減序列模型），13 週，主要測試
+    show: '+0.00351'
+    ci:
+    - '0.00213'
+    - '0.00484'
+    key: true
+    source:
+      file: docs/experiments/far_horizon.json
+      path: criteria_auto.main.S16.13.gain.value
+      ci_path:
+      - criteria_auto.main.S16.13.gain.lo
+      - criteria_auto.main.S16.13.gain.hi
+  - label: 同上，26 週（沒有校準）
+    show: '+0.00779'
+    ci:
+    - '0.00408'
+    - '0.01172'
+    source:
+      file: docs/experiments/far_horizon.json
+      path: criteria_auto.main.S16.26.gain.value
+      ci_path:
+      - criteria_auto.main.S16.26.gain.lo
+      - criteria_auto.main.S16.26.gain.hi
+  - label: 同上，13 週，保留客戶群
+    show: '+0.00394'
+    ci:
+    - '0.00110'
+    - '0.00672'
+    source:
+      file: docs/experiments/far_horizon.json
+      path: criteria_auto.dh.S16.13.gain.value
+      ci_path:
+      - criteria_auto.dh.S16.13.gain.lo
+      - criteria_auto.dh.S16.13.gain.hi
+  - label: 同上，26 週，保留客戶群
+    show: '+0.01144'
+    ci:
+    - '0.00394'
+    - '0.01937'
+    source:
+      file: docs/experiments/far_horizon.json
+      path: criteria_auto.dh.S16.26.gain.value
+      ci_path:
+      - criteria_auto.dh.S16.26.gain.lo
+      - criteria_auto.dh.S16.26.gain.hi
+  source_doc: docs/far-trans-horizon.md
+  date: '2026-11-26'
+  note: 文件把 S16 標為探索，並說「沒執行就寫未執行」，所以登錄為描述；寫定的規則是下界 > 0，兩個週期的下界都 > 0（文件寫「成立（有但書）」）。但只有單一種子（階段 2 的種子變異約 0.001），GRU 對風險模型沒有優勢。
+- id: far-horizon-rolling-recalibration
+  status: 現行
+  verdict: 未達門檻
+  statement: 用最近 13 週已經發生的結果滾動重新校準，可以把 2022 年漂移修掉一半：主要測試九個固定箱有八個回到可接受範圍，但保留客戶群只有六個，沒有達到事先要求的七個
+  values:
+  - label: 滾動重校後落在可接受範圍的箱數，主要測試（共 9 箱）
+    show: '8'
+    unit: 箱
+    key: true
+    source:
+      file: docs/experiments/far_horizon.json
+      path: criteria_auto.main.S17.bins_in_range.in_range
+  - label: 靜態校準時的箱數，主要測試
+    show: '2'
+    unit: 箱
+    source:
+      file: docs/experiments/far_horizon.json
+      path: criteria_auto.main.S17.static_bins_in_range.in_range
+  - label: 滾動重校後的箱數，保留客戶群
+    show: '6'
+    unit: 箱
+    source:
+      file: docs/experiments/far_horizon.json
+      path: criteria_auto.dh.S17.bins_in_range.in_range
+  - label: 靜態校準時的箱數，保留客戶群
+    show: '5'
+    unit: 箱
+    source:
+      file: docs/experiments/far_horizon.json
+      path: criteria_auto.dh.S17.static_bins_in_range.in_range
+  - label: 對數損失改善量（靜態減滾動），主要測試
+    show: '+0.00023'
+    ci:
+    - '0.00014'
+    - '0.00031'
+    source:
+      file: docs/experiments/far_horizon.json
+      path: criteria_auto.main.S17.logloss_gain_static_minus_R-iso13.value
+      ci_path:
+      - criteria_auto.main.S17.logloss_gain_static_minus_R-iso13.lo
+      - criteria_auto.main.S17.logloss_gain_static_minus_R-iso13.hi
+  - label: 同上，保留客戶群
+    show: '+0.00014'
+    ci:
+    - '-0.00008'
+    - '0.00034'
+    source:
+      file: docs/experiments/far_horizon.json
+      path: criteria_auto.dh.S17.logloss_gain_static_minus_R-iso13.value
+      ci_path:
+      - criteria_auto.dh.S17.logloss_gain_static_minus_R-iso13.lo
+      - criteria_auto.dh.S17.logloss_gain_static_minus_R-iso13.hi
+  source_doc: docs/far-trans-horizon.md
+  date: '2026-11-26'
+  note: 事先寫的標準 S17：『(a) 固定箱中實際 ÷ 預測在 0.8 到 1.25 的箱數 ≥ 7（共 9 箱）；(b) log loss 非劣於靜態』，在主要測試與保留客戶群各判一次，兩邊都成立才寫成立。主要測試 8 ≥ 7 且非劣，保留客戶群
+    6 < 7 不成立，文件寫「部分成立」，換算為未達門檻。登錄表 5.19 一節把滾動重校寫成描述。
+- id: far-horizon-recal-13w
+  status: 描述
+  statement: 把滾動重校用在 13 週的預測沒有幫助：箱數沒有增加，對數損失也沒有改善
+  values:
+  - label: 對數損失改善量（靜態減滾動），13 週，主要測試
+    show: '-0.00005'
+    ci:
+    - '-0.00051'
+    - '0.00044'
+    key: true
+    source:
+      file: docs/experiments/far_horizon.json
+      path:
+      - recalibration
+      - rec_D_beh_h13
+      - main
+      - logloss_gain_static_minus_method
+      - R-iso13
+      - value
+      ci_path:
+      - - recalibration
+        - rec_D_beh_h13
+        - main
+        - logloss_gain_static_minus_method
+        - R-iso13
+        - lo
+      - - recalibration
+        - rec_D_beh_h13
+        - main
+        - logloss_gain_static_minus_method
+        - R-iso13
+        - hi
+  source_doc: docs/far-trans-horizon.md
+  date: '2026-11-26'
+  note: 寫定的 S17 只判 1 週（h = 1）；13 週的結果是另外報告的探索，區間含 0。
+- id: far-horizon-hazard-vs-direct
+  status: 描述
+  statement: 週期短（4 週以內）時，直接訓練的模型與離散時間風險模型差距在 0.001 以內；週期長時風險模型明顯比直接訓練的好
+  values:
+  - label: 對數損失改善量（直接模型減風險模型），1 週
+    show: '-0.00023'
+    ci:
+    - '-0.00037'
+    - '-0.00011'
+    source:
+      file: docs/experiments/far_horizon.json
+      path: flow_main.per_horizon.1.comparisons.D_beh__H_beh.logloss_gain.value
+      ci_path:
+      - flow_main.per_horizon.1.comparisons.D_beh__H_beh.logloss_gain.lo
+      - flow_main.per_horizon.1.comparisons.D_beh__H_beh.logloss_gain.hi
+  - label: 同上，13 週
+    show: '+0.00360'
+    ci:
+    - '0.00294'
+    - '0.00423'
+    key: true
+    source:
+      file: docs/experiments/far_horizon.json
+      path: flow_main.per_horizon.13.comparisons.D_beh__H_beh.logloss_gain.value
+      ci_path:
+      - flow_main.per_horizon.13.comparisons.D_beh__H_beh.logloss_gain.lo
+      - flow_main.per_horizon.13.comparisons.D_beh__H_beh.logloss_gain.hi
+  - label: 同上，26 週（沒有校準；直接模型的早停協議較弱）
+    show: '+0.02935'
+    ci:
+    - '0.02729'
+    - '0.03154'
+    source:
+      file: docs/experiments/far_horizon.json
+      path: flow_main.per_horizon.26.comparisons.D_beh__H_beh.logloss_gain.value
+      ci_path:
+      - flow_main.per_horizon.26.comparisons.D_beh__H_beh.logloss_gain.lo
+      - flow_main.per_horizon.26.comparisons.D_beh__H_beh.logloss_gain.hi
+  source_doc: docs/far-trans-horizon.md
+  date: '2026-11-26'
+  note: 文件第 10 節把風險模型對直接模型的比較列為「其他探索（不列標準）」，所以是描述。26 週的差距有一部分來自直接模型用了較弱的早停協議。
+- id: far-horizon-26w-ranking-monotone
+  status: 描述
+  statement: 預測「26 週內有沒有交易」時，風險模型的排序與整體誤差最好；各週期分開訓練的直接模型，機率會互相矛盾（長週期的機率低於短週期）的比例高達四分之一
+  values:
+  - label: 風險模型的排序指標（C 指數）
+    show: '0.8518'
+    key: true
+    source:
+      file: docs/experiments/far_horizon.json
+      path: flow_main.common.cindex.H_beh.value
+  - label: 客戶自己歷史率的 C 指數
+    show: '0.6101'
+    source:
+      file: docs/experiments/far_horizon.json
+      path: flow_main.common.cindex.G_own.value
+  - label: 直接模型至少有一對週期機率矛盾的列占比
+    show: '25.7'
+    unit: '%'
+    source:
+      file: docs/experiments/far_horizon.json
+      path: flow_main.common.monotonicity.D_beh.violation_rate_any
+      scale: 100
+  - label: 風險模型的同一比例
+    show: '1.5'
+    unit: '%'
+    source:
+      file: docs/experiments/far_horizon.json
+      path: flow_main.common.monotonicity.H_beh.violation_rate_any
+      scale: 100
+  source_doc: docs/far-trans-horizon.md
+  date: '2026-11-26'
+  note: 描述性的探索，事先沒有成功標準。
+- id: far-horizon-who-gains-rhythm
+  status: 描述
+  statement: 節奏特徵只讓「突發型」客戶在 13 週的預測有小增益，保留客戶群沒有重現；占八成多的短歷史客戶反而被拖累
+  values:
+  - label: 對數損失改善量（不加減加），突發型客戶，13 週，主要測試
+    show: '+0.00301'
+    ci:
+    - '0.00027'
+    - '0.00591'
+    key: true
+    source:
+      file: docs/experiments/far_horizon.json
+      path: flow_main.who_gains.13.bursty.logloss_gain_rhy_vs_beh.value
+      ci_path:
+      - flow_main.who_gains.13.bursty.logloss_gain_rhy_vs_beh.lo
+      - flow_main.who_gains.13.bursty.logloss_gain_rhy_vs_beh.hi
+  - label: 同上，保留客戶群
+    show: '-0.00029'
+    ci:
+    - '-0.00447'
+    - '0.00404'
+    source:
+      file: docs/experiments/far_horizon.json
+      path: flow_dh.who_gains.13.bursty.logloss_gain_rhy_vs_beh.value
+      ci_path:
+      - flow_dh.who_gains.13.bursty.logloss_gain_rhy_vs_beh.lo
+      - flow_dh.who_gains.13.bursty.logloss_gain_rhy_vs_beh.hi
+  - label: 對數損失改善量，短歷史客戶，13 週，主要測試
+    show: '-0.00425'
+    ci:
+    - '-0.00492'
+    - '-0.00357'
+    source:
+      file: docs/experiments/far_horizon.json
+      path: flow_main.who_gains.13.short_history.logloss_gain_rhy_vs_beh.value
+      ci_path:
+      - flow_main.who_gains.13.short_history.logloss_gain_rhy_vs_beh.lo
+      - flow_main.who_gains.13.short_history.logloss_gain_rhy_vs_beh.hi
+  source_doc: docs/far-trans-horizon.md
+  date: '2026-11-26'
+  note: 依客戶節奏分組的結果是探索，事先沒有標準，不下判定。
+- id: far-horizon-next-p1-new
+  status: 現行
+  verdict: 成功
+  statement: 預測客戶下次會買哪一檔「沒買過的」商品，模型比簡單規則（近 4 週的熱門度）好 4.3 個百分點，保留客戶群也重現
+  values:
+  - label: 前 10 名命中率（模型減簡單規則），主要測試
+    show: '+4.32'
+    unit: 個百分點
+    ci:
+    - '3.50'
+    - '5.18'
+    key: true
+    source:
+      file: docs/experiments/far_next.json
+      path: p1.test.main.new.verdict.model_minus_rule.value
+      ci_path:
+      - p1.test.main.new.verdict.model_minus_rule.lo
+      - p1.test.main.new.verdict.model_minus_rule.hi
+      scale: 100
+  - label: 同上，保留客戶群
+    show: '+6.3'
+    unit: 個百分點
+    ci:
+    - '4.5'
+    - '8.3'
+    source:
+      file: docs/experiments/far_next.json
+      path: p1.test.dh.new.verdict.model_minus_rule.value
+      ci_path:
+      - p1.test.dh.new.verdict.model_minus_rule.lo
+      - p1.test.dh.new.verdict.model_minus_rule.hi
+      scale: 100
+  - label: 簡單規則的前 10 名命中率
+    show: '0.334'
+    source:
+      file: docs/experiments/far_next.json
+      path: p1.test.main.new.table.pop4.hit10.value
+  - label: 模型的前 10 名命中率
+    show: '0.378'
+    source:
+      file: docs/experiments/far_next.json
+      path: p1.test.main.new.table.L3A.hit10.value
+  source_doc: docs/far-trans-next.md
+  date: '2026-11-26'
+  note: 事先寫的標準（far-trans-next.md 第 9 節）：『主要測試區間下界 > 0 且點估計 ≥ 2 個百分點』；4.32 ≥ 2、下界 3.50 > 0，成立。只涵蓋候選集內 71% 的買進（債券與新發行商品看不到），而且是「已知下週會買」的條件式。
+- id: far-horizon-next-p1-rebuy
+  status: 現行
+  verdict: 未達門檻
+  statement: 預測客戶下次會「重買」哪一檔舊商品，模型只比簡單規則（最近買過的先排）多一點點，不到事先設的實務門檻
+  values:
+  - label: 第 1 名命中率（模型減簡單規則），主要測試
+    show: '+0.85'
+    unit: 個百分點
+    ci:
+    - '0.18'
+    - '1.55'
+    key: true
+    source:
+      file: docs/experiments/far_next.json
+      path: p1.test.main.old.verdict.model_minus_rule.value
+      ci_path:
+      - p1.test.main.old.verdict.model_minus_rule.lo
+      - p1.test.main.old.verdict.model_minus_rule.hi
+      scale: 100
+  - label: 同上，保留客戶群
+    show: '+1.24'
+    unit: 個百分點
+    ci:
+    - '-0.04'
+    - '2.52'
+    source:
+      file: docs/experiments/far_next.json
+      path: p1.test.dh.old.verdict.model_minus_rule.value
+      ci_path:
+      - p1.test.dh.old.verdict.model_minus_rule.lo
+      - p1.test.dh.old.verdict.model_minus_rule.hi
+      scale: 100
+  - label: 簡單規則的前 10 名命中率
+    show: '0.943'
+    source:
+      file: docs/experiments/far_next.json
+      path: p1.test.main.old.table.rebuy_rec_pop4.hit10.value
+  - label: 模型的前 10 名命中率
+    show: '0.953'
+    source:
+      file: docs/experiments/far_next.json
+      path: p1.test.main.old.table.L3A.hit10.value
+  source_doc: docs/far-trans-next.md
+  date: '2026-11-26'
+  note: 事先寫的標準：『重買舊的看第 1 名命中率，區間下界 > 0 且點估計 ≥ 2 個百分點』；區間排除 0 但 0.85 < 2，換算為未達門檻（登錄表 5.21 同樣寫未達門檻）；保留客戶群的區間還含 0。
+- id: far-horizon-next-p1-all
+  status: 描述
+  statement: 把「買新的」與「重買舊的」合起來看，模型比簡單規則多約 1.8 個百分點，低於 2 個百分點；整體主要由重買主導
+  values:
+  - label: 前 10 名命中率（模型減簡單規則），全部
+    show: '+1.80'
+    unit: 個百分點
+    ci:
+    - '1.45'
+    - '2.17'
+    key: true
+    source:
+      file: docs/experiments/far_next.json
+      path: p1.test.main.all.verdict.model_minus_rule.value
+      ci_path:
+      - p1.test.main.all.verdict.model_minus_rule.lo
+      - p1.test.main.all.verdict.model_minus_rule.hi
+      scale: 100
+  - label: 簡單規則的前 10 名命中率
+    show: '0.766'
+    source:
+      file: docs/experiments/far_next.json
+      path: p1.test.main.all.table.rebuy_rec_pop4.hit10.value
+  - label: 模型的前 10 名命中率
+    show: '0.784'
+    source:
+      file: docs/experiments/far_next.json
+      path: p1.test.main.all.table.L3A.hit10.value
+  source_doc: docs/far-trans-next.md
+  date: '2026-11-26'
+  note: 文件第 9 節寫明「P1 全部描述性，不單獨判定」。
+- id: far-horizon-next-p2-fund
+  status: 現行
+  verdict: 未達門檻
+  statement: 預測誰會第一次買基金，模型的機率分數比簡單規則好，但抓名單的能力沒有比一條很簡單的規則（年資最短的客戶）好
+  values:
+  - label: 對數損失相對改善（模型對簡單規則），主要測試
+    show: '+12.1'
+    unit: '%'
+    ci:
+    - '6.6'
+    - '17.4'
+    key: true
+    source:
+      file: docs/experiments/far_next.json
+      path: p2.mtf.test.main.verdict.ll_rel.value
+      ci_path:
+      - p2.mtf.test.main.verdict.ll_rel.lo
+      - p2.mtf.test.main.verdict.ll_rel.hi
+      scale: 100
+  - label: 簡單規則（年資最短）的前 10% 名單捕捉率
+    show: '0.390'
+    source:
+      file: docs/experiments/far_next.json
+      path: p2.mtf.test.main.rules_point.neg_tenure_wk.capture10
+  - label: 模型的前 10% 名單捕捉率
+    show: '0.315'
+    source:
+      file: docs/experiments/far_next.json
+      path: p2.mtf.test.main.models.L3.capture.capture10.value
+  source_doc: docs/far-trans-next.md
+  date: '2026-11-26'
+  note: 事先寫的標準：『二元目標兩個指標（log loss 相對改善 ≥ 1%、前 10% 捕捉率多 ≥ 2 個百分點）都要過，區間下界 > 0』；對數損失一關過（12.1%，下界 6.6%），捕捉率一關沒過（點估計為負），文件寫「部分成立」，換算為未達門檻。要小心：訓練期的常數比例的對數損失比模型還低，模型優於規則主要是因為被過度校準的程度較輕。捕捉率差在文件寫
+    −7.6 個百分點，結果檔是 −7.5462（四捨五入為 −7.5），所以這個差沒有登錄。
+- id: far-horizon-next-p2-bond
+  status: 現行
+  verdict: 未達門檻
+  statement: 預測誰會第一次買債券，模型的排名比簡單規則好 9.2 個百分點，但機率壞掉：對數損失比簡單規則差將近一倍
+  values:
+  - label: 前 10% 名單捕捉率（模型減簡單規則），主要測試
+    show: '+9.2'
+    unit: 個百分點
+    ci:
+    - '1.0'
+    - '18.5'
+    key: true
+    source:
+      file: docs/experiments/far_next.json
+      path: p2.bond.test.main.verdict.capture10.value
+      ci_path:
+      - p2.bond.test.main.verdict.capture10.lo
+      - p2.bond.test.main.verdict.capture10.hi
+      scale: 100
+  - label: 同上，保留客戶群
+    show: '+17.8'
+    unit: 個百分點
+    ci:
+    - '2.3'
+    - '35.0'
+    source:
+      file: docs/experiments/far_next.json
+      path: p2.bond.test.dh.verdict.capture10.value
+      ci_path:
+      - p2.bond.test.dh.verdict.capture10.lo
+      - p2.bond.test.dh.verdict.capture10.hi
+      scale: 100
+  - label: 對數損失相對改善（模型對簡單規則），主要測試
+    show: '-93.1'
+    unit: '%'
+    ci:
+    - '-110.2'
+    - '-77.6'
+    source:
+      file: docs/experiments/far_next.json
+      path: p2.bond.test.main.verdict.ll_rel.value
+      ci_path:
+      - p2.bond.test.main.verdict.ll_rel.lo
+      - p2.bond.test.main.verdict.ll_rel.hi
+      scale: 100
+  source_doc: docs/far-trans-next.md
+  date: '2026-11-26'
+  note: 同上標準：兩關都要過。捕捉率一關過（+9.2，下界 1.0），對數損失一關嚴重沒過（−93.1%），文件寫「部分成立」，換算為未達門檻。對事後最佳規則（年資最短）模型只是持平；這個模型只能排名單，不能當機率用。
+- id: far-horizon-next-p5
+  status: 現行
+  verdict: 無法判定
+  statement: 預測誰會轉用網路銀行，模型沒有明確優於簡單規則：對驗證期選的規則（持倉市值）捕捉率較好但對數損失沒有改善，對持倉檔數規則兩項都沒有優勢
+  values:
+  - label: 對數損失相對改善（模型對持倉市值規則）
+    show: '-0.7'
+    unit: '%'
+    ci:
+    - '-4.5'
+    - '2.6'
+    source:
+      file: docs/experiments/far_next.json
+      path: p5.inet.test.main.verdict.ll_rel.value
+      ci_path:
+      - p5.inet.test.main.verdict.ll_rel.lo
+      - p5.inet.test.main.verdict.ll_rel.hi
+      scale: 100
+  - label: 前 10% 名單捕捉率（模型減持倉市值規則）
+    show: '+10.7'
+    unit: 個百分點
+    ci:
+    - '1.1'
+    - '20.0'
+    key: true
+    source:
+      file: docs/experiments/far_next.json
+      path: p5.inet.test.main.verdict.capture10.value
+      ci_path:
+      - p5.inet.test.main.verdict.capture10.lo
+      - p5.inet.test.main.verdict.capture10.hi
+      scale: 100
+  - label: 對數損失相對改善（模型對持倉檔數規則；區間下界文件寫 1.1、結果檔 1.0，所以只登點估計）
+    show: '-1.9'
+    unit: '%'
+    source:
+      file: docs/experiments/far_next.json
+      path: p5.inet.test.main.diffs.model_vs_rule_auc.cluster.ll_rel.value
+      scale: 100
+  - label: 前 10% 名單捕捉率（模型減持倉檔數規則）
+    show: '-7.8'
+    unit: 個百分點
+    ci:
+    - '-17.8'
+    - '2.1'
+    source:
+      file: docs/experiments/far_next.json
+      path: p5.inet.test.main.diffs.model_vs_rule_auc.cluster.capture10.value
+      ci_path:
+      - p5.inet.test.main.diffs.model_vs_rule_auc.cluster.capture10.lo
+      - p5.inet.test.main.diffs.model_vs_rule_auc.cluster.capture10.hi
+      scale: 100
+  source_doc: docs/far-trans-next.md
+  date: '2026-11-26'
+  note: 事先寫的標準要對兩個參考規則都過兩關；對持倉市值規則對數損失區間含 0，對持倉檔數規則兩項區間都含 0，所以兩關都沒有明確通過。文件寫「不成立」，登錄表 5.21 寫「無法判定（區間含 0）」，這裡依登錄表。結果檔的 partial
+    旗標為真（只代表對選定規則過了一關）。對持倉檔數規則的對數損失區間下界，文件寫 1.1、結果檔是 0.010463（四捨五入為 1.0），列入不一致清單。
+- id: far-horizon-next-rule-instability
+  status: 描述
+  statement: 驗證期挑出來的簡單規則在測試期不一定穩：轉網銀那一題，驗證期捕捉率最高的規則（持倉市值）到測試期掉到接近亂猜
+  values:
+  - label: 持倉市值規則的前 10% 捕捉率，驗證期
+    show: '0.345'
+    key: true
+    source:
+      file: docs/experiments/far_next.json
+      path: p5.inet.val_rules.capture10.hold_value_log
+  - label: 同一規則，測試期
+    show: '0.162'
+    source:
+      file: docs/experiments/far_next.json
+      path: p5.inet.test.main.rules_point.hold_value_log.capture10
+  - label: 持倉檔數規則的前 10% 捕捉率，測試期
+    show: '0.346'
+    source:
+      file: docs/experiments/far_next.json
+      path: p5.inet.test.main.rules_point.n_pos.capture10
+  source_doc: docs/far-trans-next.md
+  date: '2026-11-26'
+  note: 文件第 14.4 節與第 14.6 節的說明；驗證期只有 13 個原點週，選規則的風險大。亂猜的捕捉率是 0.100。

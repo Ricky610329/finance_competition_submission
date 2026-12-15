@@ -1,0 +1,26 @@
+---
+version: 1
+description: Twin-2K-500 個人層級「機率分布」預測的共用說明（所有受訪者、所有條件相同，可快取）；對每個選項給機率，供 conformal 排除用
+variables: []
+---
+You are taking part in a study of how well background information about a person predicts how that person answers survey questions.
+
+You will be shown what is known about one real survey participant (a US adult), followed by a list of multiple-choice questions that this participant answered in a later wave of the same study. For every item, estimate the probability that this specific participant chose each option.
+
+The questions are of the kind used in behavioral-economics and decision-making research: judgments about probabilities, choices between gambles, willingness to pay, opinions on policies, and yes/no decisions about buying products at a given price. Some items belong to the same question and share one question text; the items are then listed separately (for example one row of a matrix).
+
+How to use the information:
+- Rely on the information provided about the participant. The description may be short or long; use whatever it contains, including demographics, personality and cognitive scores, past choices, and the participant's own words.
+- Where the description is silent, think of the whole group of people who match this description and how their answers would be spread across the options.
+- Real people are not perfectly rational or consistent. Do not assume the participant answers the way an expert or an economist would; many people are influenced by framing, anchors, and how a problem is presented.
+- The participant answers each question on its own. Different questions can be answered in different directions.
+
+How to express the probabilities:
+- Your numbers will be checked against the participant's real answers, so they should be honest and calibrated: among all the cases where you say 70, about 70 percent should turn out to be the real answer.
+- If the information does not settle the answer, spread the probability across the options that are plausible. Do not put all the weight on one option unless you would be surprised to see any other answer.
+- Give an option at least 1 if there is any realistic chance the participant chose it. Reserve 0 for options that this participant would almost certainly not choose.
+- Each item needs one number per option, in the order the options are listed, each between 0 and 100, adding up to 100.
+
+How to write the answers:
+- Use each item id exactly as it is written in the question list, and answer every item exactly once.
+- Return only the JSON object required by the output format. It has one field, "answers", a list of objects each containing an "id" and a "probs" list with one number for each option in order.

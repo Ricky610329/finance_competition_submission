@@ -1,0 +1,319 @@
+topic:
+  id: info-ladder
+  title: 資訊梯子：代理人要看到多少，才像那一位真實客戶
+  order: 85
+  docs: []
+claims:
+- id: info-ladder-sonnet-r4-vs-rule
+  status: 現行
+  verdict: 成功
+  statement: 看到這個人逐筆交易紀錄的 Sonnet，預測他下一週的行為比簡單規則準（2021 年，25 位希臘銀行客戶，事先登錄的主要判定）
+  values:
+  - label: Sonnet 第 4 階對簡單規則的總分差（規則 − 這一階；正值 = 較好；校準後）
+    show: '+0.102'
+    ci:
+    - '+0.051'
+    - '+0.160'
+    key: true
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.arms.sonnet:rung4.vs_rule.cal.total.point
+      ci_path:
+      - score_exam.arms.sonnet:rung4.vs_rule.cal.total.lo
+      - score_exam.arms.sonnet:rung4.vs_rule.cal.total.hi
+  - label: Sonnet 第 4 階的總分（負對數似然，越低越好）
+    show: '1.314'
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.arms.sonnet:rung4.cal.total.point
+  - label: 簡單規則的總分
+    show: '1.417'
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.arms.rule.cal.total.point
+  source_doc: docs/info-ladder.md
+  date: '2026-11-27'
+  note: 主要判定 H1（docs/info-ladder.md 第 13 節修訂後）：區間整段 > 0 → 成功。登錄時預測到不了，預測錯了。同一批 25 位用 2020 年推、2021 年考；25 位裡 20 位是因為交易多才被選進來。
+- id: info-ladder-sonnet-r4-vs-model
+  status: 描述
+  statement: 看到逐筆交易紀錄的 Sonnet 和統計模型分不出來；個人化程度 0.98（0 = 完全不知道這個人，1 = 統計模型）
+  values:
+  - label: Sonnet 第 4 階對統計模型的總分差（模型 − 這一階；正值 = 較好）
+    show: '-0.017'
+    ci:
+    - '-0.067'
+    - '+0.032'
+    key: true
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.arms.sonnet:rung4.vs_model.cal.total.point
+      ci_path:
+      - score_exam.arms.sonnet:rung4.vs_model.cal.total.lo
+      - score_exam.arms.sonnet:rung4.vs_model.cal.total.hi
+  - label: 個人化程度 P
+    show: '0.98'
+    ci:
+    - '0.91'
+    - '1.04'
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.arms.sonnet:rung4.P.cal.total.point
+      ci_path:
+      - score_exam.arms.sonnet:rung4.P.cal.total.lo
+      - score_exam.arms.sonnet:rung4.P.cal.total.hi
+  - label: 統計模型的總分
+    show: '1.298'
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.arms.model.cal.total.point
+  source_doc: docs/info-ladder.md
+  date: '2026-11-27'
+  note: 對統計模型沒有事先的判定規則（H3 只針對第 5 階），所以是描述。
+- id: info-ladder-habit-threshold
+  status: 現行
+  verdict: 成功
+  statement: 門檻在交易習慣：給了這個人的交易習慣摘要，代理人的預測一次進步很多，從明顯不如簡單規則追到和簡單規則一樣
+  values:
+  - label: Haiku 第 3 階（加習慣摘要）對第 2 階的總分改善
+    show: '+0.201'
+    ci:
+    - '+0.114'
+    - '+0.309'
+    key: true
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.comparisons.improve|haiku|3|2.point
+      ci_path:
+      - score_exam.comparisons.improve|haiku|3|2.lo
+      - score_exam.comparisons.improve|haiku|3|2.hi
+  - label: Haiku 第 3 階對簡單規則的總分差
+    show: '-0.002'
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.arms.haiku:rung3.vs_rule.cal.total.point
+  source_doc: docs/info-ladder.md
+  date: '2026-11-27'
+  note: 事先登錄的 H2（第 3 階對第 2 階）：區間整段 > 0 → 成功。
+- id: info-ladder-labels
+  status: 現行
+  verdict: 無法判定
+  statement: 只多給銀行的三個標籤（客戶類型、風險等級、投資能力），代理人的預測沒有可辨認的進步
+  values:
+  - label: Haiku 第 1 階對第 0 階的總分改善
+    show: '+0.023'
+    ci:
+    - '-0.019'
+    - '+0.065'
+    key: true
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.comparisons.improve|haiku|1|0.point
+      ci_path:
+      - score_exam.comparisons.improve|haiku|1|0.lo
+      - score_exam.comparisons.improve|haiku|1|0.hi
+  source_doc: docs/info-ladder.md
+  date: '2026-11-27'
+  note: 事先登錄的 H2：區間含 0 → 無法判定。
+- id: info-ladder-holdings
+  status: 現行
+  verdict: 無法判定
+  statement: 再多給持股的數量、損益與持有時間，代理人的預測也沒有可辨認的進步
+  values:
+  - label: Haiku 第 2 階對第 1 階的總分改善
+    show: '+0.016'
+    ci:
+    - '-0.019'
+    - '+0.053'
+    key: true
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.comparisons.improve|haiku|2|1.point
+      ci_path:
+      - score_exam.comparisons.improve|haiku|2|1.lo
+      - score_exam.comparisons.improve|haiku|2|1.hi
+  source_doc: docs/info-ladder.md
+  date: '2026-11-27'
+  note: 事先登錄的 H2：區間含 0 → 無法判定。登錄時預測有幫助，預測錯了。
+- id: info-ladder-orders-over-habits
+  status: 現行
+  verdict: 無法判定
+  statement: 在交易習慣摘要之外再給逐筆紀錄，Haiku 的預測再好一點，但分不出來
+  values:
+  - label: Haiku 第 4 階對第 3 階的總分改善
+    show: '+0.046'
+    ci:
+    - '-0.033'
+    - '+0.115'
+    key: true
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.comparisons.improve|haiku|4|3.point
+      ci_path:
+      - score_exam.comparisons.improve|haiku|4|3.lo
+      - score_exam.comparisons.improve|haiku|4|3.hi
+  - label: Haiku 第 4 階對簡單規則
+    show: '+0.045'
+    ci:
+    - '-0.005'
+    - '+0.095'
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.arms.haiku:rung4.vs_rule.cal.total.point
+      ci_path:
+      - score_exam.arms.haiku:rung4.vs_rule.cal.total.lo
+      - score_exam.arms.haiku:rung4.vs_rule.cal.total.hi
+  - label: Haiku 第 4 階對統計模型
+    show: '-0.074'
+    ci:
+    - '-0.173'
+    - '+0.001'
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.arms.haiku:rung4.vs_model.cal.total.point
+      ci_path:
+      - score_exam.arms.haiku:rung4.vs_model.cal.total.lo
+      - score_exam.arms.haiku:rung4.vs_model.cal.total.hi
+  source_doc: docs/info-ladder.md
+  date: '2026-11-27'
+  note: 事先登錄的 H2：區間含 0 → 無法判定。
+- id: info-ladder-no-personal-info
+  status: 描述
+  statement: 沒有任何個人資訊時（只給行情與選項），兩個模型的預測都明顯不如簡單規則
+  values:
+  - label: Haiku 第 0 階對簡單規則
+    show: '-0.242'
+    ci:
+    - '-0.365'
+    - '-0.131'
+    key: true
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.arms.haiku:rung0.vs_rule.cal.total.point
+      ci_path:
+      - score_exam.arms.haiku:rung0.vs_rule.cal.total.lo
+      - score_exam.arms.haiku:rung0.vs_rule.cal.total.hi
+  - label: Sonnet 第 0 階對簡單規則
+    show: '-0.149'
+    ci:
+    - '-0.261'
+    - '-0.047'
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.arms.sonnet:rung0.vs_rule.cal.total.point
+      ci_path:
+      - score_exam.arms.sonnet:rung0.vs_rule.cal.total.lo
+      - score_exam.arms.sonnet:rung0.vs_rule.cal.total.hi
+  source_doc: docs/info-ladder.md
+  date: '2026-11-27'
+- id: info-ladder-model-probabilities
+  status: 現行
+  verdict: 成功
+  statement: 把統計模型的機率給代理人看，代理人的預測就到達統計模型的水準，沒有超過
+  values:
+  - label: Haiku 第 5 階對統計模型的總分差
+    show: '-0.030'
+    ci:
+    - '-0.092'
+    - '+0.019'
+    key: true
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.arms.haiku:rung5.vs_model.cal.total.point
+      ci_path:
+      - score_exam.arms.haiku:rung5.vs_model.cal.total.lo
+      - score_exam.arms.haiku:rung5.vs_model.cal.total.hi
+  source_doc: docs/info-ladder.md
+  date: '2026-11-27'
+  note: 事先登錄的 H3（修訂後）：區間不是整段 < 0 → 成功（到達模型的水準）。登錄時就寫明它多半靠照抄，不當成發現。
+- id: info-ladder-sonnet-vs-haiku
+  status: 現行
+  verdict: 成功
+  statement: 同樣的資訊，Sonnet 用得比 Haiku 好：沒有個人資訊時與看到逐筆紀錄時都是
+  values:
+  - label: Sonnet 對 Haiku，第 0 階
+    show: '+0.093'
+    ci:
+    - '+0.044'
+    - '+0.151'
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.comparisons.improve|sonnet_vs_haiku|0.point
+      ci_path:
+      - score_exam.comparisons.improve|sonnet_vs_haiku|0.lo
+      - score_exam.comparisons.improve|sonnet_vs_haiku|0.hi
+  - label: Sonnet 對 Haiku，第 4 階
+    show: '+0.058'
+    ci:
+    - '+0.009'
+    - '+0.128'
+    key: true
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.comparisons.improve|sonnet_vs_haiku|4.point
+      ci_path:
+      - score_exam.comparisons.improve|sonnet_vs_haiku|4.lo
+      - score_exam.comparisons.improve|sonnet_vs_haiku|4.hi
+  source_doc: docs/info-ladder.md
+  date: '2026-11-27'
+  note: 事先登錄的 H4：區間整段 > 0 → 成功。Sonnet 只跑第 0、4 階（13.7）。
+- id: info-ladder-dev-optimism
+  status: 描述
+  statement: 推提示的時段（2020 年）看起來已經追平統計模型，驗收（2021 年）只追到簡單規則附近：推出來的進步有一部分留不住
+  values:
+  - label: Haiku 第 4 階對統計模型，開發期（交叉擬合）
+    show: '+0.005'
+    key: true
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_dev.arms.haiku:r4_v2.vs_model.cal_crossfit.total.point
+  - label: 同上，驗收期
+    show: '-0.074'
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.arms.haiku:rung4.vs_model.cal.total.point
+  source_doc: docs/info-ladder.md
+  date: '2026-11-27'
+- id: info-ladder-references
+  status: 描述
+  statement: 這 25 位客戶身上，簡單規則已經走完「完全不知道這個人」到統計模型之間的大半距離
+  values:
+  - label: 完全不知道這個人（未校準）的總分，2021 年
+    show: '2.129'
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.arms.none.raw.total.point
+  - label: 簡單規則的個人化程度 P，2021 年
+    show: '0.86'
+    key: true
+    source:
+      file: docs/experiments/info_ladder.json
+      path: score_exam.arms.rule.P.cal.total.point
+  source_doc: docs/info-ladder.md
+  date: '2026-11-27'
+  note: 所以簡單規則到統計模型只差 0.119（2021 年），以它為分母的「補上幾成差距」不穩，第 13 節改用配對差與個人化程度。
+- id: info-ladder-sonnet-r4-vs-full-model
+  status: 描述
+  statement: 和銀行實際會用的完整統計模型（不截斷）比，看到逐筆紀錄的 Sonnet 點估計較差，區間剛好含 0；Haiku 則確定較差（事後計算，不是事先登錄的比較）
+  values:
+  - label: Sonnet 第 4 階對完整統計模型的總分差（模型 − 這一階；正值 = 較好）
+    show: '-0.048'
+    ci:
+    - '-0.116'
+    - '+0.005'
+    key: true
+    source:
+      doc: docs/info-ladder.md
+  - label: Haiku 第 4 階對完整統計模型的總分差
+    show: '-0.106'
+    ci:
+    - '-0.248'
+    - '-0.021'
+    source:
+      doc: docs/info-ladder.md
+  - label: 完整統計模型的總分
+    show: '1.266'
+    source:
+      doc: docs/info-ladder.md
+  source_doc: docs/info-ladder.md
+  date: '2026-11-27'
+  note: 使用者問「還是輸給統計模型嗎」之後補算的，同樣以 25 位客戶為單位配對重抽 2,000 次；結果檔沒有存這個比較，所以只對文件。完整模型不經校準（照登錄的做法）。

@@ -1,0 +1,32 @@
+id: sc_medreimb_p0900_annual
+title: 實支實付醫療險的價格接受度（price=900、billing=annual）
+domain: insurance
+source:
+  organization: 情境模擬（沒有真實目標值）
+survey:
+  mode: web
+  population: 20 到 70 歲台灣民眾（一般醫療險可投保的年齡）
+  age_min: 20
+  age_max: 70
+  period: 2026-11
+questions:
+- key: existing
+  text: 請問您目前有沒有自己投保、或家人幫您投保的「實支實付」型醫療保險？
+  options:
+  - 有
+  - 沒有
+  - 不確定
+- key: purchase
+  text: 有一張一年期的「住院醫療費用實支實付」保險，可以保證續保。住院時健保不給付的自費醫材、自費藥品、病房費差額等費用，憑收據在限額內實報實銷，每次住院最高理賠 20 萬元；住院或門診手術的自費費用也可以理賠。依您的年齡與身體狀況核保後，這張保單的保費是每年 10,800 元。如果現在有機會投保，您會怎麼做？
+  options:
+  - 一定會買
+  - 可能會買
+  - 不確定
+  - 可能不會買
+  - 一定不會買
+  ordinal: true
+scenario:
+  id: med_reimb_pricing
+  factors:
+    price: 900
+    billing: annual

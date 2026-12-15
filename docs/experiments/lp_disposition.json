@@ -1,0 +1,1052 @@
+{
+ "experiment": "lp_disposition",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "conditions": {
+  "C0": "無人格",
+  "C1": "人口欄位 + 交易經驗",
+  "C2": "C1 + 風險與損失趨避（事實與相對位置）"
+ },
+ "subjects": [
+  "0e9k392e",
+  "0nivy38u",
+  "0y8tgovq",
+  "1dk3i781",
+  "1j8xxxl1",
+  "2jc2azfy",
+  "2mtyk1uk",
+  "2q0wo24o",
+  "2wh1e77p",
+  "3qqsfvjs",
+  "3zajnbte",
+  "42o7w61z",
+  "4b1030ip",
+  "4yfx56ni",
+  "51db9vsp",
+  "5229fz08",
+  "676shkct",
+  "6if1soef",
+  "71l2uwcp",
+  "7e5dczq3",
+  "7ghc5ktg",
+  "7rp3ua3q",
+  "8lf520pn",
+  "8muyqbap",
+  "8zozjbmn",
+  "abvj9gsp",
+  "avxpa7rl",
+  "b6q4whvv",
+  "bp7wg65l",
+  "bpmqhqoo",
+  "chyn2pk9",
+  "dcqy7bkl",
+  "dm3tog6o",
+  "dor3ixrc",
+  "duxqu8kb",
+  "epeqo53l",
+  "femezwx6",
+  "fsjk357i",
+  "fxs4edbk",
+  "g5r4r3ro",
+  "gabevmcr",
+  "ghj1g9qv",
+  "gt3q80h8",
+  "hfc30mv7",
+  "irqao272",
+  "j1136cxn",
+  "jauojv8n",
+  "jb6u7n7z",
+  "js8pdrh1",
+  "kk94o078",
+  "l78ixcsi",
+  "lg4gp14p",
+  "lgmum9kd",
+  "llu7l3op",
+  "maxb4g30",
+  "mbekajyi",
+  "n55w5guz",
+  "nyf6g5qm",
+  "ofs2povo",
+  "otdoognc",
+  "qhiew2r5",
+  "rarr0cny",
+  "s3rd6cx8",
+  "s8mzr98e",
+  "srqc9mvg",
+  "ssegpbuh",
+  "sz4gibfz",
+  "ti1lfkdc",
+  "ti8imsqr",
+  "ttuse2xy",
+  "uourdbpx",
+  "uu92igwk",
+  "vsowqlqb",
+  "w61vibex",
+  "wdfhq2e0",
+  "wg8zpwud",
+  "wltzbgbj",
+  "x3d1d80r",
+  "x3t6upje",
+  "ygaeygxp",
+  "ys48l6g3"
+ ],
+ "prompt_versions": {
+  "lp/predict.system": 1,
+  "lp/predict.user": 1
+ },
+ "usage": {
+  "input": 3103487,
+  "output": 2138216,
+  "cache_read": 5251762,
+  "cache_write": 7730
+ },
+ "cost_usd": 1.433,
+ "quality": {
+  "C0": {
+   "events": 10391,
+   "replaced_by_base_rate": 0,
+   "invalid_rate": 0.0,
+   "records": 1134,
+   "stop_reasons": {
+    "end_turn": 1134
+   }
+  },
+  "C1": {
+   "events": 10391,
+   "replaced_by_base_rate": 0,
+   "invalid_rate": 0.0,
+   "records": 1134,
+   "stop_reasons": {
+    "end_turn": 1134
+   }
+  },
+  "C2": {
+   "events": 10391,
+   "replaced_by_base_rate": 0,
+   "invalid_rate": 0.0,
+   "records": 1134,
+   "stop_reasons": {
+    "end_turn": 1134
+   }
+  }
+ },
+ "metrics": {
+  "c": {
+   "sell": {
+    "log_loss": {
+     "value": 0.5903,
+     "lo": 0.5558,
+     "hi": 0.6238
+    },
+    "brier": {
+     "value": 0.2003,
+     "lo": 0.1842,
+     "hi": 0.2158
+    },
+    "auc": {
+     "value": 0.5,
+     "lo": 0.5,
+     "hi": 0.5
+    }
+   },
+   "buy": {
+    "log_loss": {
+     "value": 0.5315,
+     "lo": 0.5018,
+     "hi": 0.5626
+    },
+    "brier": {
+     "value": 0.1735,
+     "lo": 0.1604,
+     "hi": 0.1873
+    },
+    "auc": {
+     "value": 0.5,
+     "lo": 0.5,
+     "hi": 0.5
+    }
+   },
+   "macro": {
+    "log_loss": {
+     "value": 0.5609,
+     "lo": 0.5343,
+     "hi": 0.5869
+    },
+    "brier": {
+     "value": 0.1869,
+     "lo": 0.1749,
+     "hi": 0.1987
+    }
+   }
+  },
+  "a": {
+   "sell": {
+    "log_loss": {
+     "value": 0.5703,
+     "lo": 0.5368,
+     "hi": 0.6022
+    },
+    "brier": {
+     "value": 0.1912,
+     "lo": 0.1766,
+     "hi": 0.2052
+    },
+    "auc": {
+     "value": 0.6236,
+     "lo": 0.583,
+     "hi": 0.6605
+    }
+   },
+   "buy": {
+    "log_loss": {
+     "value": 0.4961,
+     "lo": 0.4647,
+     "hi": 0.5307
+    },
+    "brier": {
+     "value": 0.1601,
+     "lo": 0.1476,
+     "hi": 0.1738
+    },
+    "auc": {
+     "value": 0.6772,
+     "lo": 0.6518,
+     "hi": 0.7052
+    }
+   },
+   "macro": {
+    "log_loss": {
+     "value": 0.5332,
+     "lo": 0.5048,
+     "hi": 0.5612
+    },
+    "brier": {
+     "value": 0.1757,
+     "lo": 0.1638,
+     "hi": 0.1872
+    }
+   }
+  },
+  "b": {
+   "sell": {
+    "log_loss": {
+     "value": 0.5873,
+     "lo": 0.5493,
+     "hi": 0.6234
+    },
+    "brier": {
+     "value": 0.1974,
+     "lo": 0.1808,
+     "hi": 0.2129
+    },
+    "auc": {
+     "value": 0.5881,
+     "lo": 0.5442,
+     "hi": 0.6314
+    }
+   },
+   "buy": {
+    "log_loss": {
+     "value": 0.5059,
+     "lo": 0.4722,
+     "hi": 0.542
+    },
+    "brier": {
+     "value": 0.1636,
+     "lo": 0.1507,
+     "hi": 0.1772
+    },
+    "auc": {
+     "value": 0.6609,
+     "lo": 0.634,
+     "hi": 0.6897
+    }
+   },
+   "macro": {
+    "log_loss": {
+     "value": 0.5466,
+     "lo": 0.5158,
+     "hi": 0.5768
+    },
+    "brier": {
+     "value": 0.1805,
+     "lo": 0.1679,
+     "hi": 0.1929
+    }
+   }
+  },
+  "d": {
+   "sell": {
+    "log_loss": {
+     "value": 0.5398,
+     "lo": 0.508,
+     "hi": 0.5696
+    },
+    "brier": {
+     "value": 0.1786,
+     "lo": 0.1648,
+     "hi": 0.1913
+    },
+    "auc": {
+     "value": 0.6959,
+     "lo": 0.661,
+     "hi": 0.7247
+    }
+   },
+   "buy": {
+    "log_loss": {
+     "value": 0.4748,
+     "lo": 0.4455,
+     "hi": 0.5053
+    },
+    "brier": {
+     "value": 0.1535,
+     "lo": 0.1418,
+     "hi": 0.1659
+    },
+    "auc": {
+     "value": 0.7263,
+     "lo": 0.7052,
+     "hi": 0.7467
+    }
+   },
+   "macro": {
+    "log_loss": {
+     "value": 0.5073,
+     "lo": 0.4806,
+     "hi": 0.5327
+    },
+    "brier": {
+     "value": 0.1661,
+     "lo": 0.1547,
+     "hi": 0.1769
+    }
+   }
+  },
+  "C0": {
+   "sell": {
+    "log_loss": {
+     "value": 0.5689,
+     "lo": 0.5341,
+     "hi": 0.6009
+    },
+    "brier": {
+     "value": 0.1913,
+     "lo": 0.1756,
+     "hi": 0.2057
+    },
+    "auc": {
+     "value": 0.6302,
+     "lo": 0.6004,
+     "hi": 0.6558
+    }
+   },
+   "buy": {
+    "log_loss": {
+     "value": 0.484,
+     "lo": 0.4564,
+     "hi": 0.5119
+    },
+    "brier": {
+     "value": 0.1562,
+     "lo": 0.1447,
+     "hi": 0.1681
+    },
+    "auc": {
+     "value": 0.6972,
+     "lo": 0.6757,
+     "hi": 0.7185
+    }
+   },
+   "macro": {
+    "log_loss": {
+     "value": 0.5265,
+     "lo": 0.4992,
+     "hi": 0.5519
+    },
+    "brier": {
+     "value": 0.1737,
+     "lo": 0.162,
+     "hi": 0.185
+    }
+   }
+  },
+  "C0_cal": {
+   "sell": {
+    "log_loss": {
+     "value": 0.5696,
+     "lo": 0.5376,
+     "hi": 0.5986
+    },
+    "brier": {
+     "value": 0.1916,
+     "lo": 0.177,
+     "hi": 0.2048
+    },
+    "auc": {
+     "value": 0.5952,
+     "lo": 0.5659,
+     "hi": 0.6222
+    }
+   },
+   "buy": {
+    "log_loss": {
+     "value": 0.4842,
+     "lo": 0.4561,
+     "hi": 0.5126
+    },
+    "brier": {
+     "value": 0.1562,
+     "lo": 0.1447,
+     "hi": 0.1681
+    },
+    "auc": {
+     "value": 0.6793,
+     "lo": 0.6581,
+     "hi": 0.7005
+    }
+   },
+   "macro": {
+    "log_loss": {
+     "value": 0.5269,
+     "lo": 0.5003,
+     "hi": 0.5519
+    },
+    "brier": {
+     "value": 0.1739,
+     "lo": 0.1624,
+     "hi": 0.1846
+    }
+   }
+  },
+  "C1": {
+   "sell": {
+    "log_loss": {
+     "value": 0.5604,
+     "lo": 0.5257,
+     "hi": 0.5909
+    },
+    "brier": {
+     "value": 0.1879,
+     "lo": 0.1725,
+     "hi": 0.2017
+    },
+    "auc": {
+     "value": 0.647,
+     "lo": 0.6175,
+     "hi": 0.674
+    }
+   },
+   "buy": {
+    "log_loss": {
+     "value": 0.4811,
+     "lo": 0.4545,
+     "hi": 0.5085
+    },
+    "brier": {
+     "value": 0.1549,
+     "lo": 0.1436,
+     "hi": 0.1666
+    },
+    "auc": {
+     "value": 0.7031,
+     "lo": 0.6803,
+     "hi": 0.7257
+    }
+   },
+   "macro": {
+    "log_loss": {
+     "value": 0.5207,
+     "lo": 0.4943,
+     "hi": 0.5459
+    },
+    "brier": {
+     "value": 0.1714,
+     "lo": 0.1599,
+     "hi": 0.1823
+    }
+   }
+  },
+  "C1_cal": {
+   "sell": {
+    "log_loss": {
+     "value": 0.56,
+     "lo": 0.5273,
+     "hi": 0.589
+    },
+    "brier": {
+     "value": 0.1875,
+     "lo": 0.173,
+     "hi": 0.2006
+    },
+    "auc": {
+     "value": 0.6136,
+     "lo": 0.5842,
+     "hi": 0.6425
+    }
+   },
+   "buy": {
+    "log_loss": {
+     "value": 0.4809,
+     "lo": 0.4531,
+     "hi": 0.5098
+    },
+    "brier": {
+     "value": 0.1549,
+     "lo": 0.1433,
+     "hi": 0.1671
+    },
+    "auc": {
+     "value": 0.6859,
+     "lo": 0.6637,
+     "hi": 0.7081
+    }
+   },
+   "macro": {
+    "log_loss": {
+     "value": 0.5204,
+     "lo": 0.4936,
+     "hi": 0.5459
+    },
+    "brier": {
+     "value": 0.1712,
+     "lo": 0.1599,
+     "hi": 0.1821
+    }
+   }
+  },
+  "C2": {
+   "sell": {
+    "log_loss": {
+     "value": 0.5641,
+     "lo": 0.5284,
+     "hi": 0.5977
+    },
+    "brier": {
+     "value": 0.1897,
+     "lo": 0.1739,
+     "hi": 0.2046
+    },
+    "auc": {
+     "value": 0.6403,
+     "lo": 0.6113,
+     "hi": 0.6677
+    }
+   },
+   "buy": {
+    "log_loss": {
+     "value": 0.4837,
+     "lo": 0.4556,
+     "hi": 0.5118
+    },
+    "brier": {
+     "value": 0.1561,
+     "lo": 0.1443,
+     "hi": 0.1682
+    },
+    "auc": {
+     "value": 0.6932,
+     "lo": 0.6687,
+     "hi": 0.7167
+    }
+   },
+   "macro": {
+    "log_loss": {
+     "value": 0.5239,
+     "lo": 0.4958,
+     "hi": 0.5501
+    },
+    "brier": {
+     "value": 0.1729,
+     "lo": 0.1609,
+     "hi": 0.1841
+    }
+   }
+  },
+  "C2_cal": {
+   "sell": {
+    "log_loss": {
+     "value": 0.5637,
+     "lo": 0.5304,
+     "hi": 0.5939
+    },
+    "brier": {
+     "value": 0.1894,
+     "lo": 0.1747,
+     "hi": 0.2029
+    },
+    "auc": {
+     "value": 0.6082,
+     "lo": 0.5798,
+     "hi": 0.635
+    }
+   },
+   "buy": {
+    "log_loss": {
+     "value": 0.484,
+     "lo": 0.4552,
+     "hi": 0.5127
+    },
+    "brier": {
+     "value": 0.1561,
+     "lo": 0.1442,
+     "hi": 0.1682
+    },
+    "auc": {
+     "value": 0.6752,
+     "lo": 0.651,
+     "hi": 0.6994
+    }
+   },
+   "macro": {
+    "log_loss": {
+     "value": 0.5238,
+     "lo": 0.4969,
+     "hi": 0.5491
+    },
+    "brier": {
+     "value": 0.1728,
+     "lo": 0.1612,
+     "hi": 0.1837
+    }
+   }
+  }
+ },
+ "pairs": {
+  "b vs a": {
+   "sell": {
+    "log_loss_gain": {
+     "value": -0.017,
+     "lo": -0.0302,
+     "hi": -0.0047
+    },
+    "auc_gain": {
+     "value": -0.0355,
+     "lo": -0.0666,
+     "hi": -0.0047
+    }
+   },
+   "buy": {
+    "log_loss_gain": {
+     "value": -0.0098,
+     "lo": -0.0174,
+     "hi": -0.0027
+    },
+    "auc_gain": {
+     "value": -0.0163,
+     "lo": -0.0287,
+     "hi": -0.0029
+    }
+   },
+   "macro": {
+    "log_loss_gain": {
+     "value": -0.0134,
+     "lo": -0.0219,
+     "hi": -0.005
+    }
+   }
+  },
+  "a vs c": {
+   "sell": {
+    "log_loss_gain": {
+     "value": 0.02,
+     "lo": 0.005,
+     "hi": 0.035
+    },
+    "auc_gain": {
+     "value": 0.3409,
+     "lo": 0.2861,
+     "hi": 0.3876
+    }
+   },
+   "buy": {
+    "log_loss_gain": {
+     "value": 0.0353,
+     "lo": 0.0244,
+     "hi": 0.0462
+    },
+    "auc_gain": {
+     "value": 0.3436,
+     "lo": 0.3107,
+     "hi": 0.3755
+    }
+   },
+   "macro": {
+    "log_loss_gain": {
+     "value": 0.0277,
+     "lo": 0.0185,
+     "hi": 0.0361
+    }
+   }
+  },
+  "d vs a": {
+   "sell": {
+    "log_loss_gain": {
+     "value": 0.0304,
+     "lo": 0.0198,
+     "hi": 0.0433
+    },
+    "auc_gain": {
+     "value": 0.0723,
+     "lo": 0.0462,
+     "hi": 0.0992
+    }
+   },
+   "buy": {
+    "log_loss_gain": {
+     "value": 0.0213,
+     "lo": 0.0117,
+     "hi": 0.0321
+    },
+    "auc_gain": {
+     "value": 0.0491,
+     "lo": 0.0275,
+     "hi": 0.0703
+    }
+   },
+   "macro": {
+    "log_loss_gain": {
+     "value": 0.0259,
+     "lo": 0.0181,
+     "hi": 0.0344
+    }
+   }
+  },
+  "C0_cal vs c": {
+   "sell": {
+    "log_loss_gain": {
+     "value": 0.0207,
+     "lo": 0.0103,
+     "hi": 0.0305
+    },
+    "auc_gain": {
+     "value": 0.3126,
+     "lo": 0.2668,
+     "hi": 0.353
+    }
+   },
+   "buy": {
+    "log_loss_gain": {
+     "value": 0.0473,
+     "lo": 0.0374,
+     "hi": 0.0578
+    },
+    "auc_gain": {
+     "value": 0.3457,
+     "lo": 0.3042,
+     "hi": 0.3859
+    }
+   },
+   "macro": {
+    "log_loss_gain": {
+     "value": 0.034,
+     "lo": 0.0271,
+     "hi": 0.0409
+    }
+   }
+  },
+  "C1_cal vs C0_cal": {
+   "sell": {
+    "log_loss_gain": {
+     "value": 0.0097,
+     "lo": 0.0027,
+     "hi": 0.0171
+    },
+    "auc_gain": {
+     "value": 0.0184,
+     "lo": -0.0013,
+     "hi": 0.0387
+    }
+   },
+   "buy": {
+    "log_loss_gain": {
+     "value": 0.0033,
+     "lo": -0.0016,
+     "hi": 0.0081
+    },
+    "auc_gain": {
+     "value": 0.0067,
+     "lo": -0.0042,
+     "hi": 0.0178
+    }
+   },
+   "macro": {
+    "log_loss_gain": {
+     "value": 0.0065,
+     "lo": 0.002,
+     "hi": 0.0112
+    }
+   }
+  },
+  "C2_cal vs C1_cal": {
+   "sell": {
+    "log_loss_gain": {
+     "value": -0.0037,
+     "lo": -0.0105,
+     "hi": 0.0031
+    },
+    "auc_gain": {
+     "value": -0.0054,
+     "lo": -0.0245,
+     "hi": 0.0142
+    }
+   },
+   "buy": {
+    "log_loss_gain": {
+     "value": -0.0031,
+     "lo": -0.008,
+     "hi": 0.0019
+    },
+    "auc_gain": {
+     "value": -0.0107,
+     "lo": -0.0254,
+     "hi": 0.0043
+    }
+   },
+   "macro": {
+    "log_loss_gain": {
+     "value": -0.0034,
+     "lo": -0.0077,
+     "hi": 0.0009
+    }
+   }
+  },
+  "C2_cal vs a": {
+   "sell": {
+    "log_loss_gain": {
+     "value": 0.0066,
+     "lo": -0.0086,
+     "hi": 0.0219
+    },
+    "auc_gain": {
+     "value": -0.0154,
+     "lo": -0.0551,
+     "hi": 0.0261
+    }
+   },
+   "buy": {
+    "log_loss_gain": {
+     "value": 0.0121,
+     "lo": 0.0003,
+     "hi": 0.0249
+    },
+    "auc_gain": {
+     "value": -0.002,
+     "lo": -0.0305,
+     "hi": 0.0266
+    }
+   },
+   "macro": {
+    "log_loss_gain": {
+     "value": 0.0094,
+     "lo": -0.0005,
+     "hi": 0.0195
+    }
+   }
+  },
+  "C2_cal vs d": {
+   "sell": {
+    "log_loss_gain": {
+     "value": -0.0238,
+     "lo": -0.0373,
+     "hi": -0.0093
+    },
+    "auc_gain": {
+     "value": -0.0877,
+     "lo": -0.1143,
+     "hi": -0.0548
+    }
+   },
+   "buy": {
+    "log_loss_gain": {
+     "value": -0.0092,
+     "lo": -0.0198,
+     "hi": 0.0009
+    },
+    "auc_gain": {
+     "value": -0.0511,
+     "lo": -0.0712,
+     "hi": -0.0304
+    }
+   },
+   "macro": {
+    "log_loss_gain": {
+     "value": -0.0165,
+     "lo": -0.0237,
+     "hi": -0.0089
+    }
+   }
+  },
+  "C1_cal vs d": {
+   "sell": {
+    "log_loss_gain": {
+     "value": -0.0201,
+     "lo": -0.0338,
+     "hi": -0.0069
+    },
+    "auc_gain": {
+     "value": -0.0823,
+     "lo": -0.1098,
+     "hi": -0.0532
+    }
+   },
+   "buy": {
+    "log_loss_gain": {
+     "value": -0.0061,
+     "lo": -0.0153,
+     "hi": 0.0027
+    },
+    "auc_gain": {
+     "value": -0.0404,
+     "lo": -0.057,
+     "hi": -0.024
+    }
+   },
+   "macro": {
+    "log_loss_gain": {
+     "value": -0.0131,
+     "lo": -0.0199,
+     "hi": -0.0065
+    }
+   }
+  },
+  "C0_cal vs d": {
+   "sell": {
+    "log_loss_gain": {
+     "value": -0.0298,
+     "lo": -0.0446,
+     "hi": -0.015
+    },
+    "auc_gain": {
+     "value": -0.1007,
+     "lo": -0.1306,
+     "hi": -0.0665
+    }
+   },
+   "buy": {
+    "log_loss_gain": {
+     "value": -0.0094,
+     "lo": -0.0183,
+     "hi": -0.0011
+    },
+    "auc_gain": {
+     "value": -0.047,
+     "lo": -0.0635,
+     "hi": -0.0301
+    }
+   },
+   "macro": {
+    "log_loss_gain": {
+     "value": -0.0196,
+     "lo": -0.0267,
+     "hi": -0.0124
+    }
+   }
+  }
+ },
+ "implied_de": {
+  "c": {
+   "human_pooled_DE": 0.0817,
+   "model_pooled_DE": -0.0001,
+   "pooled_DE_difference_model_minus_human": {
+    "value": -0.0818,
+    "lo": -0.1352,
+    "hi": -0.0296
+   },
+   "spearman_with_human_DE": {
+    "value": -0.0208,
+    "lo": -0.2092,
+    "hi": 0.182
+   },
+   "n_both_defined": 80,
+   "mean_model_DE": 0.0,
+   "mean_human_DE": 0.0872
+  },
+  "a": {
+   "human_pooled_DE": 0.0817,
+   "model_pooled_DE": 0.0802,
+   "pooled_DE_difference_model_minus_human": {
+    "value": -0.0015,
+    "lo": -0.0538,
+    "hi": 0.0502
+   },
+   "spearman_with_human_DE": {
+    "value": 0.1101,
+    "lo": -0.1106,
+    "hi": 0.3191
+   },
+   "n_both_defined": 80,
+   "mean_model_DE": 0.0904,
+   "mean_human_DE": 0.0872
+  },
+  "d": {
+   "human_pooled_DE": 0.0817,
+   "model_pooled_DE": 0.0809,
+   "pooled_DE_difference_model_minus_human": {
+    "value": -0.0008,
+    "lo": -0.0499,
+    "hi": 0.0468
+   },
+   "spearman_with_human_DE": {
+    "value": 0.2494,
+    "lo": 0.049,
+    "hi": 0.4309
+   },
+   "n_both_defined": 80,
+   "mean_model_DE": 0.0855,
+   "mean_human_DE": 0.0872
+  },
+  "C0": {
+   "human_pooled_DE": 0.0817,
+   "model_pooled_DE": 0.0448,
+   "pooled_DE_difference_model_minus_human": {
+    "value": -0.0368,
+    "lo": -0.0902,
+    "hi": 0.0143
+   },
+   "spearman_with_human_DE": {
+    "value": -0.008,
+    "lo": -0.2373,
+    "hi": 0.2161
+   },
+   "n_both_defined": 80,
+   "mean_model_DE": 0.0422,
+   "mean_human_DE": 0.0872
+  },
+  "C1": {
+   "human_pooled_DE": 0.0817,
+   "model_pooled_DE": 0.0428,
+   "pooled_DE_difference_model_minus_human": {
+    "value": -0.0388,
+    "lo": -0.0912,
+    "hi": 0.0116
+   },
+   "spearman_with_human_DE": {
+    "value": 0.0158,
+    "lo": -0.2139,
+    "hi": 0.2355
+   },
+   "n_both_defined": 80,
+   "mean_model_DE": 0.0408,
+   "mean_human_DE": 0.0872
+  },
+  "C2": {
+   "human_pooled_DE": 0.0817,
+   "model_pooled_DE": 0.0437,
+   "pooled_DE_difference_model_minus_human": {
+    "value": -0.038,
+    "lo": -0.0896,
+    "hi": 0.0117
+   },
+   "spearman_with_human_DE": {
+    "value": 0.0282,
+    "lo": -0.1932,
+    "hi": 0.2436
+   },
+   "n_both_defined": 80,
+   "mean_model_DE": 0.0414,
+   "mean_human_DE": 0.0872
+  }
+ },
+ "note": "未校正（C0）與校正後（C0_cal，留一人 logit 線性校正）都列出；主要比較用校正後。"
+}

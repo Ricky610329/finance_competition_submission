@@ -1,0 +1,8 @@
+question,group_type,group,option,pct
+emergency_100k,total,總計,有,78.4
+emergency_100k,total,總計,沒有,17.6
+emergency_100k,total,總計,未回答／其他,4.0
+living_cost_ease,total,總計,非常困難,3.0
+living_cost_ease,total,總計,中等,79.3
+living_cost_ease,total,總計,非常容易,14.9
+living_cost_ease,total,總計,未回答／其他,2.8
